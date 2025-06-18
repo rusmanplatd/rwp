@@ -527,6 +527,348 @@ As you become more familiar with Tailwind's utility classes, you'll find that yo
     coverImage: "https://images.unsplash.com/photo-1517134191118-9d595e4c8c2b?q=80&w=1000&auto=format&fit=crop",
     tags: ["CSS", "Tailwind", "Frontend", "Web Development"],
     readTime: "6 min"
+  },
+  {
+    id: "4",
+    slug: "mastering-typescript-advanced-patterns",
+    title: "Mastering TypeScript: Advanced Patterns and Best Practices",
+    date: "2023-09-15",
+    author: "Alex Thompson",
+    excerpt: "Explore advanced TypeScript patterns and best practices to write more maintainable and type-safe code.",
+    content: `
+# Mastering TypeScript: Advanced Patterns and Best Practices
+
+TypeScript has become the language of choice for many developers building large-scale applications. Its powerful type system helps catch errors at compile time rather than runtime, making your code more robust and maintainable. In this article, we'll explore advanced TypeScript patterns and best practices that will take your coding skills to the next level.
+
+## Discriminated Unions
+
+One of the most powerful patterns in TypeScript is the discriminated union. This pattern allows you to create a type that could be one of several types, but with a common property that lets TypeScript know which one it is.
+
+\`\`\`typescript
+// Define a discriminated union
+type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "square"; sideLength: number }
+  | { kind: "rectangle"; width: number; height: number };
+
+// Function that uses the discriminated union
+function calculateArea(shape: Shape): number {
+  switch (shape.kind) {
+    case "circle":
+      return Math.PI * shape.radius ** 2;
+    case "square":
+      return shape.sideLength ** 2;
+    case "rectangle":
+      return shape.width * shape.height;
+    default:
+      // Exhaustiveness checking
+      const _exhaustiveCheck: never = shape;
+      return _exhaustiveCheck;
+  }
+}
+
+// Usage
+const circle: Shape = { kind: "circle", radius: 5 };
+console.log(calculateArea(circle)); // 78.54...
+\`\`\`
+
+The \`never\` type in the default case ensures that if we add a new shape to our union but forget to update the \`calculateArea\` function, TypeScript will give us a compile-time error.
+
+## Generic Constraints and Defaults
+
+TypeScript's generics are incredibly powerful, especially when combined with constraints and defaults.
+
+\`\`\`typescript
+// Generic with constraint
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+// Usage
+const user = { name: "John", age: 30 };
+const name = getProperty(user, "name"); // Works fine
+// const invalid = getProperty(user, "email"); // Error: "email" is not in keyof user
+
+// Generic with default
+interface DefaultGeneric<T = string> {
+  value: T;
+  getValue(): T;
+}
+
+// Implementation with string (default)
+class StringValue implements DefaultGeneric {
+  constructor(public value: string) {}
+  getValue() {
+    return this.value;
+  }
+}
+
+// Implementation with number
+class NumberValue implements DefaultGeneric<number> {
+  constructor(public value: number) {}
+  getValue() {
+    return this.value;
+  }
+}
+\`\`\`
+
+## Utility Types
+
+TypeScript provides several built-in utility types that can help you transform types in various ways:
+
+\`\`\`typescript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Partial - makes all properties optional
+type PartialUser = Partial<User>;
+// { id?: number; name?: string; email?: string; createdAt?: Date; updatedAt?: Date; }
+
+// Pick - creates a type with only the specified properties
+type UserBasicInfo = Pick<User, "id" | "name">;
+// { id: number; name: string; }
+
+// Omit - creates a type without the specified properties
+type UserWithoutDates = Omit<User, "createdAt" | "updatedAt">;
+// { id: number; name: string; email: string; }
+
+// Record - creates a type with properties of specific types
+type UserRoles = Record<string, boolean>;
+// { [key: string]: boolean }
+
+// ReturnType - extracts the return type of a function
+function createUser(name: string, email: string): User {
+  return { id: 1, name, email, createdAt: new Date(), updatedAt: new Date() };
+}
+
+type NewUser = ReturnType<typeof createUser>;
+// User
+\`\`\`
+
+## Mapped Types
+
+Mapped types allow you to create new types based on old ones by transforming properties:
+
+\`\`\`typescript
+// Make all properties nullable
+type Nullable<T> = { [P in keyof T]: T[P] | null };
+const nullableUser: Nullable<User> = {
+  id: 1,
+  name: null,
+  email: "john@example.com",
+  createdAt: new Date(),
+  updatedAt: null,
+};
+
+// Make all properties readonly
+type ReadonlyUser = { readonly [P in keyof User]: User[P] };
+const readonlyUser: ReadonlyUser = {
+  id: 1,
+  name: "John",
+  email: "john@example.com",
+  createdAt: new Date(),
+  updatedAt: new Date(),
+};
+// readonlyUser.name = "Jane"; // Error: Cannot assign to 'name' because it is a read-only property
+
+// Conditional types with mapped types
+type OptionalIfNullable<T> = { [K in keyof T]: null extends T[K] ? T[K] | undefined : T[K] };
+\`\`\`
+
+## Type Guards and Assertions
+
+Type guards help you narrow down the type of a variable within a conditional block:
+
+\`\`\`typescript
+// User-defined type guard
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function processValue(value: unknown) {
+  if (isString(value)) {
+    // TypeScript knows value is a string in this block
+    console.log(value.toUpperCase());
+  } else {
+    console.log("Not a string:", value);
+  }
+}
+
+// instanceof type guard
+class Animal {
+  name: string;
+  constructor(name: string) {
+    this.name = name;
+  }
+}
+
+class Dog extends Animal {
+  bark() {
+    console.log("Woof!");
+  }
+}
+
+function makeNoise(animal: Animal) {
+  if (animal instanceof Dog) {
+    // TypeScript knows animal is a Dog in this block
+    animal.bark();
+  } else {
+    console.log("Unknown animal sound");
+  }
+}
+\`\`\`
+
+## Advanced Async Patterns
+
+TypeScript works great with async/await and Promises:
+
+\`\`\`typescript
+// Generic async result type
+interface Result<T, E = Error> {
+  success: boolean;
+  data?: T;
+  error?: E;
+}
+
+// Async function with proper error handling
+async function fetchUserData(userId: string): Promise<Result<User>> {
+  try {
+    const response = await fetch(\`/api/users/\${userId}\`);
+    if (!response.ok) {
+      return {
+        success: false,
+        error: new Error(\`HTTP error! status: \${response.status}\`),
+      };
+    }
+    const data = await response.json();
+    return {
+      success: true,
+      data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error : new Error(String(error)),
+    };
+  }
+}
+
+// Usage
+async function displayUser(userId: string) {
+  const result = await fetchUserData(userId);
+  if (result.success && result.data) {
+    console.log(\`User: \${result.data.name}\`);
+  } else {
+    console.error(\`Error fetching user: \${result.error?.message}\`);
+  }
+}
+\`\`\`
+
+## Decorators
+
+TypeScript supports decorators, which are a way to add annotations and metadata to your classes and class members:
+
+\`\`\`typescript
+// Method decorator
+function log(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+  const originalMethod = descriptor.value;
+  
+  descriptor.value = function(...args: any[]) {
+    console.log(\`Calling \${propertyKey} with args: \${JSON.stringify(args)}\`);
+    const result = originalMethod.apply(this, args);
+    console.log(\`Method \${propertyKey} returned: \${JSON.stringify(result)}\`);
+    return result;
+  };
+  
+  return descriptor;
+}
+
+class Calculator {
+  @log
+  add(a: number, b: number): number {
+    return a + b;
+  }
+}
+
+const calc = new Calculator();
+calc.add(1, 2);
+// Output:
+// Calling add with args: [1,2]
+// Method add returned: 3
+\`\`\`
+
+## Best Practices
+
+1. **Use strict mode**: Always enable \`"strict": true\` in your \`tsconfig.json\` to catch more potential issues.
+
+2. **Avoid using \`any\`**: The \`any\` type defeats the purpose of using TypeScript. Use \`unknown\` instead when the type is truly unknown.
+
+3. **Make illegal states unrepresentable**: Design your types so that invalid states can't be represented.
+
+4. **Use readonly where appropriate**: Mark properties that shouldn't change as \`readonly\`.
+
+5. **Leverage type inference**: Let TypeScript infer types when possible to reduce verbosity.
+
+6. **Use const assertions**: For literal values, use \`as const\` to get more specific types.
+
+\`\`\`typescript
+// Without const assertion
+const config = {
+  endpoint: "/api",
+  method: "GET",
+};
+// config.method has type string
+
+// With const assertion
+const configConst = {
+  endpoint: "/api",
+  method: "GET",
+} as const;
+// configConst.method has type "GET"
+\`\`\`
+
+7. **Use branded types for nominal typing**:
+
+\`\`\`typescript
+// Create branded types
+type UserId = string & { readonly _brand: unique symbol };
+type OrderId = string & { readonly _brand: unique symbol };
+
+// Create factory functions
+function createUserId(id: string): UserId {
+  return id as UserId;
+}
+
+function createOrderId(id: string): OrderId {
+  return id as OrderId;
+}
+
+// Usage
+function processUser(userId: UserId) {
+  // Process user
+}
+
+const userId = createUserId("user-123");
+const orderId = createOrderId("order-456");
+
+processUser(userId); // OK
+// processUser(orderId); // Error: Argument of type 'OrderId' is not assignable to parameter of type 'UserId'
+\`\`\`
+
+## Conclusion
+
+TypeScript offers a rich set of features that can help you write safer, more maintainable code. By leveraging advanced patterns like discriminated unions, generics, utility types, and type guards, you can create robust applications that are easier to refactor and extend.
+
+Remember, the goal of TypeScript is not just to add types to JavaScript, but to make your development experience better and your applications more reliable. Use these patterns wisely, and you'll reap the benefits of TypeScript's powerful type system.
+    `,
+    coverImage: "https://images.unsplash.com/photo-1555066931-bf19f8fd1085?q=80&w=1000&auto=format&fit=crop",
+    tags: ["TypeScript", "Programming", "Web Development", "JavaScript"],
+    readTime: "10 min"
   }
 ];
 

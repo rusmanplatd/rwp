@@ -2,6 +2,7 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
+import CodeBlock from "./CodeBlock";
 
 interface MarkdownRendererProps {
   content: string;
@@ -48,22 +49,31 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
               {...props} 
             />
           ),
-          code: (props: any) => {
-            const { inline, className, children, ...rest } = props;
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          code: ({ inline, className, children, ...props }: any) => {
+            // If it's an inline code block
+            if (inline) {
+              return (
+                <code className="bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5 text-sm" {...props}>
+                  {children}
+                </code>
+              );
+            }
             
-            const combinedClassName = `${className || ''} ${inline 
-              ? 'bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5 text-sm' 
-              : 'block bg-gray-100 dark:bg-gray-800 rounded p-3 text-sm overflow-x-auto my-4'}`.trim();
+            // Extract language from className (format: "language-javascript")
+            const match = /language-(\w+)/.exec(className || '');
+            const language = match ? match[1] : '';
             
             return (
-              <code className={combinedClassName} {...rest}>
-                {children}
-              </code>
+              <CodeBlock 
+                language={language || 'text'} 
+                value={String(children).replace(/\n$/, '')} 
+                showLineNumbers={true}
+              />
             );
           },
-          pre: (props) => (
-            <pre className="bg-gray-100 dark:bg-gray-800 rounded p-4 overflow-x-auto my-6" {...props} />
-          ),
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          pre: ({ children }: any) => <>{children}</>,
           img: (props) => (
             <img className="max-w-full h-auto rounded-lg my-6" {...props} />
           ),
