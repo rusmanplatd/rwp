@@ -55,7 +55,12 @@
     "email": "Email",
     "message": "Pesan",
     "send": "Kirim Pesan",
-    "contactMe": "Hubungi Saya"
+    "contactMe": "Hubungi Saya",
+    "contactIntro": "Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan untuk menjadi bagian dari visi Anda.",
+    "sendEmail": "Kirim Email",
+    "connectLinkedIn": "Hubungkan di LinkedIn",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn"
   },
   "footer": {
     "copyright": "© {{year}} Hak Cipta Dilindungi",
@@ -81,6 +86,20 @@
     "experience": "Pengalaman",
     "education": "Pendidikan",
     "languageDemo": "Demo Bahasa",
-    "languageDemoDesc": "Coba ubah bahasa menggunakan ikon globe di header untuk melihat konten dalam bahasa yang berbeda."
+    "languageDemoDesc": "Coba ubah bahasa menggunakan ikon globe di header untuk melihat konten dalam bahasa yang berbeda.",
+    "work": "Pekerjaan",
+    "seniorSoftwareEngineer": "Senior Pengembang Perangkat Lunak",
+    "techCompanyInc": "Tech Company Inc.",
+    "seniorDescription": "Memimpin pengembangan beberapa aplikasi web, membimbing pengembang junior, dan mengimplementasikan pipeline CI/CD.",
+    "softwareDeveloper": "Pengembang Perangkat Lunak",
+    "softwareCompanyLtd": "Software Company Ltd.",
+    "developerDescription": "Mengembangkan dan memelihara aplikasi web menggunakan React dan Node.js, berkolaborasi dengan tim desain untuk perbaikan UI/UX.",
+    "masterComputerScience": "Magister Ilmu Komputer",
+    "techUniversity": "Universitas Teknologi",
+    "masterDescription": "Spesialisasi dalam Rekayasa Perangkat Lunak dan Sistem Terdistribusi.",
+    "bachelorComputerScience": "Sarjana Ilmu Komputer",
+    "computerUniversity": "Universitas Komputer",
+    "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
+    "followMe": "Ikuti Saya"
   }
 } 

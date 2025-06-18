@@ -55,7 +55,12 @@
     "email": "Email",
     "message": "Message",
     "send": "Send Message",
-    "contactMe": "Contact Me"
+    "contactMe": "Contact Me",
+    "contactIntro": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "sendEmail": "Send Email",
+    "connectLinkedIn": "Connect on LinkedIn",
+    "telegram": "Telegram",
+    "linkedin": "LinkedIn"
   },
   "footer": {
     "copyright": "© {{year}} All Rights Reserved",
@@ -81,6 +86,20 @@
     "experience": "Experience",
     "education": "Education",
     "languageDemo": "Language Demo",
-    "languageDemoDesc": "Try changing the language using the globe icon in the header to see the content in different languages."
+    "languageDemoDesc": "Try changing the language using the globe icon in the header to see the content in different languages.",
+    "work": "Work",
+    "seniorSoftwareEngineer": "Senior Software Engineer",
+    "techCompanyInc": "Tech Company Inc.",
+    "seniorDescription": "Led the development of multiple web applications, mentored junior developers, and implemented CI/CD pipelines.",
+    "softwareDeveloper": "Software Developer",
+    "softwareCompanyLtd": "Software Company Ltd.",
+    "developerDescription": "Developed and maintained web applications using React and Node.js, collaborated with design team on UI/UX improvements.",
+    "masterComputerScience": "Master of Computer Science",
+    "techUniversity": "Tech University",
+    "masterDescription": "Specialized in Software Engineering and Distributed Systems.",
+    "bachelorComputerScience": "Bachelor of Science in Computer Science",
+    "computerUniversity": "Computer University",
+    "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
+    "followMe": "Follow Me"
   }
 } 

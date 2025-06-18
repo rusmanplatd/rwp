@@ -27,7 +27,7 @@ export function Footer() {
               <span className="text-blue-600">Dev</span>Portfolio
             </h3>
             <p className="text-sm">
-              A showcase of my projects, skills, and journey as a developer.
+              {t('portfolio.buildingRobust')}
             </p>
           </div>
           
@@ -44,9 +44,9 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">{t('contact.title')}</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href={socialLinks.email} className="hover:text-blue-600 transition-colors">Email</a></li>
-              <li><a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">LinkedIn</a></li>
-              <li><a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Telegram</a></li>
+              <li><a href={socialLinks.email} className="hover:text-blue-600 transition-colors">{t('contact.email')}</a></li>
+              <li><a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">{t('contact.linkedin')}</a></li>
+              <li><a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">{t('contact.telegram')}</a></li>
             </ul>
           </div>
           

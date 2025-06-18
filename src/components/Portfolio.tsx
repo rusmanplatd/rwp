@@ -277,11 +277,11 @@ const Portfolio = () => {
 
       {/* Experience Section */}
       <section id="experience" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.5s" }}>
-        <h2 className="text-2xl font-bold mb-6">Experience</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('portfolio.experience')}</h2>
         <Tabs defaultValue="work">
           <TabsList className="mb-6">
-            <TabsTrigger value="work">Work</TabsTrigger>
-            <TabsTrigger value="education">Education</TabsTrigger>
+            <TabsTrigger value="work">{t('portfolio.work')}</TabsTrigger>
+            <TabsTrigger value="education">{t('portfolio.education')}</TabsTrigger>
           </TabsList>
           <TabsContent value="work">
             <div className="space-y-8">
@@ -291,12 +291,12 @@ const Portfolio = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">Senior Software Engineer</h3>
+                    <h3 className="font-semibold">{t('portfolio.seniorSoftwareEngineer')}</h3>
                     <Badge variant="outline">2020 - Present</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">Tech Company Inc.</p>
+                  <p className="text-gray-600 dark:text-gray-400">{t('portfolio.techCompanyInc')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Led the development of multiple web applications, mentored junior developers, and implemented CI/CD pipelines.
+                    {t('portfolio.seniorDescription')}
                   </p>
                 </div>
               </div>
@@ -307,12 +307,12 @@ const Portfolio = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">Software Developer</h3>
+                    <h3 className="font-semibold">{t('portfolio.softwareDeveloper')}</h3>
                     <Badge variant="outline">2018 - 2020</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">Software Company Ltd.</p>
+                  <p className="text-gray-600 dark:text-gray-400">{t('portfolio.softwareCompanyLtd')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Developed and maintained web applications using React and Node.js, collaborated with design team on UI/UX improvements.
+                    {t('portfolio.developerDescription')}
                   </p>
                 </div>
               </div>
@@ -326,12 +326,12 @@ const Portfolio = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">Master of Computer Science</h3>
+                    <h3 className="font-semibold">{t('portfolio.masterComputerScience')}</h3>
                     <Badge variant="outline">2016 - 2018</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">Tech University</p>
+                  <p className="text-gray-600 dark:text-gray-400">{t('portfolio.techUniversity')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Specialized in Software Engineering and Distributed Systems.
+                    {t('portfolio.masterDescription')}
                   </p>
                 </div>
               </div>
@@ -342,12 +342,12 @@ const Portfolio = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">Bachelor of Science in Computer Science</h3>
+                    <h3 className="font-semibold">{t('portfolio.bachelorComputerScience')}</h3>
                     <Badge variant="outline">2012 - 2016</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">Computer University</p>
+                  <p className="text-gray-600 dark:text-gray-400">{t('portfolio.computerUniversity')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Graduated with honors. Focused on web development and algorithms.
+                    {t('portfolio.bachelorDescription')}
                   </p>
                 </div>
               </div>
@@ -358,11 +358,11 @@ const Portfolio = () => {
 
       {/* Contact Section */}
       <section id="contact" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.6s" }}>
-        <h2 className="text-2xl font-bold mb-6">Contact</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('contact.title')}</h2>
         <Card>
           <CardContent className="pt-6">
             <p className="text-gray-700 dark:text-gray-300 mb-4">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+              {t('contact.contactIntro')}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div className="flex items-center gap-3">
@@ -370,7 +370,7 @@ const Portfolio = () => {
                   <Mail className="h-5 w-5 text-blue-600 dark:text-blue-300" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{t('contact.email')}</p>
                   <a href={socialLinks.email} className="text-blue-600 dark:text-blue-400 hover:underline">
                     contact@example.com
                   </a>
@@ -381,7 +381,7 @@ const Portfolio = () => {
                   <Send className="h-5 w-5 text-blue-600 dark:text-blue-300" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">Telegram</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{t('contact.telegram')}</p>
                   <a href={socialLinks.telegram} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
                     @username
                   </a>
@@ -414,13 +414,13 @@ const Portfolio = () => {
               <a href={socialLinks.email} className="flex-1">
                 <Button className="w-full">
                   <Mail className="mr-2 h-4 w-4" />
-                  Send Email
+                  {t('contact.sendEmail')}
                 </Button>
               </a>
               <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1">
                 <Button variant="outline" className="w-full">
                   <Linkedin className="mr-2 h-4 w-4" />
-                  Connect on LinkedIn
+                  {t('contact.connectLinkedIn')}
                 </Button>
               </a>
             </div>
@@ -430,7 +430,7 @@ const Portfolio = () => {
 
       {/* Social Media Section */}
       <section className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.7s" }}>
-        <h2 className="text-2xl font-bold mb-6">Follow Me</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('portfolio.followMe')}</h2>
         <Card>
           <CardContent className="pt-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
