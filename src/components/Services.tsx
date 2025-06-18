@@ -171,6 +171,42 @@ export const services: ServiceItem[] = [
       "services.blockchain.features.tokenization",
       "services.blockchain.features.web3Integration"
     ]
+  },
+  {
+    id: "14",
+    titleKey: "services.arVr.title",
+    descriptionKey: "services.arVr.description",
+    icon: "🥽",
+    featuresKeys: [
+      "services.arVr.features.augmentedReality",
+      "services.arVr.features.virtualReality",
+      "services.arVr.features.interactiveExperiences",
+      "services.arVr.features.3dModeling"
+    ]
+  },
+  {
+    id: "15",
+    titleKey: "services.iot.title",
+    descriptionKey: "services.iot.description",
+    icon: "🔌",
+    featuresKeys: [
+      "services.iot.features.deviceManagement",
+      "services.iot.features.sensorIntegration",
+      "services.iot.features.dataCollection",
+      "services.iot.features.remoteMonitoring"
+    ]
+  },
+  {
+    id: "16",
+    titleKey: "services.customSoftware.title",
+    descriptionKey: "services.customSoftware.description",
+    icon: "🧩",
+    featuresKeys: [
+      "services.customSoftware.features.businessSolutions",
+      "services.customSoftware.features.desktopApplications",
+      "services.customSoftware.features.systemIntegration",
+      "services.customSoftware.features.legacyModernization"
+    ]
   }
 ];
 

@@ -7,20 +7,20 @@
     "close": "Tutup",
     "commandPalette": "Palet Perintah",
     "searchCommand": "Cari perintah untuk dijalankan...",
-    "sidebar": "Bilah Samping",
-    "sidebarDescription": "Menampilkan bilah samping seluler.",
-    "toggleSidebar": "Alihkan Bilah Samping",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Menampilkan sidebar ponsel.",
+    "toggleSidebar": "Alihkan Sidebar",
     "more": "Lainnya",
     "morePages": "Halaman lainnya",
     "previous": "Sebelumnya",
-    "next": "Berikutnya",
+    "next": "Selanjutnya",
     "previousPage": "Ke halaman sebelumnya",
     "nextPage": "Ke halaman berikutnya"
   },
   "home": {
     "greeting": "Halo, Saya",
     "title": "Pengembang Full Stack",
-    "intro": "Saya membangun aplikasi web modern dengan teknologi terkini.",
+    "intro": "Saya membangun aplikasi web modern dengan teknologi mutakhir.",
     "viewProjects": "Lihat Proyek",
     "readBlog": "Baca Blog"
   },
@@ -31,8 +31,8 @@
     "backToProjects": "Kembali ke Proyek",
     "viewSource": "Lihat Kode Sumber",
     "liveDemo": "Demo Langsung",
-    "timeline": "Jangka Waktu",
-    "techStack": "Teknologi",
+    "timeline": "Timeline",
+    "techStack": "Tech Stack",
     "teamSize": "Ukuran Tim",
     "overview": "Ikhtisar",
     "features": "Fitur",
@@ -53,12 +53,12 @@
   "blog": {
     "title": "Blog",
     "readMore": "Baca Selengkapnya",
-    "recentPosts": "Artikel Blog Terbaru",
-    "viewAllPosts": "Lihat semua artikel",
+    "recentPosts": "Postingan Blog Terbaru",
+    "viewAllPosts": "Lihat semua postingan",
     "blogSubtitle": "Pemikiran, cerita, dan ide tentang pengembangan web dan teknologi",
     "searchArticles": "Cari artikel...",
     "allTags": "Semua",
-    "noPostsFound": "Tidak ada artikel yang sesuai dengan kriteria Anda.",
+    "noPostsFound": "Tidak ada postingan yang sesuai dengan kriteria Anda.",
     "backToAllArticles": "Kembali ke semua artikel",
     "writtenBy": "Ditulis oleh",
     "publishedOn": "Dipublikasikan pada",
@@ -77,13 +77,13 @@
     "contactMe": "Hubungi Saya",
     "contactIntro": "Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan untuk menjadi bagian dari visi Anda.",
     "sendEmail": "Kirim Email",
-    "connectLinkedIn": "Hubungkan di LinkedIn",
+    "connectLinkedIn": "Terhubung di LinkedIn",
     "telegram": "Telegram",
     "linkedin": "LinkedIn"
   },
   "footer": {
     "copyright": "© {{year}} Hak Cipta Dilindungi",
-    "quickLinks": "Tautan Cepat",
+    "quickLinks": "Link Cepat",
     "follow": "Ikuti"
   },
   "languageSwitcher": {
@@ -92,18 +92,18 @@
     "indonesian": "Indonesia"
   },
   "theme": {
-    "toggleTheme": "Ubah tema",
+    "toggleTheme": "Alihkan tema",
     "light": "Mode terang",
     "dark": "Mode gelap"
   },
   "portfolio": {
     "fullstack": "Fullstack",
-    "softwareEngineer": "Pengembang Perangkat Lunak",
-    "buildingRobust": "Membangun aplikasi web yang kuat, terukur, dan ramah pengguna dengan teknologi modern.",
+    "softwareEngineer": "Software Engineer",
+    "buildingRobust": "Membangun aplikasi web yang tangguh, terukur, dan ramah pengguna dengan teknologi modern.",
     "downloadCV": "Unduh CV",
     "aboutMe": "Tentang Saya",
-    "aboutDescription": "Saya adalah pengembang perangkat lunak fullstack yang bersemangat dengan keahlian dalam membangun aplikasi web modern. Dengan pengalaman lebih dari 5 tahun, saya mengkhususkan diri dalam React, TypeScript, Node.js, dan teknologi cloud. Saya menikmati memecahkan masalah kompleks dan menciptakan solusi yang elegan dan efisien yang memberikan pengalaman pengguna yang luar biasa.",
-    "skills": "Keahlian",
+    "aboutDescription": "Saya adalah seorang software engineer fullstack yang bersemangat dengan keahlian dalam membangun aplikasi web modern. Dengan pengalaman lebih dari 5 tahun, saya mengkhususkan diri dalam React, TypeScript, Node.js, dan teknologi cloud. Saya senang memecahkan masalah kompleks dan menciptakan solusi yang elegan dan efisien yang memberikan pengalaman pengguna yang luar biasa.",
+    "skills": "Keterampilan",
     "frontend": "Frontend",
     "backend": "Backend",
     "toolsPractices": "Alat & Praktik",
@@ -112,15 +112,15 @@
     "languageDemo": "Demo Bahasa",
     "languageDemoDesc": "Coba ubah bahasa menggunakan ikon globe di header untuk melihat konten dalam bahasa yang berbeda.",
     "work": "Pekerjaan",
-    "seniorSoftwareEngineer": "Senior Pengembang Perangkat Lunak",
+    "seniorSoftwareEngineer": "Senior Software Engineer",
     "techCompanyInc": "Tech Company Inc.",
     "seniorDescription": "Memimpin pengembangan beberapa aplikasi web, membimbing pengembang junior, dan mengimplementasikan pipeline CI/CD.",
-    "softwareDeveloper": "Pengembang Perangkat Lunak",
+    "softwareDeveloper": "Software Developer",
     "softwareCompanyLtd": "Software Company Ltd.",
     "developerDescription": "Mengembangkan dan memelihara aplikasi web menggunakan React dan Node.js, berkolaborasi dengan tim desain untuk perbaikan UI/UX.",
-    "masterComputerScience": "Magister Ilmu Komputer",
+    "masterComputerScience": "Master Ilmu Komputer",
     "techUniversity": "Universitas Teknologi",
-    "masterDescription": "Spesialisasi dalam Rekayasa Perangkat Lunak dan Sistem Terdistribusi.",
+    "masterDescription": "Mengkhususkan diri dalam Rekayasa Perangkat Lunak dan Sistem Terdistribusi.",
     "bachelorComputerScience": "Sarjana Ilmu Komputer",
     "computerUniversity": "Universitas Komputer",
     "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
@@ -139,7 +139,7 @@
     "pricing": "Harga",
     "faq": "Pertanyaan yang Sering Diajukan",
     "readyToStart": "Siap untuk memulai?",
-    "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan kebutuhan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
+    "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan persyaratan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
     "contactUs": "Hubungi Kami",
     "getStarted": "Mulai",
     "mostPopular": "Paling Populer",
@@ -196,7 +196,7 @@
     },
     "dataAnalytics": {
       "title": "Analitik Data",
-      "description": "Mengubah data mentah menjadi wawasan yang dapat ditindaklanjuti dengan analitik dan visualisasi tingkat lanjut.",
+      "description": "Mengubah data mentah menjadi wawasan yang dapat ditindaklanjuti dengan analitik dan visualisasi lanjutan.",
       "features": {
         "dataVisualization": "Visualisasi Data",
         "reporting": "Pelaporan Kustom",
@@ -209,18 +209,18 @@
       "description": "Pengembangan toko online kustom dengan pemrosesan pembayaran yang aman dan manajemen inventaris.",
       "features": {
         "onlineStore": "Toko Online",
-        "paymentGateway": "Integrasi Gateway Pembayaran",
+        "paymentGateway": "Integrasi Payment Gateway",
         "inventory": "Manajemen Inventaris",
-        "mobileCommerce": "Perdagangan Mobile"
+        "mobileCommerce": "Mobile Commerce"
       }
     },
     "seoMarketing": {
-      "title": "SEO & Pemasaran Digital",
-      "description": "Tingkatkan visibilitas online Anda dan arahkan lebih banyak trafik ke situs web Anda dengan strategi SEO yang efektif.",
+      "title": "SEO & Digital Marketing",
+      "description": "Tingkatkan visibilitas online Anda dan arahkan lebih banyak traffic ke website Anda dengan strategi SEO yang efektif.",
       "features": {
         "searchOptimization": "Optimasi Mesin Pencari",
         "contentStrategy": "Strategi Konten",
-        "analytics": "Analitik Performa",
+        "analytics": "Analitik Kinerja",
         "socialMedia": "Pemasaran Media Sosial"
       }
     },
@@ -268,10 +268,40 @@
       "title": "Pengembangan Blockchain",
       "description": "Solusi blockchain inovatif untuk aplikasi yang aman, transparan, dan terdesentralisasi.",
       "features": {
-        "smartContracts": "Smart Contract",
+        "smartContracts": "Smart Contracts",
         "dapps": "Aplikasi Terdesentralisasi",
         "tokenization": "Tokenisasi Aset",
         "web3Integration": "Integrasi Web3"
+      }
+    },
+    "arVr": {
+      "title": "Pengembangan AR/VR",
+      "description": "Pengalaman augmented reality dan virtual reality yang imersif untuk berbagai platform.",
+      "features": {
+        "augmentedReality": "Augmented Reality",
+        "virtualReality": "Virtual Reality",
+        "interactiveExperiences": "Pengalaman Interaktif",
+        "3dModeling": "Pemodelan & Animasi 3D"
+      }
+    },
+    "iot": {
+      "title": "Solusi IoT",
+      "description": "Solusi Internet of Things yang menghubungkan perangkat dan sistem untuk otomatisasi pintar dan pengumpulan data.",
+      "features": {
+        "deviceManagement": "Manajemen Perangkat",
+        "sensorIntegration": "Integrasi Sensor",
+        "dataCollection": "Pengumpulan & Analisis Data",
+        "remoteMonitoring": "Pemantauan Jarak Jauh"
+      }
+    },
+    "customSoftware": {
+      "title": "Pengembangan Perangkat Lunak Kustom",
+      "description": "Solusi perangkat lunak yang disesuaikan dirancang untuk mengatasi kebutuhan dan tantangan bisnis tertentu.",
+      "features": {
+        "businessSolutions": "Solusi Bisnis",
+        "desktopApplications": "Aplikasi Desktop",
+        "systemIntegration": "Integrasi Sistem",
+        "legacyModernization": "Modernisasi Sistem Lama"
       }
     }
   }

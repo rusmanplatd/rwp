@@ -273,6 +273,36 @@
         "tokenization": "Asset Tokenization",
         "web3Integration": "Web3 Integration"
       }
+    },
+    "arVr": {
+      "title": "AR/VR Development",
+      "description": "Immersive augmented reality and virtual reality experiences for various platforms.",
+      "features": {
+        "augmentedReality": "Augmented Reality",
+        "virtualReality": "Virtual Reality",
+        "interactiveExperiences": "Interactive Experiences",
+        "3dModeling": "3D Modeling & Animation"
+      }
+    },
+    "iot": {
+      "title": "IoT Solutions",
+      "description": "Internet of Things solutions connecting devices and systems for smart automation and data collection.",
+      "features": {
+        "deviceManagement": "Device Management",
+        "sensorIntegration": "Sensor Integration",
+        "dataCollection": "Data Collection & Analysis",
+        "remoteMonitoring": "Remote Monitoring"
+      }
+    },
+    "customSoftware": {
+      "title": "Custom Software Development",
+      "description": "Tailored software solutions designed to address specific business needs and challenges.",
+      "features": {
+        "businessSolutions": "Business Solutions",
+        "desktopApplications": "Desktop Applications",
+        "systemIntegration": "System Integration",
+        "legacyModernization": "Legacy System Modernization"
+      }
     }
   }
 } 
