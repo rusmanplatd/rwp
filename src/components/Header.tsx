@@ -28,12 +28,14 @@ export function Header() {
             <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="transition-colors hover:text-blue-600">Skills</a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="transition-colors hover:text-blue-600">Projects</a>
             <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition-colors hover:text-blue-600">Experience</a>
+            <Link to="/blog" className="transition-colors hover:text-blue-600">Blog</Link>
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="transition-colors hover:text-blue-600">Contact</a>
           </nav>
         ) : (
           <nav className="hidden md:flex items-center gap-6 text-sm">
             <Link to="/" className="transition-colors hover:text-blue-600">Home</Link>
             <Link to="/#projects" className="transition-colors hover:text-blue-600">Projects</Link>
+            <Link to="/blog" className="transition-colors hover:text-blue-600">Blog</Link>
           </nav>
         )}
         <div className="flex items-center gap-2">

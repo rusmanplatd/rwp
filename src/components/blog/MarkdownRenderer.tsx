@@ -1,0 +1,92 @@
+import React from "react";
+import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
+
+interface MarkdownRendererProps {
+  content: string;
+}
+
+const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
+  return (
+    <div className="prose dark:prose-invert prose-blue max-w-none">
+      <ReactMarkdown
+        rehypePlugins={[rehypeRaw, rehypeSanitize]}
+        components={{
+          h1: (props) => (
+            <h1 className="text-3xl font-bold mt-8 mb-4" {...props} />
+          ),
+          h2: (props) => (
+            <h2 className="text-2xl font-bold mt-6 mb-3" {...props} />
+          ),
+          h3: (props) => (
+            <h3 className="text-xl font-semibold mt-5 mb-2" {...props} />
+          ),
+          p: (props) => (
+            <p className="my-4 leading-relaxed" {...props} />
+          ),
+          ul: (props) => (
+            <ul className="list-disc pl-6 my-4" {...props} />
+          ),
+          ol: (props) => (
+            <ol className="list-decimal pl-6 my-4" {...props} />
+          ),
+          li: (props) => (
+            <li className="mb-1" {...props} />
+          ),
+          a: (props) => (
+            <a 
+              className="text-blue-600 dark:text-blue-400 hover:underline" 
+              target="_blank"
+              rel="noopener noreferrer"
+              {...props} 
+            />
+          ),
+          blockquote: (props) => (
+            <blockquote 
+              className="border-l-4 border-gray-300 dark:border-gray-700 pl-4 italic my-4 text-gray-600 dark:text-gray-300" 
+              {...props} 
+            />
+          ),
+          code: (props: any) => {
+            const { inline, className, children, ...rest } = props;
+            
+            const combinedClassName = `${className || ''} ${inline 
+              ? 'bg-gray-100 dark:bg-gray-800 rounded px-1 py-0.5 text-sm' 
+              : 'block bg-gray-100 dark:bg-gray-800 rounded p-3 text-sm overflow-x-auto my-4'}`.trim();
+            
+            return (
+              <code className={combinedClassName} {...rest}>
+                {children}
+              </code>
+            );
+          },
+          pre: (props) => (
+            <pre className="bg-gray-100 dark:bg-gray-800 rounded p-4 overflow-x-auto my-6" {...props} />
+          ),
+          img: (props) => (
+            <img className="max-w-full h-auto rounded-lg my-6" {...props} />
+          ),
+          hr: (props) => (
+            <hr className="my-8 border-gray-200 dark:border-gray-700" {...props} />
+          ),
+          table: (props) => (
+            <div className="overflow-x-auto my-6">
+              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700" {...props} />
+            </div>
+          ),
+          th: (props) => (
+            <th className="px-4 py-2 bg-gray-100 dark:bg-gray-800 font-semibold text-left" {...props} />
+          ),
+          td: (props) => (
+            <td className="px-4 py-2 border-t border-gray-200 dark:border-gray-700" {...props} />
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
+};
+
+export default MarkdownRenderer; 

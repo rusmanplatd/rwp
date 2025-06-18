@@ -1,0 +1,82 @@
+import React, { useState } from "react";
+import { getAllPosts } from "../../data/blog/posts";
+import BlogList from "../../components/blog/BlogList";
+import { Input } from "../../components/ui/input";
+import { Badge } from "../../components/ui/badge";
+import { Search } from "lucide-react";
+
+const BlogPage: React.FC = () => {
+  const allPosts = getAllPosts();
+  const [searchTerm, setSearchTerm] = useState("");
+  
+  // Extract all unique tags from posts
+  const allTags = Array.from(
+    new Set(allPosts.flatMap(post => post.tags))
+  ).sort();
+  
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  
+  const filteredPosts = allPosts.filter(post => {
+    const matchesSearch = searchTerm === "" || 
+      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.author.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    const matchesTag = selectedTag === null || post.tags.includes(selectedTag);
+    
+    return matchesSearch && matchesTag;
+  });
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="max-w-4xl mx-auto mb-12 text-center">
+        <h1 className="text-4xl font-bold mb-4">Blog</h1>
+        <p className="text-xl text-gray-600 dark:text-gray-300">
+          Thoughts, stories and ideas about web development and technology
+        </p>
+      </div>
+      
+      <div className="max-w-4xl mx-auto mb-8">
+        <div className="relative mb-6">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+          <Input
+            type="text"
+            placeholder="Search articles..."
+            className="pl-10"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        
+        <div className="flex flex-wrap gap-2 mb-8">
+          <Badge
+            variant={selectedTag === null ? "default" : "outline"}
+            className="cursor-pointer"
+            onClick={() => setSelectedTag(null)}
+          >
+            All
+          </Badge>
+          {allTags.map((tag) => (
+            <Badge
+              key={tag}
+              variant={selectedTag === tag ? "default" : "outline"}
+              className="cursor-pointer"
+              onClick={() => setSelectedTag(tag)}
+            >
+              {tag}
+            </Badge>
+          ))}
+        </div>
+      </div>
+      
+      <div className="max-w-7xl mx-auto">
+        <BlogList 
+          posts={filteredPosts} 
+          emptyMessage="No posts found matching your criteria."
+        />
+      </div>
+    </div>
+  );
+};
+
+export default BlogPage; 

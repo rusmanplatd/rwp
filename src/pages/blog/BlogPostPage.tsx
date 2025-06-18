@@ -1,0 +1,64 @@
+import React, { useEffect } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { getPostBySlug } from "../../data/blog/posts";
+import BlogPostHeader from "../../components/blog/BlogPostHeader";
+import MarkdownRenderer from "../../components/blog/MarkdownRenderer";
+import { Button } from "../../components/ui/button";
+import { ArrowLeft } from "lucide-react";
+
+const BlogPostPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  
+  const post = slug ? getPostBySlug(slug) : undefined;
+  
+  useEffect(() => {
+    // Scroll to top when post changes
+    window.scrollTo(0, 0);
+    
+    // If post not found, redirect to blog page
+    if (!post && slug) {
+      navigate("/blog", { replace: true });
+    }
+  }, [post, slug, navigate]);
+  
+  if (!post) {
+    return null; // Will redirect via useEffect
+  }
+  
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="max-w-4xl mx-auto">
+        <Link to="/blog" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-8">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to all articles
+        </Link>
+        
+        <BlogPostHeader post={post} />
+        
+        <div className="mb-12">
+          <MarkdownRenderer content={post.content} />
+        </div>
+        
+        <hr className="my-12 border-gray-200 dark:border-gray-700" />
+        
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h3 className="text-lg font-semibold mb-1">Written by {post.author}</h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Published on {new Date(post.date).toLocaleDateString()}
+            </p>
+          </div>
+          
+          <Button asChild>
+            <Link to="/blog">
+              Read more articles
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BlogPostPage; 
