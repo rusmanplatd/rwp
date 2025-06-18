@@ -40,11 +40,11 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           {post.excerpt}
         </p>
         <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mt-auto">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1" title={t('blog.date')}>
             <Calendar className="h-4 w-4" />
             <span>{new Date(post.date).toLocaleDateString()}</span>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1" title={t('blog.readTime')}>
             <Clock className="h-4 w-4" />
             <span>{post.readTime}</span>
           </div>
