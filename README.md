@@ -6,6 +6,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 
 - **Responsive Design**: Fully responsive layout that works on all devices
 - **Dark/Light Mode**: Theme toggle with system preference detection
+- **Internationalization (i18n)**: Multi-language support with English and Spanish
 - **Modern UI Components**: Built with Radix UI and styled with Tailwind CSS
 - **Type Safety**: Fully typed with TypeScript
 - **Fast Development**: Powered by Vite for quick development and optimized builds
@@ -18,6 +19,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 - Vite
 - Tailwind CSS
 - Radix UI Components
+- i18next (Internationalization)
 - Lucide React (Icons)
 - React Hook Form
 - Zod (Form Validation)
@@ -73,9 +75,22 @@ rwp/
 │   │   └── ui/          # Reusable UI components
 │   ├── data/            # Data models and mock data
 │   ├── hooks/           # Custom React hooks
-│   └── lib/             # Utility functions
+│   ├── lib/             # Utility functions
+│   └── locales/         # Translation files
 └── [config files]       # Various configuration files
 ```
+
+## Internationalization (i18n)
+
+The portfolio supports multiple languages using i18next:
+
+- **Supported Languages**: English (default) and Spanish
+- **Language Detection**: Automatically detects browser language
+- **Language Persistence**: Saves language preference to localStorage
+- **Adding New Languages**:
+  1. Create a new translation file in `src/locales/` (e.g., `fr.json`)
+  2. Add the new language to the resources in `src/lib/i18n.ts`
+  3. Add a new menu item in the `LanguageSwitcher` component
 
 ## Building for Production
 

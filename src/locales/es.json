@@ -1,0 +1,38 @@
+{
+  "common": {
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "contact": "Contacto"
+  },
+  "home": {
+    "greeting": "Hola, soy",
+    "title": "Desarrollador Full Stack",
+    "intro": "Construyo aplicaciones web modernas con tecnologías de vanguardia.",
+    "viewProjects": "Ver Proyectos",
+    "readBlog": "Leer Blog"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "viewDetails": "Ver Detalles"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Leer Más"
+  },
+  "contact": {
+    "title": "Contáctame",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje"
+  },
+  "footer": {
+    "copyright": "© {{year}} Todos los Derechos Reservados"
+  },
+  "languageSwitcher": {
+    "language": "Idioma",
+    "english": "Inglés",
+    "spanish": "Español"
+  }
+} 

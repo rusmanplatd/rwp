@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Twitter, Youtube, Instagram, Send } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // Social media links
 export const socialLinks = {
@@ -14,6 +15,9 @@ export const socialLinks = {
 };
 
 export function Footer() {
+  const { t } = useTranslation();
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="text-center text-gray-500 dark:text-gray-400 py-8 border-t">
       <div className="container mx-auto px-4">
@@ -30,15 +34,15 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/" className="hover:text-blue-600 transition-colors">Home</Link></li>
+              <li><Link to="/" className="hover:text-blue-600 transition-colors">{t('common.home')}</Link></li>
               <li><Link to="/#about" className="hover:text-blue-600 transition-colors">About</Link></li>
-              <li><Link to="/#projects" className="hover:text-blue-600 transition-colors">Projects</Link></li>
-              <li><Link to="/blog" className="hover:text-blue-600 transition-colors">Blog</Link></li>
+              <li><Link to="/#projects" className="hover:text-blue-600 transition-colors">{t('projects.title')}</Link></li>
+              <li><Link to="/blog" className="hover:text-blue-600 transition-colors">{t('blog.title')}</Link></li>
             </ul>
           </div>
           
           <div>
-            <h3 className="text-lg font-semibold mb-4">Contact</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('contact.title')}</h3>
             <ul className="space-y-2 text-sm">
               <li><a href={socialLinks.email} className="hover:text-blue-600 transition-colors">Email</a></li>
               <li><a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">LinkedIn</a></li>
@@ -72,7 +76,7 @@ export function Footer() {
         </div>
         
         <div className="border-t border-gray-200 dark:border-gray-800 pt-8">
-          <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
+          <p>{t('footer.copyright', { year: currentYear })}</p>
         </div>
       </div>
     </footer>
