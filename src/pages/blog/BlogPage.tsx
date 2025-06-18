@@ -1,14 +1,17 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getAllPosts } from "../../data/blog/posts";
+import { getAllI18nPosts } from "../../data/blog/i18n-posts";
 import BlogList from "../../components/blog/BlogList";
 import { Input } from "../../components/ui/input";
 import { Badge } from "../../components/ui/badge";
 import { Search } from "lucide-react";
 
 const BlogPage: React.FC = () => {
-  const { t } = useTranslation();
-  const allPosts = getAllPosts();
+  const { t, i18n } = useTranslation();
+  const currentLanguage = i18n.language;
+  
+  // Use i18n posts if available, otherwise fallback to regular posts
+  const allPosts = getAllI18nPosts(currentLanguage);
   const [searchTerm, setSearchTerm] = useState("");
   
   // Extract all unique tags from posts

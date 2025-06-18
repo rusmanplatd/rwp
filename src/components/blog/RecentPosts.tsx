@@ -1,14 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getRecentPosts } from "../../data/blog/posts";
+import { getRecentI18nPosts } from "../../data/blog/i18n-posts";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { ArrowRight } from "lucide-react";
 
 const RecentPosts: React.FC = () => {
-  const { t } = useTranslation();
-  const recentPosts = getRecentPosts(3);
+  const { t, i18n } = useTranslation();
+  const currentLanguage = i18n.language;
+  
+  // Try to use i18n posts first, fallback to regular posts if needed
+  const recentPosts = getRecentI18nPosts(3, currentLanguage);
 
   return (
     <section className="py-16 bg-gray-50 dark:bg-gray-900">

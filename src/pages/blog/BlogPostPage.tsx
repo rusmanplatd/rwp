@@ -2,17 +2,20 @@ import React, { useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getPostBySlug } from "../../data/blog/posts";
+import { getI18nPostBySlug } from "../../data/blog/i18n-posts";
 import BlogPostHeader from "../../components/blog/BlogPostHeader";
 import MarkdownRenderer from "../../components/blog/MarkdownRenderer";
 import { Button } from "../../components/ui/button";
 import { ArrowLeft } from "lucide-react";
 
 const BlogPostPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const currentLanguage = i18n.language;
   
-  const post = slug ? getPostBySlug(slug) : undefined;
+  // Try to get the i18n post first, if not available, fallback to regular post
+  const post = slug ? getI18nPostBySlug(slug, currentLanguage) || getPostBySlug(slug) : undefined;
   
   useEffect(() => {
     // Scroll to top when post changes
