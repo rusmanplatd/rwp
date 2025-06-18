@@ -87,6 +87,90 @@ export const services: ServiceItem[] = [
       "services.dataAnalytics.features.bigData",
       "services.dataAnalytics.features.machineLeaning"
     ]
+  },
+  {
+    id: "7",
+    titleKey: "services.ecommerce.title",
+    descriptionKey: "services.ecommerce.description",
+    icon: "🛒",
+    featuresKeys: [
+      "services.ecommerce.features.onlineStore",
+      "services.ecommerce.features.paymentGateway",
+      "services.ecommerce.features.inventory",
+      "services.ecommerce.features.mobileCommerce"
+    ]
+  },
+  {
+    id: "8",
+    titleKey: "services.seoMarketing.title",
+    descriptionKey: "services.seoMarketing.description",
+    icon: "📈",
+    featuresKeys: [
+      "services.seoMarketing.features.searchOptimization",
+      "services.seoMarketing.features.contentStrategy",
+      "services.seoMarketing.features.analytics",
+      "services.seoMarketing.features.socialMedia"
+    ]
+  },
+  {
+    id: "9",
+    titleKey: "services.cms.title",
+    descriptionKey: "services.cms.description",
+    icon: "📝",
+    featuresKeys: [
+      "services.cms.features.wordpress",
+      "services.cms.features.customCms",
+      "services.cms.features.ecommerce",
+      "services.cms.features.maintenance"
+    ]
+  },
+  {
+    id: "10",
+    titleKey: "services.itConsulting.title",
+    descriptionKey: "services.itConsulting.description",
+    icon: "💼",
+    featuresKeys: [
+      "services.itConsulting.features.strategy",
+      "services.itConsulting.features.systemAnalysis",
+      "services.itConsulting.features.projectManagement",
+      "services.itConsulting.features.training"
+    ]
+  },
+  {
+    id: "11",
+    titleKey: "services.aiMl.title",
+    descriptionKey: "services.aiMl.description",
+    icon: "🤖",
+    featuresKeys: [
+      "services.aiMl.features.machineLearning",
+      "services.aiMl.features.nlp",
+      "services.aiMl.features.computerVision",
+      "services.aiMl.features.dataScience"
+    ]
+  },
+  {
+    id: "12",
+    titleKey: "services.cybersecurity.title",
+    descriptionKey: "services.cybersecurity.description",
+    icon: "🔒",
+    featuresKeys: [
+      "services.cybersecurity.features.securityAudit",
+      "services.cybersecurity.features.penetrationTesting",
+      "services.cybersecurity.features.complianceConsulting",
+      "services.cybersecurity.features.securityTraining"
+    ]
+  },
+  {
+    id: "13",
+    titleKey: "services.blockchain.title",
+    descriptionKey: "services.blockchain.description",
+    icon: "⛓️",
+    featuresKeys: [
+      "services.blockchain.features.smartContracts",
+      "services.blockchain.features.dapps",
+      "services.blockchain.features.tokenization",
+      "services.blockchain.features.web3Integration"
+    ]
   }
 ];
 

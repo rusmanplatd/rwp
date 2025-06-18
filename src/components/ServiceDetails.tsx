@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
-import { services, ServiceItem } from "./Services";
+import { services } from "./Services";
 
 const ServiceDetails = () => {
   const { serviceId } = useParams();

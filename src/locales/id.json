@@ -203,6 +203,76 @@
         "bigData": "Pemrosesan Big Data",
         "machineLeaning": "Machine Learning"
       }
+    },
+    "ecommerce": {
+      "title": "Solusi E-commerce",
+      "description": "Pengembangan toko online kustom dengan pemrosesan pembayaran yang aman dan manajemen inventaris.",
+      "features": {
+        "onlineStore": "Toko Online",
+        "paymentGateway": "Integrasi Gateway Pembayaran",
+        "inventory": "Manajemen Inventaris",
+        "mobileCommerce": "Perdagangan Mobile"
+      }
+    },
+    "seoMarketing": {
+      "title": "SEO & Pemasaran Digital",
+      "description": "Tingkatkan visibilitas online Anda dan arahkan lebih banyak trafik ke situs web Anda dengan strategi SEO yang efektif.",
+      "features": {
+        "searchOptimization": "Optimasi Mesin Pencari",
+        "contentStrategy": "Strategi Konten",
+        "analytics": "Analitik Performa",
+        "socialMedia": "Pemasaran Media Sosial"
+      }
+    },
+    "cms": {
+      "title": "Sistem Manajemen Konten",
+      "description": "Pengembangan CMS kustom atau implementasi platform populer seperti WordPress.",
+      "features": {
+        "wordpress": "Pengembangan WordPress",
+        "customCms": "Solusi CMS Kustom",
+        "ecommerce": "Integrasi E-commerce",
+        "maintenance": "Pemeliharaan & Dukungan"
+      }
+    },
+    "itConsulting": {
+      "title": "Konsultasi IT",
+      "description": "Saran ahli tentang strategi teknologi, arsitektur sistem, dan transformasi digital.",
+      "features": {
+        "strategy": "Strategi Teknologi",
+        "systemAnalysis": "Analisis Sistem",
+        "projectManagement": "Manajemen Proyek",
+        "training": "Pelatihan Tim"
+      }
+    },
+    "aiMl": {
+      "title": "AI & Machine Learning",
+      "description": "Solusi kecerdasan buatan dan pembelajaran mesin mutakhir untuk mengotomatisasi proses dan mendapatkan wawasan.",
+      "features": {
+        "machineLearning": "Model Machine Learning",
+        "nlp": "Pemrosesan Bahasa Alami",
+        "computerVision": "Computer Vision",
+        "dataScience": "Data Science"
+      }
+    },
+    "cybersecurity": {
+      "title": "Layanan Keamanan Siber",
+      "description": "Lindungi aset digital Anda dengan solusi keamanan komprehensif dan manajemen risiko.",
+      "features": {
+        "securityAudit": "Audit Keamanan",
+        "penetrationTesting": "Pengujian Penetrasi",
+        "complianceConsulting": "Konsultasi Kepatuhan",
+        "securityTraining": "Pelatihan Keamanan"
+      }
+    },
+    "blockchain": {
+      "title": "Pengembangan Blockchain",
+      "description": "Solusi blockchain inovatif untuk aplikasi yang aman, transparan, dan terdesentralisasi.",
+      "features": {
+        "smartContracts": "Smart Contract",
+        "dapps": "Aplikasi Terdesentralisasi",
+        "tokenization": "Tokenisasi Aset",
+        "web3Integration": "Integrasi Web3"
+      }
     }
   }
 } 

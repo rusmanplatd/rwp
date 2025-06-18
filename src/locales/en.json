@@ -203,6 +203,76 @@
         "bigData": "Big Data Processing",
         "machineLeaning": "Machine Learning"
       }
+    },
+    "ecommerce": {
+      "title": "E-commerce Solutions",
+      "description": "Custom online store development with secure payment processing and inventory management.",
+      "features": {
+        "onlineStore": "Online Store",
+        "paymentGateway": "Payment Gateway Integration",
+        "inventory": "Inventory Management",
+        "mobileCommerce": "Mobile Commerce"
+      }
+    },
+    "seoMarketing": {
+      "title": "SEO & Digital Marketing",
+      "description": "Improve your online visibility and drive more traffic to your website with effective SEO strategies.",
+      "features": {
+        "searchOptimization": "Search Engine Optimization",
+        "contentStrategy": "Content Strategy",
+        "analytics": "Performance Analytics",
+        "socialMedia": "Social Media Marketing"
+      }
+    },
+    "cms": {
+      "title": "Content Management Systems",
+      "description": "Custom CMS development or implementation of popular platforms like WordPress.",
+      "features": {
+        "wordpress": "WordPress Development",
+        "customCms": "Custom CMS Solutions",
+        "ecommerce": "E-commerce Integration",
+        "maintenance": "Maintenance & Support"
+      }
+    },
+    "itConsulting": {
+      "title": "IT Consulting",
+      "description": "Expert advice on technology strategy, system architecture, and digital transformation.",
+      "features": {
+        "strategy": "Technology Strategy",
+        "systemAnalysis": "System Analysis",
+        "projectManagement": "Project Management",
+        "training": "Team Training"
+      }
+    },
+    "aiMl": {
+      "title": "AI & Machine Learning",
+      "description": "Cutting-edge artificial intelligence and machine learning solutions to automate processes and gain insights.",
+      "features": {
+        "machineLearning": "Machine Learning Models",
+        "nlp": "Natural Language Processing",
+        "computerVision": "Computer Vision",
+        "dataScience": "Data Science"
+      }
+    },
+    "cybersecurity": {
+      "title": "Cybersecurity Services",
+      "description": "Protect your digital assets with comprehensive security solutions and risk management.",
+      "features": {
+        "securityAudit": "Security Audits",
+        "penetrationTesting": "Penetration Testing",
+        "complianceConsulting": "Compliance Consulting",
+        "securityTraining": "Security Training"
+      }
+    },
+    "blockchain": {
+      "title": "Blockchain Development",
+      "description": "Innovative blockchain solutions for secure, transparent, and decentralized applications.",
+      "features": {
+        "smartContracts": "Smart Contracts",
+        "dapps": "Decentralized Applications",
+        "tokenization": "Asset Tokenization",
+        "web3Integration": "Web3 Integration"
+      }
     }
   }
 } 
