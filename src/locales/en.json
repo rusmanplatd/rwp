@@ -36,7 +36,18 @@
     "title": "Blog",
     "readMore": "Read More",
     "recentPosts": "Recent Blog Posts",
-    "viewAllPosts": "View all posts"
+    "viewAllPosts": "View all posts",
+    "blogSubtitle": "Thoughts, stories and ideas about web development and technology",
+    "searchArticles": "Search articles...",
+    "allTags": "All",
+    "noPostsFound": "No posts found matching your criteria.",
+    "backToAllArticles": "Back to all articles",
+    "writtenBy": "Written by",
+    "publishedOn": "Published on",
+    "readMoreArticles": "Read more articles",
+    "author": "Author",
+    "date": "Date",
+    "readTime": "Read time"
   },
   "contact": {
     "title": "Get in Touch",

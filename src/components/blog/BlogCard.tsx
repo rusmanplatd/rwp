@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Calendar, Clock } from "lucide-react";
@@ -10,6 +11,8 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
+  const { t } = useTranslation();
+  
   return (
     <Card className="overflow-hidden h-full flex flex-col">
       <div className="h-48 overflow-hidden">
@@ -50,7 +53,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           to={`/blog/${post.slug}`} 
           className="mt-4 text-blue-600 dark:text-blue-400 hover:underline font-medium"
         >
-          Read More
+          {t('blog.readMore')}
         </Link>
       </CardContent>
     </Card>

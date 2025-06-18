@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import BlogCard from "./BlogCard";
 import type { BlogPost } from "../../data/blog/posts";
 
@@ -9,12 +10,15 @@ interface BlogListProps {
 
 const BlogList: React.FC<BlogListProps> = ({ 
   posts, 
-  emptyMessage = "No posts found." 
+  emptyMessage
 }) => {
+  const { t } = useTranslation();
+  const defaultEmptyMessage = t('blog.noPostsFound');
+  
   if (posts.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 dark:text-gray-400">{emptyMessage}</p>
+        <p className="text-gray-500 dark:text-gray-400">{emptyMessage || defaultEmptyMessage}</p>
       </div>
     );
   }

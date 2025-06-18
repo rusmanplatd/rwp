@@ -36,7 +36,18 @@
     "title": "Blog",
     "readMore": "Baca Selengkapnya",
     "recentPosts": "Artikel Blog Terbaru",
-    "viewAllPosts": "Lihat semua artikel"
+    "viewAllPosts": "Lihat semua artikel",
+    "blogSubtitle": "Pemikiran, cerita, dan ide tentang pengembangan web dan teknologi",
+    "searchArticles": "Cari artikel...",
+    "allTags": "Semua",
+    "noPostsFound": "Tidak ada artikel yang sesuai dengan kriteria Anda.",
+    "backToAllArticles": "Kembali ke semua artikel",
+    "writtenBy": "Ditulis oleh",
+    "publishedOn": "Dipublikasikan pada",
+    "readMoreArticles": "Baca artikel lainnya",
+    "author": "Penulis",
+    "date": "Tanggal",
+    "readTime": "Waktu baca"
   },
   "contact": {
     "title": "Hubungi Saya",

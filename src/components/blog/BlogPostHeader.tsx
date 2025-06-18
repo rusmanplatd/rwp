@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "../ui/badge";
 import { Calendar, Clock, User } from "lucide-react";
 import type { BlogPost } from "../../data/blog/posts";
@@ -8,6 +9,8 @@ interface BlogPostHeaderProps {
 }
 
 const BlogPostHeader: React.FC<BlogPostHeaderProps> = ({ post }) => {
+  const { t } = useTranslation();
+  
   return (
     <div className="mb-8">
       <div className="mb-4">
@@ -27,15 +30,15 @@ const BlogPostHeader: React.FC<BlogPostHeaderProps> = ({ post }) => {
       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-6">
         <div className="flex items-center gap-1">
           <User className="h-4 w-4" />
-          <span>{post.author}</span>
+          <span title={t('blog.author')}>{post.author}</span>
         </div>
         <div className="flex items-center gap-1">
           <Calendar className="h-4 w-4" />
-          <span>{new Date(post.date).toLocaleDateString()}</span>
+          <span title={t('blog.date')}>{new Date(post.date).toLocaleDateString()}</span>
         </div>
         <div className="flex items-center gap-1">
           <Clock className="h-4 w-4" />
-          <span>{post.readTime}</span>
+          <span title={t('blog.readTime')}>{post.readTime}</span>
         </div>
       </div>
       

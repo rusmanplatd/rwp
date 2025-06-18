@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getAllPosts } from "../../data/blog/posts";
 import BlogList from "../../components/blog/BlogList";
 import { Input } from "../../components/ui/input";
@@ -6,6 +7,7 @@ import { Badge } from "../../components/ui/badge";
 import { Search } from "lucide-react";
 
 const BlogPage: React.FC = () => {
+  const { t } = useTranslation();
   const allPosts = getAllPosts();
   const [searchTerm, setSearchTerm] = useState("");
   
@@ -30,9 +32,9 @@ const BlogPage: React.FC = () => {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-4xl mx-auto mb-12 text-center">
-        <h1 className="text-4xl font-bold mb-4">Blog</h1>
+        <h1 className="text-4xl font-bold mb-4">{t('blog.title')}</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300">
-          Thoughts, stories and ideas about web development and technology
+          {t('blog.blogSubtitle')}
         </p>
       </div>
       
@@ -41,7 +43,7 @@ const BlogPage: React.FC = () => {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
           <Input
             type="text"
-            placeholder="Search articles..."
+            placeholder={t('blog.searchArticles')}
             className="pl-10"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -54,7 +56,7 @@ const BlogPage: React.FC = () => {
             className="cursor-pointer"
             onClick={() => setSelectedTag(null)}
           >
-            All
+            {t('blog.allTags')}
           </Badge>
           {allTags.map((tag) => (
             <Badge
@@ -72,7 +74,7 @@ const BlogPage: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <BlogList 
           posts={filteredPosts} 
-          emptyMessage="No posts found matching your criteria."
+          emptyMessage={t('blog.noPostsFound')}
         />
       </div>
     </div>
