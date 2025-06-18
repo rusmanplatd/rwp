@@ -20,7 +20,7 @@ import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 
 // Social media links
-const socialLinks = {
+export const socialLinks = {
   github: "https://github.com",
   linkedin: "https://linkedin.com",
   twitter: "https://twitter.com",
@@ -461,28 +461,6 @@ const Portfolio = () => {
           </CardContent>
         </Card>
       </section>
-
-      {/* Footer */}
-      <footer className="text-center text-gray-500 dark:text-gray-400 py-8 border-t">
-        <div className="flex justify-center gap-4 mb-4">
-          <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <Github className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <Linkedin className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-            <Twitter className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <Youtube className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <Instagram className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-        </div>
-        <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
-      </footer>
     </div>
   );
 };

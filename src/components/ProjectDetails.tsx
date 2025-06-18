@@ -1,22 +1,12 @@
 import React from "react";
-import { ArrowLeft, Github, ExternalLink, Calendar, Code, Users, Tag, Youtube, Twitter, Instagram, Send, Linkedin, Mail } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Calendar, Code, Users, Tag, Mail } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Separator } from "./ui/separator";
 import ProjectCarousel from "./ProjectCarousel";
-
-// Social media links
-const socialLinks = {
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
-  twitter: "https://twitter.com",
-  youtube: "https://youtube.com",
-  instagram: "https://instagram.com",
-  telegram: "https://t.me/username",
-  email: "mailto:contact@example.com"
-};
+import { socialLinks } from "./Footer";
 
 interface ProjectDetailsProps {
   projectId?: string;
@@ -129,7 +119,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
   const project = projectId ? projects[projectId as keyof typeof projects] : projects["1"];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <div className="container mx-auto px-4 py-8">
       <Button variant="ghost" onClick={onBack} className="mb-6">
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to Projects
@@ -318,31 +308,6 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
           </CardContent>
         </Card>
       </div>
-
-      {/* Footer */}
-      <footer className="text-center text-gray-500 dark:text-gray-400 py-8 mt-8 border-t">
-        <div className="flex justify-center gap-4 mb-4">
-          <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <Github className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <Linkedin className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-            <Twitter className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <Youtube className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <Instagram className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-          <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-            <Send className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
-          </a>
-        </div>
-        <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
-      </footer>
     </div>
   );
 };
