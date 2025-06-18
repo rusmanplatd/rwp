@@ -30,10 +30,10 @@ export function LanguageSwitcher() {
           {t('languageSwitcher.english')}
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => changeLanguage('es')}
-          className={currentLanguage === 'es' ? 'bg-accent' : ''}
+          onClick={() => changeLanguage('id')}
+          className={currentLanguage === 'id' ? 'bg-accent' : ''}
         >
-          {t('languageSwitcher.spanish')}
+          {t('languageSwitcher.indonesian')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

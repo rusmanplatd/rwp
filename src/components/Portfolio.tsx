@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { 
   Github, 
   Linkedin, 
@@ -47,27 +48,29 @@ const projectPreviews = {
 };
 
 const Portfolio = () => {
+  const { t } = useTranslation();
+  
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       {/* Hero Section */}
       <section className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16 animate-slideUpFadeIn pt-20">
         <div className="space-y-4 max-w-2xl">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            <span className="text-blue-600">Fullstack</span> Software Engineer
+            <span className="text-blue-600">{t('portfolio.fullstack')}</span> {t('portfolio.softwareEngineer')}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300">
-            Building robust, scalable, and user-friendly web applications with modern technologies.
+            {t('portfolio.buildingRobust')}
           </p>
           <div className="flex gap-3">
             <a href={socialLinks.email}>
               <Button>
                 <Mail className="mr-2 h-4 w-4" />
-                Contact Me
+                {t('contact.contactMe')}
               </Button>
             </a>
             <Button variant="outline">
               <ChevronDown className="mr-2 h-4 w-4" />
-              Download CV
+              {t('portfolio.downloadCV')}
             </Button>
           </div>
           <div className="flex flex-wrap gap-4 pt-2">
@@ -102,13 +105,11 @@ const Portfolio = () => {
 
       {/* About Section */}
       <section id="about" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.2s" }}>
-        <h2 className="text-2xl font-bold mb-6">About Me</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('portfolio.aboutMe')}</h2>
         <Card>
           <CardContent className="pt-6">
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              I'm a passionate fullstack software engineer with expertise in building modern web applications. 
-              With over 5 years of experience, I specialize in React, TypeScript, Node.js, and cloud technologies.
-              I enjoy solving complex problems and creating elegant, efficient solutions that deliver exceptional user experiences.
+              {t('portfolio.aboutDescription')}
             </p>
           </CardContent>
         </Card>
@@ -116,11 +117,11 @@ const Portfolio = () => {
 
       {/* Skills Section */}
       <section id="skills" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.3s" }}>
-        <h2 className="text-2xl font-bold mb-6">Skills</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('portfolio.skills')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">Frontend</h3>
+              <h3 className="font-semibold text-lg mb-4">{t('portfolio.frontend')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Badge>React</Badge>
                 <Badge>TypeScript</Badge>
@@ -135,7 +136,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">Backend</h3>
+              <h3 className="font-semibold text-lg mb-4">{t('portfolio.backend')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Badge>Node.js</Badge>
                 <Badge>Express</Badge>
@@ -150,7 +151,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">Tools & Practices</h3>
+              <h3 className="font-semibold text-lg mb-4">{t('portfolio.toolsPractices')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Badge>Git</Badge>
                 <Badge>CI/CD</Badge>
@@ -168,7 +169,7 @@ const Portfolio = () => {
 
       {/* Projects Section */}
       <section id="projects" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.4s" }}>
-        <h2 className="text-2xl font-bold mb-6">Featured Projects</h2>
+        <h2 className="text-2xl font-bold mb-6">{t('projects.featuredProjects')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="overflow-hidden">
             <div className="h-48 bg-gray-100 dark:bg-gray-800 relative">
@@ -215,7 +216,7 @@ const Portfolio = () => {
               </div>
               <Link to="/project/1">
                 <Button variant="outline" size="sm">
-                  View Details
+                  {t('projects.viewDetails')}
                 </Button>
               </Link>
             </CardContent>
@@ -266,7 +267,7 @@ const Portfolio = () => {
               </div>
               <Link to="/project/2">
                 <Button variant="outline" size="sm">
-                  View Details
+                  {t('projects.viewDetails')}
                 </Button>
               </Link>
             </CardContent>

@@ -4,15 +4,15 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 // Import translation files
 import enTranslation from '../locales/en.json';
-import esTranslation from '../locales/es.json';
+import idTranslation from '../locales/id.json';
 
-// Define resources type
+// Define resources
 const resources = {
   en: {
     translation: enTranslation
   },
-  es: {
-    translation: esTranslation
+  id: {
+    translation: idTranslation
   }
 } as const;
 

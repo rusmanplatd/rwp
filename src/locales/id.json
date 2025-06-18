@@ -1,0 +1,58 @@
+{
+  "common": {
+    "home": "Beranda",
+    "projects": "Proyek",
+    "blog": "Blog",
+    "contact": "Kontak"
+  },
+  "home": {
+    "greeting": "Halo, Saya",
+    "title": "Pengembang Full Stack",
+    "intro": "Saya membangun aplikasi web modern dengan teknologi terkini.",
+    "viewProjects": "Lihat Proyek",
+    "readBlog": "Baca Blog"
+  },
+  "projects": {
+    "title": "Proyek",
+    "viewDetails": "Lihat Detail",
+    "featuredProjects": "Proyek Unggulan"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Baca Selengkapnya"
+  },
+  "contact": {
+    "title": "Hubungi Saya",
+    "name": "Nama",
+    "email": "Email",
+    "message": "Pesan",
+    "send": "Kirim Pesan",
+    "contactMe": "Hubungi Saya"
+  },
+  "footer": {
+    "copyright": "© {{year}} Hak Cipta Dilindungi",
+    "quickLinks": "Tautan Cepat",
+    "follow": "Ikuti"
+  },
+  "languageSwitcher": {
+    "language": "Bahasa",
+    "english": "Inggris",
+    "indonesian": "Indonesia"
+  },
+  "portfolio": {
+    "fullstack": "Fullstack",
+    "softwareEngineer": "Pengembang Perangkat Lunak",
+    "buildingRobust": "Membangun aplikasi web yang kuat, terukur, dan ramah pengguna dengan teknologi modern.",
+    "downloadCV": "Unduh CV",
+    "aboutMe": "Tentang Saya",
+    "aboutDescription": "Saya adalah pengembang perangkat lunak fullstack yang bersemangat dengan keahlian dalam membangun aplikasi web modern. Dengan pengalaman lebih dari 5 tahun, saya mengkhususkan diri dalam React, TypeScript, Node.js, dan teknologi cloud. Saya menikmati memecahkan masalah kompleks dan menciptakan solusi yang elegan dan efisien yang memberikan pengalaman pengguna yang luar biasa.",
+    "skills": "Keahlian",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "toolsPractices": "Alat & Praktik",
+    "experience": "Pengalaman",
+    "education": "Pendidikan",
+    "languageDemo": "Demo Bahasa",
+    "languageDemoDesc": "Coba ubah bahasa menggunakan ikon globe di header untuk melihat konten dalam bahasa yang berbeda."
+  }
+} 

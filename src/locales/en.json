@@ -14,7 +14,8 @@
   },
   "projects": {
     "title": "Projects",
-    "viewDetails": "View Details"
+    "viewDetails": "View Details",
+    "featuredProjects": "Featured Projects"
   },
   "blog": {
     "title": "Blog",
@@ -25,14 +26,33 @@
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "send": "Send Message"
+    "send": "Send Message",
+    "contactMe": "Contact Me"
   },
   "footer": {
-    "copyright": "© {{year}} All Rights Reserved"
+    "copyright": "© {{year}} All Rights Reserved",
+    "quickLinks": "Quick Links",
+    "follow": "Follow"
   },
   "languageSwitcher": {
     "language": "Language",
     "english": "English",
-    "spanish": "Spanish"
+    "indonesian": "Indonesian"
+  },
+  "portfolio": {
+    "fullstack": "Fullstack",
+    "softwareEngineer": "Software Engineer",
+    "buildingRobust": "Building robust, scalable, and user-friendly web applications with modern technologies.",
+    "downloadCV": "Download CV",
+    "aboutMe": "About Me",
+    "aboutDescription": "I'm a passionate fullstack software engineer with expertise in building modern web applications. With over 5 years of experience, I specialize in React, TypeScript, Node.js, and cloud technologies. I enjoy solving complex problems and creating elegant, efficient solutions that deliver exceptional user experiences.",
+    "skills": "Skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "toolsPractices": "Tools & Practices",
+    "experience": "Experience",
+    "education": "Education",
+    "languageDemo": "Language Demo",
+    "languageDemoDesc": "Try changing the language using the globe icon in the header to see the content in different languages."
   }
 } 

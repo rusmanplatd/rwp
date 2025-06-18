@@ -32,10 +32,10 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2 text-sm">
               <li><Link to="/" className="hover:text-blue-600 transition-colors">{t('common.home')}</Link></li>
-              <li><Link to="/#about" className="hover:text-blue-600 transition-colors">About</Link></li>
+              <li><Link to="/#about" className="hover:text-blue-600 transition-colors">{t('portfolio.aboutMe')}</Link></li>
               <li><Link to="/#projects" className="hover:text-blue-600 transition-colors">{t('projects.title')}</Link></li>
               <li><Link to="/blog" className="hover:text-blue-600 transition-colors">{t('blog.title')}</Link></li>
             </ul>
@@ -51,7 +51,7 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="text-lg font-semibold mb-4">Follow</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('footer.follow')}</h3>
             <div className="flex gap-4">
               <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />

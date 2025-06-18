@@ -21,7 +21,7 @@ export function useLanguage() {
     } else {
       // If no saved language, detect from browser
       const browserLanguage = navigator.language.split('-')[0];
-      const supportedLanguages = ['en', 'es'];
+      const supportedLanguages = ['en', 'id'];
       
       if (supportedLanguages.includes(browserLanguage)) {
         i18n.changeLanguage(browserLanguage);

@@ -6,7 +6,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 
 - **Responsive Design**: Fully responsive layout that works on all devices
 - **Dark/Light Mode**: Theme toggle with system preference detection
-- **Internationalization (i18n)**: Multi-language support with English and Spanish
+- **Internationalization (i18n)**: Multi-language support with English and Indonesian
 - **Modern UI Components**: Built with Radix UI and styled with Tailwind CSS
 - **Type Safety**: Fully typed with TypeScript
 - **Fast Development**: Powered by Vite for quick development and optimized builds
@@ -84,7 +84,7 @@ rwp/
 
 The portfolio supports multiple languages using i18next:
 
-- **Supported Languages**: English (default) and Spanish
+- **Supported Languages**: English (default) and Indonesian
 - **Language Detection**: Automatically detects browser language
 - **Language Persistence**: Saves language preference to localStorage
 - **Adding New Languages**:
