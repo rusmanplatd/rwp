@@ -1,23 +1,25 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { getRecentPosts } from "../../data/blog/posts";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { ArrowRight } from "lucide-react";
 
 const RecentPosts: React.FC = () => {
+  const { t } = useTranslation();
   const recentPosts = getRecentPosts(3);
 
   return (
     <section className="py-16 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-bold">Recent Blog Posts</h2>
+          <h2 className="text-3xl font-bold">{t('blog.recentPosts')}</h2>
           <Link 
             to="/blog" 
             className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center"
           >
-            View all posts
+            {t('blog.viewAllPosts')}
             <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
@@ -48,7 +50,7 @@ const RecentPosts: React.FC = () => {
                   to={`/blog/${post.slug}`} 
                   className="mt-auto text-blue-600 dark:text-blue-400 hover:underline font-medium inline-flex items-center"
                 >
-                  Read more
+                  {t('blog.readMore')}
                   <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </CardContent>

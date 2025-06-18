@@ -15,11 +15,28 @@
   "projects": {
     "title": "Proyek",
     "viewDetails": "Lihat Detail",
-    "featuredProjects": "Proyek Unggulan"
+    "featuredProjects": "Proyek Unggulan",
+    "backToProjects": "Kembali ke Proyek",
+    "viewSource": "Lihat Kode Sumber",
+    "liveDemo": "Demo Langsung",
+    "timeline": "Jangka Waktu",
+    "techStack": "Teknologi",
+    "teamSize": "Ukuran Tim",
+    "overview": "Ikhtisar",
+    "features": "Fitur",
+    "challengesSolutions": "Tantangan & Solusi",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "deployment": "Deployment",
+    "challenges": "Tantangan",
+    "solutions": "Solusi",
+    "interestedWorking": "Tertarik untuk bekerja sama?"
   },
   "blog": {
     "title": "Blog",
-    "readMore": "Baca Selengkapnya"
+    "readMore": "Baca Selengkapnya",
+    "recentPosts": "Artikel Blog Terbaru",
+    "viewAllPosts": "Lihat semua artikel"
   },
   "contact": {
     "title": "Hubungi Saya",

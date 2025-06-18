@@ -15,11 +15,28 @@
   "projects": {
     "title": "Projects",
     "viewDetails": "View Details",
-    "featuredProjects": "Featured Projects"
+    "featuredProjects": "Featured Projects",
+    "backToProjects": "Back to Projects",
+    "viewSource": "View Source",
+    "liveDemo": "Live Demo",
+    "timeline": "Timeline",
+    "techStack": "Tech Stack",
+    "teamSize": "Team Size",
+    "overview": "Overview",
+    "features": "Features",
+    "challengesSolutions": "Challenges & Solutions",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "deployment": "Deployment",
+    "challenges": "Challenges",
+    "solutions": "Solutions",
+    "interestedWorking": "Interested in working together?"
   },
   "blog": {
     "title": "Blog",
-    "readMore": "Read More"
+    "readMore": "Read More",
+    "recentPosts": "Recent Blog Posts",
+    "viewAllPosts": "View all posts"
   },
   "contact": {
     "title": "Get in Touch",

@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowLeft, Github, ExternalLink, Calendar, Code, Users, Tag, Mail } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -115,6 +116,7 @@ const projects = {
 };
 
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) => {
+  const { t } = useTranslation();
   // Get the project data based on the projectId
   const project = projectId ? projects[projectId as keyof typeof projects] : projects["1"];
 
@@ -122,7 +124,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
     <div className="container mx-auto px-4 py-8">
       <Button variant="ghost" onClick={onBack} className="mb-6">
         <ArrowLeft className="mr-2 h-4 w-4" />
-        Back to Projects
+        {t('projects.backToProjects')}
       </Button>
       
       <div className="grid grid-cols-1 gap-8">
@@ -139,13 +141,13 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
             <a href={project.links.github} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm">
                 <Github className="mr-2 h-4 w-4" />
-                View Source
+                {t('projects.viewSource')}
               </Button>
             </a>
             <a href={project.links.live} target="_blank" rel="noopener noreferrer">
               <Button size="sm">
                 <ExternalLink className="mr-2 h-4 w-4" />
-                Live Demo
+                {t('projects.liveDemo')}
               </Button>
             </a>
           </div>
@@ -160,7 +162,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Calendar className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">Timeline</h3>
+                <h3 className="font-medium">{t('projects.timeline')}</h3>
               </div>
               <p>{project.timeline}</p>
             </CardContent>
@@ -169,7 +171,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Code className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">Tech Stack</h3>
+                <h3 className="font-medium">{t('projects.techStack')}</h3>
               </div>
               <div className="flex flex-wrap gap-1">
                 {project.techStack.frontend.map((tech, index) => (
@@ -182,7 +184,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">Team Size</h3>
+                <h3 className="font-medium">{t('projects.teamSize')}</h3>
               </div>
               <p>{project.team}</p>
             </CardContent>
@@ -192,9 +194,9 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
         {/* Project Details Tabs */}
         <Tabs defaultValue="overview" className="mt-6">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="features">Features</TabsTrigger>
-            <TabsTrigger value="challenges">Challenges & Solutions</TabsTrigger>
+            <TabsTrigger value="overview">{t('projects.overview')}</TabsTrigger>
+            <TabsTrigger value="features">{t('projects.features')}</TabsTrigger>
+            <TabsTrigger value="challenges">{t('projects.challengesSolutions')}</TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="mt-4">
             <Card>
@@ -203,10 +205,10 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
                   {project.longDescription}
                 </p>
                 <Separator className="my-6" />
-                <h3 className="font-semibold mb-3">Tech Stack Details</h3>
+                <h3 className="font-semibold mb-3">{t('projects.techStack')}</h3>
                 <div className="space-y-4">
                   <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">Frontend</h4>
+                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.frontend')}</h4>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.frontend.map((tech, index) => (
                         <Badge key={index}>{tech}</Badge>
@@ -214,7 +216,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">Backend</h4>
+                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.backend')}</h4>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.backend.map((tech, index) => (
                         <Badge key={index}>{tech}</Badge>
@@ -222,7 +224,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">Deployment</h4>
+                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.deployment')}</h4>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.deployment.map((tech, index) => (
                         <Badge key={index}>{tech}</Badge>
@@ -250,63 +252,39 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
           <TabsContent value="challenges" className="mt-4">
             <Card>
               <CardContent className="pt-6">
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-3">Challenges</h3>
-                    <ul className="space-y-2">
-                      {project.challenges.map((challenge, index) => (
-                        <li key={index} className="flex items-start">
-                          <div className="h-5 w-5 rounded-full bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 flex items-center justify-center mr-2 mt-0.5">
-                            <span className="text-xs font-bold">{index + 1}</span>
-                          </div>
-                          <span>{challenge}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <Separator />
-                  <div>
-                    <h3 className="font-semibold mb-3">Solutions</h3>
-                    <ul className="space-y-2">
-                      {project.solutions.map((solution, index) => (
-                        <li key={index} className="flex items-start">
-                          <div className="h-5 w-5 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 flex items-center justify-center mr-2 mt-0.5">
-                            <span className="text-xs font-bold">{index + 1}</span>
-                          </div>
-                          <span>{solution}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                <h3 className="font-semibold mb-3">{t('projects.challenges')}</h3>
+                <ul className="space-y-2 mb-6">
+                  {project.challenges.map((challenge, index) => (
+                    <li key={index} className="flex items-start">
+                      <Tag className="h-5 w-5 text-red-500 mr-2 mt-0.5" />
+                      <span>{challenge}</span>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="font-semibold mb-3">{t('projects.solutions')}</h3>
+                <ul className="space-y-2">
+                  {project.solutions.map((solution, index) => (
+                    <li key={index} className="flex items-start">
+                      <Tag className="h-5 w-5 text-green-500 mr-2 mt-0.5" />
+                      <span>{solution}</span>
+                    </li>
+                  ))}
+                </ul>
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
-
+        
         {/* Contact Section */}
-        <Card className="mt-8">
-          <CardContent className="pt-6">
-            <h3 className="font-semibold text-lg mb-4">Get in Touch</h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Interested in discussing this project or have questions? Feel free to reach out!
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={socialLinks.email} className="flex-1">
-                <Button className="w-full">
-                  <Mail className="mr-2 h-4 w-4" />
-                  Contact Me
-                </Button>
-              </a>
-              <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <Button variant="outline" className="w-full">
-                  <Github className="mr-2 h-4 w-4" />
-                  View Source Code
-                </Button>
-              </a>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="mt-8 text-center">
+          <h3 className="text-xl font-semibold mb-4">{t('projects.interestedWorking')}</h3>
+          <a href={socialLinks.email}>
+            <Button>
+              <Mail className="mr-2 h-4 w-4" />
+              {t('contact.contactMe')}
+            </Button>
+          </a>
+        </div>
       </div>
     </div>
   );
