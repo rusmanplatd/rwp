@@ -1,11 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Mail, ExternalLink, ChevronDown, Image } from "lucide-react";
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  ExternalLink, 
+  ChevronDown, 
+  Image, 
+  Youtube, 
+  Twitter, 
+  Instagram, 
+  Send,
+  AtSign
+} from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+
+// Social media links
+const socialLinks = {
+  github: "https://github.com",
+  linkedin: "https://linkedin.com",
+  twitter: "https://twitter.com",
+  youtube: "https://youtube.com",
+  instagram: "https://instagram.com",
+  telegram: "https://t.me/username",
+  email: "mailto:contact@example.com"
+};
 
 // Project preview data
 const projectPreviews = {
@@ -36,21 +59,38 @@ const Portfolio = () => {
             Building robust, scalable, and user-friendly web applications with modern technologies.
           </p>
           <div className="flex gap-3">
-            <Button>
-              <Mail className="mr-2 h-4 w-4" />
-              Contact Me
-            </Button>
+            <a href={socialLinks.email}>
+              <Button>
+                <Mail className="mr-2 h-4 w-4" />
+                Contact Me
+              </Button>
+            </a>
             <Button variant="outline">
               <ChevronDown className="mr-2 h-4 w-4" />
               Download CV
             </Button>
           </div>
-          <div className="flex gap-4 pt-2">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <div className="flex flex-wrap gap-4 pt-2">
+            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <Github className="h-6 w-6 text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <Linkedin className="h-6 w-6 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-500 transition-colors" />
+            </a>
+            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+              <Twitter className="h-6 w-6 text-gray-600 hover:text-sky-500 dark:text-gray-400 dark:hover:text-sky-400 transition-colors" />
+            </a>
+            <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <Youtube className="h-6 w-6 text-gray-600 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-500 transition-colors" />
+            </a>
+            <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <Instagram className="h-6 w-6 text-gray-600 hover:text-pink-600 dark:text-gray-400 dark:hover:text-pink-500 transition-colors" />
+            </a>
+            <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+              <Send className="h-6 w-6 text-gray-600 hover:text-blue-500 dark:text-gray-400 dark:hover:text-blue-400 transition-colors" />
+            </a>
+            <a href={socialLinks.email} aria-label="Email">
+              <AtSign className="h-6 w-6 text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-500 transition-colors" />
             </a>
           </div>
         </div>
@@ -323,15 +363,100 @@ const Portfolio = () => {
             <p className="text-gray-700 dark:text-gray-300 mb-4">
               I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
             </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div className="flex items-center gap-3">
+                <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
+                  <Mail className="h-5 w-5 text-blue-600 dark:text-blue-300" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                  <a href={socialLinks.email} className="text-blue-600 dark:text-blue-400 hover:underline">
+                    contact@example.com
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
+                  <Send className="h-5 w-5 text-blue-600 dark:text-blue-300" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Telegram</p>
+                  <a href={socialLinks.telegram} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                    @username
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
+                  <Linkedin className="h-5 w-5 text-blue-600 dark:text-blue-300" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">LinkedIn</p>
+                  <a href={socialLinks.linkedin} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/username
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
+                  <Github className="h-5 w-5 text-blue-600 dark:text-blue-300" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">GitHub</p>
+                  <a href={socialLinks.github} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                    github.com/username
+                  </a>
+                </div>
+              </div>
+            </div>
             <div className="flex flex-col md:flex-row gap-4">
-              <Button className="flex-1">
-                <Mail className="mr-2 h-4 w-4" />
-                Send Email
-              </Button>
-              <Button variant="outline" className="flex-1">
-                <Linkedin className="mr-2 h-4 w-4" />
-                Connect on LinkedIn
-              </Button>
+              <a href={socialLinks.email} className="flex-1">
+                <Button className="w-full">
+                  <Mail className="mr-2 h-4 w-4" />
+                  Send Email
+                </Button>
+              </a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1">
+                <Button variant="outline" className="w-full">
+                  <Linkedin className="mr-2 h-4 w-4" />
+                  Connect on LinkedIn
+                </Button>
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Social Media Section */}
+      <section className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.7s" }}>
+        <h2 className="text-2xl font-bold mb-6">Follow Me</h2>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+              <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Github className="h-8 w-8" />
+                <span className="text-sm">GitHub</span>
+              </a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Linkedin className="h-8 w-8 text-blue-600" />
+                <span className="text-sm">LinkedIn</span>
+              </a>
+              <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Twitter className="h-8 w-8 text-sky-500" />
+                <span className="text-sm">Twitter</span>
+              </a>
+              <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Youtube className="h-8 w-8 text-red-600" />
+                <span className="text-sm">YouTube</span>
+              </a>
+              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Instagram className="h-8 w-8 text-pink-600" />
+                <span className="text-sm">Instagram</span>
+              </a>
+              <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                <Send className="h-8 w-8 text-blue-500" />
+                <span className="text-sm">Telegram</span>
+              </a>
             </div>
           </CardContent>
         </Card>
@@ -339,6 +464,23 @@ const Portfolio = () => {
 
       {/* Footer */}
       <footer className="text-center text-gray-500 dark:text-gray-400 py-8 border-t">
+        <div className="flex justify-center gap-4 mb-4">
+          <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <Github className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
+          </a>
+          <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <Linkedin className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
+          </a>
+          <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <Twitter className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
+          </a>
+          <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <Youtube className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
+          </a>
+          <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <Instagram className="h-5 w-5 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" />
+          </a>
+        </div>
         <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
       </footer>
     </div>
