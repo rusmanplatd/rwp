@@ -1,5 +1,6 @@
 import React from "react";
 import Portfolio from "../components/Portfolio";
+import Services from "../components/Services";
 import RecentPosts from "../components/blog/RecentPosts";
 import { LanguageDemo } from "../components/ui/LanguageDemo";
 import { useTranslation } from "react-i18next";
@@ -19,6 +20,7 @@ export function HomePage() {
         </div>
       </div>
       <Portfolio />
+      <Services />
       <RecentPosts />
     </>
   );
