@@ -30,7 +30,11 @@
     "deployment": "Deployment",
     "challenges": "Tantangan",
     "solutions": "Solusi",
-    "interestedWorking": "Tertarik untuk bekerja sama?"
+    "interestedWorking": "Tertarik untuk bekerja sama?",
+    "noScreenshots": "Tidak Ada Screenshot Tersedia",
+    "screenshotAlt": "Screenshot proyek {{number}}",
+    "imageNotAvailable": "Gambar Tidak Tersedia",
+    "goToSlide": "Pergi ke slide {{number}}"
   },
   "blog": {
     "title": "Blog",
@@ -71,6 +75,11 @@
     "language": "Bahasa",
     "english": "Inggris",
     "indonesian": "Indonesia"
+  },
+  "theme": {
+    "toggleTheme": "Ubah tema",
+    "light": "Mode terang",
+    "dark": "Mode gelap"
   },
   "portfolio": {
     "fullstack": "Fullstack",

@@ -30,7 +30,11 @@
     "deployment": "Deployment",
     "challenges": "Challenges",
     "solutions": "Solutions",
-    "interestedWorking": "Interested in working together?"
+    "interestedWorking": "Interested in working together?",
+    "noScreenshots": "No Screenshots Available",
+    "screenshotAlt": "Project screenshot {{number}}",
+    "imageNotAvailable": "Image Not Available",
+    "goToSlide": "Go to slide {{number}}"
   },
   "blog": {
     "title": "Blog",
@@ -71,6 +75,11 @@
     "language": "Language",
     "english": "English",
     "indonesian": "Indonesian"
+  },
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
   },
   "portfolio": {
     "fullstack": "Fullstack",
