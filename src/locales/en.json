@@ -125,5 +125,84 @@
     "computerUniversity": "Computer University",
     "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
     "followMe": "Follow Me"
+  },
+  "services": {
+    "title": "My Services",
+    "description": "Professional services I offer to help businesses and individuals achieve their goals.",
+    "learnMore": "Learn more",
+    "pageTitle": "Services",
+    "pageDescription": "Explore the range of professional services I offer to help you achieve your goals.",
+    "backToServices": "Back to Services",
+    "notFound": "Service Not Found",
+    "notFoundDescription": "The service you are looking for does not exist or has been removed.",
+    "process": "Our Process",
+    "pricing": "Pricing",
+    "faq": "Frequently Asked Questions",
+    "readyToStart": "Ready to get started?",
+    "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your goals.",
+    "contactUs": "Contact Us",
+    "getStarted": "Get Started",
+    "mostPopular": "Most Popular",
+    
+    "webDevelopment": {
+      "title": "Web Development",
+      "description": "Custom web application development using modern frameworks and technologies.",
+      "features": {
+        "responsive": "Responsive Design",
+        "frontend": "Frontend Development",
+        "backend": "Backend Integration",
+        "api": "API Development"
+      }
+    },
+    "mobileDevelopment": {
+      "title": "Mobile App Development",
+      "description": "Native and cross-platform mobile applications for iOS and Android.",
+      "features": {
+        "ios": "iOS Development",
+        "android": "Android Development",
+        "reactNative": "React Native",
+        "flutter": "Flutter"
+      }
+    },
+    "uiUxDesign": {
+      "title": "UI/UX Design",
+      "description": "User-centered design solutions that enhance user experience and engagement.",
+      "features": {
+        "wireframing": "Wireframing",
+        "prototyping": "Prototyping",
+        "userResearch": "User Research",
+        "visualDesign": "Visual Design"
+      }
+    },
+    "cloudServices": {
+      "title": "Cloud Services",
+      "description": "Cloud infrastructure setup, management, and optimization for scalable applications.",
+      "features": {
+        "aws": "AWS",
+        "azure": "Azure",
+        "gcp": "Google Cloud",
+        "serverless": "Serverless Architecture"
+      }
+    },
+    "devOps": {
+      "title": "DevOps",
+      "description": "Streamline development and operations with automation, CI/CD, and infrastructure as code.",
+      "features": {
+        "cicd": "CI/CD Pipelines",
+        "containerization": "Docker & Kubernetes",
+        "infrastructure": "Infrastructure as Code",
+        "monitoring": "Monitoring & Logging"
+      }
+    },
+    "dataAnalytics": {
+      "title": "Data Analytics",
+      "description": "Transform raw data into actionable insights with advanced analytics and visualization.",
+      "features": {
+        "dataVisualization": "Data Visualization",
+        "reporting": "Custom Reporting",
+        "bigData": "Big Data Processing",
+        "machineLeaning": "Machine Learning"
+      }
+    }
   }
 } 

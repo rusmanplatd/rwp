@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
-import { services } from "./Services";
+import { services, ServiceItem } from "./Services";
 
 const ServiceDetails = () => {
   const { serviceId } = useParams();
@@ -15,14 +15,14 @@ const ServiceDetails = () => {
   if (!service) {
     return (
       <div className="container mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4">{t('services.notFound', 'Service Not Found')}</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("services.notFound")}</h2>
         <p className="mb-8 text-gray-600 dark:text-gray-300">
-          {t('services.notFoundDescription', 'The service you are looking for does not exist or has been removed.')}
+          {t("services.notFoundDescription")}
         </p>
         <Link to="/services">
           <Button>
             <ArrowLeft className="mr-2 h-4 w-4" />
-            {t('services.backToServices', 'Back to Services')}
+            {t("services.backToServices")}
           </Button>
         </Link>
       </div>
@@ -77,20 +77,20 @@ const ServiceDetails = () => {
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <Link to="/services" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-6">
         <ArrowLeft className="mr-2 h-4 w-4" />
-        {t('services.backToServices', 'Back to Services')}
+        {t("services.backToServices")}
       </Link>
       
       <div className="mb-12">
         <div className="text-6xl mb-6">{service.icon}</div>
-        <h1 className="text-3xl font-bold mb-4">{service.title}</h1>
+        <h1 className="text-3xl font-bold mb-4">{t(service.titleKey as any)}</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-          {service.description}
+          {t(service.descriptionKey as any)}
         </p>
       </div>
       
       {/* Process Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t('services.process', 'Our Process')}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("services.process")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {serviceDetails.process.map((step, index) => (
             <Card key={index}>
@@ -109,13 +109,13 @@ const ServiceDetails = () => {
       
       {/* Pricing Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t('services.pricing', 'Pricing')}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("services.pricing")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {serviceDetails.pricing.map((plan, index) => (
             <Card key={index} className={index === 1 ? "border-blue-500 dark:border-blue-400 border-2" : ""}>
               {index === 1 && (
                 <div className="bg-blue-500 text-white text-center py-1 text-sm font-medium">
-                  {t('services.mostPopular', 'Most Popular')}
+                  {t("services.mostPopular")}
                 </div>
               )}
               <CardContent className="pt-6">
@@ -130,7 +130,7 @@ const ServiceDetails = () => {
                   ))}
                 </ul>
                 <Button className="w-full">
-                  {t('services.getStarted', 'Get Started')}
+                  {t("services.getStarted")}
                 </Button>
               </CardContent>
             </Card>
@@ -140,7 +140,7 @@ const ServiceDetails = () => {
       
       {/* FAQ Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t('services.faq', 'Frequently Asked Questions')}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("services.faq")}</h2>
         <div className="space-y-4">
           {serviceDetails.faqs.map((faq, index) => (
             <Card key={index}>
@@ -155,12 +155,12 @@ const ServiceDetails = () => {
       
       {/* CTA Section */}
       <section className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-8 text-center">
-        <h2 className="text-2xl font-bold mb-4">{t('services.readyToStart', 'Ready to get started?')}</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("services.readyToStart")}</h2>
         <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
-          {t('services.ctaDescription', 'Contact us today to discuss your project requirements and how we can help you achieve your goals.')}
+          {t("services.ctaDescription")}
         </p>
         <Button size="lg">
-          {t('services.contactUs', 'Contact Us')}
+          {t("services.contactUs")}
         </Button>
       </section>
     </div>

@@ -125,5 +125,84 @@
     "computerUniversity": "Universitas Komputer",
     "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
     "followMe": "Ikuti Saya"
+  },
+  "services": {
+    "title": "Layanan Saya",
+    "description": "Layanan profesional yang saya tawarkan untuk membantu bisnis dan individu mencapai tujuan mereka.",
+    "learnMore": "Pelajari lebih lanjut",
+    "pageTitle": "Layanan",
+    "pageDescription": "Jelajahi berbagai layanan profesional yang saya tawarkan untuk membantu Anda mencapai tujuan Anda.",
+    "backToServices": "Kembali ke Layanan",
+    "notFound": "Layanan Tidak Ditemukan",
+    "notFoundDescription": "Layanan yang Anda cari tidak ada atau telah dihapus.",
+    "process": "Proses Kami",
+    "pricing": "Harga",
+    "faq": "Pertanyaan yang Sering Diajukan",
+    "readyToStart": "Siap untuk memulai?",
+    "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan kebutuhan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
+    "contactUs": "Hubungi Kami",
+    "getStarted": "Mulai",
+    "mostPopular": "Paling Populer",
+    
+    "webDevelopment": {
+      "title": "Pengembangan Web",
+      "description": "Pengembangan aplikasi web kustom menggunakan framework dan teknologi modern.",
+      "features": {
+        "responsive": "Desain Responsif",
+        "frontend": "Pengembangan Frontend",
+        "backend": "Integrasi Backend",
+        "api": "Pengembangan API"
+      }
+    },
+    "mobileDevelopment": {
+      "title": "Pengembangan Aplikasi Mobile",
+      "description": "Aplikasi mobile native dan cross-platform untuk iOS dan Android.",
+      "features": {
+        "ios": "Pengembangan iOS",
+        "android": "Pengembangan Android",
+        "reactNative": "React Native",
+        "flutter": "Flutter"
+      }
+    },
+    "uiUxDesign": {
+      "title": "Desain UI/UX",
+      "description": "Solusi desain yang berpusat pada pengguna yang meningkatkan pengalaman dan keterlibatan pengguna.",
+      "features": {
+        "wireframing": "Wireframing",
+        "prototyping": "Prototyping",
+        "userResearch": "Riset Pengguna",
+        "visualDesign": "Desain Visual"
+      }
+    },
+    "cloudServices": {
+      "title": "Layanan Cloud",
+      "description": "Pengaturan, pengelolaan, dan optimasi infrastruktur cloud untuk aplikasi yang dapat diskalakan.",
+      "features": {
+        "aws": "AWS",
+        "azure": "Azure",
+        "gcp": "Google Cloud",
+        "serverless": "Arsitektur Serverless"
+      }
+    },
+    "devOps": {
+      "title": "DevOps",
+      "description": "Merampingkan pengembangan dan operasi dengan otomatisasi, CI/CD, dan infrastruktur sebagai kode.",
+      "features": {
+        "cicd": "Pipeline CI/CD",
+        "containerization": "Docker & Kubernetes",
+        "infrastructure": "Infrastruktur sebagai Kode",
+        "monitoring": "Monitoring & Logging"
+      }
+    },
+    "dataAnalytics": {
+      "title": "Analitik Data",
+      "description": "Mengubah data mentah menjadi wawasan yang dapat ditindaklanjuti dengan analitik dan visualisasi tingkat lanjut.",
+      "features": {
+        "dataVisualization": "Visualisasi Data",
+        "reporting": "Pelaporan Kustom",
+        "bigData": "Pemrosesan Big Data",
+        "machineLeaning": "Machine Learning"
+      }
+    }
   }
 } 

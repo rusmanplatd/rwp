@@ -9,9 +9,9 @@ export function ServicesPage() {
     <>
       <div className="container mx-auto py-8">
         <div className="mb-12">
-          <h1 className="text-3xl font-bold mb-4 text-center">{t('services.pageTitle', 'Services')}</h1>
+          <h1 className="text-3xl font-bold mb-4 text-center">{t('services.pageTitle')}</h1>
           <p className="text-center mb-6 text-gray-600 dark:text-gray-300">
-            {t('services.pageDescription', 'Explore the range of professional services I offer to help you achieve your goals.')}
+            {t('services.pageDescription')}
           </p>
         </div>
       </div>
