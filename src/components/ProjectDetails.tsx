@@ -5,6 +5,7 @@ import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Separator } from "./ui/separator";
+import ProjectCarousel from "./ProjectCarousel";
 
 interface ProjectDetailsProps {
   projectId?: string;
@@ -24,7 +25,11 @@ const projects = {
       
       The frontend is built with React and TypeScript, utilizing modern React patterns like hooks and context for state management. The backend uses Node.js with Express, connected to a PostgreSQL database for data persistence.
     `,
-    image: "/project-ecommerce.jpg",
+    screenshots: [
+      "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600267204091-5c1ab8b10c02?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1607082349566-187342175e2f?q=80&w=1000&auto=format&fit=crop"
+    ],
     tags: ["React", "Node.js", "PostgreSQL", "Stripe", "Redux", "Express"],
     links: {
       github: "https://github.com/username/ecommerce-platform",
@@ -68,7 +73,12 @@ const projects = {
       
       The frontend is built with TypeScript and Next.js for optimal performance and SEO, while the backend uses MongoDB for flexible data storage and real-time capabilities.
     `,
-    image: "/project-taskmanager.jpg",
+    screenshots: [
+      "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1000&auto=format&fit=crop"
+    ],
     tags: ["TypeScript", "Next.js", "MongoDB", "WebSockets", "React Query", "Express"],
     links: {
       github: "https://github.com/username/task-management-app",
@@ -140,12 +150,8 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) =>
           </div>
         </div>
         
-        {/* Project Image */}
-        <Card className="overflow-hidden">
-          <div className="h-80 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-            <div className="text-gray-500 dark:text-gray-400">Project Screenshot</div>
-          </div>
-        </Card>
+        {/* Project Screenshots Carousel */}
+        <ProjectCarousel images={project.screenshots} />
         
         {/* Project Info */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

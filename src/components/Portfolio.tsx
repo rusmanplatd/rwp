@@ -1,11 +1,27 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Mail, ExternalLink, ChevronDown } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, ChevronDown, Image } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+
+// Project preview data
+const projectPreviews = {
+  "1": {
+    title: "E-commerce Platform",
+    description: "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
+    screenshot: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
+    tags: ["React", "Node.js", "PostgreSQL", "Stripe"]
+  },
+  "2": {
+    title: "Task Management App",
+    description: "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
+    screenshot: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
+    tags: ["TypeScript", "Next.js", "MongoDB", "WebSockets"]
+  }
+};
 
 const Portfolio = () => {
   return (
@@ -115,12 +131,31 @@ const Portfolio = () => {
         <h2 className="text-2xl font-bold mb-6">Featured Projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="overflow-hidden">
-            <div className="h-48 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-              <div className="text-gray-500 dark:text-gray-400">Project Screenshot</div>
+            <div className="h-48 bg-gray-100 dark:bg-gray-800 relative">
+              {projectPreviews["1"].screenshot ? (
+                <img 
+                  src={projectPreviews["1"].screenshot} 
+                  alt="E-commerce Platform" 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.parentElement!.classList.add('flex', 'items-center', 'justify-center');
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'text-gray-500 dark:text-gray-400 flex items-center justify-center';
+                    placeholder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+                    target.parentElement!.appendChild(placeholder);
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <Image className="h-8 w-8 text-gray-400" />
+                </div>
+              )}
             </div>
             <CardContent className="pt-6">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold text-lg">E-commerce Platform</h3>
+                <h3 className="font-semibold text-lg">{projectPreviews["1"].title}</h3>
                 <div className="flex gap-2">
                   <a href="#" className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                     <Github className="h-5 w-5" />
@@ -131,13 +166,12 @@ const Portfolio = () => {
                 </div>
               </div>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.
+                {projectPreviews["1"].description}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
-                <Badge variant="outline">React</Badge>
-                <Badge variant="outline">Node.js</Badge>
-                <Badge variant="outline">PostgreSQL</Badge>
-                <Badge variant="outline">Stripe</Badge>
+                {projectPreviews["1"].tags.map((tag, index) => (
+                  <Badge key={index} variant="outline">{tag}</Badge>
+                ))}
               </div>
               <Link to="/project/1">
                 <Button variant="outline" size="sm">
@@ -148,12 +182,31 @@ const Portfolio = () => {
           </Card>
           
           <Card className="overflow-hidden">
-            <div className="h-48 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-              <div className="text-gray-500 dark:text-gray-400">Project Screenshot</div>
+            <div className="h-48 bg-gray-100 dark:bg-gray-800 relative">
+              {projectPreviews["2"].screenshot ? (
+                <img 
+                  src={projectPreviews["2"].screenshot} 
+                  alt="Task Management App" 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.parentElement!.classList.add('flex', 'items-center', 'justify-center');
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'text-gray-500 dark:text-gray-400 flex items-center justify-center';
+                    placeholder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+                    target.parentElement!.appendChild(placeholder);
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <Image className="h-8 w-8 text-gray-400" />
+                </div>
+              )}
             </div>
             <CardContent className="pt-6">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold text-lg">Task Management App</h3>
+                <h3 className="font-semibold text-lg">{projectPreviews["2"].title}</h3>
                 <div className="flex gap-2">
                   <a href="#" className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                     <Github className="h-5 w-5" />
@@ -164,13 +217,12 @@ const Portfolio = () => {
                 </div>
               </div>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.
+                {projectPreviews["2"].description}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
-                <Badge variant="outline">TypeScript</Badge>
-                <Badge variant="outline">Next.js</Badge>
-                <Badge variant="outline">MongoDB</Badge>
-                <Badge variant="outline">WebSockets</Badge>
+                {projectPreviews["2"].tags.map((tag, index) => (
+                  <Badge key={index} variant="outline">{tag}</Badge>
+                ))}
               </div>
               <Link to="/project/2">
                 <Button variant="outline" size="sm">
