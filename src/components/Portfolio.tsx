@@ -1,11 +1,11 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail, ExternalLink, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { Separator } from "./ui/separator";
 
 const Portfolio = () => {
   return (
@@ -133,12 +133,17 @@ const Portfolio = () => {
               <p className="text-gray-600 dark:text-gray-400 mb-4">
                 A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-4">
                 <Badge variant="outline">React</Badge>
                 <Badge variant="outline">Node.js</Badge>
                 <Badge variant="outline">PostgreSQL</Badge>
                 <Badge variant="outline">Stripe</Badge>
               </div>
+              <Link to="/project/1">
+                <Button variant="outline" size="sm">
+                  View Details
+                </Button>
+              </Link>
             </CardContent>
           </Card>
           
@@ -161,12 +166,17 @@ const Portfolio = () => {
               <p className="text-gray-600 dark:text-gray-400 mb-4">
                 A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-4">
                 <Badge variant="outline">TypeScript</Badge>
                 <Badge variant="outline">Next.js</Badge>
                 <Badge variant="outline">MongoDB</Badge>
                 <Badge variant="outline">WebSockets</Badge>
               </div>
+              <Link to="/project/2">
+                <Button variant="outline" size="sm">
+                  View Details
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         </div>
@@ -198,20 +208,18 @@ const Portfolio = () => {
                 </div>
               </div>
               
-              <Separator />
-              
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">IS</div>
+                  <div className="font-medium">SC</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">Software Developer</h3>
-                    <Badge variant="outline">2017 - 2020</Badge>
+                    <Badge variant="outline">2018 - 2020</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">Innovative Solutions Ltd.</p>
+                  <p className="text-gray-600 dark:text-gray-400">Software Company Ltd.</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Developed and maintained multiple client-facing web applications using React and Node.js.
+                    Developed and maintained web applications using React and Node.js, collaborated with design team on UI/UX improvements.
                   </p>
                 </div>
               </div>
@@ -221,34 +229,32 @@ const Portfolio = () => {
             <div className="space-y-8">
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">UT</div>
+                  <div className="font-medium">TU</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">Master of Computer Science</h3>
-                    <Badge variant="outline">2015 - 2017</Badge>
+                    <Badge variant="outline">2016 - 2018</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">University of Technology</p>
+                  <p className="text-gray-600 dark:text-gray-400">Tech University</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Specialized in software engineering and distributed systems.
+                    Specialized in Software Engineering and Distributed Systems.
                   </p>
                 </div>
               </div>
               
-              <Separator />
-              
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">SC</div>
+                  <div className="font-medium">CU</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">Bachelor of Science in Computer Science</h3>
-                    <Badge variant="outline">2011 - 2015</Badge>
+                    <Badge variant="outline">2012 - 2016</Badge>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">State College</p>
+                  <p className="text-gray-600 dark:text-gray-400">Computer University</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
-                    Graduated with honors. Participated in multiple hackathons and coding competitions.
+                    Graduated with honors. Focused on web development and algorithms.
                   </p>
                 </div>
               </div>
@@ -258,41 +264,31 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="animate-slideUpFadeIn" style={{ animationDelay: "0.6s" }}>
+      <section id="contact" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.6s" }}>
         <h2 className="text-2xl font-bold mb-6">Contact</h2>
         <Card>
           <CardContent className="pt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-semibold text-lg mb-4">Get in Touch</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
-                  I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-                </p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-5 w-5 text-gray-500" />
-                    <span>email@example.com</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Linkedin className="h-5 w-5 text-gray-500" />
-                    <span>linkedin.com/in/username</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Github className="h-5 w-5 text-gray-500" />
-                    <span>github.com/username</span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <Button className="w-full">
-                  <Mail className="mr-2 h-4 w-4" />
-                  Send Message
-                </Button>
-              </div>
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
+              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+            </p>
+            <div className="flex flex-col md:flex-row gap-4">
+              <Button className="flex-1">
+                <Mail className="mr-2 h-4 w-4" />
+                Send Email
+              </Button>
+              <Button variant="outline" className="flex-1">
+                <Linkedin className="mr-2 h-4 w-4" />
+                Connect on LinkedIn
+              </Button>
             </div>
           </CardContent>
         </Card>
       </section>
+
+      {/* Footer */}
+      <footer className="text-center text-gray-500 dark:text-gray-400 py-8 border-t">
+        <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
+      </footer>
     </div>
   );
 };

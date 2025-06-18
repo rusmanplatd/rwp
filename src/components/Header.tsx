@@ -1,20 +1,41 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
+  // Scroll to section when nav link is clicked
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <div className="font-bold text-xl">
-          <span className="text-blue-600">Dev</span>Portfolio
+          <Link to="/" className="flex items-center">
+            <span className="text-blue-600">Dev</span>Portfolio
+          </Link>
         </div>
-        <nav className="hidden md:flex items-center gap-6 text-sm">
-          <a href="#about" className="transition-colors hover:text-blue-600">About</a>
-          <a href="#skills" className="transition-colors hover:text-blue-600">Skills</a>
-          <a href="#projects" className="transition-colors hover:text-blue-600">Projects</a>
-          <a href="#experience" className="transition-colors hover:text-blue-600">Experience</a>
-          <a href="#contact" className="transition-colors hover:text-blue-600">Contact</a>
-        </nav>
+        {isHomePage ? (
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="transition-colors hover:text-blue-600">About</a>
+            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="transition-colors hover:text-blue-600">Skills</a>
+            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="transition-colors hover:text-blue-600">Projects</a>
+            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition-colors hover:text-blue-600">Experience</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="transition-colors hover:text-blue-600">Contact</a>
+          </nav>
+        ) : (
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <Link to="/" className="transition-colors hover:text-blue-600">Home</Link>
+            <Link to="/#projects" className="transition-colors hover:text-blue-600">Projects</Link>
+          </nav>
+        )}
         <div className="flex items-center gap-2">
           <ThemeToggle />
         </div>
