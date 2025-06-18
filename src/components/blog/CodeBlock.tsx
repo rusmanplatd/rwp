@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import {
   oneDark,
@@ -19,6 +20,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   value,
   showLineNumbers = true,
 }) => {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -46,7 +48,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
           ) : (
             <Copy className="h-4 w-4" />
           )}
-          <span className="sr-only">Copy code</span>
+          <span className="sr-only">{t('blog.copyCode')}</span>
         </Button>
       </div>
       <div className="absolute left-4 top-2 text-xs font-mono text-gray-500 dark:text-gray-400 uppercase">

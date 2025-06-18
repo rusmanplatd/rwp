@@ -3,7 +3,19 @@
     "home": "Beranda",
     "projects": "Proyek",
     "blog": "Blog",
-    "contact": "Kontak"
+    "contact": "Kontak",
+    "close": "Tutup",
+    "commandPalette": "Palet Perintah",
+    "searchCommand": "Cari perintah untuk dijalankan...",
+    "sidebar": "Bilah Samping",
+    "sidebarDescription": "Menampilkan bilah samping seluler.",
+    "toggleSidebar": "Alihkan Bilah Samping",
+    "more": "Lainnya",
+    "morePages": "Halaman lainnya",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "previousPage": "Ke halaman sebelumnya",
+    "nextPage": "Ke halaman berikutnya"
   },
   "home": {
     "greeting": "Halo, Saya",
@@ -34,7 +46,9 @@
     "noScreenshots": "Tidak Ada Screenshot Tersedia",
     "screenshotAlt": "Screenshot proyek {{number}}",
     "imageNotAvailable": "Gambar Tidak Tersedia",
-    "goToSlide": "Pergi ke slide {{number}}"
+    "goToSlide": "Pergi ke slide {{number}}",
+    "previousSlide": "Slide sebelumnya",
+    "nextSlide": "Slide berikutnya"
   },
   "blog": {
     "title": "Blog",
@@ -51,7 +65,8 @@
     "readMoreArticles": "Baca artikel lainnya",
     "author": "Penulis",
     "date": "Tanggal",
-    "readTime": "Waktu baca"
+    "readTime": "Waktu baca",
+    "copyCode": "Salin kode"
   },
   "contact": {
     "title": "Hubungi Saya",

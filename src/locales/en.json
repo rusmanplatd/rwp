@@ -3,7 +3,19 @@
     "home": "Home",
     "projects": "Projects",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "close": "Close",
+    "commandPalette": "Command Palette",
+    "searchCommand": "Search for a command to run...",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle Sidebar",
+    "more": "More",
+    "morePages": "More pages",
+    "previous": "Previous",
+    "next": "Next",
+    "previousPage": "Go to previous page",
+    "nextPage": "Go to next page"
   },
   "home": {
     "greeting": "Hello, I'm",
@@ -34,7 +46,9 @@
     "noScreenshots": "No Screenshots Available",
     "screenshotAlt": "Project screenshot {{number}}",
     "imageNotAvailable": "Image Not Available",
-    "goToSlide": "Go to slide {{number}}"
+    "goToSlide": "Go to slide {{number}}",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide"
   },
   "blog": {
     "title": "Blog",
@@ -51,7 +65,8 @@
     "readMoreArticles": "Read more articles",
     "author": "Author",
     "date": "Date",
-    "readTime": "Read time"
+    "readTime": "Read time",
+    "copyCode": "Copy code"
   },
   "contact": {
     "title": "Get in Touch",
