@@ -53,11 +53,17 @@
     "tags": {
       "stripe": "Stripe",
       "websockets": "WebSockets",
-      "reactQuery": "React Query",
+      "reactquery": "React Query",
       "socketio": "Socket.io",
       "vercel": "Vercel",
-      "mongodbAtlas": "MongoDB Atlas",
-      "githubActions": "GitHub Actions"
+      "mongodbatlas": "MongoDB Atlas",
+      "githubactions": "GitHub Actions",
+      "react": "React",
+      "node.js": "Node.js",
+      "postgresql": "PostgreSQL",
+      "typescript": "TypeScript",
+      "next.js": "Next.js",
+      "mongodb": "MongoDB"
     },
     "ecommerce-platform": {
       "title": "Platform E-commerce",
@@ -235,6 +241,10 @@
     "pageTitle": "Keterampilan & Keahlian",
     "pageDescription": "Jelajahi keterampilan dan keahlian teknis saya di bidang pengembangan frontend, teknologi backend, dan praktik profesional.",
     "useCasesTitle": "Kasus Penggunaan",
+    "mobileDevelopment": "Pengembangan Mobile",
+    "security": "Keamanan",
+    "dataScience": "Data Science",
+    "databases": "Database",
     "categories": {
       "Frontend": "Frontend",
       "Backend": "Backend",
