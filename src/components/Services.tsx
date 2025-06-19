@@ -8,6 +8,7 @@ import { ExternalLink } from "lucide-react";
 // Define the type for service objects
 export interface ServiceItem {
   id: string;
+  slug: string;
   titleKey: string;
   descriptionKey: string;
   icon: string;
@@ -18,6 +19,7 @@ export interface ServiceItem {
 export const services: ServiceItem[] = [
   {
     id: "1",
+    slug: "web-development",
     titleKey: "services.webDevelopment.title",
     descriptionKey: "services.webDevelopment.description",
     icon: "💻",
@@ -30,6 +32,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "2",
+    slug: "mobile-app-development",
     titleKey: "services.mobileDevelopment.title",
     descriptionKey: "services.mobileDevelopment.description",
     icon: "📱",
@@ -42,6 +45,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "3",
+    slug: "ui-ux-design",
     titleKey: "services.uiUxDesign.title",
     descriptionKey: "services.uiUxDesign.description",
     icon: "🎨",
@@ -54,6 +58,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "4",
+    slug: "cloud-services",
     titleKey: "services.cloudServices.title",
     descriptionKey: "services.cloudServices.description",
     icon: "☁️",
@@ -66,6 +71,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "5",
+    slug: "devops",
     titleKey: "services.devOps.title",
     descriptionKey: "services.devOps.description",
     icon: "⚙️",
@@ -78,6 +84,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "6",
+    slug: "data-analytics",
     titleKey: "services.dataAnalytics.title",
     descriptionKey: "services.dataAnalytics.description",
     icon: "📊",
@@ -90,6 +97,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "7",
+    slug: "ecommerce-solutions",
     titleKey: "services.ecommerce.title",
     descriptionKey: "services.ecommerce.description",
     icon: "🛒",
@@ -102,6 +110,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "8",
+    slug: "seo-digital-marketing",
     titleKey: "services.seoMarketing.title",
     descriptionKey: "services.seoMarketing.description",
     icon: "📈",
@@ -114,6 +123,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "9",
+    slug: "content-management-systems",
     titleKey: "services.cms.title",
     descriptionKey: "services.cms.description",
     icon: "📝",
@@ -126,6 +136,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "10",
+    slug: "it-consulting",
     titleKey: "services.itConsulting.title",
     descriptionKey: "services.itConsulting.description",
     icon: "💼",
@@ -138,6 +149,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "11",
+    slug: "ai-ml",
     titleKey: "services.aiMl.title",
     descriptionKey: "services.aiMl.description",
     icon: "🤖",
@@ -150,6 +162,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "12",
+    slug: "cybersecurity",
     titleKey: "services.cybersecurity.title",
     descriptionKey: "services.cybersecurity.description",
     icon: "🔒",
@@ -162,6 +175,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "13",
+    slug: "blockchain-development",
     titleKey: "services.blockchain.title",
     descriptionKey: "services.blockchain.description",
     icon: "⛓️",
@@ -174,6 +188,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "14",
+    slug: "ar-vr-development",
     titleKey: "services.arVr.title",
     descriptionKey: "services.arVr.description",
     icon: "🥽",
@@ -186,6 +201,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "15",
+    slug: "iot-solutions",
     titleKey: "services.iot.title",
     descriptionKey: "services.iot.description",
     icon: "🔌",
@@ -198,6 +214,7 @@ export const services: ServiceItem[] = [
   },
   {
     id: "16",
+    slug: "custom-software-development",
     titleKey: "services.customSoftware.title",
     descriptionKey: "services.customSoftware.description",
     icon: "🧩",
@@ -235,7 +252,7 @@ const Services = () => {
                   ))}
                 </div>
                 <Link 
-                  to={`/services/${service.id}`} 
+                  to={`/services/${service.slug}`} 
                   className="text-blue-600 dark:text-blue-400 flex items-center text-sm hover:underline"
                 >
                   {t("services.learnMore")} <ExternalLink className="ml-1 h-3 w-3" />

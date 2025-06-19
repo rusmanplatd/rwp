@@ -9,11 +9,11 @@ import serviceDetails from "../data/serviceDetails";
 import { Badge } from "./ui/badge";
 
 const ServiceDetails = () => {
-  const { serviceId } = useParams();
+  const { serviceSlug } = useParams<{ serviceSlug: string }>();
   const { t } = useTranslation();
   
-  const service = services.find(s => s.id === serviceId);
-  const details = serviceId ? serviceDetails[serviceId] : undefined;
+  const service = services.find(s => s.slug === serviceSlug);
+  const details = service ? serviceDetails[service.id] : undefined;
   
   if (!service) {
     return (
@@ -41,13 +41,13 @@ const ServiceDetails = () => {
       
       <div className="mb-12">
         <div className="text-6xl mb-6">{service.icon}</div>
-        <h1 className="text-3xl font-bold mb-4">{t(service.titleKey)}</h1>
+        <h1 className="text-3xl font-bold mb-4">{t(service.titleKey as any)}</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-          {t(service.descriptionKey)}
+          {t(service.descriptionKey as any)}
         </p>
         <div className="flex flex-wrap gap-2 mb-6">
           {service.featuresKeys.map((featureKey, index) => (
-            <Badge key={index} variant="outline" className="text-sm">{t(featureKey)}</Badge>
+            <Badge key={index} variant="outline" className="text-sm">{t(featureKey as any)}</Badge>
           ))}
         </div>
       </div>

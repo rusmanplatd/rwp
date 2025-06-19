@@ -34,12 +34,14 @@ export const socialLinks = {
 // Project preview data
 const projectPreviews = {
   "1": {
+    slug: "ecommerce-platform",
     title: "E-commerce Platform",
     description: "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
     screenshot: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
     tags: ["React", "Node.js", "PostgreSQL", "Stripe"]
   },
   "2": {
+    slug: "task-management-app",
     title: "Task Management App",
     description: "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
     screenshot: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
@@ -214,7 +216,7 @@ const Portfolio = () => {
                   <Badge key={index} variant="outline">{tag}</Badge>
                 ))}
               </div>
-              <Link to="/project/1">
+              <Link to={`/project/${projectPreviews["1"].slug}`}>
                 <Button variant="outline" size="sm">
                   {t('projects.viewDetails')}
                 </Button>
@@ -265,7 +267,7 @@ const Portfolio = () => {
                   <Badge key={index} variant="outline">{tag}</Badge>
                 ))}
               </div>
-              <Link to="/project/2">
+              <Link to={`/project/${projectPreviews["2"].slug}`}>
                 <Button variant="outline" size="sm">
                   {t('projects.viewDetails')}
                 </Button>

@@ -17,9 +17,9 @@ function App() {
           <Layout>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/project/:projectId" element={<ProjectDetailsPage />} />
+              <Route path="/project/:projectSlug" element={<ProjectDetailsPage />} />
               <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/:serviceId" element={<ServiceDetailsPage />} />
+              <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
             </Routes>

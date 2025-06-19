@@ -10,7 +10,7 @@ import ProjectCarousel from "./ProjectCarousel";
 import { socialLinks } from "./Footer";
 
 interface ProjectDetailsProps {
-  projectId?: string;
+  projectSlug?: string;
   onBack: () => void;
 }
 
@@ -18,6 +18,7 @@ interface ProjectDetailsProps {
 const projects = {
   "1": {
     id: "1",
+    slug: "ecommerce-platform",
     title: "E-commerce Platform",
     description: "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
     longDescription: `
@@ -66,6 +67,7 @@ const projects = {
   },
   "2": {
     id: "2",
+    slug: "task-management-app",
     title: "Task Management App",
     description: "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
     longDescription: `
@@ -115,10 +117,17 @@ const projects = {
   }
 };
 
-const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectId, onBack }) => {
+// Create a lookup object to find projects by slug
+const projectsBySlug = Object.values(projects).reduce((acc, project) => {
+  acc[project.slug] = project;
+  return acc;
+}, {} as Record<string, typeof projects[keyof typeof projects]>);
+
+const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) => {
   const { t } = useTranslation();
-  // Get the project data based on the projectId
-  const project = projectId ? projects[projectId as keyof typeof projects] : projects["1"];
+  
+  // Get the project data based on the projectSlug or default to the first project
+  const project = projectSlug ? projectsBySlug[projectSlug] || Object.values(projects)[0] : Object.values(projects)[0];
 
   return (
     <div className="container mx-auto px-4 py-8">
