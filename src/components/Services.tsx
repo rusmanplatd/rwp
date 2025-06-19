@@ -20,261 +20,261 @@ export const services: ServiceItem[] = [
   {
     id: "1",
     slug: "web-development",
-    titleKey: "services.webDevelopment.title",
-    descriptionKey: "services.webDevelopment.description",
+    titleKey: "webDevelopment.title",
+    descriptionKey: "webDevelopment.description",
     icon: "💻",
     featuresKeys: [
-      "services.webDevelopment.features.responsive",
-      "services.webDevelopment.features.custom",
-      "services.webDevelopment.features.ecommerce",
-      "services.webDevelopment.features.cms"
+      "webDevelopment.features.responsive",
+      "webDevelopment.features.custom",
+      "webDevelopment.features.ecommerce",
+      "webDevelopment.features.cms"
     ]
   },
   {
     id: "2",
     slug: "mobile-app-development",
-    titleKey: "services.mobileDevelopment.title",
-    descriptionKey: "services.mobileDevelopment.description",
+    titleKey: "mobileDevelopment.title",
+    descriptionKey: "mobileDevelopment.description",
     icon: "📱",
     featuresKeys: [
-      "services.mobileDevelopment.features.ios",
-      "services.mobileDevelopment.features.android",
-      "services.mobileDevelopment.features.reactNative",
-      "services.mobileDevelopment.features.flutter"
+      "mobileDevelopment.features.ios",
+      "mobileDevelopment.features.android",
+      "mobileDevelopment.features.reactNative",
+      "mobileDevelopment.features.flutter"
     ]
   },
   {
     id: "3",
     slug: "ui-ux-design",
-    titleKey: "services.uiUxDesign.title",
-    descriptionKey: "services.uiUxDesign.description",
+    titleKey: "uiUxDesign.title",
+    descriptionKey: "uiUxDesign.description",
     icon: "🎨",
     featuresKeys: [
-      "services.uiUxDesign.features.wireframing",
-      "services.uiUxDesign.features.prototyping",
-      "services.uiUxDesign.features.userResearch",
-      "services.uiUxDesign.features.visualDesign"
+      "uiUxDesign.features.wireframing",
+      "uiUxDesign.features.prototyping",
+      "uiUxDesign.features.userResearch",
+      "uiUxDesign.features.visualDesign"
     ]
   },
   {
     id: "4",
     slug: "cloud-services",
-    titleKey: "services.cloudServices.title",
-    descriptionKey: "services.cloudServices.description",
+    titleKey: "cloudServices.title",
+    descriptionKey: "cloudServices.description",
     icon: "☁️",
     featuresKeys: [
-      "services.cloudServices.features.aws",
-      "services.cloudServices.features.azure",
-      "services.cloudServices.features.gcp",
-      "services.cloudServices.features.serverless"
+      "cloudServices.features.aws",
+      "cloudServices.features.azure",
+      "cloudServices.features.gcp",
+      "cloudServices.features.serverless"
     ]
   },
   {
     id: "5",
     slug: "devops",
-    titleKey: "services.devOps.title",
-    descriptionKey: "services.devOps.description",
+    titleKey: "devOps.title",
+    descriptionKey: "devOps.description",
     icon: "⚙️",
     featuresKeys: [
-      "services.devOps.features.cicd",
-      "services.devOps.features.containerization",
-      "services.devOps.features.infrastructure",
-      "services.devOps.features.monitoring"
+      "devOps.features.cicd",
+      "devOps.features.containerization",
+      "devOps.features.infrastructure",
+      "devOps.features.monitoring"
     ]
   },
   {
     id: "6",
     slug: "data-analytics",
-    titleKey: "services.dataAnalytics.title",
-    descriptionKey: "services.dataAnalytics.description",
+    titleKey: "dataAnalytics.title",
+    descriptionKey: "dataAnalytics.description",
     icon: "📊",
     featuresKeys: [
-      "services.dataAnalytics.features.dataVisualization",
-      "services.dataAnalytics.features.reporting",
-      "services.dataAnalytics.features.bigData",
-      "services.dataAnalytics.features.machineLeaning"
+      "dataAnalytics.features.dataVisualization",
+      "dataAnalytics.features.reporting",
+      "dataAnalytics.features.bigData",
+      "dataAnalytics.features.machineLeaning"
     ]
   },
   {
     id: "7",
     slug: "ecommerce-solutions",
-    titleKey: "services.ecommerce.title",
-    descriptionKey: "services.ecommerce.description",
+    titleKey: "ecommerce.title",
+    descriptionKey: "ecommerce.description",
     icon: "🛒",
     featuresKeys: [
-      "services.ecommerce.features.onlineStore",
-      "services.ecommerce.features.paymentGateway",
-      "services.ecommerce.features.inventory",
-      "services.ecommerce.features.mobileCommerce"
+      "ecommerce.features.onlineStore",
+      "ecommerce.features.paymentGateway",
+      "ecommerce.features.inventory",
+      "ecommerce.features.mobileCommerce"
     ]
   },
   {
     id: "8",
     slug: "seo-digital-marketing",
-    titleKey: "services.seoMarketing.title",
-    descriptionKey: "services.seoMarketing.description",
+    titleKey: "seoMarketing.title",
+    descriptionKey: "seoMarketing.description",
     icon: "📈",
     featuresKeys: [
-      "services.seoMarketing.features.searchOptimization",
-      "services.seoMarketing.features.contentStrategy",
-      "services.seoMarketing.features.analytics",
-      "services.seoMarketing.features.socialMedia"
+      "seoMarketing.features.searchOptimization",
+      "seoMarketing.features.contentStrategy",
+      "seoMarketing.features.analytics",
+      "seoMarketing.features.socialMedia"
     ]
   },
   {
     id: "9",
     slug: "content-management-systems",
-    titleKey: "services.cms.title",
-    descriptionKey: "services.cms.description",
+    titleKey: "cms.title",
+    descriptionKey: "cms.description",
     icon: "📝",
     featuresKeys: [
-      "services.cms.features.wordpress",
-      "services.cms.features.customCms",
-      "services.cms.features.ecommerce",
-      "services.cms.features.maintenance"
+      "cms.features.wordpress",
+      "cms.features.customCms",
+      "cms.features.ecommerce",
+      "cms.features.maintenance"
     ]
   },
   {
     id: "10",
     slug: "it-consulting",
-    titleKey: "services.itConsulting.title",
-    descriptionKey: "services.itConsulting.description",
+    titleKey: "itConsulting.title",
+    descriptionKey: "itConsulting.description",
     icon: "💼",
     featuresKeys: [
-      "services.itConsulting.features.strategy",
-      "services.itConsulting.features.systemAnalysis",
-      "services.itConsulting.features.projectManagement",
-      "services.itConsulting.features.training"
+      "itConsulting.features.strategy",
+      "itConsulting.features.systemAnalysis",
+      "itConsulting.features.projectManagement",
+      "itConsulting.features.training"
     ]
   },
   {
     id: "11",
     slug: "ai-ml",
-    titleKey: "services.aiMl.title",
-    descriptionKey: "services.aiMl.description",
+    titleKey: "aiMl.title",
+    descriptionKey: "aiMl.description",
     icon: "🤖",
     featuresKeys: [
-      "services.aiMl.features.machineLearning",
-      "services.aiMl.features.nlp",
-      "services.aiMl.features.computerVision",
-      "services.aiMl.features.dataScience"
+      "aiMl.features.machineLearning",
+      "aiMl.features.nlp",
+      "aiMl.features.computerVision",
+      "aiMl.features.dataScience"
     ]
   },
   {
     id: "12",
     slug: "cybersecurity",
-    titleKey: "services.cybersecurity.title",
-    descriptionKey: "services.cybersecurity.description",
+    titleKey: "cybersecurity.title",
+    descriptionKey: "cybersecurity.description",
     icon: "🔒",
     featuresKeys: [
-      "services.cybersecurity.features.assessment",
-      "services.cybersecurity.features.protection",
-      "services.cybersecurity.features.monitoring",
-      "services.cybersecurity.features.compliance"
+      "cybersecurity.features.assessment",
+      "cybersecurity.features.protection",
+      "cybersecurity.features.monitoring",
+      "cybersecurity.features.compliance"
     ]
   },
   {
     id: "13",
     slug: "blockchain-development",
-    titleKey: "services.blockchain.title",
-    descriptionKey: "services.blockchain.description",
+    titleKey: "blockchain.title",
+    descriptionKey: "blockchain.description",
     icon: "⛓️",
     featuresKeys: [
-      "services.blockchain.features.smartContracts",
-      "services.blockchain.features.dapps",
-      "services.blockchain.features.tokenization",
-      "services.blockchain.features.web3Integration"
+      "blockchain.features.smartContracts",
+      "blockchain.features.dapps",
+      "blockchain.features.tokenization",
+      "blockchain.features.web3Integration"
     ]
   },
   {
     id: "14",
     slug: "ar-vr-development",
-    titleKey: "services.arVr.title",
-    descriptionKey: "services.arVr.description",
+    titleKey: "arVr.title",
+    descriptionKey: "arVr.description",
     icon: "🥽",
     featuresKeys: [
-      "services.arVr.features.augmentedReality",
-      "services.arVr.features.virtualReality",
-      "services.arVr.features.interactiveExperiences",
-      "services.arVr.features.3dModeling"
+      "arVr.features.augmentedReality",
+      "arVr.features.virtualReality",
+      "arVr.features.interactiveExperiences",
+      "arVr.features.3dModeling"
     ]
   },
   {
     id: "15",
     slug: "iot-solutions",
-    titleKey: "services.iot.title",
-    descriptionKey: "services.iot.description",
+    titleKey: "iot.title",
+    descriptionKey: "iot.description",
     icon: "🔌",
     featuresKeys: [
-      "services.iot.features.deviceManagement",
-      "services.iot.features.sensorIntegration",
-      "services.iot.features.dataCollection",
-      "services.iot.features.remoteMonitoring"
+      "iot.features.deviceManagement",
+      "iot.features.sensorIntegration",
+      "iot.features.dataCollection",
+      "iot.features.remoteMonitoring"
     ]
   },
   {
     id: "16",
     slug: "business-intelligence",
-    titleKey: "services.businessIntelligence.title",
-    descriptionKey: "services.businessIntelligence.description",
+    titleKey: "businessIntelligence.title",
+    descriptionKey: "businessIntelligence.description",
     icon: "📊",
     featuresKeys: [
-      "services.businessIntelligence.features.dataWarehouse",
-      "services.businessIntelligence.features.dashboards",
-      "services.businessIntelligence.features.reporting",
-      "services.businessIntelligence.features.dataVisualization"
+      "businessIntelligence.features.dataWarehouse",
+      "businessIntelligence.features.dashboards",
+      "businessIntelligence.features.reporting",
+      "businessIntelligence.features.dataVisualization"
     ]
   },
   {
     id: "17",
     slug: "enterprise-software",
-    titleKey: "services.enterpriseSoftware.title",
-    descriptionKey: "services.enterpriseSoftware.description",
+    titleKey: "enterpriseSoftware.title",
+    descriptionKey: "enterpriseSoftware.description",
     icon: "🏢",
     featuresKeys: [
-      "services.enterpriseSoftware.features.customSolutions",
-      "services.enterpriseSoftware.features.systemIntegration",
-      "services.enterpriseSoftware.features.workflowAutomation",
-      "services.enterpriseSoftware.features.legacyModernization"
+      "enterpriseSoftware.features.customSolutions",
+      "enterpriseSoftware.features.systemIntegration",
+      "enterpriseSoftware.features.workflowAutomation",
+      "enterpriseSoftware.features.legacyModernization"
     ]
   },
   {
     id: "18",
     slug: "quality-assurance",
-    titleKey: "services.qualityAssurance.title",
-    descriptionKey: "services.qualityAssurance.description",
+    titleKey: "qualityAssurance.title",
+    descriptionKey: "qualityAssurance.description",
     icon: "✅",
     featuresKeys: [
-      "services.qualityAssurance.features.manualTesting",
-      "services.qualityAssurance.features.automatedTesting",
-      "services.qualityAssurance.features.performanceTesting",
-      "services.qualityAssurance.features.securityTesting"
+      "qualityAssurance.features.manualTesting",
+      "qualityAssurance.features.automatedTesting",
+      "qualityAssurance.features.performanceTesting",
+      "qualityAssurance.features.securityTesting"
     ]
   },
   {
     id: "19",
     slug: "staff-augmentation",
-    titleKey: "services.staffAugmentation.title",
-    descriptionKey: "services.staffAugmentation.description",
+    titleKey: "staffAugmentation.title",
+    descriptionKey: "staffAugmentation.description",
     icon: "👥",
     featuresKeys: [
-      "services.staffAugmentation.features.dedicatedTeams",
-      "services.staffAugmentation.features.skillGapFilling",
-      "services.staffAugmentation.features.projectScaling",
-      "services.staffAugmentation.features.expertConsulting"
+      "staffAugmentation.features.dedicatedTeams",
+      "staffAugmentation.features.skillGapFilling",
+      "staffAugmentation.features.projectScaling",
+      "staffAugmentation.features.expertConsulting"
     ]
   },
   {
     id: "20",
     slug: "digital-transformation",
-    titleKey: "services.digitalTransformation.title",
-    descriptionKey: "services.digitalTransformation.description",
+    titleKey: "digitalTransformation.title",
+    descriptionKey: "digitalTransformation.description",
     icon: "🔄",
     featuresKeys: [
-      "services.digitalTransformation.features.strategyDevelopment",
-      "services.digitalTransformation.features.processReengineering",
-      "services.digitalTransformation.features.technologyModernization",
-      "services.digitalTransformation.features.changeManagement"
+      "digitalTransformation.features.strategyDevelopment",
+      "digitalTransformation.features.processReengineering",
+      "digitalTransformation.features.technologyModernization",
+      "digitalTransformation.features.changeManagement"
     ]
   }
 ];
