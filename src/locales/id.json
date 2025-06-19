@@ -1,7 +1,4 @@
 {
-  "home": {
-    "pageTitle": "Beranda"
-  },
   "common": {
     "home": "Beranda",
     "projects": "Proyek",
@@ -21,6 +18,7 @@
     "nextPage": "Ke halaman berikutnya"
   },
   "home": {
+    "pageTitle": "Beranda",
     "greeting": "Halo, Saya",
     "title": "Pengembang Full Stack",
     "intro": "Saya membangun aplikasi web modern dengan teknologi mutakhir.",
@@ -60,6 +58,14 @@
       "vercel": "Vercel",
       "mongodbAtlas": "MongoDB Atlas",
       "githubActions": "GitHub Actions"
+    },
+    "ecommerce-platform": {
+      "title": "Platform E-commerce",
+      "description": "Platform e-commerce lengkap dengan React dan Redux"
+    },
+    "task-management-app": {
+      "title": "Aplikasi Manajemen Tugas",
+      "description": "Aplikasi manajemen tugas kolaboratif dengan React dan WebSockets"
     },
     "featureItems": {
       "userAuth": "Autentikasi dan profil pengguna",
@@ -114,15 +120,7 @@
       "threeDevs": "3 pengembang"
     },
     "contactCTA": "Tertarik dengan proyek serupa?",
-    "contactUs": "Hubungi Kami",
-    "ecommerce-platform": {
-      "title": "Platform E-commerce",
-      "description": "Platform e-commerce lengkap dengan React dan Redux"
-    },
-    "task-management-app": {
-      "title": "Aplikasi Manajemen Tugas",
-      "description": "Aplikasi manajemen tugas kolaboratif dengan React dan WebSockets"
-    }
+    "contactUs": "Hubungi Kami"
   },
   "blog": {
     "title": "Blog",
@@ -231,7 +229,6 @@
     "backToSkills": "Kembali ke Keterampilan",
     "about": "Tentang",
     "experience": "Pengalaman",
-    "useCases": "Kasus Penggunaan",
     "relatedSkills": "Keterampilan Terkait",
     "featuredProjects": "Proyek Unggulan",
     "pageTitle": "Keterampilan & Keahlian",
