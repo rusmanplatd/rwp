@@ -17,14 +17,17 @@
       "ecommerce": "Integrasi E-commerce",
       "cms": "Sistem Manajemen Konten"
     },
+
     "process": {
-      "discovery": "Penemuan Kebutuhan",
+      "discovery": "Penemuan & Perencanaan",
       "design": "Desain UI/UX",
       "frontend": "Pengembangan Frontend",
       "backend": "Pengembangan Backend",
       "testing": "Pengujian & QA",
       "deployment": "Deployment",
-      "maintenance": "Pemeliharaan & Dukungan"
+      "maintenance": "Pemeliharaan & Dukungan",
+      "planning": "Perencanaan Proyek",
+      "development": "Pengembangan"
     },
     "benefits": {
       "customSolutions": "Solusi yang disesuaikan dengan kebutuhan bisnis Anda",
@@ -32,7 +35,13 @@
       "scalableArchitecture": "Arsitektur yang dapat diskalakan sesuai pertumbuhan bisnis Anda",
       "seoFriendly": "Pengembangan ramah SEO untuk visibilitas yang lebih baik",
       "performanceOptimization": "Optimasi kinerja untuk pemuatan yang lebih cepat",
-      "secureDevelopment": "Praktik pengembangan yang aman untuk melindungi data Anda"
+      "secureDevelopment": "Praktik pengembangan yang aman untuk melindungi data Anda",
+      "presence": "Kehadiran online yang profesional untuk bisnis Anda",
+      "experience": "Pengalaman pengguna yang luar biasa untuk pengunjung Anda",
+      "responsive": "Tampilan yang sempurna di semua ukuran layar",
+      "seo": "Peringkat yang lebih baik di mesin pencari",
+      "conversion": "Tingkat konversi yang lebih tinggi untuk bisnis Anda",
+      "scalability": "Solusi yang tumbuh seiring dengan bisnis Anda"
     },
     "technologies": {
       "react": "React",
@@ -41,7 +50,11 @@
       "django": "Django",
       "database": "Database SQL & NoSQL",
       "cloud": "Layanan Cloud",
-      "api": "API RESTful"
+      "api": "API RESTful",
+      "frontend": "Teknologi Frontend Modern",
+      "backend": "Framework Backend Terkini",
+      "cms": "Sistem Manajemen Konten",
+      "ecommerce": "Platform E-commerce"
     },
     "pricing": {
       "basic": {
@@ -56,6 +69,19 @@
           "support": "Dukungan 1 bulan"
         }
       },
+      "business": {
+        "name": "Website Bisnis",
+        "price": "Rp50jt+",
+        "features": {
+          "custom": "Desain kustom",
+          "pages": "Hingga 10 halaman",
+          "cms": "Sistem CMS yang ditingkatkan",
+          "seo": "Optimasi SEO menyeluruh",
+          "integration": "Integrasi media sosial",
+          "analytics": "Analitik dasar",
+          "support": "Dukungan 2 bulan"
+        }
+      },
       "advanced": {
         "name": "Website Lanjutan",
         "price": "Rp70jt+",
@@ -68,7 +94,9 @@
           "analytics": "Pengaturan analitik",
           "support": "Dukungan 3 bulan",
           "cms": "Solusi CMS Enterprise",
-          "ecommerce": "Platform E-commerce"
+          "ecommerce": "Platform E-commerce",
+          "custom": "Solusi yang sepenuhnya disesuaikan",
+          "pages": "Halaman tak terbatas"
         }
       },
       "enterprise": {
@@ -105,6 +133,18 @@
       "redesign": {
         "question": "Bisakah Anda mendesain ulang website saya yang sudah ada?",
         "answer": "Tentu saja! Kami dapat mendesain ulang website Anda yang sudah ada untuk meningkatkan tampilan, fungsionalitas, dan kinerjanya sambil mempertahankan konten dan nilai SEO Anda."
+      },
+      "cost": {
+        "question": "Berapa biaya untuk membuat website?",
+        "answer": "Biaya bervariasi tergantung pada kompleksitas dan fitur yang dibutuhkan. Kami menawarkan berbagai paket mulai dari website dasar hingga solusi enterprise yang disesuaikan."
+      },
+      "responsive": {
+        "question": "Apa itu desain responsif?",
+        "answer": "Desain responsif memastikan website Anda terlihat dan berfungsi dengan baik di semua perangkat, dari ponsel hingga desktop, dengan menyesuaikan tata letak secara otomatis."
+      },
+      "seo": {
+        "question": "Bagaimana Anda mengoptimalkan website untuk SEO?",
+        "answer": "Kami menerapkan praktik terbaik SEO termasuk struktur yang bersih, kecepatan muat yang cepat, metadata yang dioptimalkan, konten berkualitas, dan fitur teknis lainnya untuk membantu website Anda mendapatkan peringkat lebih tinggi."
       }
     },
     "caseStudies": {
@@ -115,7 +155,8 @@
           "conversion": "Peningkatan 35% dalam tingkat konversi",
           "speed": "Peningkatan 70% dalam kecepatan muat halaman",
           "abandonment": "Pengurangan 25% dalam tingkat abandonment keranjang",
-          "mobile": "Peningkatan 50% dalam penjualan mobile"
+          "mobile": "Peningkatan 50% dalam penjualan mobile",
+          "revenue": "Peningkatan pendapatan sebesar 40%"
         }
       },
       "saas": {
@@ -126,6 +167,16 @@
           "uptime": "99,9% uptime sejak peluncuran",
           "tasks": "Lebih dari 1 juta tugas dikelola",
           "completion": "Peningkatan 28% dalam waktu penyelesaian proyek"
+        }
+      },
+      "corporate": {
+        "title": "Website Korporat",
+        "description": "Kami mengembangkan website korporat modern untuk perusahaan multinasional yang meningkatkan citra merek dan pengalaman pengguna.",
+        "results": {
+          "traffic": "Peningkatan traffic sebesar 45%",
+          "engagement": "Waktu di situs meningkat 60%",
+          "leads": "Peningkatan lead sebesar 30%",
+          "brand": "Persepsi merek yang jauh lebih baik"
         }
       }
     }
@@ -144,30 +195,30 @@
       "flutter": "Flutter"
     },
     "process": {
-      "discovery": "Analisis Kebutuhan",
-      "design": "Desain UI/UX",
-      "architecture": "Arsitektur Aplikasi",
-      "development": "Pengembangan",
-      "testing": "Pengujian di Berbagai Perangkat",
-      "deployment": "Pengajuan ke App Store",
-      "support": "Dukungan Berkelanjutan"
+      "discovery": "Penemuan & Strategi",
+      "design": "Desain UX/UI Mobile",
+      "architecture": "Perencanaan Arsitektur",
+      "development": "Pengembangan Aplikasi",
+      "testing": "Pengujian & QA",
+      "deployment": "Deployment ke App Stores",
+      "support": "Dukungan & Pemeliharaan"
     },
     "benefits": {
-      "reach": "Menjangkau pengguna di perangkat pilihan mereka",
-      "engagement": "Meningkatkan keterlibatan pengguna dengan pengalaman mobile-first",
-      "crossPlatform": "Deploy ke beberapa platform dari satu basis kode",
-      "offline": "Menyediakan fungsionalitas bahkan saat offline",
-      "notifications": "Melibatkan pengguna dengan notifikasi push",
-      "hardware": "Mengakses fitur hardware perangkat"
+      "reach": "Jangkau pengguna di mana saja",
+      "engagement": "Tingkatkan keterlibatan pengguna",
+      "crossPlatform": "Solusi cross-platform hemat biaya",
+      "offline": "Fungsionalitas offline",
+      "notifications": "Notifikasi push",
+      "hardware": "Akses ke fitur perangkat"
     },
     "technologies": {
-      "ios": "iOS (Swift)",
-      "android": "Android (Kotlin)",
+      "ios": "Swift & SwiftUI",
+      "android": "Kotlin & Jetpack Compose",
       "reactNative": "React Native",
       "flutter": "Flutter",
       "firebase": "Firebase",
-      "aws": "Layanan Mobile AWS",
-      "native": "Native SDK"
+      "aws": "AWS Mobile",
+      "native": "Fitur Native"
     },
     "pricing": {
       "basic": {
@@ -250,7 +301,8 @@
           "adoption": "75% tingkat adopsi pasien",
           "satisfaction": "92% skor kepuasan pasien",
           "efficiency": "30% pengurangan dalam janji temu yang terlewat",
-          "communication": "40% penurunan dalam volume panggilan telepon"
+          "communication": "40% penurunan dalam volume panggilan telepon",
+          "compliance": "85% peningkatan kepatuhan terhadap rencana perawatan"
         }
       }
     }
@@ -278,6 +330,28 @@
       "azure": "Azure",
       "gcp": "Google Cloud Platform",
       "serverless": "Arsitektur Serverless"
+    },
+    "caseStudies": {
+      "retail": {
+        "title": "Migrasi Cloud Perusahaan Retail",
+        "description": "Kami membantu jaringan retail besar bermigrasi dari infrastruktur lokal ke solusi cloud, meningkatkan skalabilitas dan mengurangi biaya operasional.",
+        "results": {
+          "cost": "Pengurangan biaya operasional sebesar 40%",
+          "performance": "Peningkatan kinerja aplikasi sebesar 60%",
+          "scalability": "Kemampuan untuk menangani lonjakan trafik 300% selama periode penjualan",
+          "deployment": "Waktu deployment fitur baru berkurang dari minggu menjadi jam"
+        }
+      },
+      "healthcare": {
+        "title": "Solusi Cloud untuk Layanan Kesehatan",
+        "description": "Kami mengimplementasikan infrastruktur cloud yang aman dan patuh untuk organisasi layanan kesehatan, memungkinkan akses data yang aman dan efisien.",
+        "results": {
+          "compliance": "100% kepatuhan dengan regulasi HIPAA dan GDPR",
+          "security": "Peningkatan 85% dalam keamanan data pasien",
+          "efficiency": "Pengurangan 50% dalam waktu akses data",
+          "scalability": "Kemampuan untuk menangani 10x volume data tanpa degradasi kinerja"
+        }
+      }
     }
   },
   "devOps": {
@@ -378,6 +452,30 @@
       "protection": "Perlindungan Ancaman",
       "monitoring": "Pemantauan Keamanan",
       "compliance": "Solusi Kepatuhan"
+    },
+    "caseStudies": {
+      "financial": {
+        "title": "Keamanan Siber untuk Lembaga Keuangan",
+        "description": "Kami mengimplementasikan solusi keamanan siber komprehensif untuk lembaga keuangan besar, melindungi data sensitif dan memastikan kepatuhan terhadap regulasi.",
+        "results": {
+          "threats": "Pengurangan 95% dalam ancaman keamanan yang berhasil",
+          "compliance": "100% kepatuhan dengan standar PCI DSS dan regulasi perbankan",
+          "response": "Waktu respons insiden berkurang dari hari menjadi menit",
+          "confidence": "Peningkatan kepercayaan nasabah terhadap keamanan data",
+          "protection": "Perlindungan data yang ditingkatkan untuk informasi sensitif",
+          "detection": "Deteksi ancaman real-time untuk serangan canggih"
+        }
+      },
+      "healthcare": {
+        "title": "Keamanan Data Pasien",
+        "description": "Kami mendesain dan mengimplementasikan strategi keamanan siber untuk jaringan rumah sakit, melindungi data pasien sensitif dan memastikan kepatuhan terhadap regulasi.",
+        "results": {
+          "protection": "Perlindungan data pasien yang ditingkatkan",
+          "compliance": "Kepatuhan penuh terhadap HIPAA dan regulasi privasi data",
+          "incidents": "Pengurangan 80% dalam insiden keamanan",
+          "efficiency": "Peningkatan 40% dalam efisiensi operasional keamanan"
+        }
+      }
     }
   },
   "blockchain": {

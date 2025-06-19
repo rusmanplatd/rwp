@@ -283,6 +283,28 @@
       "azure": "Azure",
       "gcp": "Google Cloud Platform",
       "serverless": "Serverless Architecture"
+    },
+    "caseStudies": {
+      "retail": {
+        "title": "Retail Cloud Migration",
+        "description": "We helped a large retail chain migrate from on-premises infrastructure to cloud solutions, improving scalability and reducing operational costs.",
+        "results": {
+          "cost": "40% reduction in operational costs",
+          "performance": "60% improvement in application performance",
+          "scalability": "Ability to handle 300% traffic spikes during sales periods",
+          "deployment": "Deployment time for new features reduced from weeks to hours"
+        }
+      },
+      "healthcare": {
+        "title": "Healthcare Cloud Solution",
+        "description": "We implemented secure and compliant cloud infrastructure for a healthcare organization, enabling secure and efficient data access.",
+        "results": {
+          "compliance": "100% compliance with HIPAA and GDPR regulations",
+          "security": "85% improvement in patient data security",
+          "efficiency": "50% reduction in data access time",
+          "scalability": "Ability to handle 10x data volume without performance degradation"
+        }
+      }
     }
   },
   "devOps": {
@@ -373,6 +395,30 @@
       "protection": "Threat Protection",
       "monitoring": "Security Monitoring",
       "compliance": "Compliance Solutions"
+    },
+    "caseStudies": {
+      "financial": {
+        "title": "Financial Institution Cybersecurity",
+        "description": "We implemented comprehensive cybersecurity solutions for a large financial institution, protecting sensitive data and ensuring regulatory compliance.",
+        "results": {
+          "threats": "95% reduction in successful security threats",
+          "compliance": "100% compliance with PCI DSS standards and banking regulations",
+          "response": "Incident response time reduced from days to minutes",
+          "confidence": "Increased customer confidence in data security",
+          "protection": "Enhanced data protection for sensitive information",
+          "detection": "Real-time threat detection for sophisticated attacks"
+        }
+      },
+      "healthcare": {
+        "title": "Patient Data Security",
+        "description": "We designed and implemented a cybersecurity strategy for a hospital network, protecting sensitive patient data and ensuring regulatory compliance.",
+        "results": {
+          "protection": "Enhanced patient data protection",
+          "compliance": "Full compliance with HIPAA and data privacy regulations",
+          "incidents": "80% reduction in security incidents",
+          "efficiency": "40% improvement in security operational efficiency"
+        }
+      }
     }
   },
   "blockchain": {
