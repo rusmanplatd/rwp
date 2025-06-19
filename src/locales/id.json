@@ -179,6 +179,9 @@
     "light": "Mode terang",
     "dark": "Mode gelap"
   },
+  "contact": {
+    "contactMe": "Hubungi Saya"
+  },
   "skills": {
     "react": "React",
     "typescript": "TypeScript",
@@ -315,6 +318,30 @@
         "1": "Arsitektur microservices",
         "2": "Sistem pemrosesan konkuren",
         "3": "Aplikasi cloud-native"
+      },
+      "elasticsearch": {
+        "0": "Fungsionalitas pencarian teks lengkap",
+        "1": "Analisis log dan data peristiwa",
+        "2": "Pemantauan kinerja aplikasi",
+        "3": "Dasbor analitik real-time"
+      },
+      "graphdatabases": {
+        "0": "Analisis jaringan sosial",
+        "1": "Mesin rekomendasi",
+        "2": "Deteksi penipuan",
+        "3": "Grafik pengetahuan dan web semantik"
+      },
+      "terraform": {
+        "0": "Infrastruktur sebagai kode",
+        "1": "Deployment multi-cloud",
+        "2": "Konsistensi lingkungan",
+        "3": "Penyediaan infrastruktur otomatis"
+      },
+      "githubactions": {
+        "0": "Integrasi dan pengujian berkelanjutan",
+        "1": "Deployment otomatis",
+        "2": "Pemeriksaan kualitas kode",
+        "3": "Manajemen rilis"
       },
       "aws": {
         "0": "Infrastruktur dan hosting cloud",
@@ -568,8 +595,13 @@
       "typescript": "TypeScript adalah bahasa pemrograman yang diketik secara kuat yang dibangun di atas JavaScript, memberikan Anda alat yang lebih baik pada skala apa pun. Ini menambahkan definisi tipe statis ke JavaScript, membantu menangkap kesalahan lebih awal dan membuat kode lebih kuat.",
       "nextjs": "Next.js adalah framework React yang memungkinkan fungsionalitas seperti rendering sisi server, pembuatan situs statis, dan rute API. Ini memberikan pengalaman pengembang yang bagus dengan fitur seperti penyegaran cepat dan build produksi yang dioptimalkan.",
       "nodejs": "Node.js adalah runtime JavaScript yang dibangun di atas mesin JavaScript V8 Chrome. Ini memungkinkan pengembang menjalankan JavaScript di sisi server, memungkinkan pengembangan aplikasi jaringan yang dapat diskalakan.",
-      "docker": "Docker adalah platform untuk mengembangkan, mengirimkan, dan menjalankan aplikasi dalam wadah. Kontainer memungkinkan pengembang untuk mengemas aplikasi dengan semua bagian yang dibutuhkannya, seperti pustaka dan dependensi lainnya.",
-      "kubernetes": "Kubernetes adalah platform orkestrasi kontainer open-source yang mengotomatisasi banyak proses manual yang terlibat dalam men-deploy, mengelola, dan menskalakan aplikasi dalam kontainer.",
+      "go": "Go adalah bahasa pemrograman open source yang dikembangkan oleh Google, dirancang untuk membangun perangkat lunak sederhana, andal, dan efisien. Ini menawarkan performa tinggi, konkurensi bawaan, dan kompilasi statis.",
+      "docker": "Docker adalah platform untuk mengembangkan, mengirimkan, dan menjalankan aplikasi dalam kontainer. Kontainer memungkinkan pengembang untuk mengemas aplikasi dengan semua bagian yang dibutuhkannya dan mengirimkannya sebagai satu paket.",
+      "kubernetes": "Kubernetes adalah sistem orkestrasi kontainer open-source untuk mengotomatiskan deployment, penskalaan, dan manajemen aplikasi dalam kontainer. Ini menyediakan kerangka kerja untuk menjalankan sistem terdistribusi secara tangguh.",
+      "elasticsearch": "Elasticsearch adalah mesin pencarian dan analitik terdistribusi dan RESTful yang mampu menangani berbagai kasus penggunaan yang terus berkembang.",
+      "graphdatabases": "Database graf dirancang untuk menyimpan dan menavigasi hubungan antar data, menjadikannya ideal untuk data yang terhubung dan kueri kompleks.",
+      "terraform": "Terraform adalah alat perangkat lunak infrastruktur sebagai kode open-source yang memungkinkan Anda untuk dengan aman dan dapat diprediksi membuat, mengubah, dan meningkatkan infrastruktur.",
+      "githubactions": "GitHub Actions adalah platform CI/CD yang memungkinkan Anda mengotomatiskan pipeline build, pengujian, dan deployment langsung dari repositori GitHub Anda.",
       "graphql": "GraphQL adalah bahasa query untuk API dan runtime untuk mengeksekusi query tersebut dengan data yang ada. Ini memberikan deskripsi lengkap dan dapat dipahami tentang data dalam API Anda dan memberi klien kekuatan untuk meminta persis apa yang mereka butuhkan.",
       "microservices": "Arsitektur microservices adalah gaya arsitektur yang menyusun aplikasi sebagai kumpulan layanan yang sangat dapat dipelihara dan diuji, longgar terkait, dapat di-deploy secara independen, dan diorganisir berdasarkan kemampuan bisnis.",
       "devops": "DevOps adalah seperangkat praktik yang menggabungkan pengembangan perangkat lunak (Dev) dan operasi TI (Ops). Ini bertujuan untuk mempersingkat siklus pengembangan sistem dan menyediakan pengiriman berkelanjutan dengan kualitas perangkat lunak yang tinggi.",

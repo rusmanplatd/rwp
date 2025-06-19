@@ -179,6 +179,9 @@
     "light": "Light mode",
     "dark": "Dark mode"
   },
+  "contact": {
+    "contactMe": "Contact Me"
+  },
   "skills": {
     "react": "React",
     "typescript": "TypeScript",
