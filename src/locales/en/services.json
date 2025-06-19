@@ -1,0 +1,27 @@
+{
+  "title": "Services",
+  "description": "I offer a wide range of web development and software engineering services to meet your needs.",
+  "learnMore": "Learn More",
+  "detailsPageTitle": "Service Details",
+  "detailsDescription": "Detailed information about this service",
+  "webDevelopment": {
+    "title": "Web Development",
+    "description": "Custom web application development with modern technologies"
+  },
+  "mobileDevelopment": {
+    "title": "Mobile Development",
+    "description": "Native and cross-platform mobile application development"
+  },
+  "uiUxDesign": {
+    "title": "UI/UX Design",
+    "description": "User-centered design for web and mobile applications"
+  },
+  "cloudServices": {
+    "title": "Cloud Services",
+    "description": "Cloud infrastructure setup, deployment, and management"
+  },
+  "databaseDesign": {
+    "title": "Database Design",
+    "description": "Scalable and efficient database architecture and optimization"
+  }
+} 

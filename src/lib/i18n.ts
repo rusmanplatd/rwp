@@ -13,7 +13,7 @@ i18n
     resources: translations,
     fallbackLng: 'en',
     defaultNS: 'common',
-    ns: ['common', 'home', 'projects', 'blog', 'ui', 'skills'],
+    ns: ['common', 'home', 'projects', 'blog', 'ui', 'skills', 'services'],
     debug: import.meta.env.DEV,
     
     interpolation: {

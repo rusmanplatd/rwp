@@ -5,14 +5,14 @@ import { useParams } from "react-router-dom";
 import { SEO } from "../components/SEO";
 
 export function ServiceDetailsPage() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('services');
   const { serviceSlug } = useParams<{ serviceSlug: string }>();
   
   return (
     <div className="page-container">
       <SEO 
-        title={t('services.detailsPageTitle')}
-        description={t('services.detailsDescription', 'Detailed information about this service')}
+        title={t('detailsPageTitle')}
+        description={t('detailsDescription', 'Detailed information about this service')}
         canonical={`/services/${serviceSlug}`}
         keywords={['service', serviceSlug || '', 'details']}
       />

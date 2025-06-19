@@ -14,5 +14,8 @@
   "previous": "Sebelumnya",
   "next": "Selanjutnya",
   "previousPage": "Ke halaman sebelumnya",
-  "nextPage": "Ke halaman berikutnya"
+  "nextPage": "Ke halaman berikutnya",
+  "portfolio": {
+    "fullstack": "Portfolio Full Stack Developer"
+  }
 } 

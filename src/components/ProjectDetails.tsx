@@ -112,7 +112,7 @@ const projectsBySlug = Object.values(projects).reduce((acc, project) => {
 }, {} as Record<string, typeof projects[keyof typeof projects]>);
 
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['projects', 'skills']);
   // Suppress TypeScript errors with dynamic translation keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tDynamic = t as any;
@@ -124,7 +124,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
     <div className="container mx-auto px-4 py-8">
       <Button variant="ghost" onClick={onBack} className="mb-6">
         <ArrowLeft className="mr-2 h-4 w-4" />
-        {t('projects.backToProjects')}
+        {t('projects:backToProjects')}
       </Button>
       
       <div className="grid grid-cols-1 gap-8">
@@ -141,13 +141,13 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
             <a href={project.links.github} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm">
                 <Github className="mr-2 h-4 w-4" />
-                {t('projects.viewSource')}
+                {t('projects:viewSource')}
               </Button>
             </a>
             <a href={project.links.live} target="_blank" rel="noopener noreferrer">
               <Button size="sm">
                 <ExternalLink className="mr-2 h-4 w-4" />
-                {t('projects.liveDemo')}
+                {t('projects:liveDemo')}
               </Button>
             </a>
           </div>
@@ -162,7 +162,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Calendar className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">{t('projects.timeline')}</h3>
+                <h3 className="font-medium">{t('projects:timeline')}</h3>
               </div>
               <p>{tDynamic(project.timelineKey)}</p>
             </CardContent>
@@ -171,7 +171,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Code className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">{t('projects.techStack')}</h3>
+                <h3 className="font-medium">{t('projects:techStack')}</h3>
               </div>
               <div className="flex flex-wrap gap-1">
                 {project.techStack.frontend.map((tech, index) => (
@@ -184,7 +184,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="h-5 w-5 text-gray-500" />
-                <h3 className="font-medium">{t('projects.teamSize')}</h3>
+                <h3 className="font-medium">{t('projects:teamSize')}</h3>
               </div>
               <p>{tDynamic(project.teamKey)}</p>
             </CardContent>
@@ -195,9 +195,9 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
         <div>
           <Tabs defaultValue="overview">
             <TabsList className="mb-4">
-              <TabsTrigger value="overview">{t('projects.overview')}</TabsTrigger>
-              <TabsTrigger value="features">{t('projects.features')}</TabsTrigger>
-              <TabsTrigger value="challenges">{t('projects.challengesSolutions')}</TabsTrigger>
+              <TabsTrigger value="overview">{t('projects:overview')}</TabsTrigger>
+              <TabsTrigger value="features">{t('projects:features')}</TabsTrigger>
+              <TabsTrigger value="challenges">{t('projects:challengesSolutions')}</TabsTrigger>
             </TabsList>
             <TabsContent value="overview">
               <Card>
@@ -223,7 +223,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
             <TabsContent value="challenges">
               <Card>
                 <CardContent className="pt-6">
-                  <h3 className="font-semibold text-lg mb-4">{t('projects.challenges')}</h3>
+                  <h3 className="font-semibold text-lg mb-4">{t('projects:challenges')}</h3>
                   <ul className="space-y-2 mb-6">
                     {project.challenges.map((challenge, index) => (
                       <li key={index} className="flex items-start">
@@ -235,7 +235,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
                   
                   <Separator className="my-4" />
                   
-                  <h3 className="font-semibold text-lg mb-4">{t('projects.solutions')}</h3>
+                  <h3 className="font-semibold text-lg mb-4">{t('projects:solutions')}</h3>
                   <ul className="space-y-2">
                     {project.solutions.map((solution, index) => (
                       <li key={index} className="flex items-start">
@@ -252,12 +252,12 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
         
         {/* Contact CTA */}
         <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg text-center">
-          <h3 className="text-xl font-semibold mb-2">{t('projects.contactCTA')}</h3>
-          <p className="mb-4">{t('projects.interestedWorking')}</p>
+          <h3 className="text-xl font-semibold mb-2">{t('projects:contactCTA')}</h3>
+          <p className="mb-4">{t('projects:interestedWorking')}</p>
           <a href={socialLinks.email}>
             <Button>
               <Mail className="mr-2 h-4 w-4" />
-              {t('projects.contactUs')}
+              {t('projects:contactUs')}
             </Button>
           </a>
         </div>

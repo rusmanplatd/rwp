@@ -280,7 +280,7 @@ export const services: ServiceItem[] = [
 ];
 
 const Services = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('services');
   
   // Use dynamic translation to handle dynamic keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -290,9 +290,9 @@ const Services = () => {
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       {/* Services Section */}
       <section id="services" className="mb-16 animate-slideUpFadeIn" style={{ animationDelay: "0.4s" }}>
-        <h2 className="text-2xl font-bold mb-6">{t("services.title")}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("title")}</h2>
         <p className="text-gray-600 dark:text-gray-300 mb-8">
-          {t("services.description")}
+          {t("description")}
         </p>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -311,7 +311,7 @@ const Services = () => {
                   to={`/services/${service.slug}`} 
                   className="text-blue-600 dark:text-blue-400 flex items-center text-sm hover:underline"
                 >
-                  {t("services.learnMore")} <ExternalLink className="ml-1 h-3 w-3" />
+                  {t("learnMore")} <ExternalLink className="ml-1 h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>

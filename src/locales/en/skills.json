@@ -1,4 +1,16 @@
 {
+  "pageTitle": "My Skills",
+  "pageDescription": "Explore my technical skills and expertise across different domains",
+  "categories": {
+    "Frontend": "Frontend",
+    "Backend": "Backend",
+    "DevOps": "DevOps",
+    "Cloud Services": "Cloud Services",
+    "Mobile Development": "Mobile Development",
+    "Security": "Security",
+    "Databases": "Databases",
+    "Data Science": "Data Science"
+  },
   "react": "React",
   "typescript": "TypeScript",
   "nextjs": "Next.js",

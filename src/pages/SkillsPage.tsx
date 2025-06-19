@@ -43,26 +43,26 @@ const SkillsPage = () => {
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
       <Helmet>
-        <title>{tDynamic('skills.pageTitle')} | {t("portfolio.fullstack")}</title>
-        <meta name="description" content={tDynamic('skills.pageDescription')} />
+        <title>{tDynamic('skills:pageTitle')} | {t("common:portfolio.fullstack")}</title>
+        <meta name="description" content={tDynamic('skills:pageDescription')} />
       </Helmet>
       
       <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-4">{tDynamic('skills.pageTitle')}</h1>
-        <p className="text-gray-700 dark:text-gray-300 text-lg">{tDynamic('skills.pageDescription')}</p>
+        <h1 className="text-4xl font-bold mb-4">{tDynamic('skills:pageTitle')}</h1>
+        <p className="text-gray-700 dark:text-gray-300 text-lg">{tDynamic('skills:pageDescription')}</p>
       </div>
       
       {categories.map(category => (
         <div key={category} className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{tDynamic(`skills.categories.${category}`)}</h2>
+          <h2 className="text-2xl font-bold mb-6">{tDynamic(`skills:categories.${category}`)}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillsByCategory[category].map(skill => (
               <Link to={`/skills/${skill.id}`} key={skill.id}>
                 <Card className="h-full hover:shadow-md transition-shadow cursor-pointer">
                   <CardContent className="pt-6">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-lg">{tDynamic(`skills.${skill.id}`)}</h3>
-                      <Badge variant="outline">{tDynamic(`skills.categories.${category}`)}</Badge>
+                      <h3 className="font-semibold text-lg">{tDynamic(`skills:${skill.id}`)}</h3>
+                      <Badge variant="outline">{tDynamic(`skills:categories.${category}`)}</Badge>
                     </div>
                     <p className="text-gray-600 dark:text-gray-400">
                       {getLocalizedDescription(skill)}

@@ -5,6 +5,7 @@ import enProjects from './en/projects.json';
 import enBlog from './en/blog.json';
 import enUI from './en/ui.json';
 import enSkills from './en/skills.json';
+import enServices from './en/services.json';
 
 // Define the shape of our translation resources
 declare module 'i18next' {
@@ -17,6 +18,7 @@ declare module 'i18next' {
       blog: typeof enBlog;
       ui: typeof enUI;
       skills: typeof enSkills;
+      services: typeof enServices;
     };
   }
 }
@@ -27,4 +29,5 @@ export type HomeTranslationType = typeof enHome;
 export type ProjectsTranslationType = typeof enProjects;
 export type BlogTranslationType = typeof enBlog;
 export type UITranslationType = typeof enUI;
-export type SkillsTranslationType = typeof enSkills; 
+export type SkillsTranslationType = typeof enSkills;
+export type ServicesTranslationType = typeof enServices; 

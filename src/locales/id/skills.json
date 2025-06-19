@@ -1,4 +1,16 @@
 {
+  "pageTitle": "Keahlian Saya",
+  "pageDescription": "Jelajahi keahlian teknis dan pengalaman saya di berbagai bidang",
+  "categories": {
+    "Frontend": "Frontend",
+    "Backend": "Backend",
+    "DevOps": "DevOps",
+    "Cloud Services": "Layanan Cloud",
+    "Mobile Development": "Pengembangan Mobile",
+    "Security": "Keamanan",
+    "Databases": "Database",
+    "Data Science": "Data Science"
+  },
   "react": "React",
   "typescript": "TypeScript",
   "nextjs": "Next.js",

@@ -5,11 +5,10 @@ import {
   MoreHorizontal,
 } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
-
-type ButtonProps = React.ComponentProps<"button">
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -45,7 +44,7 @@ PaginationItem.displayName = "PaginationItem"
 
 type PaginationLinkProps = {
   isActive?: boolean
-} & Pick<ButtonProps, "size"> &
+} & VariantProps<typeof buttonVariants> &
   React.ComponentProps<"a">
 
 const PaginationLink = ({
@@ -72,6 +71,7 @@ PaginationLink.displayName = "PaginationLink"
 
 const PaginationPrevious = ({
   className,
+  size = "default",
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
   const { t } = useTranslation('common');
@@ -79,6 +79,7 @@ const PaginationPrevious = ({
   return (
     <PaginationLink
       aria-label={t('previousPage')}
+      size={size}
       className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
       {...props}
     >
@@ -91,6 +92,7 @@ PaginationPrevious.displayName = "PaginationPrevious"
 
 const PaginationNext = ({
   className,
+  size = "default",
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
   const { t } = useTranslation('common');
@@ -98,6 +100,7 @@ const PaginationNext = ({
   return (
     <PaginationLink
       aria-label={t('nextPage')}
+      size={size}
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >

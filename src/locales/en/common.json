@@ -14,5 +14,8 @@
   "previous": "Previous",
   "next": "Next",
   "previousPage": "Go to previous page",
-  "nextPage": "Go to next page"
+  "nextPage": "Go to next page",
+  "portfolio": {
+    "fullstack": "Full Stack Developer Portfolio"
+  }
 } 
