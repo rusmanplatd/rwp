@@ -1,4 +1,7 @@
 {
+  "home": {
+    "pageTitle": "Home"
+  },
   "common": {
     "home": "Home",
     "projects": "Projects",
@@ -204,6 +207,7 @@
   "portfolio": {
     "fullstack": "Fullstack",
     "softwareEngineer": "Software Engineer",
+    "avatarFallback": "SE",
     "buildingRobust": "Building robust, scalable, and user-friendly web applications with modern technologies.",
     "downloadCV": "Download CV",
     "aboutMe": "About Me",
@@ -228,6 +232,14 @@
     "computerUniversity": "Computer University",
     "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
     "followMe": "Follow Me",
+    "socialMedia": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "twitter": "Twitter",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "telegram": "Telegram"
+    },
     "companyInitials": {
       "techCompany": "TC",
       "softwareCompany": "SC",

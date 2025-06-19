@@ -1,4 +1,7 @@
 {
+  "home": {
+    "pageTitle": "Beranda"
+  },
   "common": {
     "home": "Beranda",
     "projects": "Proyek",
@@ -204,6 +207,7 @@
   "portfolio": {
     "fullstack": "Fullstack",
     "softwareEngineer": "Software Engineer",
+    "avatarFallback": "SE",
     "buildingRobust": "Membangun aplikasi web yang tangguh, terukur, dan ramah pengguna dengan teknologi modern.",
     "downloadCV": "Unduh CV",
     "aboutMe": "Tentang Saya",
@@ -228,6 +232,14 @@
     "computerUniversity": "Universitas Komputer",
     "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
     "followMe": "Ikuti Saya",
+    "socialMedia": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "twitter": "Twitter",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "telegram": "Telegram"
+    },
     "companyInitials": {
       "techCompany": "TC",
       "softwareCompany": "SC",

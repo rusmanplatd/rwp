@@ -100,7 +100,7 @@ const Portfolio = () => {
         </div>
         <Avatar className="w-48 h-48 border-4 border-white shadow-lg dark:border-gray-800">
           <AvatarImage src="https://avatars.githubusercontent.com/u/1234567" alt="Profile" />
-          <AvatarFallback>SE</AvatarFallback>
+          <AvatarFallback>{t('portfolio.avatarFallback')}</AvatarFallback>
         </Avatar>
       </section>
 
@@ -421,27 +421,27 @@ const Portfolio = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
               <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Github className="h-8 w-8" />
-                <span className="text-sm">GitHub</span>
+                <span className="text-sm">{t('portfolio.socialMedia.github')}</span>
               </a>
               <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Linkedin className="h-8 w-8 text-blue-600" />
-                <span className="text-sm">LinkedIn</span>
+                <span className="text-sm">{t('portfolio.socialMedia.linkedin')}</span>
               </a>
               <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Twitter className="h-8 w-8 text-sky-500" />
-                <span className="text-sm">Twitter</span>
+                <span className="text-sm">{t('portfolio.socialMedia.twitter')}</span>
               </a>
               <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Youtube className="h-8 w-8 text-red-600" />
-                <span className="text-sm">YouTube</span>
+                <span className="text-sm">{t('portfolio.socialMedia.youtube')}</span>
               </a>
               <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Instagram className="h-8 w-8 text-pink-600" />
-                <span className="text-sm">Instagram</span>
+                <span className="text-sm">{t('portfolio.socialMedia.instagram')}</span>
               </a>
               <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
                 <Send className="h-8 w-8 text-blue-500" />
-                <span className="text-sm">Telegram</span>
+                <span className="text-sm">{t('portfolio.socialMedia.telegram')}</span>
               </a>
             </div>
           </CardContent>
