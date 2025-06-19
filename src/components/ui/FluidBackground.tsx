@@ -57,6 +57,13 @@ export function FluidBackground({
         i / waveCount // Phase offset based on index
       ));
     }
+
+    // Create floating particles
+    const particleCount = isDarkTheme ? 15 : 20;
+    const particles: Particle[] = [];
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle(canvas, isDarkTheme));
+    }
     
     // Mouse interaction
     let mouseX: number | null = null;
@@ -98,6 +105,12 @@ export function FluidBackground({
       waves.forEach(wave => {
         wave.draw(ctx, time, mouseX, mouseY);
       });
+
+      // Update and draw particles
+      particles.forEach(particle => {
+        particle.update(time);
+        particle.draw(ctx);
+      });
       
       lastTime = timestamp - (deltaTime % interval);
     };
@@ -130,6 +143,77 @@ export function FluidBackground({
       }}
     />
   );
+}
+
+// Floating particle class
+class Particle {
+  x: number;
+  y: number;
+  size: number;
+  speed: number;
+  color: string;
+  canvas: HTMLCanvasElement;
+  amplitude: number;
+  offset: number;
+  
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+    this.canvas = canvas;
+    this.x = Math.random() * (canvas.width / window.devicePixelRatio);
+    this.y = Math.random() * (canvas.height / window.devicePixelRatio);
+    this.size = Math.random() * 4 + 2;
+    this.speed = Math.random() * 0.5 + 0.1;
+    this.amplitude = Math.random() * 20 + 10;
+    this.offset = Math.random() * Math.PI * 2;
+    
+    // Set colors based on theme
+    if (isDarkTheme) {
+      const hue = Math.random() * 60 + 200; // Blue to purple range
+      const saturation = 70 + Math.random() * 20;
+      const lightness = 70 + Math.random() * 20;
+      const opacity = 0.2 + Math.random() * 0.3;
+      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
+    } else {
+      const hue = Math.random() * 60 + 190; // Blue range
+      const saturation = 70 + Math.random() * 20;
+      const lightness = 50 + Math.random() * 20;
+      const opacity = 0.2 + Math.random() * 0.3;
+      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
+    }
+  }
+  
+  update(time: number) {
+    // Gentle floating movement
+    this.y -= this.speed;
+    this.x += Math.sin(time + this.offset) * 0.5;
+    
+    // Reset when out of view
+    if (this.y < -this.size * 2) {
+      this.y = this.canvas.height / window.devicePixelRatio + this.size;
+      this.x = Math.random() * (this.canvas.width / window.devicePixelRatio);
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D) {
+    // Draw glowing circle
+    const gradient = ctx.createRadialGradient(
+      this.x, this.y, 0,
+      this.x, this.y, this.size * 2
+    );
+    
+    gradient.addColorStop(0, this.color);
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw core
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 // Wave class for fluid animation
@@ -189,9 +273,10 @@ class Wave {
     for (let i = 0; i <= this.points; i++) {
       const x = (width / this.points) * i;
       
-      // Base wave calculation
-      let y = centerY + Math.sin(i * this.frequency + time * this.speed + this.phase) * 
-              (height * 0.1 * this.amplitude);
+      // Base wave calculation with compound sine waves for more natural look
+      let y = centerY + 
+              Math.sin(i * this.frequency + time * this.speed + this.phase) * (height * 0.1 * this.amplitude) +
+              Math.sin(i * this.frequency * 2 + time * (this.speed * 0.8) + this.phase) * (height * 0.05 * this.amplitude);
       
       // Add mouse interaction
       if (mouseX !== null && mouseY !== null) {
@@ -214,7 +299,7 @@ class Wave {
     ctx.lineTo(0, height);
     ctx.closePath();
     
-    // Fill the wave
+    // Fill the wave with gradient
     const gradient = ctx.createLinearGradient(0, centerY - 100, 0, height);
     
     // Extract base color components
@@ -235,5 +320,26 @@ class Wave {
     
     ctx.fillStyle = gradient;
     ctx.fill();
+    
+    // Add highlight line on top of the wave for extra definition
+    ctx.beginPath();
+    ctx.moveTo(0, centerY);
+    
+    for (let i = 0; i <= this.points; i++) {
+      const x = (width / this.points) * i;
+      
+      const y = centerY + 
+              Math.sin(i * this.frequency + time * this.speed + this.phase) * (height * 0.1 * this.amplitude) +
+              Math.sin(i * this.frequency * 2 + time * (this.speed * 0.8) + this.phase) * (height * 0.05 * this.amplitude);
+      
+      ctx.lineTo(x, y);
+    }
+    
+    // Style for highlight line
+    ctx.strokeStyle = this.isDarkTheme ? 
+      'rgba(255, 255, 255, 0.1)' : 
+      'rgba(255, 255, 255, 0.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
   }
 } 
