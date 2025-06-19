@@ -27,6 +27,770 @@ export interface I18nBlogPost {
 
 export const i18nBlogPosts: I18nBlogPost[] = [
   {
+    id: "jwt-authentication",
+    slug: "understanding-jwt-authentication-implementation",
+    translations: {
+      en: {
+        title: "Understanding JWT Authentication and Implementation",
+        excerpt: "Learn about JSON Web Tokens (JWT), how they work, and how to implement secure authentication in your web applications using this modern approach.",
+        content: `
+# Understanding JWT Authentication and Implementation
+
+JSON Web Tokens (JWT) have become the standard for modern web application authentication. In this comprehensive guide, we'll explore what JWTs are, how they work, and how to implement them securely in your applications.
+
+## What is JWT?
+
+JWT (JSON Web Token) is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed.
+
+JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
+
+## JWT Structure
+
+A JWT consists of three parts separated by dots (.)
+
+\`\`\`
+xxxxx.yyyyy.zzzzz
+\`\`\`
+
+1. **Header** - Contains the type of token and the signing algorithm being used
+2. **Payload** - Contains the claims (statements about an entity and additional data)
+3. **Signature** - Used to verify the message wasn't changed along the way
+
+### Header
+
+The header typically consists of two parts: the type of the token (JWT) and the signing algorithm being used (like HMAC SHA256 or RSA).
+
+\`\`\`json
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+\`\`\`
+
+This JSON is Base64Url encoded to form the first part of the JWT.
+
+### Payload
+
+The payload contains the claims. Claims are statements about an entity (typically, the user) and additional data. There are three types of claims:
+
+1. **Registered claims**: Predefined claims like iss (issuer), exp (expiration time), sub (subject), aud (audience)
+2. **Public claims**: Can be defined at will
+3. **Private claims**: Custom claims created to share information between parties
+
+\`\`\`json
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "admin": true,
+  "iat": 1516239022,
+  "exp": 1516242622
+}
+\`\`\`
+
+The payload is then Base64Url encoded to form the second part of the JWT.
+
+### Signature
+
+To create the signature part, you take the encoded header, the encoded payload, a secret, and the algorithm specified in the header, and sign that.
+
+\`\`\`
+HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  secret)
+\`\`\`
+
+The signature is used to verify that the sender of the JWT is who it says it is and to ensure that the message wasn't changed along the way.
+
+## How JWT Authentication Works
+
+1. User logs in with credentials (username/password)
+2. Server validates credentials
+3. Server creates a JWT with a secret
+4. Server sends the JWT to the client
+5. Client stores the JWT (usually in local storage or cookies)
+6. Client includes the JWT in the Authorization header for subsequent requests
+7. Server verifies the JWT signature and retrieves user information from it
+8. Server responds with protected resources if the JWT is valid
+
+## Implementing JWT Authentication
+
+Let's look at how to implement JWT authentication in different environments:
+
+### Backend Implementation (Node.js with Express)
+
+First, install the required packages:
+
+\`\`\`bash
+npm install express jsonwebtoken bcrypt
+\`\`\`
+
+Create a simple authentication system:
+
+\`\`\`javascript
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const app = express();
+app.use(express.json());
+
+// In a real app, you'd use a database
+const users = [];
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+
+// Register endpoint
+app.post('/register', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Check if user exists
+    const userExists = users.find(u => u.username === username);
+    if (userExists) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+    
+    // Hash password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+    
+    // Create user
+    const user = {
+      id: users.length + 1,
+      username,
+      password: hashedPassword
+    };
+    
+    users.push(user);
+    
+    // Create token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.status(201).json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Login endpoint
+app.post('/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Find user
+    const user = users.find(u => u.username === username);
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+    
+    // Compare password
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+    
+    // Create token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Middleware to verify JWT
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+  
+  if (!token) {
+    return res.status(401).json({ message: 'Access denied' });
+  }
+  
+  try {
+    const verified = jwt.verify(token, JWT_SECRET);
+    req.user = verified;
+    next();
+  } catch (error) {
+    res.status(403).json({ message: 'Invalid token' });
+  }
+};
+
+// Protected route
+app.get('/protected', authenticateToken, (req, res) => {
+  res.json({ 
+    message: 'Protected data', 
+    user: req.user 
+  });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+\`\`\`
+
+### Frontend Implementation (React)
+
+\`\`\`jsx
+import React, { useState, useContext, createContext } from 'react';
+import axios from 'axios';
+
+// Create auth context
+const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  
+  // Check if there's a token on app load
+  React.useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      // You might want to validate the token here
+    }
+  }, []);
+  
+  const login = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/login', { username, password });
+      const { token } = response.data;
+      
+      // Store token and set default headers
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token to get user info (in a real app, you might want to use a library like jwt-decode)
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'An error occurred');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  const logout = () => {
+    localStorage.removeItem('token');
+    delete axios.defaults.headers.common['Authorization'];
+    setUser(null);
+  };
+  
+  const register = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/register', { username, password });
+      const { token } = response.data;
+      
+      // Store token and set default headers
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token to get user info
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'An error occurred');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  return (
+    <AuthContext.Provider value={{ user, loading, error, login, logout, register }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Custom hook to use auth context
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};
+\`\`\`
+
+## Security Considerations
+
+When implementing JWT authentication, keep these security considerations in mind:
+
+1. **Store sensitive data securely**: Never store sensitive information in the JWT payload as it can be decoded.
+2. **Use HTTPS**: Always use HTTPS to prevent man-in-the-middle attacks.
+3. **Set appropriate expiration**: Short-lived tokens reduce the risk of token theft.
+4. **Implement token refresh**: Use refresh tokens to get new access tokens without requiring re-authentication.
+5. **Validate all inputs**: Always validate user inputs to prevent injection attacks.
+6. **Protect against XSS**: Store tokens in HttpOnly cookies to protect against XSS attacks.
+7. **Implement CSRF protection**: Use CSRF tokens to prevent cross-site request forgery.
+8. **Use strong secrets**: Use strong, unique secrets for signing JWTs.
+
+## Handling Token Expiration and Refresh
+
+A common pattern is to use refresh tokens:
+
+1. When a user logs in, the server provides an access token and a refresh token
+2. The access token is short-lived (e.g., 15 minutes)
+3. The refresh token is long-lived (e.g., 7 days)
+4. When the access token expires, the client uses the refresh token to get a new access token
+5. If the refresh token is expired, the user needs to log in again
+
+Here's a simple implementation:
+
+\`\`\`javascript
+// Server-side refresh token endpoint
+app.post('/refresh-token', async (req, res) => {
+  const { refreshToken } = req.body;
+  
+  if (!refreshToken) {
+    return res.status(401).json({ message: 'Refresh token required' });
+  }
+  
+  try {
+    // Verify refresh token
+    const decoded = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
+    
+    // Find user (in a real app, you'd check if the refresh token is in the database and not revoked)
+    const user = users.find(u => u.id === decoded.id);
+    
+    if (!user) {
+      return res.status(403).json({ message: 'Invalid refresh token' });
+    }
+    
+    // Generate new access token
+    const accessToken = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+    
+    res.json({ accessToken });
+  } catch (error) {
+    res.status(403).json({ message: 'Invalid refresh token' });
+  }
+});
+\`\`\`
+
+## Conclusion
+
+JWT authentication provides a modern, stateless approach to user authentication in web applications. By understanding the structure of JWTs and following best practices for implementation and security, you can create secure, scalable authentication systems for your applications.
+
+Remember that while JWTs offer many advantages, they're not a silver bullet for all authentication scenarios. Consider your specific requirements and constraints when choosing an authentication strategy.
+        `
+      },
+      id: {
+        title: "Memahami Autentikasi JWT dan Implementasinya",
+        excerpt: "Pelajari tentang JSON Web Token (JWT), cara kerjanya, dan cara mengimplementasikan autentikasi yang aman dalam aplikasi web Anda menggunakan pendekatan modern ini.",
+        content: `
+# Memahami Autentikasi JWT dan Implementasinya
+
+JSON Web Token (JWT) telah menjadi standar untuk autentikasi aplikasi web modern. Dalam panduan komprehensif ini, kita akan mengeksplorasi apa itu JWT, bagaimana cara kerjanya, dan bagaimana mengimplementasikannya dengan aman dalam aplikasi Anda.
+
+## Apa itu JWT?
+
+JWT (JSON Web Token) adalah standar terbuka (RFC 7519) yang mendefinisikan cara yang ringkas dan mandiri untuk mentransmisikan informasi antar pihak secara aman sebagai objek JSON. Informasi ini dapat diverifikasi dan dipercaya karena ditandatangani secara digital.
+
+JWT dapat ditandatangani menggunakan rahasia (dengan algoritma HMAC) atau pasangan kunci publik/privat menggunakan RSA atau ECDSA.
+
+## Struktur JWT
+
+JWT terdiri dari tiga bagian yang dipisahkan oleh titik (.)
+
+\`\`\`
+xxxxx.yyyyy.zzzzz
+\`\`\`
+
+1. **Header** - Berisi jenis token dan algoritma penandatanganan yang digunakan
+2. **Payload** - Berisi klaim (pernyataan tentang entitas dan data tambahan)
+3. **Tanda Tangan** - Digunakan untuk memverifikasi bahwa pesan tidak diubah di sepanjang jalan
+
+### Header
+
+Header biasanya terdiri dari dua bagian: jenis token (JWT) dan algoritma penandatanganan yang digunakan (seperti HMAC SHA256 atau RSA).
+
+\`\`\`json
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+\`\`\`
+
+JSON ini dikodekan dengan Base64Url untuk membentuk bagian pertama JWT.
+
+### Payload
+
+Payload berisi klaim. Klaim adalah pernyataan tentang entitas (biasanya, pengguna) dan data tambahan. Ada tiga jenis klaim:
+
+1. **Klaim Terdaftar**: Klaim yang telah ditentukan sebelumnya seperti iss (penerbit), exp (waktu kedaluwarsa), sub (subjek), aud (audiens)
+2. **Klaim Publik**: Dapat didefinisikan sesuai keinginan
+3. **Klaim Privat**: Klaim kustom yang dibuat untuk berbagi informasi antar pihak
+
+\`\`\`json
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "admin": true,
+  "iat": 1516239022,
+  "exp": 1516242622
+}
+\`\`\`
+
+Payload kemudian dikodekan dengan Base64Url untuk membentuk bagian kedua JWT.
+
+### Tanda Tangan
+
+Untuk membuat bagian tanda tangan, Anda mengambil header yang dikodekan, payload yang dikodekan, rahasia, dan algoritma yang ditentukan dalam header, lalu menandatanganinya.
+
+\`\`\`
+HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  secret)
+\`\`\`
+
+Tanda tangan digunakan untuk memverifikasi bahwa pengirim JWT adalah siapa yang dikatakannya dan untuk memastikan bahwa pesan tidak diubah di sepanjang jalan.
+
+## Bagaimana Autentikasi JWT Bekerja
+
+1. Pengguna masuk dengan kredensial (nama pengguna/kata sandi)
+2. Server memvalidasi kredensial
+3. Server membuat JWT dengan rahasia
+4. Server mengirimkan JWT ke klien
+5. Klien menyimpan JWT (biasanya di local storage atau cookies)
+6. Klien menyertakan JWT di header Authorization untuk permintaan berikutnya
+7. Server memverifikasi tanda tangan JWT dan mengambil informasi pengguna darinya
+8. Server merespons dengan sumber daya yang dilindungi jika JWT valid
+
+## Mengimplementasikan Autentikasi JWT
+
+Mari kita lihat bagaimana mengimplementasikan autentikasi JWT di berbagai lingkungan:
+
+### Implementasi Backend (Node.js dengan Express)
+
+Pertama, instal paket yang diperlukan:
+
+\`\`\`bash
+npm install express jsonwebtoken bcrypt
+\`\`\`
+
+Buat sistem autentikasi sederhana:
+
+\`\`\`javascript
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const app = express();
+app.use(express.json());
+
+// Dalam aplikasi nyata, Anda akan menggunakan database
+const users = [];
+const JWT_SECRET = process.env.JWT_SECRET || 'kunci-rahasia-anda';
+
+// Endpoint pendaftaran
+app.post('/register', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Periksa apakah pengguna sudah ada
+    const userExists = users.find(u => u.username === username);
+    if (userExists) {
+      return res.status(400).json({ message: 'Pengguna sudah ada' });
+    }
+    
+    // Hash kata sandi
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+    
+    // Buat pengguna
+    const user = {
+      id: users.length + 1,
+      username,
+      password: hashedPassword
+    };
+    
+    users.push(user);
+    
+    // Buat token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.status(201).json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Endpoint login
+app.post('/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Temukan pengguna
+    const user = users.find(u => u.username === username);
+    if (!user) {
+      return res.status(400).json({ message: 'Kredensial tidak valid' });
+    }
+    
+    // Bandingkan kata sandi
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Kredensial tidak valid' });
+    }
+    
+    // Buat token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Middleware untuk memverifikasi JWT
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+  
+  if (!token) {
+    return res.status(401).json({ message: 'Akses ditolak' });
+  }
+  
+  try {
+    const verified = jwt.verify(token, JWT_SECRET);
+    req.user = verified;
+    next();
+  } catch (error) {
+    res.status(403).json({ message: 'Token tidak valid' });
+  }
+};
+
+// Rute yang dilindungi
+app.get('/protected', authenticateToken, (req, res) => {
+  res.json({ 
+    message: 'Data yang dilindungi', 
+    user: req.user 
+  });
+});
+
+app.listen(3000, () => {
+  console.log('Server berjalan di port 3000');
+});
+\`\`\`
+
+### Implementasi Frontend (React)
+
+\`\`\`jsx
+import React, { useState, useContext, createContext } from 'react';
+import axios from 'axios';
+
+// Buat konteks auth
+const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  
+  // Periksa apakah ada token saat aplikasi dimuat
+  React.useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      // Anda mungkin ingin memvalidasi token di sini
+    }
+  }, []);
+  
+  const login = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/login', { username, password });
+      const { token } = response.data;
+      
+      // Simpan token dan atur header default
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token untuk mendapatkan info pengguna (dalam aplikasi nyata, Anda mungkin ingin menggunakan library seperti jwt-decode)
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'Terjadi kesalahan');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  const logout = () => {
+    localStorage.removeItem('token');
+    delete axios.defaults.headers.common['Authorization'];
+    setUser(null);
+  };
+  
+  const register = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/register', { username, password });
+      const { token } = response.data;
+      
+      // Simpan token dan atur header default
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token untuk mendapatkan info pengguna
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'Terjadi kesalahan');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  return (
+    <AuthContext.Provider value={{ user, loading, error, login, logout, register }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Hook kustom untuk menggunakan konteks auth
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth harus digunakan dalam AuthProvider');
+  }
+  return context;
+};
+\`\`\`
+
+## Pertimbangan Keamanan
+
+Saat mengimplementasikan autentikasi JWT, perhatikan pertimbangan keamanan berikut:
+
+1. **Simpan data sensitif dengan aman**: Jangan pernah menyimpan informasi sensitif dalam payload JWT karena dapat didekode.
+2. **Gunakan HTTPS**: Selalu gunakan HTTPS untuk mencegah serangan man-in-the-middle.
+3. **Tetapkan kedaluwarsa yang sesuai**: Token berumur pendek mengurangi risiko pencurian token.
+4. **Implementasikan refresh token**: Gunakan refresh token untuk mendapatkan token akses baru tanpa memerlukan autentikasi ulang.
+5. **Validasi semua input**: Selalu validasi input pengguna untuk mencegah serangan injeksi.
+6. **Lindungi dari XSS**: Simpan token dalam cookie HttpOnly untuk melindungi dari serangan XSS.
+7. **Implementasikan perlindungan CSRF**: Gunakan token CSRF untuk mencegah pemalsuan permintaan lintas situs.
+8. **Gunakan rahasia yang kuat**: Gunakan rahasia yang kuat dan unik untuk menandatangani JWT.
+
+## Menangani Kedaluwarsa Token dan Refresh
+
+Pola umum adalah menggunakan refresh token:
+
+1. Ketika pengguna masuk, server menyediakan token akses dan refresh token
+2. Token akses berumur pendek (misalnya, 15 menit)
+3. Refresh token berumur panjang (misalnya, 7 hari)
+4. Ketika token akses kedaluwarsa, klien menggunakan refresh token untuk mendapatkan token akses baru
+5. Jika refresh token kedaluwarsa, pengguna perlu masuk lagi
+
+Berikut implementasi sederhana:
+
+\`\`\`javascript
+// Endpoint refresh token sisi server
+app.post('/refresh-token', async (req, res) => {
+  const { refreshToken } = req.body;
+  
+  if (!refreshToken) {
+    return res.status(401).json({ message: 'Refresh token diperlukan' });
+  }
+  
+  try {
+    // Verifikasi refresh token
+    const decoded = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
+    
+    // Temukan pengguna (dalam aplikasi nyata, Anda akan memeriksa apakah refresh token ada di database dan tidak dicabut)
+    const user = users.find(u => u.id === decoded.id);
+    
+    if (!user) {
+      return res.status(403).json({ message: 'Refresh token tidak valid' });
+    }
+    
+    // Hasilkan token akses baru
+    const accessToken = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+    
+    res.json({ accessToken });
+  } catch (error) {
+    res.status(403).json({ message: 'Refresh token tidak valid' });
+  }
+});
+\`\`\`
+
+## Kesimpulan
+
+Autentikasi JWT menyediakan pendekatan modern dan stateless untuk autentikasi pengguna dalam aplikasi web. Dengan memahami struktur JWT dan mengikuti praktik terbaik untuk implementasi dan keamanan, Anda dapat membuat sistem autentikasi yang aman dan skalabel untuk aplikasi Anda.
+
+Ingat bahwa meskipun JWT menawarkan banyak keuntungan, itu bukan solusi universal untuk semua skenario autentikasi. Pertimbangkan persyaratan dan batasan spesifik Anda saat memilih strategi autentikasi.
+        `
+      }
+    },
+    author: "Developer Team",
+    date: "2023-08-15",
+    coverImage: "/images/projects/jwt-authentication.jpg",
+    tags: ["security", "authentication", "web-development", "api"],
+    readTime: {
+      en: "15 min read",
+      id: "15 menit membaca"
+    }
+  },
+  {
     id: "docker-ubuntu-server",
     slug: "installing-setting-up-docker-ubuntu-server",
     translations: {
@@ -382,42 +1146,42 @@ Jika berhasil, Anda akan melihat pesan yang menunjukkan bahwa instalasi Anda ber
 
 ## Langkah 7: Konfigurasi Docker untuk Mulai saat Boot
 
-Aktifkan Docker untuk mulai saat sistem boot:
+Enable Docker to start on system boot:
 
 \`\`\`bash
 sudo systemctl enable docker
 \`\`\`
 
-## Langkah 8: Tambahkan Pengguna Anda ke Grup Docker
+## Langkah 8: Tambahkan Your User to the Docker Group
 
-Untuk menghindari pengetikan sudo setiap kali Anda menjalankan perintah docker, tambahkan nama pengguna Anda ke grup docker:
+To avoid typing sudo whenever you run the docker command, add your username to the docker group:
 
 \`\`\`bash
-sudo usermod -aG docker nama-pengguna-anda
+sudo usermod -aG docker your-username
 \`\`\`
 
-Terapkan keanggotaan grup baru dengan keluar dan masuk kembali, atau jalankan:
+Apply the new group membership by logging out and back in, or run:
 
 \`\`\`bash
 newgrp docker
 \`\`\`
 
-Verifikasi Anda dapat menjalankan perintah docker tanpa sudo:
+Verify you can run docker commands without sudo:
 
 \`\`\`bash
 docker run hello-world
 \`\`\`
 
-## Langkah 9: Konfigurasi Daemon Docker
+## Langkah 9: Konfigurasi Docker Daemon
 
-Buat file daemon.json untuk mengkonfigurasi Docker:
+Create a daemon.json file to configure Docker:
 
 \`\`\`bash
 sudo mkdir -p /etc/docker
 sudo nano /etc/docker/daemon.json
 \`\`\`
 
-Tambahkan konfigurasi berikut (sesuaikan sesuai kebutuhan):
+Add the following configuration (adjust as needed):
 
 \`\`\`json
 {
@@ -432,90 +1196,90 @@ Tambahkan konfigurasi berikut (sesuaikan sesuai kebutuhan):
 }
 \`\`\`
 
-Restart Docker untuk menerapkan perubahan:
+Restart Docker to apply changes:
 
 \`\`\`bash
 sudo systemctl restart docker
 \`\`\`
 
-## Langkah 10: Siapkan Docker Compose
+## Langkah 10: Set Up Docker Compose
 
-Docker Compose sudah diinstal dengan paket docker-compose-plugin. Verifikasi instalasinya:
+Docker Compose is already installed with the docker-compose-plugin package. Verify its installation:
 
 \`\`\`bash
 docker compose version
 \`\`\`
 
-## Langkah 11: Menjalankan Kontainer Pertama Anda
+## Langkah 11: Running Your First Container
 
-Mari jalankan kontainer server web sederhana:
+Let's run a simple web server container:
 
 \`\`\`bash
 docker run -d -p 80:80 --name webserver nginx
 \`\`\`
 
-Perintah ini:
-- Menjalankan kontainer Nginx dalam mode terpisah (-d)
-- Memetakan port 80 dari kontainer ke port 80 pada host (-p 80:80)
-- Memberi nama kontainer "webserver" (--name webserver)
+This command:
+- Runs an Nginx container in detached mode (-d)
+- Maps port 80 of the container to port 80 on the host (-p 80:80)
+- Names the container "webserver" (--name webserver)
 
-Kunjungi http://ip-server-anda di browser web untuk melihat halaman selamat datang Nginx.
+Visit http://your-server-ip in a web browser to see the Nginx welcome page.
 
-## Langkah 12: Perintah Docker Dasar
+## Langkah 12: Basic Docker Commands
 
-Berikut beberapa perintah Docker penting untuk memulai:
+Here are some essential Docker commands to get you started:
 
-- Daftar kontainer yang berjalan:
+- List running containers:
   \`\`\`bash
   docker ps
   \`\`\`
 
-- Daftar semua kontainer (termasuk yang berhenti):
+- List all containers (including stopped ones):
   \`\`\`bash
   docker ps -a
   \`\`\`
 
-- Hentikan kontainer:
+- Stop a container:
   \`\`\`bash
   docker stop webserver
   \`\`\`
 
-- Mulai kontainer:
+- Start a container:
   \`\`\`bash
   docker start webserver
   \`\`\`
 
-- Hapus kontainer (harus dihentikan terlebih dahulu):
+- Remove a container (must be stopped first):
   \`\`\`bash
   docker rm webserver
   \`\`\`
 
-- Daftar image Docker:
+- List Docker images:
   \`\`\`bash
   docker images
   \`\`\`
 
-- Tarik image dari Docker Hub:
+- Pull an image from Docker Hub:
   \`\`\`bash
   docker pull ubuntu:20.04
   \`\`\`
 
-## Langkah 13: Membuat Aplikasi Docker Compose Sederhana
+## Langkah 13: Creating a Simple Docker Compose Application
 
-Buat direktori untuk proyek Anda:
+Create a directory for your project:
 
 \`\`\`bash
 mkdir ~/docker-compose-demo
 cd ~/docker-compose-demo
 \`\`\`
 
-Buat file docker-compose.yml:
+Create a docker-compose.yml file:
 
 \`\`\`bash
 nano docker-compose.yml
 \`\`\`
 
-Tambahkan konten berikut:
+Add the following content:
 
 \`\`\`yaml
 version: '3'
@@ -544,56 +1308,56 @@ volumes:
   mysql-data:
 \`\`\`
 
-Buat direktori HTML dan file index:
+Create an HTML directory and index file:
 
 \`\`\`bash
 mkdir -p html
-echo '<h1>Halo dari Docker Compose!</h1>' > html/index.html
+echo '<h1>Hello from Docker Compose!</h1>' > html/index.html
 \`\`\`
 
-Mulai layanan:
+Start the services:
 
 \`\`\`bash
 docker compose up -d
 \`\`\`
 
-Kunjungi http://ip-server-anda:8080 untuk melihat halaman web Anda.
+Visit http://your-server-ip:8080 to see your web page.
 
-## Langkah 14: Praktik Terbaik Keamanan Docker
+## Langkah 14: Docker Security Best Practices
 
-1. **Jaga Docker Tetap Diperbarui**: Secara teratur perbarui Docker ke versi terbaru.
+1. **Keep Docker Updated**: Regularly update Docker to the latest version.
 
-2. **Gunakan Image Resmi**: Lebih memilih image resmi dari Docker Hub atau sumber terpercaya.
+2. **Use Official Images**: Prefer official images from Docker Hub or trusted sources.
 
-3. **Pindai Image untuk Kerentanan**:
+3. **Scan Images for Vulnerabilities**:
    \`\`\`bash
    docker scan your-image-name
    \`\`\`
 
-4. **Batasi Sumber Daya Kontainer**:
+4. **Limit Container Resources**:
    \`\`\`bash
    docker run --memory="512m" --cpus="1.0" nginx
    \`\`\`
 
-5. **Gunakan Pengguna Non-Root**: Buat Dockerfile yang menggunakan pengguna non-root:
+5. **Use Non-Root Users**: Create Dockerfiles that use non-root users:
    \`\`\`dockerfile
    FROM ubuntu:20.04
    RUN useradd -ms /bin/bash appuser
    USER appuser
    \`\`\`
 
-6. **Gunakan Docker Content Trust**:
+6. **Use Docker Content Trust**:
    \`\`\`bash
    export DOCKER_CONTENT_TRUST=1
    \`\`\`
 
 ## Kesimpulan
 
-Anda telah berhasil menginstal Docker di Server Ubuntu Anda dan mempelajari dasar-dasar manajemen kontainer. Docker menyediakan platform yang kuat untuk mengembangkan, mengirimkan, dan menjalankan aplikasi dalam lingkungan terisolasi, membuat penerapan lebih konsisten dan efisien.
+Anda telah berhasil menginstal Docker di your Ubuntu Server and learned the basics of container management. Docker provides a powerful platform for developing, shipping, and running applications in isolated environments, making deployment more consistent and efficient.
 
-Saat Anda melanjutkan perjalanan Docker Anda, jelajahi jaringan Docker, volume, dan konfigurasi Docker Compose yang lebih canggih untuk membangun aplikasi multi-kontainer yang kompleks.
+As you continue your Docker journey, explore Docker networks, volumes, and more advanced Docker Compose configurations to build complex, multi-container applications.
 
-Selamat mengontainerisasi!
+Happy containerizing!
         `
       }
     },
