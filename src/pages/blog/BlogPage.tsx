@@ -5,6 +5,7 @@ import BlogList from "../../components/blog/BlogList";
 import { Input } from "../../components/ui/input";
 import { Badge } from "../../components/ui/badge";
 import { Search } from "lucide-react";
+import { SEO } from "../../components/SEO";
 
 const BlogPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -34,6 +35,14 @@ const BlogPage: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      <SEO 
+        title={t('blog.title')}
+        description={t('blog.blogSubtitle')}
+        canonical="/blog"
+        type="blog"
+        keywords={['blog', 'articles', ...allTags]}
+      />
+      
       <div className="max-w-4xl mx-auto mb-12 text-center">
         <h1 className="text-4xl font-bold mb-4">{t('blog.title')}</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300">

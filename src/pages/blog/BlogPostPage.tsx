@@ -7,6 +7,7 @@ import BlogPostHeader from "../../components/blog/BlogPostHeader";
 import MarkdownRenderer from "../../components/blog/MarkdownRenderer";
 import { Button } from "../../components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { SEO } from "../../components/SEO";
 
 const BlogPostPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -33,6 +34,17 @@ const BlogPostPage: React.FC = () => {
   
   return (
     <div className="container mx-auto px-4 py-12">
+      <SEO 
+        title={post.title}
+        description={post.excerpt}
+        canonical={`/blog/${post.slug}`}
+        image={post.coverImage || undefined}
+        type="article"
+        author={post.author}
+        publishedTime={new Date(post.date).toISOString()}
+        keywords={['blog', 'article', ...post.tags]}
+      />
+      
       <div className="max-w-4xl mx-auto">
         <Link to="/blog" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-8">
           <ArrowLeft className="mr-2 h-4 w-4" />
