@@ -748,13 +748,122 @@
       }
     },
     "dataAnalytics": {
-      "title": "Analitik Data",
-      "description": "Mengubah data mentah menjadi wawasan yang dapat ditindaklanjuti dengan analitik dan visualisasi lanjutan.",
+      "title": "Analisis Data",
+      "description": "Transformasikan data mentah Anda menjadi wawasan yang dapat ditindaklanjuti dengan layanan analisis data komprehensif kami yang mendorong pengambilan keputusan strategis.",
       "features": {
         "dataVisualization": "Visualisasi Data",
-        "reporting": "Pelaporan Kustom",
+        "reporting": "Business Intelligence",
         "bigData": "Pemrosesan Big Data",
         "machineLeaning": "Machine Learning"
+      },
+      "process": {
+        "discovery": "Penemuan Data & Persyaratan",
+        "collection": "Pengumpulan & Integrasi Data",
+        "cleaning": "Pembersihan & Persiapan Data",
+        "modeling": "Pemodelan & Analisis Data",
+        "visualization": "Visualisasi Data & Pembuatan Dashboard",
+        "insights": "Wawasan & Rekomendasi",
+        "implementation": "Implementasi & Otomatisasi"
+      },
+      "benefits": {
+        "decisions": "Pengambilan keputusan berbasis data",
+        "insights": "Wawasan lebih mendalam tentang perilaku pelanggan",
+        "efficiency": "Peningkatan efisiensi operasional",
+        "forecasting": "Peramalan akurat dan analisis tren",
+        "competitive": "Keunggulan kompetitif melalui kecerdasan data",
+        "automation": "Pelaporan dan analitik otomatis"
+      },
+      "technologies": {
+        "python": "Python (Pandas, NumPy, SciPy)",
+        "r": "Pemrograman R",
+        "spark": "Apache Spark / Hadoop",
+        "tableau": "Tableau / Power BI",
+        "sql": "Database SQL / NoSQL",
+        "aws": "AWS / Azure Analytics",
+        "ml": "TensorFlow / PyTorch / scikit-learn"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Penilaian Analitik",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "assessment": "Penilaian kesiapan data",
+            "strategy": "Pengembangan strategi analitik",
+            "requirements": "Pengumpulan persyaratan",
+            "architecture": "Desain arsitektur tingkat tinggi",
+            "roadmap": "Roadmap implementasi",
+            "recommendations": "Rekomendasi alat"
+          }
+        },
+        "standard": {
+          "name": "Implementasi Analitik",
+          "price": "Rp 225 - 750 juta",
+          "features": {
+            "integration": "Integrasi data & ETL",
+            "warehouse": "Pengaturan data warehouse",
+            "dashboards": "Dashboard kustom (3-5)",
+            "reports": "Pelaporan otomatis",
+            "training": "Pelatihan pengguna",
+            "support": "Dukungan 3 bulan"
+          }
+        },
+        "enterprise": {
+          "name": "Solusi Analitik Enterprise",
+          "price": "Rp 750 juta+",
+          "features": {
+            "strategy": "Strategi analitik enterprise",
+            "architecture": "Arsitektur data lengkap",
+            "integration": "Integrasi data penuh",
+            "warehouse": "Data warehouse enterprise",
+            "visualization": "Suite visualisasi lanjutan",
+            "ml": "Implementasi machine learning",
+            "governance": "Kerangka tata kelola data"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "Bagaimana cara memulai dengan analisis data?",
+          "answer": "Kami memulai dengan penilaian data untuk memahami lanskap data Anda saat ini, tujuan bisnis, dan kebutuhan analitik. Kami kemudian mengembangkan roadmap yang menguraikan sumber data, alat, dan pendekatan analitik yang diperlukan untuk mencapai tujuan Anda. Ini diikuti dengan rencana implementasi bertahap yang memberikan nilai pada setiap tahap."
+        },
+        "data": {
+          "question": "Bagaimana jika data kami tidak terorganisir atau berada di sistem yang berbeda?",
+          "answer": "Ini adalah tantangan umum. Kami mengkhususkan diri dalam integrasi data dan proses ETL (Extract, Transform, Load) yang menyatukan data dari berbagai sumber. Kami akan membersihkan, menormalkan, dan menyusun data Anda untuk menciptakan tampilan terpadu, membuatnya siap untuk analisis terlepas dari asalnya."
+        },
+        "tools": {
+          "question": "Alat analitik apa yang Anda rekomendasikan?",
+          "answer": "Rekomendasi kami bergantung pada kebutuhan spesifik, kemampuan teknis, dan anggaran Anda. Kami biasanya bekerja dengan Tableau, Power BI, dan Looker untuk visualisasi; Python, R, dan SQL untuk analisis; dan platform cloud seperti AWS atau Azure untuk pemrosesan data. Kami akan membantu Anda memilih alat yang tepat untuk organisasi Anda."
+        },
+        "time": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengimplementasikan solusi analisis data?",
+          "answer": "Jadwal implementasi bervariasi berdasarkan ruang lingkup dan kompleksitas. Solusi dashboard dasar mungkin membutuhkan waktu 4-8 minggu, sementara platform analitik enterprise yang komprehensif bisa memakan waktu 3-6 bulan atau lebih. Kami menggunakan pendekatan iteratif untuk memberikan nilai secara bertahap, dengan wawasan awal sering tersedia dalam hitungan minggu."
+        },
+        "team": {
+          "question": "Apakah kami membutuhkan tim data untuk memelihara solusi analitik?",
+          "answer": "Meskipun memiliki anggota tim yang terampil dalam data itu bermanfaat, kami merancang solusi dengan mempertimbangkan kegunaan. Kami menyediakan pelatihan dan dokumentasi komprehensif, dan juga dapat menawarkan layanan dukungan berkelanjutan. Untuk implementasi yang lebih kompleks, kami dapat membantu Anda membangun kemampuan internal atau menyediakan layanan terkelola."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Transformasi Analitik Jaringan Retail",
+          "description": "Mengembangkan platform analitik komprehensif untuk jaringan retail, mengintegrasikan data dari toko, e-commerce, inventaris, dan pemasaran untuk menciptakan wawasan yang dapat ditindaklanjuti.",
+          "results": {
+            "revenue": "Peningkatan pendapatan 12% melalui promosi yang ditargetkan",
+            "inventory": "Pengurangan biaya inventaris sebesar 30%",
+            "customer": "Peningkatan retensi pelanggan sebesar 22%",
+            "marketing": "Peningkatan ROI pemasaran sebesar 45%"
+          }
+        },
+        "healthcare": {
+          "title": "Analitik Operasional Penyedia Layanan Kesehatan",
+          "description": "Menciptakan solusi analitik operasional untuk jaringan kesehatan, memungkinkan keputusan berbasis data di seluruh perawatan pasien, alokasi sumber daya, dan manajemen keuangan.",
+          "results": {
+            "efficiency": "Meningkatkan efisiensi operasional sebesar 25%",
+            "costs": "Mengurangi biaya administratif sebesar 18%",
+            "satisfaction": "Meningkatkan skor kepuasan pasien sebesar 30%",
+            "utilization": "Mengoptimalkan pemanfaatan sumber daya sebesar 22%"
+          }
+        }
       }
     },
     "ecommerce": {
@@ -765,6 +874,116 @@
         "paymentGateway": "Integrasi Payment Gateway",
         "inventory": "Manajemen Inventaris",
         "mobileCommerce": "Mobile Commerce"
+      },
+      "process": {
+        "discovery": "Analisis Kebutuhan & Pasar",
+        "design": "Desain UX/UI & Wireframing",
+        "development": "Pengembangan Platform & Integrasi",
+        "testing": "Jaminan Kualitas & Pengujian",
+        "launch": "Deployment & Peluncuran",
+        "marketing": "Pengaturan Marketing & SEO",
+        "support": "Pemeliharaan & Dukungan"
+      },
+      "benefits": {
+        "reach": "Jangkauan pasar yang lebih luas dan basis pelanggan global",
+        "sales": "Kemampuan penjualan 24/7 tanpa batasan geografis",
+        "operations": "Operasi yang efisien dan proses otomatis",
+        "insights": "Wawasan pelanggan berharga melalui analitik data",
+        "scalability": "Mudah diskalakan seiring pertumbuhan bisnis Anda",
+        "competitive": "Keunggulan kompetitif di pasar digital"
+      },
+      "technologies": {
+        "shopify": "Shopify / Shopify Plus",
+        "woocommerce": "WooCommerce / WordPress",
+        "magento": "Magento / Adobe Commerce",
+        "custom": "Solusi Kustom / Headless Commerce",
+        "payment": "Payment Gateway (Stripe, PayPal, dll.)",
+        "shipping": "Integrasi Pengiriman & Fulfillment",
+        "analytics": "Analitik & Pelaporan E-commerce"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Toko Dasar",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "products": "Hingga 500 produk",
+            "design": "Desain responsif dengan kustomisasi template",
+            "payment": "Integrasi payment gateway standar",
+            "mobile": "Pengalaman belanja ramah seluler",
+            "seo": "Pengaturan SEO dasar",
+            "support": "Dukungan 3 bulan"
+          }
+        },
+        "standard": {
+          "name": "Toko Standar",
+          "price": "Rp 225 - 600 juta",
+          "features": {
+            "products": "Hingga 5.000 produk",
+            "design": "Desain kustom dengan fokus pengalaman pengguna",
+            "payment": "Beberapa opsi payment gateway",
+            "inventory": "Sistem manajemen inventaris",
+            "shipping": "Opsi & kalkulasi pengiriman lanjutan",
+            "marketing": "Integrasi alat pemasaran",
+            "support": "Dukungan 6 bulan"
+          }
+        },
+        "premium": {
+          "name": "E-commerce Enterprise",
+          "price": "Rp 600 juta+",
+          "features": {
+            "products": "Produk tidak terbatas",
+            "custom": "Desain & fungsionalitas sepenuhnya kustom",
+            "payment": "Ekosistem pembayaran lengkap",
+            "erp": "Integrasi ERP & CRM",
+            "analytics": "Analitik & pelaporan lanjutan",
+            "international": "Dukungan multi-mata uang & multi-bahasa",
+            "support": "Dukungan & pemeliharaan 12 bulan"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Platform e-commerce mana yang terbaik untuk bisnis saya?",
+          "answer": "Platform terbaik tergantung pada kebutuhan spesifik, anggaran, dan rencana pertumbuhan Anda. Shopify sangat baik untuk pemula dengan pengetahuan teknis terbatas. WooCommerce menawarkan fleksibilitas lebih jika Anda sudah menggunakan WordPress. Magento menyediakan fitur yang kuat untuk perusahaan yang lebih besar. Kami akan membantu Anda mengevaluasi opsi berdasarkan persyaratan Anda dan merekomendasikan platform yang paling sesuai."
+        },
+        "time": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk membangun toko e-commerce?",
+          "answer": "Toko dasar dapat diluncurkan dalam 4-6 minggu, sementara implementasi yang lebih kompleks dengan fitur kustom dan integrasi mungkin membutuhkan waktu 3-6 bulan. Jadwal tergantung pada faktor-faktor seperti jumlah produk, persyaratan desain kustom, integrasi pihak ketiga, dan persiapan konten."
+        },
+        "payment": {
+          "question": "Opsi pembayaran apa yang dapat Anda integrasikan?",
+          "answer": "Kami dapat mengintegrasikan hampir semua payment gateway termasuk Stripe, PayPal, Square, Authorize.net, Braintree, dan opsi khusus wilayah. Kami juga mendukung metode pembayaran alternatif seperti Apple Pay, Google Pay, layanan Beli Sekarang Bayar Nanti, dan pembayaran cryptocurrency jika diperlukan."
+        },
+        "seo": {
+          "question": "Bagaimana Anda mengoptimalkan situs e-commerce untuk mesin pencari?",
+          "answer": "Pendekatan SEO kami untuk e-commerce mencakup arsitektur situs yang tepat, deskripsi produk dan metadata yang dioptimalkan, markup schema untuk cuplikan kaya, optimasi mobile, peningkatan kecepatan situs, dan pengaturan analitik. Kami juga menerapkan struktur URL, breadcrumb, dan strategi tautan internal yang dirancang khusus untuk kesuksesan e-commerce."
+        },
+        "security": {
+          "question": "Bagaimana Anda memastikan keamanan toko e-commerce?",
+          "answer": "Kami menerapkan beberapa langkah keamanan termasuk sertifikat SSL, kepatuhan PCI DSS untuk pemrosesan pembayaran, sistem otentikasi yang aman, pembaruan keamanan rutin, pemindaian malware, dan solusi backup. Untuk klien enterprise, kami juga menawarkan fitur keamanan lanjutan seperti otentikasi dua faktor, pembatasan IP, dan audit keamanan kustom."
+        }
+      },
+      "caseStudies": {
+        "fashion": {
+          "title": "Ekspansi Online Retailer Fashion",
+          "description": "Mengembangkan solusi e-commerce komprehensif untuk retailer fashion yang beralih dari toko fisik ke penjualan online, dengan fitur visualisasi produk, panduan ukuran, dan checkout yang lancar.",
+          "results": {
+            "sales": "Peningkatan penjualan 250% dalam tahun pertama",
+            "conversion": "Tingkat konversi 3,8% (rata-rata industri 2,5%)",
+            "traffic": "Peningkatan 65% dalam trafik organik melalui SEO",
+            "retention": "Tingkat kembali pelanggan 42% untuk pembelian berulang"
+          }
+        },
+        "grocery": {
+          "title": "Platform Pengiriman Bahan Makanan",
+          "description": "Membangun platform e-commerce bahan makanan kustom dengan inventaris real-time, penjadwalan pengiriman, dan penanganan produk sensitif suhu untuk jaringan supermarket regional.",
+          "results": {
+            "orders": "Memproses 1.200+ pesanan harian dalam 3 bulan",
+            "efficiency": "Mengurangi waktu pemenuhan pesanan sebesar 35%",
+            "satisfaction": "Skor kepuasan pelanggan 4,8/5",
+            "repeat": "78% pelanggan melakukan pesanan berulang mingguan"
+          }
+        }
       }
     },
     "seoMarketing": {
@@ -775,6 +994,116 @@
         "contentStrategy": "Strategi Konten",
         "analytics": "Analitik Kinerja",
         "socialMedia": "Pemasaran Media Sosial"
+      },
+      "process": {
+        "audit": "Audit Website & SEO",
+        "strategy": "Pengembangan Strategi",
+        "onpage": "Optimasi SEO On-Page",
+        "content": "Pembuatan & Optimasi Konten",
+        "offpage": "SEO Off-Page & Link Building",
+        "analytics": "Pengaturan Analitik & Pelacakan",
+        "reporting": "Pemantauan & Pelaporan"
+      },
+      "benefits": {
+        "visibility": "Peningkatan visibilitas online dan kesadaran merek",
+        "traffic": "Trafik website dan prospek berkualitas lebih tinggi",
+        "credibility": "Peningkatan kredibilitas dan otoritas merek",
+        "targeting": "Penargetan pelanggan ideal Anda yang lebih baik",
+        "roi": "ROI terukur dan pelacakan kinerja",
+        "competitive": "Keunggulan kompetitif di industri Anda"
+      },
+      "technologies": {
+        "analytics": "Google Analytics / Data Studio",
+        "search": "Google Search Console / Bing Webmaster",
+        "keyword": "SEMrush / Ahrefs / Moz",
+        "automation": "Alat Otomatisasi Pemasaran",
+        "social": "Platform Manajemen Media Sosial",
+        "advertising": "Google Ads / Meta Ads / LinkedIn Ads",
+        "crm": "Platform CRM & Email Marketing"
+      },
+      "pricing": {
+        "basic": {
+          "name": "SEO Essentials",
+          "price": "Rp 15 - 37,5 juta/bulan",
+          "features": {
+            "audit": "Audit & analisis SEO awal",
+            "keywords": "Riset & strategi kata kunci",
+            "onpage": "Optimasi SEO on-page",
+            "content": "Optimasi konten dasar",
+            "reporting": "Pelaporan kinerja bulanan",
+            "support": "Dukungan email"
+          }
+        },
+        "standard": {
+          "name": "SEO & Content Marketing",
+          "price": "Rp 37,5 - 75 juta/bulan",
+          "features": {
+            "audit": "Audit SEO komprehensif",
+            "keywords": "Riset kata kunci lanjutan",
+            "onpage": "Optimasi on-page lengkap",
+            "content": "Pembuatan & pemasaran konten",
+            "offpage": "Link building & SEO off-page",
+            "local": "Optimasi SEO lokal",
+            "reporting": "Analitik & pelaporan detail"
+          }
+        },
+        "premium": {
+          "name": "Full Digital Marketing",
+          "price": "Rp 75 juta+/bulan",
+          "features": {
+            "strategy": "Strategi pemasaran kustom",
+            "comprehensive": "Layanan SEO komprehensif",
+            "content": "Pembuatan konten premium",
+            "authority": "Pembangunan otoritas & PR",
+            "social": "Manajemen media sosial",
+            "advertising": "Kampanye iklan berbayar",
+            "consulting": "Konsultasi strategis & dukungan"
+          }
+        }
+      },
+      "faqs": {
+        "results": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk melihat hasil dari SEO?",
+          "answer": "SEO adalah strategi jangka panjang. Perbaikan awal sering terlihat dalam 3-6 bulan, tetapi hasil signifikan biasanya membutuhkan waktu 6-12 bulan. Jadwal tergantung pada faktor-faktor seperti kondisi website Anda saat ini, tingkat persaingan, kualitas konten, dan industri. Kami fokus pada pertumbuhan berkelanjutan daripada perbaikan cepat yang mungkin merugikan situs Anda dalam jangka panjang."
+        },
+        "local": {
+          "question": "Bagaimana cara meningkatkan peringkat pencarian lokal saya?",
+          "answer": "Keberhasilan SEO lokal memerlukan optimasi Google Business Profile Anda, memastikan konsistensi NAP (Nama, Alamat, Telepon) di semua direktori, mengumpulkan ulasan positif, membuat konten lokal, membangun sitasi lokal, dan menerapkan markup schema lokal. Strategi SEO lokal kami disesuaikan dengan pasar dan jenis bisnis Anda."
+        },
+        "social": {
+          "question": "Platform media sosial mana yang harus digunakan bisnis saya?",
+          "answer": "Platform terbaik tergantung pada target audiens, industri, dan tujuan pemasaran Anda. Perusahaan B2B sering mendapat manfaat dari LinkedIn dan Twitter, sementara bisnis B2C mungkin fokus pada Instagram, Facebook, atau TikTok. Daripada mencoba hadir di semua platform, kami membantu Anda mengidentifikasi di mana audiens Anda paling aktif dan mengembangkan strategi yang fokus untuk platform tersebut."
+        },
+        "content": {
+          "question": "Seberapa penting konten untuk SEO?",
+          "answer": "Konten sangat penting untuk keberhasilan SEO. Konten berkualitas tinggi dan relevan membantu mesin pencari memahami tujuan dan keahlian website Anda sambil memberikan nilai kepada pengguna. Strategi konten kami mencakup riset kata kunci, analisis kompetitor, perencanaan konten, pembuatan konten yang dioptimalkan, dan pembaruan rutin pada halaman yang ada untuk mempertahankan relevansi dan otoritas."
+        },
+        "budget": {
+          "question": "Berapa anggaran pemasaran yang realistis untuk usaha kecil?",
+          "answer": "Usaha kecil biasanya mengalokasikan 7-12% dari pendapatan mereka untuk pemasaran. Untuk pemasaran digital secara khusus, kami merekomendasikan untuk memulai dengan anggaran yang memungkinkan upaya konsisten setidaknya selama 3-6 bulan, karena pemasaran digital membutuhkan waktu untuk menunjukkan hasil. Kami bekerja dengan klien untuk mengembangkan strategi yang memaksimalkan ROI terlepas dari ukuran anggaran."
+        }
+      },
+      "caseStudies": {
+        "local": {
+          "title": "Kampanye SEO Bisnis Layanan Lokal",
+          "description": "Menerapkan strategi SEO lokal komprehensif untuk perusahaan jasa rumah, berfokus pada optimasi Google Business Profile, pembuatan konten lokal, dan manajemen ulasan.",
+          "results": {
+            "rankings": "Mencapai peringkat 3 teratas untuk 85% kata kunci target",
+            "traffic": "Meningkatkan trafik organik sebesar 175% year-over-year",
+            "leads": "Menghasilkan 120+ prospek tambahan bulanan",
+            "revenue": "Berkontribusi pada pertumbuhan pendapatan 45%"
+          }
+        },
+        "ecommerce": {
+          "title": "SEO & Content Marketing E-commerce",
+          "description": "Mengembangkan dan menjalankan strategi SEO dan konten terintegrasi untuk pengecer e-commerce, termasuk perbaikan SEO teknis, optimasi halaman produk, dan pengembangan konten blog.",
+          "results": {
+            "visibility": "Meningkatkan visibilitas pencarian sebesar 210%",
+            "traffic": "Meningkatkan trafik organik sebesar 165%",
+            "conversion": "Mencapai tingkat konversi 3,2% dari trafik organik",
+            "revenue": "Menghasilkan Rp 6,75 miliar pendapatan tambahan tahunan"
+          }
+        }
       }
     },
     "cms": {

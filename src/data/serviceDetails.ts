@@ -594,6 +594,347 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "6": {
+    id: "6",
+    processKeys: [
+      "services.dataAnalytics.process.discovery",
+      "services.dataAnalytics.process.collection",
+      "services.dataAnalytics.process.cleaning",
+      "services.dataAnalytics.process.modeling",
+      "services.dataAnalytics.process.visualization",
+      "services.dataAnalytics.process.insights",
+      "services.dataAnalytics.process.implementation"
+    ],
+    benefitsKeys: [
+      "services.dataAnalytics.benefits.decisions",
+      "services.dataAnalytics.benefits.insights",
+      "services.dataAnalytics.benefits.efficiency",
+      "services.dataAnalytics.benefits.forecasting",
+      "services.dataAnalytics.benefits.competitive",
+      "services.dataAnalytics.benefits.automation"
+    ],
+    technologiesKeys: [
+      "services.dataAnalytics.technologies.python",
+      "services.dataAnalytics.technologies.r",
+      "services.dataAnalytics.technologies.spark",
+      "services.dataAnalytics.technologies.tableau",
+      "services.dataAnalytics.technologies.sql",
+      "services.dataAnalytics.technologies.aws",
+      "services.dataAnalytics.technologies.ml"
+    ],
+    pricing: [
+      {
+        nameKey: "services.dataAnalytics.pricing.basic.name",
+        priceKey: "services.dataAnalytics.pricing.basic.price",
+        featureKeys: [
+          "services.dataAnalytics.pricing.basic.features.assessment",
+          "services.dataAnalytics.pricing.basic.features.strategy",
+          "services.dataAnalytics.pricing.basic.features.requirements",
+          "services.dataAnalytics.pricing.basic.features.architecture",
+          "services.dataAnalytics.pricing.basic.features.roadmap",
+          "services.dataAnalytics.pricing.basic.features.recommendations"
+        ]
+      },
+      {
+        nameKey: "services.dataAnalytics.pricing.standard.name",
+        priceKey: "services.dataAnalytics.pricing.standard.price",
+        featureKeys: [
+          "services.dataAnalytics.pricing.standard.features.integration",
+          "services.dataAnalytics.pricing.standard.features.warehouse",
+          "services.dataAnalytics.pricing.standard.features.dashboards",
+          "services.dataAnalytics.pricing.standard.features.reports",
+          "services.dataAnalytics.pricing.standard.features.training",
+          "services.dataAnalytics.pricing.standard.features.support"
+        ]
+      },
+      {
+        nameKey: "services.dataAnalytics.pricing.enterprise.name",
+        priceKey: "services.dataAnalytics.pricing.enterprise.price",
+        featureKeys: [
+          "services.dataAnalytics.pricing.enterprise.features.strategy",
+          "services.dataAnalytics.pricing.enterprise.features.architecture",
+          "services.dataAnalytics.pricing.enterprise.features.integration",
+          "services.dataAnalytics.pricing.enterprise.features.warehouse",
+          "services.dataAnalytics.pricing.enterprise.features.visualization",
+          "services.dataAnalytics.pricing.enterprise.features.ml",
+          "services.dataAnalytics.pricing.enterprise.features.governance"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.dataAnalytics.faqs.start.question",
+        answerKey: "services.dataAnalytics.faqs.start.answer"
+      },
+      {
+        questionKey: "services.dataAnalytics.faqs.data.question",
+        answerKey: "services.dataAnalytics.faqs.data.answer"
+      },
+      {
+        questionKey: "services.dataAnalytics.faqs.tools.question",
+        answerKey: "services.dataAnalytics.faqs.tools.answer"
+      },
+      {
+        questionKey: "services.dataAnalytics.faqs.time.question",
+        answerKey: "services.dataAnalytics.faqs.time.answer"
+      },
+      {
+        questionKey: "services.dataAnalytics.faqs.team.question",
+        answerKey: "services.dataAnalytics.faqs.team.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.dataAnalytics.caseStudies.retail.title",
+        descriptionKey: "services.dataAnalytics.caseStudies.retail.description",
+        resultKeys: [
+          "services.dataAnalytics.caseStudies.retail.results.revenue",
+          "services.dataAnalytics.caseStudies.retail.results.inventory",
+          "services.dataAnalytics.caseStudies.retail.results.customer",
+          "services.dataAnalytics.caseStudies.retail.results.marketing"
+        ]
+      },
+      {
+        titleKey: "services.dataAnalytics.caseStudies.healthcare.title",
+        descriptionKey: "services.dataAnalytics.caseStudies.healthcare.description",
+        resultKeys: [
+          "services.dataAnalytics.caseStudies.healthcare.results.efficiency",
+          "services.dataAnalytics.caseStudies.healthcare.results.costs",
+          "services.dataAnalytics.caseStudies.healthcare.results.satisfaction",
+          "services.dataAnalytics.caseStudies.healthcare.results.utilization"
+        ]
+      }
+    ]
+  },
+  
+  "7": {
+    id: "7",
+    processKeys: [
+      "services.ecommerce.process.discovery",
+      "services.ecommerce.process.design",
+      "services.ecommerce.process.development",
+      "services.ecommerce.process.testing",
+      "services.ecommerce.process.launch",
+      "services.ecommerce.process.marketing",
+      "services.ecommerce.process.support"
+    ],
+    benefitsKeys: [
+      "services.ecommerce.benefits.reach",
+      "services.ecommerce.benefits.sales",
+      "services.ecommerce.benefits.operations",
+      "services.ecommerce.benefits.insights",
+      "services.ecommerce.benefits.scalability",
+      "services.ecommerce.benefits.competitive"
+    ],
+    technologiesKeys: [
+      "services.ecommerce.technologies.shopify",
+      "services.ecommerce.technologies.woocommerce",
+      "services.ecommerce.technologies.magento",
+      "services.ecommerce.technologies.custom",
+      "services.ecommerce.technologies.payment",
+      "services.ecommerce.technologies.shipping",
+      "services.ecommerce.technologies.analytics"
+    ],
+    pricing: [
+      {
+        nameKey: "services.ecommerce.pricing.basic.name",
+        priceKey: "services.ecommerce.pricing.basic.price",
+        featureKeys: [
+          "services.ecommerce.pricing.basic.features.products",
+          "services.ecommerce.pricing.basic.features.design",
+          "services.ecommerce.pricing.basic.features.payment",
+          "services.ecommerce.pricing.basic.features.mobile",
+          "services.ecommerce.pricing.basic.features.seo",
+          "services.ecommerce.pricing.basic.features.support"
+        ]
+      },
+      {
+        nameKey: "services.ecommerce.pricing.standard.name",
+        priceKey: "services.ecommerce.pricing.standard.price",
+        featureKeys: [
+          "services.ecommerce.pricing.standard.features.products",
+          "services.ecommerce.pricing.standard.features.design",
+          "services.ecommerce.pricing.standard.features.payment",
+          "services.ecommerce.pricing.standard.features.inventory",
+          "services.ecommerce.pricing.standard.features.shipping",
+          "services.ecommerce.pricing.standard.features.marketing",
+          "services.ecommerce.pricing.standard.features.support"
+        ]
+      },
+      {
+        nameKey: "services.ecommerce.pricing.premium.name",
+        priceKey: "services.ecommerce.pricing.premium.price",
+        featureKeys: [
+          "services.ecommerce.pricing.premium.features.products",
+          "services.ecommerce.pricing.premium.features.custom",
+          "services.ecommerce.pricing.premium.features.payment",
+          "services.ecommerce.pricing.premium.features.erp",
+          "services.ecommerce.pricing.premium.features.analytics",
+          "services.ecommerce.pricing.premium.features.international",
+          "services.ecommerce.pricing.premium.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.ecommerce.faqs.platform.question",
+        answerKey: "services.ecommerce.faqs.platform.answer"
+      },
+      {
+        questionKey: "services.ecommerce.faqs.time.question",
+        answerKey: "services.ecommerce.faqs.time.answer"
+      },
+      {
+        questionKey: "services.ecommerce.faqs.payment.question",
+        answerKey: "services.ecommerce.faqs.payment.answer"
+      },
+      {
+        questionKey: "services.ecommerce.faqs.seo.question",
+        answerKey: "services.ecommerce.faqs.seo.answer"
+      },
+      {
+        questionKey: "services.ecommerce.faqs.security.question",
+        answerKey: "services.ecommerce.faqs.security.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.ecommerce.caseStudies.fashion.title",
+        descriptionKey: "services.ecommerce.caseStudies.fashion.description",
+        resultKeys: [
+          "services.ecommerce.caseStudies.fashion.results.sales",
+          "services.ecommerce.caseStudies.fashion.results.conversion",
+          "services.ecommerce.caseStudies.fashion.results.traffic",
+          "services.ecommerce.caseStudies.fashion.results.retention"
+        ]
+      },
+      {
+        titleKey: "services.ecommerce.caseStudies.grocery.title",
+        descriptionKey: "services.ecommerce.caseStudies.grocery.description",
+        resultKeys: [
+          "services.ecommerce.caseStudies.grocery.results.orders",
+          "services.ecommerce.caseStudies.grocery.results.efficiency",
+          "services.ecommerce.caseStudies.grocery.results.satisfaction",
+          "services.ecommerce.caseStudies.grocery.results.repeat"
+        ]
+      }
+    ]
+  },
+  
+  "8": {
+    id: "8",
+    processKeys: [
+      "services.seoMarketing.process.audit",
+      "services.seoMarketing.process.strategy",
+      "services.seoMarketing.process.onpage",
+      "services.seoMarketing.process.content",
+      "services.seoMarketing.process.offpage",
+      "services.seoMarketing.process.analytics",
+      "services.seoMarketing.process.reporting"
+    ],
+    benefitsKeys: [
+      "services.seoMarketing.benefits.visibility",
+      "services.seoMarketing.benefits.traffic",
+      "services.seoMarketing.benefits.credibility",
+      "services.seoMarketing.benefits.targeting",
+      "services.seoMarketing.benefits.roi",
+      "services.seoMarketing.benefits.competitive"
+    ],
+    technologiesKeys: [
+      "services.seoMarketing.technologies.analytics",
+      "services.seoMarketing.technologies.search",
+      "services.seoMarketing.technologies.keyword",
+      "services.seoMarketing.technologies.automation",
+      "services.seoMarketing.technologies.social",
+      "services.seoMarketing.technologies.advertising",
+      "services.seoMarketing.technologies.crm"
+    ],
+    pricing: [
+      {
+        nameKey: "services.seoMarketing.pricing.basic.name",
+        priceKey: "services.seoMarketing.pricing.basic.price",
+        featureKeys: [
+          "services.seoMarketing.pricing.basic.features.audit",
+          "services.seoMarketing.pricing.basic.features.keywords",
+          "services.seoMarketing.pricing.basic.features.onpage",
+          "services.seoMarketing.pricing.basic.features.content",
+          "services.seoMarketing.pricing.basic.features.reporting",
+          "services.seoMarketing.pricing.basic.features.support"
+        ]
+      },
+      {
+        nameKey: "services.seoMarketing.pricing.standard.name",
+        priceKey: "services.seoMarketing.pricing.standard.price",
+        featureKeys: [
+          "services.seoMarketing.pricing.standard.features.audit",
+          "services.seoMarketing.pricing.standard.features.keywords",
+          "services.seoMarketing.pricing.standard.features.onpage",
+          "services.seoMarketing.pricing.standard.features.content",
+          "services.seoMarketing.pricing.standard.features.offpage",
+          "services.seoMarketing.pricing.standard.features.local",
+          "services.seoMarketing.pricing.standard.features.reporting"
+        ]
+      },
+      {
+        nameKey: "services.seoMarketing.pricing.premium.name",
+        priceKey: "services.seoMarketing.pricing.premium.price",
+        featureKeys: [
+          "services.seoMarketing.pricing.premium.features.strategy",
+          "services.seoMarketing.pricing.premium.features.comprehensive",
+          "services.seoMarketing.pricing.premium.features.content",
+          "services.seoMarketing.pricing.premium.features.authority",
+          "services.seoMarketing.pricing.premium.features.social",
+          "services.seoMarketing.pricing.premium.features.advertising",
+          "services.seoMarketing.pricing.premium.features.consulting"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.seoMarketing.faqs.results.question",
+        answerKey: "services.seoMarketing.faqs.results.answer"
+      },
+      {
+        questionKey: "services.seoMarketing.faqs.local.question",
+        answerKey: "services.seoMarketing.faqs.local.answer"
+      },
+      {
+        questionKey: "services.seoMarketing.faqs.social.question",
+        answerKey: "services.seoMarketing.faqs.social.answer"
+      },
+      {
+        questionKey: "services.seoMarketing.faqs.content.question",
+        answerKey: "services.seoMarketing.faqs.content.answer"
+      },
+      {
+        questionKey: "services.seoMarketing.faqs.budget.question",
+        answerKey: "services.seoMarketing.faqs.budget.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.seoMarketing.caseStudies.local.title",
+        descriptionKey: "services.seoMarketing.caseStudies.local.description",
+        resultKeys: [
+          "services.seoMarketing.caseStudies.local.results.rankings",
+          "services.seoMarketing.caseStudies.local.results.traffic",
+          "services.seoMarketing.caseStudies.local.results.leads",
+          "services.seoMarketing.caseStudies.local.results.revenue"
+        ]
+      },
+      {
+        titleKey: "services.seoMarketing.caseStudies.ecommerce.title",
+        descriptionKey: "services.seoMarketing.caseStudies.ecommerce.description",
+        resultKeys: [
+          "services.seoMarketing.caseStudies.ecommerce.results.visibility",
+          "services.seoMarketing.caseStudies.ecommerce.results.traffic",
+          "services.seoMarketing.caseStudies.ecommerce.results.conversion",
+          "services.seoMarketing.caseStudies.ecommerce.results.revenue"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

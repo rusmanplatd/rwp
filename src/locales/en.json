@@ -749,12 +749,121 @@
     },
     "dataAnalytics": {
       "title": "Data Analytics",
-      "description": "Transform raw data into actionable insights with advanced analytics and visualization.",
+      "description": "Transform your raw data into actionable insights with our comprehensive data analytics services that drive strategic decision-making.",
       "features": {
         "dataVisualization": "Data Visualization",
-        "reporting": "Reporting & Dashboards",
+        "reporting": "Business Intelligence",
         "bigData": "Big Data Processing",
-        "machineLeaning": "Machine Learning Integration"
+        "machineLeaning": "Machine Learning"
+      },
+      "process": {
+        "discovery": "Data Discovery & Requirements",
+        "collection": "Data Collection & Integration",
+        "cleaning": "Data Cleaning & Preparation",
+        "modeling": "Data Modeling & Analysis",
+        "visualization": "Data Visualization & Dashboard Creation",
+        "insights": "Insights & Recommendations",
+        "implementation": "Implementation & Automation"
+      },
+      "benefits": {
+        "decisions": "Data-driven decision making",
+        "insights": "Deeper insights into customer behavior",
+        "efficiency": "Improved operational efficiency",
+        "forecasting": "Accurate forecasting and trend analysis",
+        "competitive": "Competitive advantage through data intelligence",
+        "automation": "Automated reporting and analytics"
+      },
+      "technologies": {
+        "python": "Python (Pandas, NumPy, SciPy)",
+        "r": "R Programming",
+        "spark": "Apache Spark / Hadoop",
+        "tableau": "Tableau / Power BI",
+        "sql": "SQL / NoSQL Databases",
+        "aws": "AWS / Azure Analytics",
+        "ml": "TensorFlow / PyTorch / scikit-learn"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Analytics Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Data readiness assessment",
+            "strategy": "Analytics strategy development",
+            "requirements": "Requirements gathering",
+            "architecture": "High-level architecture design",
+            "roadmap": "Implementation roadmap",
+            "recommendations": "Tool recommendations"
+          }
+        },
+        "standard": {
+          "name": "Analytics Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "integration": "Data integration & ETL",
+            "warehouse": "Data warehouse setup",
+            "dashboards": "Custom dashboards (3-5)",
+            "reports": "Automated reporting",
+            "training": "User training",
+            "support": "3 months support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise Analytics Solution",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise analytics strategy",
+            "architecture": "Complete data architecture",
+            "integration": "Full data integration",
+            "warehouse": "Enterprise data warehouse",
+            "visualization": "Advanced visualization suite",
+            "ml": "Machine learning implementation",
+            "governance": "Data governance framework"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "How do we get started with data analytics?",
+          "answer": "We begin with a data assessment to understand your current data landscape, business objectives, and analytics needs. We then develop a roadmap that outlines the data sources, tools, and analytics approaches needed to achieve your goals. This is followed by a phased implementation plan that delivers value at each stage."
+        },
+        "data": {
+          "question": "What if our data is disorganized or in different systems?",
+          "answer": "This is a common challenge. We specialize in data integration and ETL (Extract, Transform, Load) processes that bring together data from disparate sources. We'll clean, normalize, and structure your data to create a unified view, making it ready for analysis regardless of where it originates."
+        },
+        "tools": {
+          "question": "What analytics tools do you recommend?",
+          "answer": "Our recommendations depend on your specific needs, technical capabilities, and budget. We commonly work with Tableau, Power BI, and Looker for visualization; Python, R, and SQL for analysis; and cloud platforms like AWS or Azure for data processing. We'll help you select the right tools for your organization."
+        },
+        "time": {
+          "question": "How long does it take to implement a data analytics solution?",
+          "answer": "Implementation timelines vary based on scope and complexity. A basic dashboard solution might take 4-8 weeks, while a comprehensive enterprise analytics platform could take 3-6 months or more. We use an iterative approach to deliver value incrementally, with initial insights often available within weeks."
+        },
+        "team": {
+          "question": "Do we need a data team to maintain the analytics solution?",
+          "answer": "While having data-skilled team members is beneficial, we design solutions with usability in mind. We provide comprehensive training and documentation, and can also offer ongoing support services. For more complex implementations, we can help you build internal capabilities or provide managed services."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Analytics Transformation",
+          "description": "Developed a comprehensive analytics platform for a retail chain, integrating data from stores, e-commerce, inventory, and marketing to create actionable insights.",
+          "results": {
+            "revenue": "12% increase in revenue through targeted promotions",
+            "inventory": "30% reduction in inventory costs",
+            "customer": "22% improvement in customer retention",
+            "marketing": "45% increase in marketing ROI"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider Operational Analytics",
+          "description": "Created an operational analytics solution for a healthcare network, enabling data-driven decisions across patient care, resource allocation, and financial management.",
+          "results": {
+            "efficiency": "Improved operational efficiency by 25%",
+            "costs": "Reduced administrative costs by 18%",
+            "satisfaction": "Increased patient satisfaction scores by 30%",
+            "utilization": "Optimized resource utilization by 22%"
+          }
+        }
       }
     },
     "ecommerce": {
@@ -765,6 +874,116 @@
         "paymentGateway": "Payment Gateway Integration",
         "inventory": "Inventory Management",
         "mobileCommerce": "Mobile Commerce"
+      },
+      "process": {
+        "discovery": "Requirements & Market Analysis",
+        "design": "UX/UI Design & Wireframing",
+        "development": "Platform Development & Integration",
+        "testing": "Quality Assurance & Testing",
+        "launch": "Deployment & Launch",
+        "marketing": "Marketing & SEO Setup",
+        "support": "Maintenance & Support"
+      },
+      "benefits": {
+        "reach": "Expanded market reach and global customer base",
+        "sales": "24/7 sales capability without geographical limitations",
+        "operations": "Streamlined operations and automated processes",
+        "insights": "Valuable customer insights through data analytics",
+        "scalability": "Easily scalable as your business grows",
+        "competitive": "Competitive advantage in the digital marketplace"
+      },
+      "technologies": {
+        "shopify": "Shopify / Shopify Plus",
+        "woocommerce": "WooCommerce / WordPress",
+        "magento": "Magento / Adobe Commerce",
+        "custom": "Custom Solutions / Headless Commerce",
+        "payment": "Payment Gateways (Stripe, PayPal, etc.)",
+        "shipping": "Shipping & Fulfillment Integration",
+        "analytics": "E-commerce Analytics & Reporting"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic Store",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "products": "Up to 500 products",
+            "design": "Responsive design with template customization",
+            "payment": "Standard payment gateway integration",
+            "mobile": "Mobile-friendly shopping experience",
+            "seo": "Basic SEO setup",
+            "support": "3 months support"
+          }
+        },
+        "standard": {
+          "name": "Standard Store",
+          "price": "$15,000 - $40,000",
+          "features": {
+            "products": "Up to 5,000 products",
+            "design": "Custom design with user experience focus",
+            "payment": "Multiple payment gateway options",
+            "inventory": "Inventory management system",
+            "shipping": "Advanced shipping options & calculations",
+            "marketing": "Marketing tools integration",
+            "support": "6 months support"
+          }
+        },
+        "premium": {
+          "name": "Enterprise E-commerce",
+          "price": "$40,000+",
+          "features": {
+            "products": "Unlimited products",
+            "custom": "Fully custom design & functionality",
+            "payment": "Complete payment ecosystem",
+            "erp": "ERP & CRM integration",
+            "analytics": "Advanced analytics & reporting",
+            "international": "Multi-currency & multi-language support",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Which e-commerce platform is best for my business?",
+          "answer": "The best platform depends on your specific needs, budget, and growth plans. Shopify is excellent for beginners with limited technical knowledge. WooCommerce offers more flexibility if you're already using WordPress. Magento provides robust features for larger enterprises. We'll help you evaluate options based on your requirements and recommend the most suitable platform."
+        },
+        "time": {
+          "question": "How long does it take to build an e-commerce store?",
+          "answer": "A basic store can be launched in 4-6 weeks, while more complex implementations with custom features and integrations may take 3-6 months. The timeline depends on factors like the number of products, custom design requirements, third-party integrations, and content preparation."
+        },
+        "payment": {
+          "question": "What payment options can you integrate?",
+          "answer": "We can integrate virtually any payment gateway including Stripe, PayPal, Square, Authorize.net, Braintree, and region-specific options. We also support alternative payment methods like Apple Pay, Google Pay, Buy Now Pay Later services, and cryptocurrency payments if required."
+        },
+        "seo": {
+          "question": "How do you optimize e-commerce sites for search engines?",
+          "answer": "Our SEO approach for e-commerce includes proper site architecture, optimized product descriptions and metadata, schema markup for rich snippets, mobile optimization, site speed improvements, and setting up analytics. We also implement URL structures, breadcrumbs, and internal linking strategies specifically designed for e-commerce success."
+        },
+        "security": {
+          "question": "How do you ensure the security of an e-commerce store?",
+          "answer": "We implement multiple security measures including SSL certificates, PCI DSS compliance for payment processing, secure authentication systems, regular security updates, malware scanning, and backup solutions. For enterprise clients, we also offer advanced security features like two-factor authentication, IP restrictions, and custom security audits."
+        }
+      },
+      "caseStudies": {
+        "fashion": {
+          "title": "Fashion Retailer Online Expansion",
+          "description": "Developed a comprehensive e-commerce solution for a fashion retailer transitioning from brick-and-mortar to online sales, featuring product visualization, size guides, and seamless checkout.",
+          "results": {
+            "sales": "250% increase in sales within the first year",
+            "conversion": "3.8% conversion rate (industry average is 2.5%)",
+            "traffic": "65% increase in organic traffic through SEO",
+            "retention": "42% customer return rate for repeat purchases"
+          }
+        },
+        "grocery": {
+          "title": "Grocery Delivery Platform",
+          "description": "Built a custom grocery e-commerce platform with real-time inventory, delivery scheduling, and temperature-sensitive product handling for a regional supermarket chain.",
+          "results": {
+            "orders": "Processing 1,200+ daily orders within 3 months",
+            "efficiency": "Reduced order fulfillment time by 35%",
+            "satisfaction": "Customer satisfaction score of 4.8/5",
+            "repeat": "78% of customers placing weekly recurring orders"
+          }
+        }
       }
     },
     "seoMarketing": {
@@ -775,6 +994,116 @@
         "contentStrategy": "Content Strategy",
         "analytics": "Marketing Analytics",
         "socialMedia": "Social Media Marketing"
+      },
+      "process": {
+        "audit": "Website & SEO Audit",
+        "strategy": "Strategy Development",
+        "onpage": "On-Page SEO Optimization",
+        "content": "Content Creation & Optimization",
+        "offpage": "Off-Page SEO & Link Building",
+        "analytics": "Analytics & Tracking Setup",
+        "reporting": "Monitoring & Reporting"
+      },
+      "benefits": {
+        "visibility": "Increased online visibility and brand awareness",
+        "traffic": "Higher quality website traffic and leads",
+        "credibility": "Enhanced brand credibility and authority",
+        "targeting": "Better targeting of your ideal customers",
+        "roi": "Measurable ROI and performance tracking",
+        "competitive": "Competitive advantage in your industry"
+      },
+      "technologies": {
+        "analytics": "Google Analytics / Data Studio",
+        "search": "Google Search Console / Bing Webmaster",
+        "keyword": "SEMrush / Ahrefs / Moz",
+        "automation": "Marketing Automation Tools",
+        "social": "Social Media Management Platforms",
+        "advertising": "Google Ads / Meta Ads / LinkedIn Ads",
+        "crm": "CRM & Email Marketing Platforms"
+      },
+      "pricing": {
+        "basic": {
+          "name": "SEO Essentials",
+          "price": "$1,000 - $2,500/month",
+          "features": {
+            "audit": "Initial SEO audit & analysis",
+            "keywords": "Keyword research & strategy",
+            "onpage": "On-page SEO optimization",
+            "content": "Basic content optimization",
+            "reporting": "Monthly performance reporting",
+            "support": "Email support"
+          }
+        },
+        "standard": {
+          "name": "SEO & Content Marketing",
+          "price": "$2,500 - $5,000/month",
+          "features": {
+            "audit": "Comprehensive SEO audit",
+            "keywords": "Advanced keyword research",
+            "onpage": "Complete on-page optimization",
+            "content": "Content creation & marketing",
+            "offpage": "Link building & off-page SEO",
+            "local": "Local SEO optimization",
+            "reporting": "Detailed analytics & reporting"
+          }
+        },
+        "premium": {
+          "name": "Full Digital Marketing",
+          "price": "$5,000+/month",
+          "features": {
+            "strategy": "Custom marketing strategy",
+            "comprehensive": "Comprehensive SEO services",
+            "content": "Premium content creation",
+            "authority": "Authority building & PR",
+            "social": "Social media management",
+            "advertising": "Paid advertising campaigns",
+            "consulting": "Strategic consulting & support"
+          }
+        }
+      },
+      "faqs": {
+        "results": {
+          "question": "How long does it take to see results from SEO?",
+          "answer": "SEO is a long-term strategy. Initial improvements can often be seen within 3-6 months, but significant results typically take 6-12 months. The timeline depends on factors like your website's current state, competition level, content quality, and industry. We focus on sustainable growth rather than quick fixes that might harm your site in the long run."
+        },
+        "local": {
+          "question": "How can I improve my local search rankings?",
+          "answer": "Local SEO success requires optimizing your Google Business Profile, ensuring NAP (Name, Address, Phone) consistency across all directories, gathering positive reviews, creating local content, building local citations, and implementing local schema markup. Our local SEO strategies are tailored to your specific market and business type."
+        },
+        "social": {
+          "question": "Which social media platforms should my business use?",
+          "answer": "The best platforms depend on your target audience, industry, and marketing goals. B2B companies often benefit from LinkedIn and Twitter, while B2C businesses might focus on Instagram, Facebook, or TikTok. Rather than trying to be everywhere, we help you identify where your audience is most active and develop a focused strategy for those platforms."
+        },
+        "content": {
+          "question": "How important is content for SEO?",
+          "answer": "Content is fundamental to SEO success. High-quality, relevant content helps search engines understand your website's purpose and expertise while providing value to users. Our content strategy includes keyword research, competitor analysis, content planning, creation of optimized content, and regular updates to existing pages to maintain relevance and authority."
+        },
+        "budget": {
+          "question": "What's a realistic marketing budget for a small business?",
+          "answer": "Small businesses typically allocate 7-12% of their revenue to marketing. For digital marketing specifically, we recommend starting with a budget that allows for consistent effort across at least 3-6 months, as digital marketing requires time to show results. We work with clients to develop strategies that maximize ROI regardless of budget size."
+        }
+      },
+      "caseStudies": {
+        "local": {
+          "title": "Local Service Business SEO Campaign",
+          "description": "Implemented a comprehensive local SEO strategy for a home services company, focusing on Google Business Profile optimization, local content creation, and review management.",
+          "results": {
+            "rankings": "Achieved top 3 rankings for 85% of target keywords",
+            "traffic": "Increased organic traffic by 175% year-over-year",
+            "leads": "Generated 120+ additional monthly leads",
+            "revenue": "Contributed to 45% revenue growth"
+          }
+        },
+        "ecommerce": {
+          "title": "E-commerce SEO & Content Marketing",
+          "description": "Developed and executed an integrated SEO and content strategy for an e-commerce retailer, including technical SEO improvements, product page optimization, and blog content development.",
+          "results": {
+            "visibility": "Improved search visibility by 210%",
+            "traffic": "Increased organic traffic by 165%",
+            "conversion": "Achieved 3.2% conversion rate from organic traffic",
+            "revenue": "Generated $450,000 in additional annual revenue"
+          }
+        }
       }
     },
     "cms": {
