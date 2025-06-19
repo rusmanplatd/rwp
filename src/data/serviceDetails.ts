@@ -1163,6 +1163,236 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "11": {
+    id: "11",
+    processKeys: [
+      "services.webDevelopment.process.discovery",
+      "services.webDevelopment.process.planning",
+      "services.webDevelopment.process.design",
+      "services.webDevelopment.process.development",
+      "services.webDevelopment.process.testing",
+      "services.webDevelopment.process.deployment",
+      "services.webDevelopment.process.maintenance"
+    ],
+    benefitsKeys: [
+      "services.webDevelopment.benefits.presence",
+      "services.webDevelopment.benefits.experience",
+      "services.webDevelopment.benefits.responsive",
+      "services.webDevelopment.benefits.seo",
+      "services.webDevelopment.benefits.conversion",
+      "services.webDevelopment.benefits.scalability"
+    ],
+    technologiesKeys: [
+      "services.webDevelopment.technologies.frontend",
+      "services.webDevelopment.technologies.backend",
+      "services.webDevelopment.technologies.cms",
+      "services.webDevelopment.technologies.ecommerce",
+      "services.webDevelopment.technologies.api",
+      "services.webDevelopment.technologies.database",
+      "services.webDevelopment.technologies.cloud"
+    ],
+    pricing: [
+      {
+        nameKey: "services.webDevelopment.pricing.basic.name",
+        priceKey: "services.webDevelopment.pricing.basic.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.basic.features.responsive",
+          "services.webDevelopment.pricing.basic.features.pages",
+          "services.webDevelopment.pricing.basic.features.seo",
+          "services.webDevelopment.pricing.basic.features.contact",
+          "services.webDevelopment.pricing.basic.features.analytics",
+          "services.webDevelopment.pricing.basic.features.support"
+        ]
+      },
+      {
+        nameKey: "services.webDevelopment.pricing.business.name",
+        priceKey: "services.webDevelopment.pricing.business.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.business.features.custom",
+          "services.webDevelopment.pricing.business.features.pages",
+          "services.webDevelopment.pricing.business.features.cms",
+          "services.webDevelopment.pricing.business.features.seo",
+          "services.webDevelopment.pricing.business.features.integration",
+          "services.webDevelopment.pricing.business.features.analytics",
+          "services.webDevelopment.pricing.business.features.support"
+        ]
+      },
+      {
+        nameKey: "services.webDevelopment.pricing.advanced.name",
+        priceKey: "services.webDevelopment.pricing.advanced.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.advanced.features.custom",
+          "services.webDevelopment.pricing.advanced.features.pages",
+          "services.webDevelopment.pricing.advanced.features.cms",
+          "services.webDevelopment.pricing.advanced.features.ecommerce",
+          "services.webDevelopment.pricing.advanced.features.api",
+          "services.webDevelopment.pricing.advanced.features.seo",
+          "services.webDevelopment.pricing.advanced.features.integration",
+          "services.webDevelopment.pricing.advanced.features.analytics",
+          "services.webDevelopment.pricing.advanced.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.webDevelopment.faqs.timeline.question",
+        answerKey: "services.webDevelopment.faqs.timeline.answer"
+      },
+      {
+        questionKey: "services.webDevelopment.faqs.cost.question",
+        answerKey: "services.webDevelopment.faqs.cost.answer"
+      },
+      {
+        questionKey: "services.webDevelopment.faqs.responsive.question",
+        answerKey: "services.webDevelopment.faqs.responsive.answer"
+      },
+      {
+        questionKey: "services.webDevelopment.faqs.seo.question",
+        answerKey: "services.webDevelopment.faqs.seo.answer"
+      },
+      {
+        questionKey: "services.webDevelopment.faqs.maintenance.question",
+        answerKey: "services.webDevelopment.faqs.maintenance.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.webDevelopment.caseStudies.ecommerce.title",
+        descriptionKey: "services.webDevelopment.caseStudies.ecommerce.description",
+        resultKeys: [
+          "services.webDevelopment.caseStudies.ecommerce.results.conversion",
+          "services.webDevelopment.caseStudies.ecommerce.results.mobile",
+          "services.webDevelopment.caseStudies.ecommerce.results.speed",
+          "services.webDevelopment.caseStudies.ecommerce.results.revenue"
+        ]
+      },
+      {
+        titleKey: "services.webDevelopment.caseStudies.corporate.title",
+        descriptionKey: "services.webDevelopment.caseStudies.corporate.description",
+        resultKeys: [
+          "services.webDevelopment.caseStudies.corporate.results.traffic",
+          "services.webDevelopment.caseStudies.corporate.results.engagement",
+          "services.webDevelopment.caseStudies.corporate.results.leads",
+          "services.webDevelopment.caseStudies.corporate.results.brand"
+        ]
+      }
+    ]
+  },
+  
+  "12": {
+    id: "12",
+    processKeys: [
+      "services.cybersecurity.process.assessment",
+      "services.cybersecurity.process.planning",
+      "services.cybersecurity.process.implementation",
+      "services.cybersecurity.process.testing",
+      "services.cybersecurity.process.monitoring",
+      "services.cybersecurity.process.training",
+      "services.cybersecurity.process.response"
+    ],
+    benefitsKeys: [
+      "services.cybersecurity.benefits.protection",
+      "services.cybersecurity.benefits.compliance",
+      "services.cybersecurity.benefits.confidence",
+      "services.cybersecurity.benefits.prevention",
+      "services.cybersecurity.benefits.reputation",
+      "services.cybersecurity.benefits.resilience"
+    ],
+    technologiesKeys: [
+      "services.cybersecurity.technologies.network",
+      "services.cybersecurity.technologies.endpoint",
+      "services.cybersecurity.technologies.cloud",
+      "services.cybersecurity.technologies.identity",
+      "services.cybersecurity.technologies.data",
+      "services.cybersecurity.technologies.monitoring",
+      "services.cybersecurity.technologies.response"
+    ],
+    pricing: [
+      {
+        nameKey: "services.cybersecurity.pricing.assessment.name",
+        priceKey: "services.cybersecurity.pricing.assessment.price",
+        featureKeys: [
+          "services.cybersecurity.pricing.assessment.features.vulnerability",
+          "services.cybersecurity.pricing.assessment.features.network",
+          "services.cybersecurity.pricing.assessment.features.compliance",
+          "services.cybersecurity.pricing.assessment.features.risk",
+          "services.cybersecurity.pricing.assessment.features.report",
+          "services.cybersecurity.pricing.assessment.features.recommendations"
+        ]
+      },
+      {
+        nameKey: "services.cybersecurity.pricing.managed.name",
+        priceKey: "services.cybersecurity.pricing.managed.price",
+        featureKeys: [
+          "services.cybersecurity.pricing.managed.features.monitoring",
+          "services.cybersecurity.pricing.managed.features.updates",
+          "services.cybersecurity.pricing.managed.features.response",
+          "services.cybersecurity.pricing.managed.features.scanning",
+          "services.cybersecurity.pricing.managed.features.firewall",
+          "services.cybersecurity.pricing.managed.features.reporting",
+          "services.cybersecurity.pricing.managed.features.support"
+        ]
+      },
+      {
+        nameKey: "services.cybersecurity.pricing.enterprise.name",
+        priceKey: "services.cybersecurity.pricing.enterprise.price",
+        featureKeys: [
+          "services.cybersecurity.pricing.enterprise.features.strategy",
+          "services.cybersecurity.pricing.enterprise.features.architecture",
+          "services.cybersecurity.pricing.enterprise.features.testing",
+          "services.cybersecurity.pricing.enterprise.features.response",
+          "services.cybersecurity.pricing.enterprise.features.training",
+          "services.cybersecurity.pricing.enterprise.features.compliance",
+          "services.cybersecurity.pricing.enterprise.features.governance"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.cybersecurity.faqs.threats.question",
+        answerKey: "services.cybersecurity.faqs.threats.answer"
+      },
+      {
+        questionKey: "services.cybersecurity.faqs.assessment.question",
+        answerKey: "services.cybersecurity.faqs.assessment.answer"
+      },
+      {
+        questionKey: "services.cybersecurity.faqs.compliance.question",
+        answerKey: "services.cybersecurity.faqs.compliance.answer"
+      },
+      {
+        questionKey: "services.cybersecurity.faqs.breach.question",
+        answerKey: "services.cybersecurity.faqs.breach.answer"
+      },
+      {
+        questionKey: "services.cybersecurity.faqs.employees.question",
+        answerKey: "services.cybersecurity.faqs.employees.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.cybersecurity.caseStudies.financial.title",
+        descriptionKey: "services.cybersecurity.caseStudies.financial.description",
+        resultKeys: [
+          "services.cybersecurity.caseStudies.financial.results.threats",
+          "services.cybersecurity.caseStudies.financial.results.compliance",
+          "services.cybersecurity.caseStudies.financial.results.response",
+          "services.cybersecurity.caseStudies.financial.results.confidence"
+        ]
+      },
+      {
+        titleKey: "services.cybersecurity.caseStudies.healthcare.title",
+        descriptionKey: "services.cybersecurity.caseStudies.healthcare.description",
+        resultKeys: [
+          "services.cybersecurity.caseStudies.healthcare.results.protection",
+          "services.cybersecurity.caseStudies.healthcare.results.compliance",
+          "services.cybersecurity.caseStudies.healthcare.results.incidents",
+          "services.cybersecurity.caseStudies.healthcare.results.efficiency"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

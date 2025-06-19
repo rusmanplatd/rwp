@@ -150,120 +150,122 @@
     
     "webDevelopment": {
       "title": "Pengembangan Web",
-      "description": "Solusi web kustom yang disesuaikan dengan kebutuhan bisnis Anda, dari website sederhana hingga aplikasi web kompleks.",
+      "description": "Website dan aplikasi web kustom yang memberikan pengalaman pengguna luar biasa dan mendorong pertumbuhan bisnis.",
       "features": {
         "responsive": "Desain Responsif",
-        "frontend": "Pengembangan Frontend",
-        "backend": "Pengembangan Backend",
-        "api": "Integrasi API"
+        "custom": "Aplikasi Web Kustom",
+        "ecommerce": "Solusi E-commerce",
+        "cms": "Manajemen Konten"
       },
       "process": {
-        "discovery": "Penemuan & Analisis Kebutuhan",
-        "design": "Desain UI/UX & Wireframing",
-        "frontend": "Pengembangan Frontend",
-        "backend": "Pengembangan Backend",
+        "discovery": "Penemuan & Pengumpulan Kebutuhan",
+        "planning": "Perencanaan & Arsitektur Informasi",
+        "design": "Desain UI/UX & Pembuatan Prototipe",
+        "development": "Pengembangan & Coding",
         "testing": "Pengujian & Jaminan Kualitas",
         "deployment": "Deployment & Peluncuran",
         "maintenance": "Pemeliharaan & Dukungan"
       },
       "benefits": {
-        "customSolutions": "Solusi kustom yang disesuaikan dengan kebutuhan bisnis spesifik Anda",
-        "responsiveDesign": "Desain responsif yang berfungsi di semua perangkat",
-        "scalableArchitecture": "Arsitektur yang dapat diskalakan untuk tumbuh bersama bisnis Anda",
-        "seoFriendly": "Struktur kode yang ramah SEO untuk visibilitas lebih baik",
-        "performanceOptimization": "Optimasi kinerja untuk waktu pemuatan yang lebih cepat",
-        "secureDevelopment": "Praktik pengembangan yang aman untuk melindungi data Anda"
+        "presence": "Membangun kehadiran online yang profesional",
+        "experience": "Memberikan pengalaman pengguna yang luar biasa",
+        "responsive": "Menjangkau pengguna di semua perangkat dengan desain responsif",
+        "seo": "Meningkatkan visibilitas dan peringkat di mesin pencari",
+        "conversion": "Meningkatkan tingkat konversi dan keterlibatan pelanggan",
+        "scalability": "Membangun solusi yang dapat diskalakan sesuai pertumbuhan bisnis Anda"
       },
       "technologies": {
-        "react": "React.js / Next.js",
-        "angular": "Angular / Vue.js",
-        "node": "Node.js / Express",
-        "django": "Django / Flask / Laravel",
-        "database": "PostgreSQL / MongoDB / MySQL",
-        "cloud": "AWS / Azure / Google Cloud",
-        "api": "GraphQL / RESTful APIs"
+        "frontend": "Frontend: React, Angular, Vue.js, Next.js",
+        "backend": "Backend: Node.js, Python, PHP, Ruby, Java",
+        "cms": "CMS: WordPress, Drupal, Contentful",
+        "ecommerce": "E-commerce: WooCommerce, Shopify, Magento",
+        "api": "Pengembangan & Integrasi API",
+        "database": "Database: MySQL, PostgreSQL, MongoDB",
+        "cloud": "Cloud: AWS, Azure, Google Cloud"
       },
       "pricing": {
         "basic": {
           "name": "Website Dasar",
-          "price": "Rp 45 juta - Rp 120 juta",
+          "price": "Rp 45 - 120 juta",
           "features": {
-            "pages": "5-10 halaman",
             "responsive": "Desain responsif",
+            "pages": "Hingga 10 halaman",
             "seo": "Pengaturan SEO dasar",
-            "cms": "Sistem manajemen konten",
-            "contact": "Formulir kontak",
-            "support": "Dukungan 3 bulan"
+            "contact": "Formulir kontak & Google Maps",
+            "analytics": "Integrasi Google Analytics",
+            "support": "Dukungan 30 hari pasca-peluncuran"
+          }
+        },
+        "business": {
+          "name": "Website Bisnis",
+          "price": "Rp 120 - 300 juta",
+          "features": {
+            "custom": "Desain & fungsionalitas kustom",
+            "pages": "Hingga 20 halaman",
+            "cms": "Sistem Manajemen Konten",
+            "seo": "Optimasi SEO lanjutan",
+            "integration": "Integrasi media sosial",
+            "analytics": "Analitik & pelaporan lanjutan",
+            "support": "Dukungan & pemeliharaan 3 bulan"
           }
         },
         "advanced": {
-          "name": "Aplikasi Web Lanjutan",
-          "price": "Rp 120 juta - Rp 375 juta",
+          "name": "Solusi Web Lanjutan",
+          "price": "Rp 300 juta+",
           "features": {
-            "functionality": "Fungsionalitas kustom",
-            "authentication": "Otentikasi pengguna",
-            "database": "Integrasi database",
-            "api": "Integrasi API pihak ketiga",
-            "dashboard": "Dasbor admin",
-            "analytics": "Analitik lanjutan",
-            "support": "Dukungan 6 bulan"
-          }
-        },
-        "enterprise": {
-          "name": "Solusi Enterprise",
-          "price": "Rp 375 juta+",
-          "features": {
-            "logic": "Logika bisnis kompleks",
-            "api": "Pengembangan API kustom",
-            "architecture": "Arsitektur berkinerja tinggi",
-            "security": "Fitur keamanan lanjutan",
-            "infrastructure": "Infrastruktur yang dapat diskalakan",
-            "integrations": "Beberapa integrasi",
+            "custom": "Aplikasi web kustom sepenuhnya",
+            "pages": "Halaman & konten tidak terbatas",
+            "cms": "Manajemen konten lanjutan",
+            "ecommerce": "Fungsionalitas e-commerce",
+            "api": "Pengembangan & integrasi API",
+            "seo": "Strategi SEO komprehensif",
+            "integration": "Integrasi sistem pihak ketiga",
+            "analytics": "Analitik & dasbor kustom",
             "support": "Dukungan & pemeliharaan 12 bulan"
           }
         }
       },
       "faqs": {
         "timeline": {
-          "question": "Berapa lama waktu yang dibutuhkan untuk membangun sebuah website?",
-          "answer": "Waktunya bervariasi berdasarkan kompleksitas. Website dasar dapat diselesaikan dalam 4-6 minggu, sementara aplikasi web kompleks mungkin membutuhkan waktu 3-6 bulan. Kami akan memberikan timeline detail selama fase penemuan."
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengembangkan website?",
+          "answer": "Jangka waktu pengembangan website bervariasi berdasarkan kompleksitas. Website informasi dasar biasanya membutuhkan waktu 4-6 minggu, website bisnis dengan fungsionalitas kustom 8-12 minggu, dan aplikasi web kompleks atau situs e-commerce dapat memakan waktu 3-6 bulan. Proses kami mencakup fase penemuan, desain, pengembangan, pengujian, dan deployment, masing-masing memerlukan waktu yang sesuai untuk hasil berkualitas."
         },
-        "mobile": {
-          "question": "Apakah website saya akan ramah seluler?",
-          "answer": "Tentu saja! Kami mendesain semua website dengan pendekatan mobile-first, memastikan mereka terlihat dan berfungsi dengan sempurna di semua perangkat termasuk smartphone, tablet, dan desktop."
+        "cost": {
+          "question": "Faktor apa saja yang mempengaruhi biaya pengembangan web?",
+          "answer": "Biaya website ditentukan oleh beberapa faktor: kompleksitas desain, jumlah halaman, persyaratan fungsionalitas kustom, kemampuan e-commerce, kebutuhan manajemen konten, integrasi pihak ketiga, persyaratan desain responsif, dan kebutuhan pemeliharaan berkelanjutan. Kami menyediakan proposal terperinci berdasarkan persyaratan spesifik Anda untuk memastikan transparansi dalam penetapan harga."
+        },
+        "responsive": {
+          "question": "Apa itu desain web responsif dan mengapa penting?",
+          "answer": "Desain web responsif memastikan website Anda beradaptasi dan tampil dengan baik di semua perangkat dan ukuran layar, dari desktop hingga smartphone. Ini sangat penting karena lebih dari 50% trafik web berasal dari perangkat mobile, Google memprioritaskan situs yang mobile-friendly dalam peringkat pencarian, dan memberikan pengalaman pengguna yang lebih baik yang mengarah pada keterlibatan dan tingkat konversi yang lebih tinggi. Semua website kami dibangun dengan desain responsif sebagai standar."
+        },
+        "seo": {
+          "question": "Bagaimana Anda mengoptimalkan website untuk mesin pencari?",
+          "answer": "Pendekatan SEO kami mencakup optimasi teknis (kecepatan loading yang cepat, responsif mobile, HTTPS yang aman), optimasi on-page (riset kata kunci, meta tag, data terstruktur), strategi konten (pembuatan konten berkualitas, tautan internal), dan pengukuran (pengaturan analitik, pelacakan kinerja). Kami membangun praktik terbaik SEO ke dalam fondasi setiap website yang kami kembangkan."
         },
         "maintenance": {
-          "question": "Bisakah Anda membantu pemeliharaan website setelah peluncuran?",
-          "answer": "Ya, kami menawarkan berbagai paket pemeliharaan untuk menjaga website Anda tetap aman, up-to-date, dan berkinerja optimal. Ini termasuk pembaruan rutin, patch keamanan, pemantauan kinerja, dan pembaruan konten."
-        },
-        "hosting": {
-          "question": "Apakah Anda menyediakan layanan hosting?",
-          "answer": "Meskipun kami tidak menyediakan hosting secara langsung, kami dapat merekomendasikan penyedia hosting yang andal berdasarkan kebutuhan Anda dan membantu mengatur website Anda pada platform hosting pilihan Anda."
-        },
-        "redesign": {
-          "question": "Bisakah Anda mendesain ulang website saya yang sudah ada?",
-          "answer": "Ya, kami mengkhususkan diri dalam redesain website. Kami akan menganalisis website Anda saat ini, mengidentifikasi area perbaikan, dan membuat desain yang modern dan efektif sambil mempertahankan atau meningkatkan nilai SEO Anda."
+          "question": "Pemeliharaan berkelanjutan apa yang dibutuhkan website?",
+          "answer": "Website memerlukan pemeliharaan rutin termasuk pembaruan keamanan, optimasi kinerja, pembaruan konten, manajemen backup, pengujian kompatibilitas dengan browser dan perangkat baru, dan peningkatan fitur berkala. Paket pemeliharaan kami mencakup layanan penting ini untuk memastikan website Anda tetap aman, berkinerja optimal, dan terus memenuhi kebutuhan bisnis Anda seiring perkembangannya."
         }
       },
       "caseStudies": {
         "ecommerce": {
-          "title": "Redesain Platform E-commerce",
-          "description": "Mendesain ulang dan membangun kembali platform e-commerce yang ketinggalan zaman untuk klien ritel, meningkatkan pengalaman berbelanja dan memodernisasi tumpukan teknologi.",
+          "title": "Redesain Website E-commerce",
+          "description": "Sepenuhnya mendesain ulang dan membangun kembali website e-commerce yang sudah ketinggalan zaman untuk pengecer khusus, berfokus pada optimasi mobile, proses checkout yang efisien, dan penemuan produk yang lebih baik.",
           "results": {
-            "conversion": "Peningkatan 43% dalam tingkat konversi",
-            "speed": "Peningkatan 65% dalam kecepatan pemuatan halaman",
-            "abandonment": "Pengurangan 27% dalam penghentian keranjang belanja",
-            "mobile": "Trafik mobile meningkat sebesar 58%"
+            "conversion": "Peningkatan 68% dalam tingkat konversi",
+            "mobile": "Peningkatan 125% dalam penjualan mobile",
+            "speed": "Peningkatan 2,5x dalam kecepatan loading halaman",
+            "revenue": "Peningkatan 43% dalam pendapatan keseluruhan"
           }
         },
-        "saas": {
-          "title": "Pengembangan Aplikasi SaaS",
-          "description": "Mengembangkan aplikasi SaaS berbasis cloud untuk manajemen proyek dengan fitur kolaborasi real-time dan pelaporan komprehensif.",
+        "corporate": {
+          "title": "Website & Portal Korporat",
+          "description": "Mengembangkan website korporat komprehensif dengan portal pelanggan terintegrasi untuk penyedia layanan B2B, memungkinkan permintaan layanan online, manajemen dokumen, dan komunikasi klien.",
           "results": {
-            "users": "Memperoleh 10.000+ pengguna dalam 6 bulan pertama",
-            "uptime": "Mencapai uptime 99,9%",
-            "tasks": "Memproses lebih dari 1 juta tugas bulanan",
-            "completion": "Mengurangi waktu penyelesaian proyek sebesar 35% bagi pengguna"
+            "traffic": "Peningkatan 85% dalam trafik organik",
+            "engagement": "Peningkatan 3,2x dalam durasi sesi rata-rata",
+            "leads": "Peningkatan 94% dalam leads berkualitas",
+            "brand": "Peningkatan signifikan dalam metrik persepsi merek"
           }
         }
       }
@@ -1358,12 +1360,122 @@
     },
     "cybersecurity": {
       "title": "Keamanan Siber",
-      "description": "Lindungi aset digital Anda dengan penilaian keamanan, implementasi, dan pemantauan yang komprehensif.",
+      "description": "Solusi keamanan komprehensif untuk melindungi aset digital, data, dan infrastruktur Anda dari ancaman yang terus berkembang.",
       "features": {
-        "securityAudit": "Audit & Penilaian Keamanan",
-        "penetrationTesting": "Pengujian Penetrasi",
-        "complianceConsulting": "Konsultasi Kepatuhan",
-        "securityTraining": "Pelatihan Kesadaran Keamanan"
+        "assessment": "Penilaian Keamanan",
+        "monitoring": "Pemantauan Keamanan 24/7",
+        "incident": "Respons Insiden",
+        "compliance": "Manajemen Kepatuhan"
+      },
+      "process": {
+        "assessment": "Penilaian & Audit Keamanan",
+        "planning": "Strategi & Perencanaan Keamanan",
+        "implementation": "Implementasi Kontrol Keamanan",
+        "testing": "Pengujian Penetrasi & Validasi",
+        "monitoring": "Pemantauan & Deteksi Berkelanjutan",
+        "training": "Pelatihan Kesadaran Keamanan",
+        "response": "Perencanaan Respons Insiden"
+      },
+      "benefits": {
+        "protection": "Perlindungan data dan sistem bisnis penting",
+        "compliance": "Kepatuhan terhadap regulasi dan standar industri",
+        "confidence": "Kepercayaan pelanggan dan pemangku kepentingan",
+        "prevention": "Pencegahan dan deteksi ancaman proaktif",
+        "reputation": "Perlindungan merek dan reputasi",
+        "resilience": "Kelangsungan bisnis dan ketahanan siber"
+      },
+      "technologies": {
+        "network": "Keamanan Jaringan (Firewall, IDS/IPS)",
+        "endpoint": "Perlindungan Endpoint & EDR",
+        "cloud": "Keamanan Cloud & CASB",
+        "identity": "Manajemen Identitas & Akses",
+        "data": "Perlindungan Data & Enkripsi",
+        "monitoring": "SIEM & Pemantauan Keamanan",
+        "response": "Alat Respons Insiden"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian Keamanan",
+          "price": "Rp 75 - 375 juta",
+          "features": {
+            "vulnerability": "Penilaian kerentanan",
+            "network": "Analisis keamanan jaringan",
+            "compliance": "Analisis kesenjangan kepatuhan",
+            "risk": "Penilaian risiko",
+            "report": "Laporan temuan terperinci",
+            "recommendations": "Rekomendasi remediasi"
+          }
+        },
+        "managed": {
+          "name": "Keamanan Terkelola",
+          "price": "Rp 30 - 150 juta/bulan",
+          "features": {
+            "monitoring": "Pemantauan keamanan 24/7",
+            "updates": "Patching & pembaruan keamanan",
+            "response": "Respons insiden",
+            "scanning": "Pemindaian kerentanan",
+            "firewall": "Manajemen firewall",
+            "reporting": "Pelaporan keamanan bulanan",
+            "support": "Dukungan & saran keamanan"
+          }
+        },
+        "enterprise": {
+          "name": "Program Keamanan Enterprise",
+          "price": "Harga Kustom",
+          "features": {
+            "strategy": "Pengembangan strategi keamanan",
+            "architecture": "Desain arsitektur keamanan",
+            "testing": "Pengujian penetrasi lanjutan",
+            "response": "Tim respons insiden",
+            "training": "Program kesadaran keamanan",
+            "compliance": "Manajemen kepatuhan regulasi",
+            "governance": "Kerangka tata kelola keamanan"
+          }
+        }
+      },
+      "faqs": {
+        "threats": {
+          "question": "Apa ancaman keamanan siber paling umum yang dihadapi bisnis saat ini?",
+          "answer": "Ancaman yang paling umum meliputi serangan ransomware, phishing dan rekayasa sosial, pelanggaran data, ancaman orang dalam, serangan rantai pasokan, dan kerentanan keamanan cloud. Bisnis kecil dan menengah semakin menjadi target karena biasanya memiliki sumber daya keamanan yang lebih sedikit. Lanskap ancaman terus berkembang, dengan penyerang mengembangkan teknik yang lebih canggih, itulah mengapa pemantauan keamanan berkelanjutan dan penilaian rutin sangat penting."
+        },
+        "assessment": {
+          "question": "Apa yang terlibat dalam penilaian keamanan siber?",
+          "answer": "Penilaian keamanan siber kami biasanya mencakup pemindaian kerentanan, pengujian penetrasi, peninjauan kontrol keamanan, evaluasi kebijakan dan prosedur, analisis kesenjangan kepatuhan, dan penilaian risiko. Kami memeriksa infrastruktur teknis, faktor manusia, dan elemen prosedural untuk memberikan pandangan komprehensif tentang postur keamanan Anda dan mengidentifikasi area untuk perbaikan. Penilaian diakhiri dengan laporan terperinci dan rekomendasi yang diprioritaskan."
+        },
+        "compliance": {
+          "question": "Bagaimana Anda membantu dengan kepatuhan regulasi?",
+          "answer": "Kami membantu dengan kepatuhan dengan terlebih dahulu mengidentifikasi regulasi mana yang berlaku untuk bisnis Anda (seperti GDPR, HIPAA, PCI DSS, dll.), melakukan penilaian kesenjangan terhadap persyaratan tersebut, mengimplementasikan kontrol dan dokumentasi yang diperlukan, mempersiapkan audit, dan menyediakan pemantauan kepatuhan berkelanjutan. Pendekatan kami mengintegrasikan persyaratan kepatuhan ke dalam program keamanan Anda yang lebih luas daripada memperlakukannya sebagai kotak centang terpisah."
+        },
+        "breach": {
+          "question": "Apa yang terjadi jika kami mengalami pelanggaran keamanan?",
+          "answer": "Dalam hal terjadi pelanggaran, proses respons insiden kami mencakup penahanan segera untuk membatasi kerusakan, investigasi menyeluruh untuk memahami ruang lingkup dan metode pelanggaran, pemberantasan ancaman, pemulihan sistem yang terkena dampak, dan analisis pasca-insiden untuk mencegah terulangnya. Kami juga membantu dengan pemberitahuan yang diperlukan kepada regulator dan pihak yang terkena dampak sesuai dengan hukum dan peraturan yang berlaku."
+        },
+        "employees": {
+          "question": "Seberapa penting pelatihan karyawan untuk keamanan siber?",
+          "answer": "Pelatihan kesadaran keamanan karyawan sangat penting karena kesalahan manusia tetap menjadi salah satu penyebab utama insiden keamanan. Program pelatihan kami mencakup simulasi phishing, sesi kesadaran keamanan, pelatihan khusus peran, dan pendidikan berkelanjutan tentang ancaman yang muncul. Kami fokus pada penciptaan budaya sadar keamanan daripada hanya menyelesaikan modul pelatihan, mengukur peningkatan perilaku dari waktu ke waktu."
+        }
+      },
+      "caseStudies": {
+        "financial": {
+          "title": "Program Keamanan Layanan Keuangan",
+          "description": "Mengimplementasikan program keamanan komprehensif untuk perusahaan jasa keuangan menengah, termasuk kontrol yang ditingkatkan, pemantauan berkelanjutan, dan manajemen kepatuhan regulasi.",
+          "results": {
+            "threats": "Pengurangan 95% dalam upaya phishing yang berhasil",
+            "compliance": "Mencapai kepatuhan penuh terhadap regulasi keuangan",
+            "response": "Mengurangi waktu respons insiden dari hari menjadi jam",
+            "confidence": "Lulus audit keamanan eksternal tanpa temuan kritis"
+          }
+        },
+        "healthcare": {
+          "title": "Perlindungan Data Kesehatan",
+          "description": "Mengembangkan dan mengimplementasikan strategi perlindungan data untuk penyedia layanan kesehatan dengan beberapa lokasi, berfokus pada keamanan data pasien, kepatuhan HIPAA, dan kesadaran keamanan staf.",
+          "results": {
+            "protection": "Mengamankan PHI di semua sistem dan endpoint",
+            "compliance": "Mempertahankan kepatuhan HIPAA berkelanjutan",
+            "incidents": "Nol insiden keamanan yang dapat dilaporkan selama 24 bulan",
+            "efficiency": "Merampingkan operasi keamanan mengurangi overhead sebesar 35%"
+          }
+        }
       }
     },
     "blockchain": {

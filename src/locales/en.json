@@ -150,120 +150,122 @@
     
     "webDevelopment": {
       "title": "Web Development",
-      "description": "Custom web solutions tailored to your business needs, from simple websites to complex web applications.",
+      "description": "Custom websites and web applications that deliver exceptional user experiences and drive business growth.",
       "features": {
         "responsive": "Responsive Design",
-        "frontend": "Frontend Development",
-        "backend": "Backend Development",
-        "api": "API Integration"
+        "custom": "Custom Web Applications",
+        "ecommerce": "E-commerce Solutions",
+        "cms": "Content Management"
       },
       "process": {
-        "discovery": "Discovery & Requirements Analysis",
-        "design": "UI/UX Design & Wireframing",
-        "frontend": "Frontend Development",
-        "backend": "Backend Development",
+        "discovery": "Discovery & Requirements Gathering",
+        "planning": "Planning & Information Architecture",
+        "design": "UI/UX Design & Prototyping",
+        "development": "Development & Coding",
         "testing": "Testing & Quality Assurance",
         "deployment": "Deployment & Launch",
         "maintenance": "Maintenance & Support"
       },
       "benefits": {
-        "customSolutions": "Custom solutions tailored to your specific business needs",
-        "responsiveDesign": "Responsive design that works on all devices",
-        "scalableArchitecture": "Scalable architecture to grow with your business",
-        "seoFriendly": "SEO-friendly code structure for better visibility",
-        "performanceOptimization": "Performance optimization for faster loading times",
-        "secureDevelopment": "Secure development practices to protect your data"
+        "presence": "Establish a professional online presence",
+        "experience": "Deliver exceptional user experiences",
+        "responsive": "Reach users on all devices with responsive design",
+        "seo": "Improve search engine visibility and rankings",
+        "conversion": "Increase conversion rates and customer engagement",
+        "scalability": "Build scalable solutions that grow with your business"
       },
       "technologies": {
-        "react": "React.js / Next.js",
-        "angular": "Angular / Vue.js",
-        "node": "Node.js / Express",
-        "django": "Django / Flask / Laravel",
-        "database": "PostgreSQL / MongoDB / MySQL",
-        "cloud": "AWS / Azure / Google Cloud",
-        "api": "GraphQL / RESTful APIs"
+        "frontend": "Frontend: React, Angular, Vue.js, Next.js",
+        "backend": "Backend: Node.js, Python, PHP, Ruby, Java",
+        "cms": "CMS: WordPress, Drupal, Contentful",
+        "ecommerce": "E-commerce: WooCommerce, Shopify, Magento",
+        "api": "API Development & Integration",
+        "database": "Database: MySQL, PostgreSQL, MongoDB",
+        "cloud": "Cloud: AWS, Azure, Google Cloud"
       },
       "pricing": {
         "basic": {
           "name": "Basic Website",
           "price": "$3,000 - $8,000",
           "features": {
-            "pages": "5-10 pages",
             "responsive": "Responsive design",
+            "pages": "Up to 10 pages",
             "seo": "Basic SEO setup",
-            "cms": "Content management system",
-            "contact": "Contact form",
-            "support": "3 months support"
+            "contact": "Contact form & Google Maps",
+            "analytics": "Google Analytics integration",
+            "support": "30 days post-launch support"
+          }
+        },
+        "business": {
+          "name": "Business Website",
+          "price": "$8,000 - $20,000",
+          "features": {
+            "custom": "Custom design & functionality",
+            "pages": "Up to 20 pages",
+            "cms": "Content Management System",
+            "seo": "Advanced SEO optimization",
+            "integration": "Social media integration",
+            "analytics": "Advanced analytics & reporting",
+            "support": "3 months support & maintenance"
           }
         },
         "advanced": {
-          "name": "Advanced Web Application",
-          "price": "$8,000 - $25,000",
+          "name": "Advanced Web Solution",
+          "price": "$20,000+",
           "features": {
-            "functionality": "Custom functionality",
-            "authentication": "User authentication",
-            "database": "Database integration",
-            "api": "Third-party API integration",
-            "dashboard": "Admin dashboard",
-            "analytics": "Advanced analytics",
-            "support": "6 months support"
-          }
-        },
-        "enterprise": {
-          "name": "Enterprise Solution",
-          "price": "$25,000+",
-          "features": {
-            "logic": "Complex business logic",
-            "api": "Custom API development",
-            "architecture": "High-performance architecture",
-            "security": "Advanced security features",
-            "infrastructure": "Scalable infrastructure",
-            "integrations": "Multiple integrations",
+            "custom": "Fully custom web application",
+            "pages": "Unlimited pages & content",
+            "cms": "Advanced content management",
+            "ecommerce": "E-commerce functionality",
+            "api": "API development & integration",
+            "seo": "Comprehensive SEO strategy",
+            "integration": "Third-party system integrations",
+            "analytics": "Custom analytics & dashboards",
             "support": "12 months support & maintenance"
           }
         }
       },
       "faqs": {
         "timeline": {
-          "question": "How long does it take to build a website?",
-          "answer": "The timeline varies based on complexity. A basic website can be completed in 4-6 weeks, while complex web applications may take 3-6 months. We'll provide a detailed timeline during the discovery phase."
+          "question": "How long does it take to develop a website?",
+          "answer": "The timeline for website development varies based on complexity. A basic informational website typically takes 4-6 weeks, a business website with custom functionality 8-12 weeks, and complex web applications or e-commerce sites can take 3-6 months. Our process includes discovery, design, development, testing, and deployment phases, each requiring appropriate time for quality results."
         },
-        "mobile": {
-          "question": "Will my website be mobile-friendly?",
-          "answer": "Absolutely! We design all websites with a mobile-first approach, ensuring they look and function perfectly on all devices including smartphones, tablets, and desktops."
+        "cost": {
+          "question": "What factors affect the cost of web development?",
+          "answer": "Website costs are determined by several factors: complexity of design, number of pages, custom functionality requirements, e-commerce capabilities, content management needs, third-party integrations, responsive design requirements, and ongoing maintenance needs. We provide detailed proposals based on your specific requirements to ensure transparency in pricing."
+        },
+        "responsive": {
+          "question": "What is responsive web design and why is it important?",
+          "answer": "Responsive web design ensures your website adapts and displays properly on all devices and screen sizes, from desktops to smartphones. It's crucial because over 50% of web traffic comes from mobile devices, Google prioritizes mobile-friendly sites in search rankings, and it provides a better user experience leading to higher engagement and conversion rates. All our websites are built with responsive design as standard."
+        },
+        "seo": {
+          "question": "How do you optimize websites for search engines?",
+          "answer": "Our SEO approach includes technical optimization (fast loading speeds, mobile responsiveness, secure HTTPS), on-page optimization (keyword research, meta tags, structured data), content strategy (quality content creation, internal linking), and measurement (analytics setup, performance tracking). We build SEO best practices into the foundation of every website we develop."
         },
         "maintenance": {
-          "question": "Can you help with website maintenance after launch?",
-          "answer": "Yes, we offer various maintenance packages to keep your website secure, up-to-date, and performing optimally. This includes regular updates, security patches, performance monitoring, and content updates."
-        },
-        "hosting": {
-          "question": "Do you provide hosting services?",
-          "answer": "While we don't provide hosting directly, we can recommend reliable hosting providers based on your needs and help set up your website on your chosen hosting platform."
-        },
-        "redesign": {
-          "question": "Can you redesign my existing website?",
-          "answer": "Yes, we specialize in website redesigns. We'll analyze your current website, identify improvement areas, and create a modern, effective design while preserving or enhancing your SEO value."
+          "question": "What ongoing maintenance does a website require?",
+          "answer": "Websites require regular maintenance including security updates, performance optimization, content updates, backup management, compatibility testing with new browsers and devices, and periodic feature enhancements. Our maintenance packages cover these essential services to ensure your website remains secure, performs optimally, and continues to meet your business needs as they evolve."
         }
       },
       "caseStudies": {
         "ecommerce": {
-          "title": "E-commerce Platform Redesign",
-          "description": "Redesigned and rebuilt an outdated e-commerce platform for a retail client, improving the shopping experience and modernizing the technology stack.",
+          "title": "E-commerce Website Redesign",
+          "description": "Completely redesigned and rebuilt an outdated e-commerce website for a specialty retailer, focusing on mobile optimization, streamlined checkout process, and improved product discovery.",
           "results": {
-            "conversion": "43% increase in conversion rate",
-            "speed": "65% improvement in page load speed",
-            "abandonment": "27% reduction in cart abandonment",
-            "mobile": "Mobile traffic increased by 58%"
+            "conversion": "68% increase in conversion rate",
+            "mobile": "125% increase in mobile sales",
+            "speed": "2.5x improvement in page load speed",
+            "revenue": "43% increase in overall revenue"
           }
         },
-        "saas": {
-          "title": "SaaS Application Development",
-          "description": "Developed a cloud-based SaaS application for project management with real-time collaboration features and comprehensive reporting.",
+        "corporate": {
+          "title": "Corporate Website & Portal",
+          "description": "Developed a comprehensive corporate website with an integrated customer portal for a B2B service provider, enabling online service requests, document management, and client communication.",
           "results": {
-            "users": "Acquired 10,000+ users within first 6 months",
-            "uptime": "Achieved 99.9% uptime",
-            "tasks": "Processed over 1 million tasks monthly",
-            "completion": "Reduced project completion time by 35% for users"
+            "traffic": "85% increase in organic traffic",
+            "engagement": "3.2x improvement in average session duration",
+            "leads": "94% increase in qualified leads",
+            "brand": "Significant improvement in brand perception metrics"
           }
         }
       }
@@ -1358,12 +1360,122 @@
     },
     "cybersecurity": {
       "title": "Cybersecurity",
-      "description": "Protect your digital assets with comprehensive security assessments, implementation, and monitoring.",
+      "description": "Comprehensive security solutions to protect your digital assets, data, and infrastructure from evolving threats.",
       "features": {
-        "securityAudit": "Security Audits & Assessments",
-        "penetrationTesting": "Penetration Testing",
-        "complianceConsulting": "Compliance Consulting",
-        "securityTraining": "Security Awareness Training"
+        "assessment": "Security Assessment",
+        "monitoring": "24/7 Security Monitoring",
+        "incident": "Incident Response",
+        "compliance": "Compliance Management"
+      },
+      "process": {
+        "assessment": "Security Assessment & Audit",
+        "planning": "Security Strategy & Planning",
+        "implementation": "Security Controls Implementation",
+        "testing": "Penetration Testing & Validation",
+        "monitoring": "Continuous Monitoring & Detection",
+        "training": "Security Awareness Training",
+        "response": "Incident Response Planning"
+      },
+      "benefits": {
+        "protection": "Protection of critical business data and systems",
+        "compliance": "Compliance with industry regulations and standards",
+        "confidence": "Customer and stakeholder confidence",
+        "prevention": "Proactive threat prevention and detection",
+        "reputation": "Brand and reputation protection",
+        "resilience": "Business continuity and cyber resilience"
+      },
+      "technologies": {
+        "network": "Network Security (Firewalls, IDS/IPS)",
+        "endpoint": "Endpoint Protection & EDR",
+        "cloud": "Cloud Security & CASB",
+        "identity": "Identity & Access Management",
+        "data": "Data Protection & Encryption",
+        "monitoring": "SIEM & Security Monitoring",
+        "response": "Incident Response Tools"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Security Assessment",
+          "price": "$5,000 - $25,000",
+          "features": {
+            "vulnerability": "Vulnerability assessment",
+            "network": "Network security analysis",
+            "compliance": "Compliance gap analysis",
+            "risk": "Risk assessment",
+            "report": "Detailed findings report",
+            "recommendations": "Remediation recommendations"
+          }
+        },
+        "managed": {
+          "name": "Managed Security",
+          "price": "$2,000 - $10,000/month",
+          "features": {
+            "monitoring": "24/7 security monitoring",
+            "updates": "Security patching & updates",
+            "response": "Incident response",
+            "scanning": "Vulnerability scanning",
+            "firewall": "Firewall management",
+            "reporting": "Monthly security reporting",
+            "support": "Security support & advice"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise Security Program",
+          "price": "Custom Pricing",
+          "features": {
+            "strategy": "Security strategy development",
+            "architecture": "Security architecture design",
+            "testing": "Advanced penetration testing",
+            "response": "Incident response team",
+            "training": "Security awareness program",
+            "compliance": "Regulatory compliance management",
+            "governance": "Security governance framework"
+          }
+        }
+      },
+      "faqs": {
+        "threats": {
+          "question": "What are the most common cybersecurity threats businesses face today?",
+          "answer": "The most prevalent threats include ransomware attacks, phishing and social engineering, data breaches, insider threats, supply chain attacks, and cloud security vulnerabilities. Small and medium businesses are increasingly targeted due to typically having fewer security resources. The threat landscape evolves constantly, with attackers developing more sophisticated techniques, which is why ongoing security monitoring and regular assessments are essential."
+        },
+        "assessment": {
+          "question": "What does a cybersecurity assessment involve?",
+          "answer": "Our cybersecurity assessments typically include vulnerability scanning, penetration testing, security control reviews, policy and procedure evaluation, compliance gap analysis, and risk assessment. We examine your technical infrastructure, human factors, and procedural elements to provide a comprehensive view of your security posture and identify areas for improvement. The assessment concludes with a detailed report and prioritized recommendations."
+        },
+        "compliance": {
+          "question": "How do you help with regulatory compliance?",
+          "answer": "We assist with compliance by first identifying which regulations apply to your business (such as GDPR, HIPAA, PCI DSS, etc.), conducting gap assessments against those requirements, implementing necessary controls and documentation, preparing for audits, and providing ongoing compliance monitoring. Our approach integrates compliance requirements into your broader security program rather than treating them as separate checkboxes."
+        },
+        "breach": {
+          "question": "What happens if we experience a security breach?",
+          "answer": "In the event of a breach, our incident response process includes immediate containment to limit damage, thorough investigation to understand the scope and method of the breach, eradication of the threat, recovery of affected systems, and post-incident analysis to prevent recurrence. We also assist with necessary notifications to regulators and affected parties in accordance with applicable laws and regulations."
+        },
+        "employees": {
+          "question": "How important is employee training for cybersecurity?",
+          "answer": "Employee security awareness training is critical as human error remains one of the leading causes of security incidents. Our training programs include phishing simulations, security awareness sessions, role-specific training, and ongoing education about emerging threats. We focus on creating a security-conscious culture rather than just completing training modules, measuring improvements in behavior over time."
+        }
+      },
+      "caseStudies": {
+        "financial": {
+          "title": "Financial Services Security Program",
+          "description": "Implemented a comprehensive security program for a mid-sized financial services firm, including enhanced controls, continuous monitoring, and regulatory compliance management.",
+          "results": {
+            "threats": "95% reduction in successful phishing attempts",
+            "compliance": "Achieved full compliance with financial regulations",
+            "response": "Reduced incident response time from days to hours",
+            "confidence": "Passed external security audits with zero critical findings"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Data Protection",
+          "description": "Developed and implemented a data protection strategy for a healthcare provider with multiple locations, focusing on patient data security, HIPAA compliance, and staff security awareness.",
+          "results": {
+            "protection": "Secured PHI across all systems and endpoints",
+            "compliance": "Maintained continuous HIPAA compliance",
+            "incidents": "Zero reportable security incidents over 24 months",
+            "efficiency": "Streamlined security operations reducing overhead by 35%"
+          }
+        }
       }
     },
     "blockchain": {
