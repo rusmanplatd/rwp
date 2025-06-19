@@ -270,12 +270,123 @@
     },
     "mobileDevelopment": {
       "title": "Pengembangan Aplikasi Mobile",
-      "description": "Aplikasi mobile native dan cross-platform untuk iOS dan Android.",
+      "description": "Aplikasi mobile kustom untuk platform iOS dan Android yang membantu bisnis terhubung dengan pelanggan di perangkat pilihan mereka.",
       "features": {
         "ios": "Pengembangan iOS",
         "android": "Pengembangan Android",
         "reactNative": "React Native",
         "flutter": "Flutter"
+      },
+      "process": {
+        "discovery": "Penemuan & Strategi",
+        "design": "Desain UI/UX",
+        "architecture": "Perencanaan Arsitektur Aplikasi",
+        "development": "Pengembangan & Coding",
+        "testing": "Pengujian Jaminan Kualitas",
+        "deployment": "Pengajuan ke App Store",
+        "support": "Dukungan Pasca-Peluncuran"
+      },
+      "benefits": {
+        "reach": "Jangkau pengguna di platform mobile pilihan mereka",
+        "engagement": "Ciptakan pengalaman pengguna yang menarik dengan fitur native",
+        "crossPlatform": "Kembangkan sekali, deploy di berbagai platform (untuk aplikasi lintas platform)",
+        "offline": "Fungsionalitas offline untuk pengalaman pengguna yang lebih baik",
+        "notifications": "Notifikasi push untuk meningkatkan keterlibatan pengguna",
+        "hardware": "Integrasi dengan hardware perangkat untuk fungsionalitas yang ditingkatkan"
+      },
+      "technologies": {
+        "ios": "iOS (Swift, SwiftUI)",
+        "android": "Android (Kotlin, Java)",
+        "reactNative": "React Native",
+        "flutter": "Flutter",
+        "firebase": "Firebase",
+        "aws": "AWS Amplify / AppSync",
+        "native": "API perangkat native"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Aplikasi Dasar",
+          "price": "Rp 150 - 375 juta",
+          "features": {
+            "platform": "Platform tunggal (iOS atau Android)",
+            "design": "Desain UI/UX dasar",
+            "screens": "3-5 layar utama",
+            "functionality": "Fungsionalitas dasar",
+            "authentication": "Otentikasi standar",
+            "support": "Dukungan 3 bulan"
+          }
+        },
+        "professional": {
+          "name": "Aplikasi Profesional",
+          "price": "Rp 375 juta - 1,1 miliar",
+          "features": {
+            "platform": "Multi-platform (iOS dan Android)",
+            "design": "Desain UI/UX kustom",
+            "screens": "5-10 layar",
+            "functionality": "Fungsionalitas lanjutan",
+            "integrations": "Integrasi pihak ketiga",
+            "notifications": "Notifikasi push",
+            "support": "Dukungan 6 bulan"
+          }
+        },
+        "enterprise": {
+          "name": "Aplikasi Enterprise",
+          "price": "Rp 1,1 miliar+",
+          "features": {
+            "platform": "Multi-platform dengan pengalaman yang dioptimalkan",
+            "design": "Desain UI/UX premium",
+            "screens": "10+ layar",
+            "functionality": "Fungsionalitas kompleks",
+            "integrations": "Berbagai integrasi pihak ketiga",
+            "security": "Fitur keamanan yang ditingkatkan",
+            "analytics": "Analitik lanjutan",
+            "support": "Dukungan & pemeliharaan 12 bulan"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Haruskah saya mengembangkan untuk iOS, Android, atau keduanya?",
+          "answer": "Tergantung pada target audiens Anda. Jika Anda menargetkan kedua platform, kami merekomendasikan pendekatan lintas platform menggunakan React Native atau Flutter untuk menghemat waktu dan biaya pengembangan. Untuk aplikasi yang sangat khusus yang memerlukan fitur spesifik platform, pengembangan native mungkin lebih baik."
+        },
+        "native": {
+          "question": "Apa perbedaan antara pengembangan native dan lintas platform?",
+          "answer": "Aplikasi native dibangun khusus untuk satu platform (iOS atau Android) menggunakan bahasa dan alat khusus platform. Aplikasi lintas platform dibangun menggunakan framework seperti React Native atau Flutter yang memungkinkan satu basis kode berjalan di beberapa platform. Aplikasi native menawarkan kinerja yang lebih baik dan akses ke semua fitur platform, sementara aplikasi lintas platform lebih hemat biaya dan lebih cepat dikembangkan."
+        },
+        "timeline": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengembangkan aplikasi mobile?",
+          "answer": "Aplikasi dasar biasanya membutuhkan waktu 2-3 bulan, aplikasi kompleksitas menengah 3-6 bulan, dan aplikasi enterprise yang kompleks 6-12 bulan. Jadwal tergantung pada fitur, kompleksitas, platform, dan persyaratan desain. Kami akan memberikan jadwal terperinci selama fase penemuan."
+        },
+        "publish": {
+          "question": "Bisakah Anda membantu mempublikasikan aplikasi saya ke app store?",
+          "answer": "Ya, kami menangani seluruh proses pengajuan app store untuk Apple App Store dan Google Play Store. Ini termasuk menyiapkan semua aset yang diperlukan, menulis deskripsi, mengatur akun pengembang jika diperlukan, dan memastikan aplikasi Anda memenuhi semua pedoman toko."
+        },
+        "maintenance": {
+          "question": "Dukungan seperti apa yang Anda berikan setelah peluncuran aplikasi?",
+          "answer": "Kami menawarkan berbagai paket dukungan pasca-peluncuran termasuk perbaikan bug, pemantauan kinerja, kompatibilitas pembaruan OS, peningkatan fitur, dan implementasi umpan balik pengguna. Tujuan kami adalah memastikan aplikasi Anda tetap berfungsi, aman, dan up-to-date dengan perubahan platform terbaru."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "Aplikasi Mobile E-commerce",
+          "description": "Mengembangkan pengalaman belanja mobile komprehensif untuk jaringan ritel, terintegrasi dengan sistem inventaris dan pembayaran yang sudah ada.",
+          "results": {
+            "sales": "Peningkatan 32% dalam penjualan mobile",
+            "engagement": "Waktu sesi rata-rata meningkat sebesar 4,5 menit",
+            "conversion": "Tingkat konversi 28% lebih tinggi dibandingkan dengan web mobile",
+            "retention": "Peningkatan 45% dalam retensi pelanggan"
+          }
+        },
+        "healthcare": {
+          "title": "Aplikasi Penyedia Layanan Kesehatan",
+          "description": "Menciptakan platform keterlibatan pasien yang aman memungkinkan penjadwalan janji temu, akses rekam medis, dan konsultasi telemedicine.",
+          "results": {
+            "adoption": "Tingkat adopsi pasien 85% dalam 6 bulan",
+            "satisfaction": "Skor kepuasan pasien meningkat sebesar 42%",
+            "efficiency": "Pengurangan 30% dalam beban kerja administratif",
+            "compliance": "Kepatuhan HIPAA 100% tanpa insiden keamanan"
+          }
+        }
       }
     },
     "uiUxDesign": {

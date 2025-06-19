@@ -270,12 +270,123 @@
     },
     "mobileDevelopment": {
       "title": "Mobile App Development",
-      "description": "Native and cross-platform mobile applications for iOS and Android.",
+      "description": "Custom mobile applications for iOS and Android platforms that help businesses connect with customers on their preferred devices.",
       "features": {
         "ios": "iOS Development",
         "android": "Android Development",
         "reactNative": "React Native",
         "flutter": "Flutter"
+      },
+      "process": {
+        "discovery": "Discovery & Strategy",
+        "design": "UI/UX Design",
+        "architecture": "App Architecture Planning",
+        "development": "Development & Coding",
+        "testing": "Quality Assurance Testing",
+        "deployment": "App Store Submission",
+        "support": "Post-Launch Support"
+      },
+      "benefits": {
+        "reach": "Reach users on their preferred mobile platforms",
+        "engagement": "Create engaging user experiences with native features",
+        "crossPlatform": "Develop once, deploy on multiple platforms (for cross-platform apps)",
+        "offline": "Offline functionality for better user experience",
+        "notifications": "Push notifications to increase user engagement",
+        "hardware": "Integration with device hardware for enhanced functionality"
+      },
+      "technologies": {
+        "ios": "iOS (Swift, SwiftUI)",
+        "android": "Android (Kotlin, Java)",
+        "reactNative": "React Native",
+        "flutter": "Flutter",
+        "firebase": "Firebase",
+        "aws": "AWS Amplify / AppSync",
+        "native": "Native device APIs"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic App",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "platform": "Single platform (iOS or Android)",
+            "design": "Basic UI/UX design",
+            "screens": "3-5 core screens",
+            "functionality": "Basic functionality",
+            "authentication": "Standard authentication",
+            "support": "3 months support"
+          }
+        },
+        "professional": {
+          "name": "Professional App",
+          "price": "$25,000 - $75,000",
+          "features": {
+            "platform": "Multi-platform (iOS and Android)",
+            "design": "Custom UI/UX design",
+            "screens": "5-10 screens",
+            "functionality": "Advanced functionality",
+            "integrations": "Third-party integrations",
+            "notifications": "Push notifications",
+            "support": "6 months support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise App",
+          "price": "$75,000+",
+          "features": {
+            "platform": "Multi-platform with optimized experience",
+            "design": "Premium UI/UX design",
+            "screens": "10+ screens",
+            "functionality": "Complex functionality",
+            "integrations": "Multiple third-party integrations",
+            "security": "Enhanced security features",
+            "analytics": "Advanced analytics",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Should I develop for iOS, Android, or both?",
+          "answer": "It depends on your target audience. If you're targeting both platforms, we recommend a cross-platform approach using React Native or Flutter to save development time and costs. For highly specialized apps requiring platform-specific features, native development might be better."
+        },
+        "native": {
+          "question": "What's the difference between native and cross-platform development?",
+          "answer": "Native apps are built specifically for one platform (iOS or Android) using platform-specific languages and tools. Cross-platform apps are built using frameworks like React Native or Flutter that allow a single codebase to run on multiple platforms. Native apps offer better performance and access to all platform features, while cross-platform apps are more cost-effective and faster to develop."
+        },
+        "timeline": {
+          "question": "How long does it take to develop a mobile app?",
+          "answer": "A basic app typically takes 2-3 months, a mid-complexity app 3-6 months, and a complex enterprise app 6-12 months. The timeline depends on features, complexity, platforms, and design requirements. We'll provide a detailed timeline during the discovery phase."
+        },
+        "publish": {
+          "question": "Can you help publish my app to the app stores?",
+          "answer": "Yes, we handle the entire app store submission process for both Apple App Store and Google Play Store. This includes preparing all necessary assets, writing descriptions, setting up developer accounts if needed, and ensuring your app meets all store guidelines."
+        },
+        "maintenance": {
+          "question": "What kind of support do you provide after the app launch?",
+          "answer": "We offer various post-launch support packages including bug fixes, performance monitoring, OS updates compatibility, feature enhancements, and user feedback implementation. Our goal is to ensure your app remains functional, secure, and up-to-date with the latest platform changes."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Mobile App",
+          "description": "Developed a comprehensive mobile shopping experience for a retail chain, integrating with their existing inventory and payment systems.",
+          "results": {
+            "sales": "32% increase in mobile sales",
+            "engagement": "Average session time increased by 4.5 minutes",
+            "conversion": "28% higher conversion rate compared to mobile web",
+            "retention": "45% increase in customer retention"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider App",
+          "description": "Created a secure patient engagement platform allowing appointment scheduling, medical record access, and telemedicine consultations.",
+          "results": {
+            "adoption": "85% patient adoption rate within 6 months",
+            "satisfaction": "Patient satisfaction scores improved by 42%",
+            "efficiency": "30% reduction in administrative workload",
+            "compliance": "100% HIPAA compliance with zero security incidents"
+          }
+        }
       }
     },
     "uiUxDesign": {
