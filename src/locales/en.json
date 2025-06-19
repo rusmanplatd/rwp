@@ -318,7 +318,8 @@
       "nextjs": "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
       "nodejs": "I've worked with Node.js for over 5 years, building RESTful APIs, microservices, and real-time applications. I'm experienced with Express, Fastify, and various database integrations.",
       "go": "I have 3 years of experience with Go, developing high-performance backend services, APIs, and microservices. I've used it for building concurrent systems that handle thousands of requests per second."
-    },
+    }
+  },
   "portfolio": {
     "fullstack": "Fullstack",
     "softwareEngineer": "Software Engineer",

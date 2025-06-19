@@ -7,20 +7,20 @@
     "close": "Tutup",
     "commandPalette": "Palet Perintah",
     "searchCommand": "Cari perintah untuk dijalankan...",
-    "sidebar": "Sidebar",
-    "sidebarDescription": "Menampilkan sidebar ponsel.",
-    "toggleSidebar": "Alihkan Sidebar",
+    "sidebar": "Bilah Samping",
+    "sidebarDescription": "Menampilkan bilah samping seluler.",
+    "toggleSidebar": "Alihkan Bilah Samping",
     "more": "Lainnya",
     "morePages": "Halaman lainnya",
     "previous": "Sebelumnya",
-    "next": "Selanjutnya",
+    "next": "Berikutnya",
     "previousPage": "Ke halaman sebelumnya",
     "nextPage": "Ke halaman berikutnya"
   },
   "home": {
     "pageTitle": "Beranda",
     "greeting": "Halo, Saya",
-    "title": "Pengembang Full Stack",
+    "title": "Full Stack Developer",
     "intro": "Saya membangun aplikasi web modern dengan teknologi mutakhir.",
     "viewProjects": "Lihat Proyek",
     "readBlog": "Baca Blog"
@@ -33,7 +33,7 @@
     "viewSource": "Lihat Kode Sumber",
     "liveDemo": "Demo Langsung",
     "timeline": "Timeline",
-    "techStack": "Stack Teknologi",
+    "techStack": "Tech Stack",
     "teamSize": "Ukuran Tim",
     "overview": "Ikhtisar",
     "features": "Fitur",
@@ -61,41 +61,41 @@
     },
     "ecommerce-platform": {
       "title": "Platform E-commerce",
-      "description": "Platform e-commerce lengkap dengan React dan Redux"
+      "description": "Platform e-commerce lengkap yang dibangun dengan React dan Redux"
     },
     "task-management-app": {
       "title": "Aplikasi Manajemen Tugas",
       "description": "Aplikasi manajemen tugas kolaboratif dengan React dan WebSockets"
     },
     "featureItems": {
-      "userAuth": "Autentikasi dan profil pengguna",
+      "userAuth": "Autentikasi pengguna dan profil",
       "productCatalog": "Katalog produk dengan kategori dan pencarian",
       "shoppingCart": "Keranjang belanja dan proses checkout",
       "paymentProcessing": "Pemrosesan pembayaran dengan Stripe",
       "orderTracking": "Pelacakan dan riwayat pesanan",
-      "adminDashboard": "Dashboard admin untuk manajemen inventaris",
-      "salesAnalytics": "Analitik dan pelaporan penjualan",
+      "adminDashboard": "Dasbor admin untuk manajemen inventaris",
+      "salesAnalytics": "Analitik penjualan dan pelaporan",
       "dragDrop": "Manajemen tugas dengan drag-and-drop",
       "realTimeCollab": "Kolaborasi real-time",
       "teamWorkspaces": "Ruang kerja tim dan izin",
       "taskComments": "Komentar dan lampiran tugas",
       "customWorkflows": "Alur kerja dan label yang dapat disesuaikan",
       "calendarViews": "Tampilan kalender dan timeline",
-      "analyticsBoard": "Dashboard analitik kinerja"
+      "analyticsBoard": "Dasbor analitik kinerja"
     },
     "challengeItems": {
       "realTimeInventory": "Mengimplementasikan pembaruan inventaris real-time di beberapa sesi",
       "securePayment": "Membangun sistem pemrosesan pembayaran yang aman",
-      "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk yang besar",
+      "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk besar",
       "realTimePerformance": "Mengimplementasikan pembaruan real-time tanpa penurunan kinerja",
       "permissionSystem": "Membangun sistem izin yang fleksibel untuk berbagai peran tim",
-      "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di semua perangkat"
+      "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di berbagai perangkat"
     },
     "solutionItems": {
       "websockets": "Menggunakan WebSockets untuk pembaruan real-time antar klien",
-      "stripeIntegration": "Mengintegrasikan API pembayaran aman Stripe dengan alur checkout khusus",
+      "stripeIntegration": "Mengintegrasikan API pembayaran Stripe yang aman dengan alur checkout kustom",
       "dbIndexing": "Mengimplementasikan strategi pengindeksan database dan caching kueri",
-      "socketio": "Menggunakan Socket.io dengan penanganan peristiwa yang dioptimalkan untuk pembaruan real-time",
+      "socketio": "Menggunakan Socket.io dengan penanganan acara yang dioptimalkan untuk pembaruan real-time",
       "roleBasedAccess": "Mengembangkan sistem kontrol akses berbasis peran dengan izin terperinci",
       "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh"
     },
@@ -103,7 +103,7 @@
       "ecommerce": {
         "title": "Platform E-commerce",
         "description": "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, autentikasi pengguna, dan pemrosesan pembayaran.",
-        "longDescription": "Platform e-commerce ini dibangun untuk memberikan pengalaman berbelanja yang mulus bagi pengguna sambil memberikan alat yang kuat kepada pemilik toko untuk mengelola inventaris, pesanan, dan hubungan pelanggan mereka.\n\nAplikasi ini memiliki desain responsif yang berfungsi di semua perangkat, pembaruan inventaris real-time, pemrosesan pembayaran yang aman dengan Stripe, dan dasbor admin yang komprehensif dengan analitik penjualan.\n\nFrontend dibangun dengan React dan TypeScript, memanfaatkan pola React modern seperti hooks dan context untuk manajemen state. Backend menggunakan Node.js dengan Express, terhubung ke database PostgreSQL untuk persistensi data."
+        "longDescription": "Platform e-commerce ini dibangun untuk memberikan pengalaman belanja yang mulus bagi pengguna sambil memberikan pemilik toko alat yang kuat untuk mengelola inventaris, pesanan, dan hubungan pelanggan.\n\nAplikasi ini memiliki desain responsif yang berfungsi di semua perangkat, pembaruan inventaris real-time, pemrosesan pembayaran yang aman dengan Stripe, dan dasbor admin komprehensif dengan analitik penjualan.\n\nFrontend dibangun dengan React dan TypeScript, menggunakan pola React modern seperti hooks dan context untuk manajemen state. Backend menggunakan Node.js dengan Express, terhubung ke database PostgreSQL untuk persistensi data."
       },
       "taskManagement": {
         "title": "Aplikasi Manajemen Tugas",
