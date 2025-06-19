@@ -1735,6 +1735,234 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "16": {
+    id: "16",
+    processKeys: [
+      "services.crm.process.assessment",
+      "services.crm.process.strategy",
+      "services.crm.process.selection",
+      "services.crm.process.implementation",
+      "services.crm.process.integration",
+      "services.crm.process.training",
+      "services.crm.process.optimization"
+    ],
+    benefitsKeys: [
+      "services.crm.benefits.relationships",
+      "services.crm.benefits.sales",
+      "services.crm.benefits.service",
+      "services.crm.benefits.insights",
+      "services.crm.benefits.efficiency",
+      "services.crm.benefits.collaboration"
+    ],
+    technologiesKeys: [
+      "services.crm.technologies.salesforce",
+      "services.crm.technologies.dynamics",
+      "services.crm.technologies.hubspot",
+      "services.crm.technologies.zoho",
+      "services.crm.technologies.pipedrive",
+      "services.crm.technologies.sugarcrm",
+      "services.crm.technologies.freshsales"
+    ],
+    pricing: [
+      {
+        nameKey: "services.crm.pricing.quickstart.name",
+        priceKey: "services.crm.pricing.quickstart.price",
+        featureKeys: [
+          "services.crm.pricing.quickstart.features.setup",
+          "services.crm.pricing.quickstart.features.migration",
+          "services.crm.pricing.quickstart.features.configuration",
+          "services.crm.pricing.quickstart.features.training",
+          "services.crm.pricing.quickstart.features.templates",
+          "services.crm.pricing.quickstart.features.support"
+        ]
+      },
+      {
+        nameKey: "services.crm.pricing.professional.name",
+        priceKey: "services.crm.pricing.professional.price",
+        featureKeys: [
+          "services.crm.pricing.professional.features.strategy",
+          "services.crm.pricing.professional.features.implementation",
+          "services.crm.pricing.professional.features.customization",
+          "services.crm.pricing.professional.features.integration",
+          "services.crm.pricing.professional.features.automation",
+          "services.crm.pricing.professional.features.training",
+          "services.crm.pricing.professional.features.support"
+        ]
+      },
+      {
+        nameKey: "services.crm.pricing.enterprise.name",
+        priceKey: "services.crm.pricing.enterprise.price",
+        featureKeys: [
+          "services.crm.pricing.enterprise.features.transformation",
+          "services.crm.pricing.enterprise.features.implementation",
+          "services.crm.pricing.enterprise.features.integration",
+          "services.crm.pricing.enterprise.features.customization",
+          "services.crm.pricing.enterprise.features.analytics",
+          "services.crm.pricing.enterprise.features.change",
+          "services.crm.pricing.enterprise.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.crm.faqs.platform.question",
+        answerKey: "services.crm.faqs.platform.answer"
+      },
+      {
+        questionKey: "services.crm.faqs.implementation.question",
+        answerKey: "services.crm.faqs.implementation.answer"
+      },
+      {
+        questionKey: "services.crm.faqs.migration.question",
+        answerKey: "services.crm.faqs.migration.answer"
+      },
+      {
+        questionKey: "services.crm.faqs.adoption.question",
+        answerKey: "services.crm.faqs.adoption.answer"
+      },
+      {
+        questionKey: "services.crm.faqs.roi.question",
+        answerKey: "services.crm.faqs.roi.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.crm.caseStudies.sales.title",
+        descriptionKey: "services.crm.caseStudies.sales.description",
+        resultKeys: [
+          "services.crm.caseStudies.sales.results.pipeline",
+          "services.crm.caseStudies.sales.results.conversion",
+          "services.crm.caseStudies.sales.results.cycle",
+          "services.crm.caseStudies.sales.results.revenue"
+        ]
+      },
+      {
+        titleKey: "services.crm.caseStudies.service.title",
+        descriptionKey: "services.crm.caseStudies.service.description",
+        resultKeys: [
+          "services.crm.caseStudies.service.results.resolution",
+          "services.crm.caseStudies.service.results.satisfaction",
+          "services.crm.caseStudies.service.results.retention",
+          "services.crm.caseStudies.service.results.efficiency"
+        ]
+      }
+    ]
+  },
+  
+  "17": {
+    id: "17",
+    processKeys: [
+      "services.pm.process.assessment",
+      "services.pm.process.planning",
+      "services.pm.process.setup",
+      "services.pm.process.implementation",
+      "services.pm.process.training",
+      "services.pm.process.transition",
+      "services.pm.process.support"
+    ],
+    benefitsKeys: [
+      "services.pm.benefits.delivery",
+      "services.pm.benefits.visibility",
+      "services.pm.benefits.efficiency",
+      "services.pm.benefits.collaboration",
+      "services.pm.benefits.quality",
+      "services.pm.benefits.decisions"
+    ],
+    technologiesKeys: [
+      "services.pm.technologies.jira",
+      "services.pm.technologies.asana",
+      "services.pm.technologies.monday",
+      "services.pm.technologies.clickup",
+      "services.pm.technologies.smartsheet",
+      "services.pm.technologies.microsoft",
+      "services.pm.technologies.trello"
+    ],
+    pricing: [
+      {
+        nameKey: "services.pm.pricing.quickstart.name",
+        priceKey: "services.pm.pricing.quickstart.price",
+        featureKeys: [
+          "services.pm.pricing.quickstart.features.setup",
+          "services.pm.pricing.quickstart.features.templates",
+          "services.pm.pricing.quickstart.features.workflows",
+          "services.pm.pricing.quickstart.features.training",
+          "services.pm.pricing.quickstart.features.documentation",
+          "services.pm.pricing.quickstart.features.support"
+        ]
+      },
+      {
+        nameKey: "services.pm.pricing.professional.name",
+        priceKey: "services.pm.pricing.professional.price",
+        featureKeys: [
+          "services.pm.pricing.professional.features.assessment",
+          "services.pm.pricing.professional.features.implementation",
+          "services.pm.pricing.professional.features.customization",
+          "services.pm.pricing.professional.features.integration",
+          "services.pm.pricing.professional.features.automation",
+          "services.pm.pricing.professional.features.training",
+          "services.pm.pricing.professional.features.support"
+        ]
+      },
+      {
+        nameKey: "services.pm.pricing.enterprise.name",
+        priceKey: "services.pm.pricing.enterprise.price",
+        featureKeys: [
+          "services.pm.pricing.enterprise.features.transformation",
+          "services.pm.pricing.enterprise.features.methodology",
+          "services.pm.pricing.enterprise.features.integration",
+          "services.pm.pricing.enterprise.features.governance",
+          "services.pm.pricing.enterprise.features.change",
+          "services.pm.pricing.enterprise.features.coaching",
+          "services.pm.pricing.enterprise.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.pm.faqs.tool.question",
+        answerKey: "services.pm.faqs.tool.answer"
+      },
+      {
+        questionKey: "services.pm.faqs.methodology.question",
+        answerKey: "services.pm.faqs.methodology.answer"
+      },
+      {
+        questionKey: "services.pm.faqs.implementation.question",
+        answerKey: "services.pm.faqs.implementation.answer"
+      },
+      {
+        questionKey: "services.pm.faqs.adoption.question",
+        answerKey: "services.pm.faqs.adoption.answer"
+      },
+      {
+        questionKey: "services.pm.faqs.roi.question",
+        answerKey: "services.pm.faqs.roi.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.pm.caseStudies.agile.title",
+        descriptionKey: "services.pm.caseStudies.agile.description",
+        resultKeys: [
+          "services.pm.caseStudies.agile.results.delivery",
+          "services.pm.caseStudies.agile.results.quality",
+          "services.pm.caseStudies.agile.results.visibility",
+          "services.pm.caseStudies.agile.results.satisfaction"
+        ]
+      },
+      {
+        titleKey: "services.pm.caseStudies.pmo.title",
+        descriptionKey: "services.pm.caseStudies.pmo.description",
+        resultKeys: [
+          "services.pm.caseStudies.pmo.results.governance",
+          "services.pm.caseStudies.pmo.results.success",
+          "services.pm.caseStudies.pmo.results.resources",
+          "services.pm.caseStudies.pmo.results.alignment"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

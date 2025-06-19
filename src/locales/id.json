@@ -1907,6 +1907,246 @@
           }
         }
       }
+    },
+    "crm": {
+      "title": "Customer Relationship Management",
+      "description": "Transformasikan hubungan pelanggan Anda dengan solusi CRM yang mendorong penjualan, meningkatkan layanan, dan meningkatkan loyalitas pelanggan.",
+      "features": {
+        "sales": "Otomatisasi Penjualan",
+        "marketing": "Otomatisasi Pemasaran",
+        "service": "Layanan Pelanggan",
+        "analytics": "Analitik Pelanggan"
+      },
+      "process": {
+        "assessment": "Penilaian Kebutuhan CRM",
+        "strategy": "Pengembangan Strategi CRM",
+        "selection": "Pemilihan Platform",
+        "implementation": "Implementasi & Konfigurasi",
+        "integration": "Integrasi Data",
+        "training": "Pelatihan Pengguna & Adopsi",
+        "optimization": "Optimasi Berkelanjutan"
+      },
+      "benefits": {
+        "relationships": "Hubungan pelanggan yang lebih kuat",
+        "sales": "Peningkatan efektivitas penjualan",
+        "service": "Peningkatan layanan pelanggan",
+        "insights": "Wawasan pelanggan yang lebih baik",
+        "efficiency": "Proses penjualan dan layanan yang efisien",
+        "collaboration": "Peningkatan kolaborasi tim"
+      },
+      "technologies": {
+        "salesforce": "Salesforce",
+        "dynamics": "Microsoft Dynamics 365",
+        "hubspot": "HubSpot",
+        "zoho": "Zoho CRM",
+        "pipedrive": "Pipedrive",
+        "sugarcrm": "SugarCRM",
+        "freshsales": "Freshsales"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "CRM QuickStart",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "setup": "Pengaturan CRM dasar",
+            "migration": "Migrasi data",
+            "configuration": "Konfigurasi standar",
+            "training": "Pelatihan pengguna dasar",
+            "templates": "Template & laporan standar",
+            "support": "Dukungan 30 hari pasca-implementasi"
+          }
+        },
+        "professional": {
+          "name": "Implementasi CRM Profesional",
+          "price": "Rp 225 - 750 juta",
+          "features": {
+            "strategy": "Pengembangan strategi CRM",
+            "implementation": "Implementasi CRM lengkap",
+            "customization": "Konfigurasi kustom",
+            "integration": "Integrasi dengan sistem utama",
+            "automation": "Otomatisasi penjualan & pemasaran",
+            "training": "Program pelatihan komprehensif",
+            "support": "Dukungan 3 bulan pasca-implementasi"
+          }
+        },
+        "enterprise": {
+          "name": "Transformasi CRM Enterprise",
+          "price": "Rp 750 juta+",
+          "features": {
+            "transformation": "Transformasi pengalaman pelanggan",
+            "implementation": "Implementasi CRM seluruh enterprise",
+            "integration": "Integrasi sistem lengkap",
+            "customization": "Kustomisasi lanjutan",
+            "analytics": "Analitik & pelaporan lanjutan",
+            "change": "Manajemen perubahan & adopsi",
+            "support": "Dukungan & optimasi berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Platform CRM mana yang tepat untuk bisnis saya?",
+          "answer": "Platform CRM yang tepat tergantung pada kebutuhan bisnis spesifik, ukuran, industri, anggaran, dan teknologi yang sudah ada. Untuk bisnis kecil dengan kebutuhan dasar, platform seperti HubSpot, Zoho CRM, atau Pipedrive sering memberikan keseimbangan yang baik antara fungsionalitas dan keterjangkauan. Bisnis menengah mungkin mendapat manfaat dari solusi yang lebih kuat seperti Salesforce Essentials atau Microsoft Dynamics 365. Organisasi enterprise biasanya membutuhkan kemampuan penuh dari Salesforce, Dynamics 365, atau platform enterprise serupa. Kami mengevaluasi faktor-faktor seperti kompleksitas proses penjualan Anda, persyaratan integrasi, kebutuhan kustomisasi, persyaratan aksesibilitas mobile, dan anggaran untuk merekomendasikan yang paling sesuai dengan situasi spesifik Anda."
+        },
+        "implementation": {
+          "question": "Berapa lama implementasi CRM membutuhkan waktu?",
+          "answer": "Jangka waktu implementasi CRM bervariasi berdasarkan kompleksitas kebutuhan Anda, ukuran organisasi Anda, dan tingkat kustomisasi dan integrasi yang diperlukan. Implementasi dasar untuk bisnis kecil dapat diselesaikan dalam 2-4 minggu. Bisnis menengah dengan kompleksitas sedang biasanya membutuhkan waktu 1-3 bulan. Implementasi enterprise dengan kustomisasi ekstensif, integrasi dengan beberapa sistem, dan peluncuran seluruh organisasi dapat memakan waktu 3-6 bulan atau lebih. Kami mengikuti pendekatan implementasi agile, sering menerapkan fungsionalitas inti terlebih dahulu untuk memberikan nilai langsung, kemudian menambahkan kemampuan tambahan secara bertahap. Pendekatan ini memungkinkan tim Anda beradaptasi dengan sistem baru secara bertahap sambil melihat manfaat dengan cepat."
+        },
+        "migration": {
+          "question": "Bagaimana Anda menangani migrasi data ke CRM baru?",
+          "answer": "Migrasi data adalah komponen penting dari implementasi CRM. Pendekatan kami mencakup penilaian data (mengidentifikasi data apa yang akan dimigrasikan), pembersihan data (menghapus duplikat dan memperbaiki kesalahan), pemetaan (mendefinisikan bagaimana data akan diterjemahkan ke sistem baru), pengujian (melakukan migrasi percobaan), validasi, dan migrasi akhir. Kami biasanya merekomendasikan pendekatan bertahap, dimulai dengan data pelanggan dan penjualan penting, kemudian memperluas ke aktivitas historis, peluang, dan set data lainnya. Kami menggunakan alat migrasi khusus dan telah mengembangkan praktik terbaik untuk memastikan integritas data sepanjang proses. Kami juga membantu menetapkan prosedur tata kelola data untuk mempertahankan kualitas data dalam sistem baru."
+        },
+        "adoption": {
+          "question": "Bagaimana Anda memastikan adopsi pengguna terhadap CRM baru?",
+          "answer": "Adopsi pengguna sering menjadi tantangan terbesar dalam implementasi CRM. Pendekatan kami meliputi melibatkan pengguna akhir sejak awal dalam proses desain, mengkonfigurasi sistem agar sesuai dengan proses penjualan dan layanan Anda, membuat antarmuka intuitif dan ramah pengguna, menyediakan pelatihan komprehensif yang disesuaikan dengan peran pengguna yang berbeda, membuat panduan referensi cepat dan dokumentasi, mengidentifikasi dan memberdayakan champion CRM dalam organisasi Anda, menetapkan metrik dan akuntabilitas yang jelas untuk penggunaan CRM, dan menyediakan dukungan dan pembinaan berkelanjutan. Kami fokus pada menunjukkan 'apa manfaatnya bagi saya' untuk setiap kelompok pengguna untuk memastikan mereka memahami bagaimana CRM akan membuat pekerjaan mereka lebih mudah dan lebih produktif."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari implementasi CRM?",
+          "answer": "ROI dari implementasi CRM biasanya berasal dari peningkatan produktivitas penjualan, peningkatan tingkat konversi prospek, peningkatan retensi pelanggan, dan efisiensi operasional. Klien kami biasanya melihat peningkatan seperti kenaikan 20-30% dalam produktivitas penjualan, tingkat konversi 15-25% lebih tinggi, pengurangan 25-35% dalam panjang siklus penjualan, peningkatan 10-20% dalam tingkat retensi pelanggan, dan pengurangan 15-30% dalam biaya layanan pelanggan. Jangka waktu untuk mencapai ROI bervariasi, dengan beberapa manfaat direalisasikan dalam beberapa bulan pertama dan yang lain terakumulasi selama 1-2 tahun seiring dengan matangnya proses dan meningkatnya adopsi. Kami bekerja sama dengan Anda untuk menetapkan KPI yang jelas dan kerangka pengukuran untuk melacak dan mengukur manfaat ini sepanjang implementasi dan seterusnya."
+        }
+      },
+      "caseStudies": {
+        "sales": {
+          "title": "Transformasi Proses Penjualan",
+          "description": "Mengimplementasikan solusi CRM komprehensif untuk perusahaan teknologi B2B, merampingkan proses penjualan mereka dan memberikan visibilitas ke seluruh perjalanan pelanggan.",
+          "results": {
+            "pipeline": "Visibilitas pipeline lengkap di semua tahap penjualan",
+            "conversion": "Peningkatan 28% dalam konversi prospek ke peluang",
+            "cycle": "Pengurangan 35% dalam panjang siklus penjualan",
+            "revenue": "Peningkatan 22% dalam ukuran transaksi rata-rata"
+          }
+        },
+        "service": {
+          "title": "Keunggulan Layanan Pelanggan",
+          "description": "Mentransformasi operasi layanan pelanggan untuk perusahaan ritel dengan solusi CRM terintegrasi, memungkinkan interaksi pelanggan yang dipersonalisasi di semua titik kontak.",
+          "results": {
+            "resolution": "Waktu resolusi kasus 45% lebih cepat",
+            "satisfaction": "Peningkatan 32% dalam skor kepuasan pelanggan",
+            "retention": "Peningkatan 18% dalam tingkat retensi pelanggan",
+            "efficiency": "Pengurangan 27% dalam biaya operasional layanan"
+          }
+        }
+      }
+    },
+    "pm": {
+      "title": "Manajemen Proyek",
+      "description": "Optimalkan pengiriman proyek Anda dengan layanan dan alat manajemen proyek profesional yang memastikan hasil tepat waktu dan sesuai anggaran.",
+      "features": {
+        "agile": "Manajemen Proyek Agile",
+        "waterfall": "Waterfall Tradisional",
+        "hybrid": "Metodologi Hybrid",
+        "pmo": "Pengaturan & Optimasi PMO"
+      },
+      "process": {
+        "assessment": "Penilaian Manajemen Proyek",
+        "planning": "Perencanaan Metodologi & Proses",
+        "setup": "Pemilihan & Pengaturan Alat",
+        "implementation": "Implementasi Proses",
+        "training": "Pelatihan Tim",
+        "transition": "Transisi & Manajemen Perubahan",
+        "support": "Dukungan & Optimasi Berkelanjutan"
+      },
+      "benefits": {
+        "delivery": "Peningkatan tingkat pengiriman proyek",
+        "visibility": "Visibilitas proyek yang lebih baik",
+        "efficiency": "Peningkatan efisiensi tim",
+        "collaboration": "Kolaborasi tim yang lebih baik",
+        "quality": "Hasil yang lebih berkualitas",
+        "decisions": "Pengambilan keputusan berbasis data"
+      },
+      "technologies": {
+        "jira": "Jira & Atlassian Suite",
+        "asana": "Asana",
+        "monday": "Monday.com",
+        "clickup": "ClickUp",
+        "smartsheet": "Smartsheet",
+        "microsoft": "Microsoft Project & Planner",
+        "trello": "Trello"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "QuickStart Alat PM",
+          "price": "Rp 45 - 150 juta",
+          "features": {
+            "setup": "Pengaturan & konfigurasi alat",
+            "templates": "Template proyek",
+            "workflows": "Pengaturan alur kerja dasar",
+            "training": "Pelatihan tim dasar",
+            "documentation": "Dokumentasi proses",
+            "support": "Dukungan 30 hari pasca-implementasi"
+          }
+        },
+        "professional": {
+          "name": "Implementasi PM Profesional",
+          "price": "Rp 150 - 450 juta",
+          "features": {
+            "assessment": "Penilaian PM komprehensif",
+            "implementation": "Implementasi metodologi lengkap",
+            "customization": "Alur kerja & proses kustom",
+            "integration": "Integrasi alat",
+            "automation": "Otomatisasi proses",
+            "training": "Program pelatihan komprehensif",
+            "support": "Dukungan implementasi 3 bulan"
+          }
+        },
+        "enterprise": {
+          "name": "Transformasi PM Enterprise",
+          "price": "Rp 450 juta+",
+          "features": {
+            "transformation": "Transformasi PM seluruh enterprise",
+            "methodology": "Pengembangan metodologi kustom",
+            "integration": "Integrasi sistem lengkap",
+            "governance": "Kerangka tata kelola proyek",
+            "change": "Manajemen perubahan & adopsi",
+            "coaching": "Pembinaan kepemimpinan",
+            "support": "Optimasi & dukungan berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "tool": {
+          "question": "Alat manajemen proyek mana yang tepat untuk tim saya?",
+          "answer": "Alat manajemen proyek yang tepat tergantung pada ukuran tim, kompleksitas proyek, teknologi yang ada, dan kebutuhan alur kerja spesifik Anda. Untuk tim pengembangan perangkat lunak agile, Jira sering disukai karena fitur yang kuat untuk metodologi agile. Tim kreatif dan pemasaran sering mendapat manfaat dari alat visual seperti Asana atau Trello. Tim lintas fungsi dengan berbagai jenis proyek mungkin lebih menyukai platform fleksibel seperti Monday.com atau ClickUp. Organisasi enterprise dengan kebutuhan manajemen portofolio yang kompleks mungkin mempertimbangkan Microsoft Project atau Smartsheet. Kami menilai faktor-faktor seperti kemampuan teknis tim Anda, kebutuhan kolaborasi, persyaratan pelaporan, kemampuan integrasi, dan anggaran untuk merekomendasikan solusi optimal untuk situasi spesifik Anda."
+        },
+        "methodology": {
+          "question": "Haruskah kami menggunakan Agile, Waterfall, atau metodologi lain?",
+          "answer": "Metodologi terbaik tergantung pada jenis proyek, industri, struktur tim, dan budaya organisasi Anda. Metodologi Agile (Scrum, Kanban) unggul dalam lingkungan dengan persyaratan yang berkembang, umpan balik pemangku kepentingan yang sering, dan pengiriman iteratif—menjadikannya ideal untuk pengembangan perangkat lunak dan pekerjaan kreatif. Pendekatan Waterfall tradisional bekerja dengan baik untuk proyek dengan persyaratan yang terdefinisi dengan baik, fase berurutan, dan kendala regulasi, seperti proyek konstruksi atau manufaktur. Banyak organisasi mendapat manfaat dari pendekatan hybrid, menggunakan elemen dari kedua metodologi berdasarkan karakteristik proyek. Kami membantu Anda menilai kebutuhan spesifik Anda dan mengembangkan pendekatan yang disesuaikan yang mengoptimalkan pengiriman sambil menyelaraskan dengan kendala dan tujuan organisasi Anda."
+        },
+        "implementation": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengimplementasikan sistem manajemen proyek?",
+          "answer": "Jangka waktu implementasi bervariasi berdasarkan ukuran organisasi, kompleksitas, dan ruang lingkup. Implementasi alat dasar untuk tim kecil dapat diselesaikan dalam 2-4 minggu. Implementasi metodologi dan alat komprehensif untuk organisasi menengah biasanya membutuhkan waktu 1-3 bulan. Transformasi seluruh enterprise yang melibatkan beberapa departemen, integrasi kompleks, dan manajemen perubahan yang signifikan dapat memakan waktu 3-6 bulan atau lebih. Kami mengikuti pendekatan bertahap, sering dimulai dengan tim pilot untuk menunjukkan nilai dan menyempurnakan proses sebelum peluncuran yang lebih luas. Pendekatan ini memungkinkan Anda melihat manfaat dengan cepat sambil memastikan solusi dioptimalkan untuk kebutuhan spesifik Anda sebelum penskalaan."
+        },
+        "adoption": {
+          "question": "Bagaimana Anda memastikan adopsi tim terhadap proses manajemen proyek baru?",
+          "answer": "Adopsi yang sukses memerlukan pendekatan manajemen perubahan yang komprehensif. Strategi kami termasuk melibatkan anggota tim sejak awal dalam desain proses untuk memastikan dukungan, mengkonfigurasi alat agar sesuai dengan alur kerja yang ada jika memungkinkan, menyediakan pelatihan khusus peran yang menekankan manfaat untuk setiap kelompok pengguna, membuat dokumentasi yang jelas dan panduan referensi cepat, mengidentifikasi dan memberdayakan champion internal, membangun dukungan dan akuntabilitas kepemimpinan, menunjukkan kemenangan awal untuk membangun momentum, dan menyediakan dukungan berkelanjutan selama periode transisi. Kami fokus pada membuat proses baru intuitif dan menunjukkan bagaimana mereka menyelesaikan titik permasalahan yang ada daripada menciptakan pekerjaan tambahan."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari peningkatan manajemen proyek kami?",
+          "answer": "ROI dari peningkatan manajemen proyek biasanya berasal dari peningkatan tingkat keberhasilan pengiriman, optimasi sumber daya, dan pengurangan overhead administratif. Klien kami biasanya melihat peningkatan seperti pengurangan 20-35% dalam keterlambatan proyek, peningkatan 15-25% dalam kepatuhan anggaran, pengurangan 30-50% dalam waktu yang dihabiskan untuk tugas administratif, peningkatan 20-40% dalam pemanfaatan sumber daya, dan peningkatan 25-45% dalam kepuasan pemangku kepentingan. Manfaat tambahan termasuk keselarasan strategis yang lebih baik, manajemen risiko yang ditingkatkan, kolaborasi yang ditingkatkan, dan pengambilan keputusan berbasis data. Jangka waktu untuk mencapai ROI bervariasi, dengan peningkatan efisiensi sering direalisasikan dalam beberapa bulan pertama dan manfaat yang lebih strategis terakumulasi selama 6-12 bulan seiring dengan matangnya proses dan meningkatnya adopsi."
+        }
+      },
+      "caseStudies": {
+        "agile": {
+          "title": "Transformasi Agile",
+          "description": "Mengimplementasikan transformasi Agile komprehensif untuk organisasi pengembangan perangkat lunak, bertransisi dari waterfall tradisional ke metodologi Scrum dan Kanban.",
+          "results": {
+            "delivery": "35% lebih cepat time-to-market untuk fitur baru",
+            "quality": "Pengurangan 42% dalam cacat pasca-rilis",
+            "visibility": "Visibilitas real-time ke status proyek dan hambatan",
+            "satisfaction": "Peningkatan 28% dalam skor keterlibatan tim"
+          }
+        },
+        "pmo": {
+          "title": "Pembentukan PMO",
+          "description": "Mendirikan Project Management Office (PMO) untuk organisasi yang sedang berkembang, mengimplementasikan proses standar, kerangka tata kelola, dan mekanisme pelaporan.",
+          "results": {
+            "governance": "Tata kelola terstandarisasi di lebih dari 40 proyek",
+            "success": "Peningkatan 32% dalam pengiriman tepat waktu dan sesuai anggaran",
+            "resources": "Peningkatan 25% dalam pemanfaatan sumber daya",
+            "alignment": "Peningkatan keselarasan strategis portofolio proyek"
+          }
+        }
+      }
     }
   }
 } 

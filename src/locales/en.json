@@ -1917,6 +1917,246 @@
           }
         }
       }
+    },
+    "crm": {
+      "title": "Customer Relationship Management",
+      "description": "Transform your customer relationships with powerful CRM solutions that drive sales, improve service, and enhance customer loyalty.",
+      "features": {
+        "sales": "Sales Automation",
+        "marketing": "Marketing Automation",
+        "service": "Customer Service",
+        "analytics": "Customer Analytics"
+      },
+      "process": {
+        "assessment": "CRM Needs Assessment",
+        "strategy": "CRM Strategy Development",
+        "selection": "Platform Selection",
+        "implementation": "Implementation & Configuration",
+        "integration": "Data Integration",
+        "training": "User Training & Adoption",
+        "optimization": "Ongoing Optimization"
+      },
+      "benefits": {
+        "relationships": "Stronger customer relationships",
+        "sales": "Increased sales effectiveness",
+        "service": "Improved customer service",
+        "insights": "Better customer insights",
+        "efficiency": "Streamlined sales and service processes",
+        "collaboration": "Enhanced team collaboration"
+      },
+      "technologies": {
+        "salesforce": "Salesforce",
+        "dynamics": "Microsoft Dynamics 365",
+        "hubspot": "HubSpot",
+        "zoho": "Zoho CRM",
+        "pipedrive": "Pipedrive",
+        "sugarcrm": "SugarCRM",
+        "freshsales": "Freshsales"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "CRM QuickStart",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "setup": "Basic CRM setup",
+            "migration": "Data migration",
+            "configuration": "Standard configuration",
+            "training": "Basic user training",
+            "templates": "Standard templates & reports",
+            "support": "30 days post-implementation support"
+          }
+        },
+        "professional": {
+          "name": "Professional CRM Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "strategy": "CRM strategy development",
+            "implementation": "Full CRM implementation",
+            "customization": "Custom configurations",
+            "integration": "Integration with key systems",
+            "automation": "Sales & marketing automation",
+            "training": "Comprehensive training program",
+            "support": "3 months post-implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise CRM Transformation",
+          "price": "$50,000+",
+          "features": {
+            "transformation": "Customer experience transformation",
+            "implementation": "Enterprise-wide CRM implementation",
+            "integration": "Complete systems integration",
+            "customization": "Advanced customization",
+            "analytics": "Advanced analytics & reporting",
+            "change": "Change management & adoption",
+            "support": "Ongoing support & optimization"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Which CRM platform is right for my business?",
+          "answer": "The right CRM platform depends on your specific business needs, size, industry, budget, and existing technology stack. For small businesses with basic needs, platforms like HubSpot, Zoho CRM, or Pipedrive often provide a good balance of functionality and affordability. Mid-size businesses might benefit from more robust solutions like Salesforce Essentials or Microsoft Dynamics 365. Enterprise organizations typically require the full capabilities of Salesforce, Dynamics 365, or similar enterprise platforms. We evaluate factors such as your sales process complexity, integration requirements, customization needs, mobile accessibility requirements, and budget to recommend the best fit for your specific situation."
+        },
+        "implementation": {
+          "question": "How long does a CRM implementation take?",
+          "answer": "CRM implementation timelines vary based on the complexity of your requirements, the size of your organization, and the extent of customization and integration needed. A basic implementation for a small business can be completed in 2-4 weeks. A mid-size business with moderate complexity typically requires 1-3 months. Enterprise implementations with extensive customization, integration with multiple systems, and organization-wide rollout can take 3-6 months or longer. We follow an agile implementation approach, often deploying core functionality first to provide immediate value, then adding additional capabilities in phases. This approach allows your team to adapt to the new system gradually while seeing benefits quickly."
+        },
+        "migration": {
+          "question": "How do you handle data migration to a new CRM?",
+          "answer": "Data migration is a critical component of CRM implementation. Our approach includes data assessment (identifying what data to migrate), data cleansing (removing duplicates and correcting errors), mapping (defining how data will translate to the new system), testing (performing trial migrations), validation, and final migration. We typically recommend a phased approach, starting with essential customer and sales data, then expanding to historical activities, opportunities, and other data sets. We use specialized migration tools and have developed best practices to ensure data integrity throughout the process. We also help establish data governance procedures to maintain data quality in the new system."
+        },
+        "adoption": {
+          "question": "How do you ensure user adoption of a new CRM?",
+          "answer": "User adoption is often the biggest challenge in CRM implementations. Our approach includes involving end users early in the design process, configuring the system to match your sales and service processes, making the interface intuitive and user-friendly, providing comprehensive training tailored to different user roles, creating quick reference guides and documentation, identifying and empowering CRM champions within your organization, establishing clear metrics and accountability for CRM usage, and providing ongoing support and coaching. We focus on demonstrating the 'what's in it for me' for each user group to ensure they understand how the CRM will make their jobs easier and more productive."
+        },
+        "roi": {
+          "question": "What ROI can we expect from a CRM implementation?",
+          "answer": "ROI from CRM implementations typically comes from increased sales productivity, improved lead conversion rates, enhanced customer retention, and operational efficiencies. Our clients typically see improvements like 20-30% increase in sales productivity, 15-25% higher conversion rates, 25-35% reduction in sales cycle length, 10-20% improvement in customer retention rates, and 15-30% reduction in customer service costs. The timeline for achieving ROI varies, with some benefits realized within the first few months and others accruing over 1-2 years as processes mature and adoption increases. We work with you to establish clear KPIs and measurement frameworks to track and quantify these benefits throughout the implementation and beyond."
+        }
+      },
+      "caseStudies": {
+        "sales": {
+          "title": "Sales Process Transformation",
+          "description": "Implemented a comprehensive CRM solution for a B2B technology company, streamlining their sales process and providing visibility into the entire customer journey.",
+          "results": {
+            "pipeline": "Complete pipeline visibility across all sales stages",
+            "conversion": "28% increase in lead-to-opportunity conversion",
+            "cycle": "35% reduction in sales cycle length",
+            "revenue": "22% increase in average deal size"
+          }
+        },
+        "service": {
+          "title": "Customer Service Excellence",
+          "description": "Transformed the customer service operations for a retail company with an integrated CRM solution, enabling personalized customer interactions across all touchpoints.",
+          "results": {
+            "resolution": "45% faster case resolution time",
+            "satisfaction": "32% improvement in customer satisfaction scores",
+            "retention": "18% increase in customer retention rates",
+            "efficiency": "27% reduction in service operational costs"
+          }
+        }
+      }
+    },
+    "pm": {
+      "title": "Project Management",
+      "description": "Optimize your project delivery with professional project management services and tools that ensure on-time, on-budget results.",
+      "features": {
+        "agile": "Agile Project Management",
+        "waterfall": "Traditional Waterfall",
+        "hybrid": "Hybrid Methodologies",
+        "pmo": "PMO Setup & Optimization"
+      },
+      "process": {
+        "assessment": "Project Management Assessment",
+        "planning": "Methodology & Process Planning",
+        "setup": "Tool Selection & Setup",
+        "implementation": "Process Implementation",
+        "training": "Team Training",
+        "transition": "Transition & Change Management",
+        "support": "Ongoing Support & Optimization"
+      },
+      "benefits": {
+        "delivery": "Improved project delivery rates",
+        "visibility": "Enhanced project visibility",
+        "efficiency": "Increased team efficiency",
+        "collaboration": "Better team collaboration",
+        "quality": "Higher quality deliverables",
+        "decisions": "Data-driven decision making"
+      },
+      "technologies": {
+        "jira": "Jira & Atlassian Suite",
+        "asana": "Asana",
+        "monday": "Monday.com",
+        "clickup": "ClickUp",
+        "smartsheet": "Smartsheet",
+        "microsoft": "Microsoft Project & Planner",
+        "trello": "Trello"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "PM Tool QuickStart",
+          "price": "$3,000 - $10,000",
+          "features": {
+            "setup": "Tool setup & configuration",
+            "templates": "Project templates",
+            "workflows": "Basic workflow setup",
+            "training": "Basic team training",
+            "documentation": "Process documentation",
+            "support": "30 days post-implementation support"
+          }
+        },
+        "professional": {
+          "name": "Professional PM Implementation",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "assessment": "Comprehensive PM assessment",
+            "implementation": "Full methodology implementation",
+            "customization": "Custom workflows & processes",
+            "integration": "Tool integration",
+            "automation": "Process automation",
+            "training": "Comprehensive training program",
+            "support": "3 months implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise PM Transformation",
+          "price": "$30,000+",
+          "features": {
+            "transformation": "Enterprise-wide PM transformation",
+            "methodology": "Custom methodology development",
+            "integration": "Full systems integration",
+            "governance": "Project governance framework",
+            "change": "Change management & adoption",
+            "coaching": "Leadership coaching",
+            "support": "Ongoing optimization & support"
+          }
+        }
+      },
+      "faqs": {
+        "tool": {
+          "question": "Which project management tool is right for my team?",
+          "answer": "The right project management tool depends on your team's size, project complexity, existing technology stack, and specific workflow needs. For agile software teams, Jira is often preferred due to its robust feature set for agile methodologies. Creative and marketing teams often benefit from visual tools like Asana or Trello. Cross-functional teams with diverse project types might prefer flexible platforms like Monday.com or ClickUp. Enterprise organizations with complex portfolio management needs might consider Microsoft Project or Smartsheet. We assess factors such as your team's technical proficiency, collaboration needs, reporting requirements, integration capabilities, and budget to recommend the optimal solution for your specific situation."
+        },
+        "methodology": {
+          "question": "Should we use Agile, Waterfall, or another methodology?",
+          "answer": "The best methodology depends on your project types, industry, team structure, and organizational culture. Agile methodologies (Scrum, Kanban) excel in environments with evolving requirements, frequent stakeholder feedback, and iterative delivery—making them ideal for software development and creative work. Traditional Waterfall approaches work well for projects with well-defined requirements, sequential phases, and regulatory constraints, such as construction or manufacturing projects. Many organizations benefit from a hybrid approach, using elements of both methodologies based on project characteristics. We help you assess your specific needs and develop a tailored approach that optimizes delivery while aligning with your organizational constraints and objectives."
+        },
+        "implementation": {
+          "question": "How long does it take to implement a project management system?",
+          "answer": "Implementation timelines vary based on organizational size, complexity, and scope. A basic tool implementation for a small team can be completed in 2-4 weeks. A comprehensive methodology and tool implementation for a mid-sized organization typically takes 1-3 months. Enterprise-wide transformations involving multiple departments, complex integrations, and significant change management can take 3-6 months or longer. We follow a phased approach, often starting with a pilot team to demonstrate value and refine processes before broader rollout. This approach allows you to see benefits quickly while ensuring the solution is optimized for your specific needs before scaling."
+        },
+        "adoption": {
+          "question": "How do you ensure team adoption of new project management processes?",
+          "answer": "Successful adoption requires a comprehensive change management approach. Our strategy includes involving team members early in the process design to ensure buy-in, configuring tools to match existing workflows where possible, providing role-specific training that emphasizes benefits for each user group, creating clear documentation and quick-reference guides, identifying and empowering internal champions, establishing leadership support and accountability, demonstrating early wins to build momentum, and providing ongoing support during the transition period. We focus on making the new processes intuitive and demonstrating how they solve existing pain points rather than creating additional work."
+        },
+        "roi": {
+          "question": "What ROI can we expect from improving our project management?",
+          "answer": "ROI from project management improvements typically comes from increased delivery success rates, resource optimization, and reduced administrative overhead. Our clients typically see improvements like 20-35% reduction in project delays, 15-25% improvement in budget adherence, 30-50% reduction in time spent on administrative tasks, 20-40% increase in resource utilization, and 25-45% improvement in stakeholder satisfaction. Additional benefits include better strategic alignment, improved risk management, enhanced collaboration, and data-driven decision making. The timeline for achieving ROI varies, with efficiency gains often realized within the first few months and more strategic benefits accruing over 6-12 months as processes mature and adoption increases."
+        }
+      },
+      "caseStudies": {
+        "agile": {
+          "title": "Agile Transformation",
+          "description": "Implemented a comprehensive Agile transformation for a software development organization, transitioning from traditional waterfall to Scrum and Kanban methodologies.",
+          "results": {
+            "delivery": "35% faster time-to-market for new features",
+            "quality": "42% reduction in post-release defects",
+            "visibility": "Real-time visibility into project status and impediments",
+            "satisfaction": "28% increase in team engagement scores"
+          }
+        },
+        "pmo": {
+          "title": "PMO Establishment",
+          "description": "Established a Project Management Office (PMO) for a growing organization, implementing standardized processes, governance frameworks, and reporting mechanisms.",
+          "results": {
+            "governance": "Standardized governance across 40+ projects",
+            "success": "32% improvement in on-time, on-budget delivery",
+            "resources": "25% increase in resource utilization",
+            "alignment": "Improved strategic alignment of project portfolio"
+          }
+        }
+      }
     }
   }
 } 
