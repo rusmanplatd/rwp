@@ -1126,52 +1126,52 @@ export const useAuth = () => {
 };
 \`\`\`
 
-## Pertimbangan Keamanan
+## Security Considerations
 
-Saat mengimplementasikan autentikasi JWT, perhatikan pertimbangan keamanan berikut:
+When implementing JWT authentication, keep these security considerations in mind:
 
-1. **Simpan data sensitif dengan aman**: Jangan pernah menyimpan informasi sensitif dalam payload JWT karena dapat didekode.
-2. **Gunakan HTTPS**: Selalu gunakan HTTPS untuk mencegah serangan man-in-the-middle.
-3. **Tetapkan kedaluwarsa yang sesuai**: Token berumur pendek mengurangi risiko pencurian token.
-4. **Implementasikan refresh token**: Gunakan refresh token untuk mendapatkan token akses baru tanpa memerlukan autentikasi ulang.
-5. **Validasi semua input**: Selalu validasi input pengguna untuk mencegah serangan injeksi.
-6. **Lindungi dari XSS**: Simpan token dalam cookie HttpOnly untuk melindungi dari serangan XSS.
-7. **Implementasikan perlindungan CSRF**: Gunakan token CSRF untuk mencegah pemalsuan permintaan lintas situs.
-8. **Gunakan rahasia yang kuat**: Gunakan rahasia yang kuat dan unik untuk menandatangani JWT.
+1. **Store sensitive data securely**: Never store sensitive information in the JWT payload as it can be decoded.
+2. **Use HTTPS**: Always use HTTPS to prevent man-in-the-middle attacks.
+3. **Set appropriate expiration**: Short-lived tokens reduce the risk of token theft.
+4. **Implement token refresh**: Use refresh tokens to get new access tokens without requiring re-authentication.
+5. **Validate all inputs**: Always validate user inputs to prevent injection attacks.
+6. **Protect against XSS**: Store tokens in HttpOnly cookies to protect against XSS attacks.
+7. **Implement CSRF protection**: Use CSRF tokens to prevent cross-site request forgery.
+8. **Use strong secrets**: Use strong, unique secrets for signing JWTs.
 
-## Menangani Kedaluwarsa Token dan Refresh
+## Handling Token Expiration and Refresh
 
-Pola umum adalah menggunakan refresh token:
+A common pattern is to use refresh tokens:
 
-1. Ketika pengguna masuk, server menyediakan token akses dan refresh token
-2. Token akses berumur pendek (misalnya, 15 menit)
-3. Refresh token berumur panjang (misalnya, 7 hari)
-4. Ketika token akses kedaluwarsa, klien menggunakan refresh token untuk mendapatkan token akses baru
-5. Jika refresh token kedaluwarsa, pengguna perlu masuk lagi
+1. When a user logs in, the server provides an access token and a refresh token
+2. The access token is short-lived (e.g., 15 minutes)
+3. The refresh token is long-lived (e.g., 7 days)
+4. When the access token expires, the client uses the refresh token to get a new access token
+5. If the refresh token is expired, the user needs to log in again
 
-Berikut implementasi sederhana:
+Here's a simple implementation:
 
 \`\`\`javascript
-// Endpoint refresh token sisi server
+// Server-side refresh token endpoint
 app.post('/refresh-token', async (req, res) => {
   const { refreshToken } = req.body;
   
   if (!refreshToken) {
-    return res.status(401).json({ message: 'Refresh token diperlukan' });
+    return res.status(401).json({ message: 'Refresh token required' });
   }
   
   try {
-    // Verifikasi refresh token
+    // Verify refresh token
     const decoded = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
     
-    // Temukan pengguna (dalam aplikasi nyata, Anda akan memeriksa apakah refresh token ada di database dan tidak dicabut)
+    // Find user (in a real app, you'd check if the refresh token is in the database and not revoked)
     const user = users.find(u => u.id === decoded.id);
     
     if (!user) {
-      return res.status(403).json({ message: 'Refresh token tidak valid' });
+      return res.status(403).json({ message: 'Invalid refresh token' });
     }
     
-    // Hasilkan token akses baru
+    // Generate new access token
     const accessToken = jwt.sign(
       { id: user.id, username: user.username },
       JWT_SECRET,
@@ -1180,18 +1180,18 @@ app.post('/refresh-token', async (req, res) => {
     
     res.json({ accessToken });
   } catch (error) {
-    res.status(403).json({ message: 'Refresh token tidak valid' });
+    res.status(403).json({ message: 'Invalid refresh token' });
   }
 });
 \`\`\`
 
-## Kesimpulan
+## Conclusion
 
-Autentikasi JWT menyediakan pendekatan modern dan stateless untuk autentikasi pengguna dalam aplikasi web. Dengan memahami struktur JWT dan mengikuti praktik terbaik untuk implementasi dan keamanan, Anda dapat membuat sistem autentikasi yang aman dan skalabel untuk aplikasi Anda.
+JWT authentication provides a modern, stateless approach to user authentication in web applications. By understanding the structure of JWTs and following best practices for implementation and security, you can create secure, scalable authentication systems for your applications.
 
-Ingat bahwa meskipun JWT menawarkan banyak keuntungan, itu bukan solusi universal untuk semua skenario autentikasi. Pertimbangkan persyaratan dan batasan spesifik Anda saat memilih strategi autentikasi.
-		`
-    }
+Remember that while JWTs offer many advantages, they're not a silver bullet for all authentication scenarios. Consider your specific requirements and constraints when choosing an authentication strategy.
+        `
+      }
     },
     author: "Developer Team",
     date: "2023-08-15",

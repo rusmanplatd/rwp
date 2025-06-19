@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
+import MermaidRenderer from "./MermaidRenderer";
 
 // Lazy load CodeBlock only
 const CodeBlock = lazy(() => import("./CodeBlock"));
@@ -65,6 +66,11 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
                   {children}
                 </code>
               );
+            }
+            
+            // Check if it's a mermaid diagram
+            if (className === "language-mermaid") {
+              return <MermaidRenderer chart={String(children).trim()} />;
             }
             
             // Extract language from className (format: "language-javascript")
