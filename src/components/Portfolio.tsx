@@ -31,19 +31,15 @@ export const socialLinks = {
   email: "mailto:contact@example.com"
 };
 
-// Project preview data
+// Project preview data with just the non-translatable parts
 const projectPreviews = {
   "1": {
     slug: "ecommerce-platform",
-    title: "E-commerce Platform",
-    description: "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
     screenshot: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
     tags: ["React", "Node.js", "PostgreSQL", "Stripe"]
   },
   "2": {
     slug: "task-management-app",
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
     screenshot: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
     tags: ["TypeScript", "Next.js", "MongoDB", "WebSockets"]
   }
@@ -181,7 +177,7 @@ const Portfolio = () => {
               {projectPreviews["1"].screenshot ? (
                 <img 
                   src={projectPreviews["1"].screenshot} 
-                  alt="E-commerce Platform" 
+                  alt={tDynamic('portfolio.projects.ecommerce.title')} 
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -201,7 +197,7 @@ const Portfolio = () => {
             </div>
             <CardContent className="pt-6">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold text-lg">{projectPreviews["1"].title}</h3>
+                <h3 className="font-semibold text-lg">{tDynamic('portfolio.projects.ecommerce.title')}</h3>
                 <div className="flex gap-2">
                   <a href="#" className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                     <Github className="h-5 w-5" />
@@ -212,7 +208,7 @@ const Portfolio = () => {
                 </div>
               </div>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                {projectPreviews["1"].description}
+                {tDynamic('portfolio.projects.ecommerce.description')}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {projectPreviews["1"].tags.map((tag, index) => (
@@ -232,7 +228,7 @@ const Portfolio = () => {
               {projectPreviews["2"].screenshot ? (
                 <img 
                   src={projectPreviews["2"].screenshot} 
-                  alt="Task Management App" 
+                  alt={tDynamic('portfolio.projects.taskManagement.title')} 
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -252,7 +248,7 @@ const Portfolio = () => {
             </div>
             <CardContent className="pt-6">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold text-lg">{projectPreviews["2"].title}</h3>
+                <h3 className="font-semibold text-lg">{tDynamic('portfolio.projects.taskManagement.title')}</h3>
                 <div className="flex gap-2">
                   <a href="#" className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                     <Github className="h-5 w-5" />
@@ -263,7 +259,7 @@ const Portfolio = () => {
                 </div>
               </div>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                {projectPreviews["2"].description}
+                {tDynamic('portfolio.projects.taskManagement.description')}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {projectPreviews["2"].tags.map((tag, index) => (
@@ -292,12 +288,12 @@ const Portfolio = () => {
             <div className="space-y-8">
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">TC</div>
+                  <div className="font-medium">{tDynamic('portfolio.companyInitials.techCompany')}</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">{t('portfolio.seniorSoftwareEngineer')}</h3>
-                    <Badge variant="outline">2020 - Present</Badge>
+                    <Badge variant="outline">{tDynamic('portfolio.dates.present')}</Badge>
                   </div>
                   <p className="text-gray-600 dark:text-gray-400">{t('portfolio.techCompanyInc')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
@@ -308,12 +304,12 @@ const Portfolio = () => {
               
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">SC</div>
+                  <div className="font-medium">{tDynamic('portfolio.companyInitials.softwareCompany')}</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">{t('portfolio.softwareDeveloper')}</h3>
-                    <Badge variant="outline">2018 - 2020</Badge>
+                    <Badge variant="outline">{tDynamic('portfolio.dates.developer')}</Badge>
                   </div>
                   <p className="text-gray-600 dark:text-gray-400">{t('portfolio.softwareCompanyLtd')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
@@ -327,12 +323,12 @@ const Portfolio = () => {
             <div className="space-y-8">
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">TU</div>
+                  <div className="font-medium">{tDynamic('portfolio.companyInitials.techUniversity')}</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">{t('portfolio.masterComputerScience')}</h3>
-                    <Badge variant="outline">2016 - 2018</Badge>
+                    <Badge variant="outline">{tDynamic('portfolio.dates.master')}</Badge>
                   </div>
                   <p className="text-gray-600 dark:text-gray-400">{t('portfolio.techUniversity')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
@@ -343,12 +339,12 @@ const Portfolio = () => {
               
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-md bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0">
-                  <div className="font-medium">CU</div>
+                  <div className="font-medium">{tDynamic('portfolio.companyInitials.computerUniversity')}</div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">{t('portfolio.bachelorComputerScience')}</h3>
-                    <Badge variant="outline">2012 - 2016</Badge>
+                    <Badge variant="outline">{tDynamic('portfolio.dates.bachelor')}</Badge>
                   </div>
                   <p className="text-gray-600 dark:text-gray-400">{t('portfolio.computerUniversity')}</p>
                   <p className="mt-2 text-gray-700 dark:text-gray-300">
@@ -377,7 +373,7 @@ const Portfolio = () => {
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">{t('contact.email')}</p>
                   <a href={socialLinks.email} className="text-blue-600 dark:text-blue-400 hover:underline">
-                    contact@example.com
+                    {t('portfolio.contactEmail')}
                   </a>
                 </div>
               </div>
@@ -388,7 +384,7 @@ const Portfolio = () => {
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">{t('contact.telegram')}</p>
                   <a href={socialLinks.telegram} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
-                    @username
+                    {t('portfolio.telegramUsername')}
                   </a>
                 </div>
               </div>
@@ -397,35 +393,19 @@ const Portfolio = () => {
                   <Linkedin className="h-5 w-5 text-blue-600 dark:text-blue-300" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">LinkedIn</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{t('contact.linkedin')}</p>
                   <a href={socialLinks.linkedin} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/username
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
-                  <Github className="h-5 w-5 text-blue-600 dark:text-blue-300" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">GitHub</p>
-                  <a href={socialLinks.github} className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">
-                    github.com/username
+                    {t('contact.connectLinkedIn')}
                   </a>
                 </div>
               </div>
             </div>
-            <div className="flex flex-col md:flex-row gap-4">
-              <a href={socialLinks.email} className="flex-1">
-                <Button className="w-full">
+            
+            <div className="flex justify-center">
+              <a href={socialLinks.email}>
+                <Button>
                   <Mail className="mr-2 h-4 w-4" />
                   {t('contact.sendEmail')}
-                </Button>
-              </a>
-              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <Button variant="outline" className="w-full">
-                  <Linkedin className="mr-2 h-4 w-4" />
-                  {t('contact.connectLinkedIn')}
                 </Button>
               </a>
             </div>

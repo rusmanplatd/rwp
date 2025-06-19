@@ -125,7 +125,8 @@
   "footer": {
     "copyright": "© {{year}} All Rights Reserved",
     "quickLinks": "Quick Links",
-    "follow": "Follow"
+    "follow": "Follow",
+    "devPortfolio": "Dev<span>Portfolio</span>"
   },
   "languageSwitcher": {
     "language": "Language",
@@ -191,7 +192,31 @@
     "bachelorComputerScience": "Bachelor of Science in Computer Science",
     "computerUniversity": "Computer University",
     "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
-    "followMe": "Follow Me"
+    "followMe": "Follow Me",
+    "companyInitials": {
+      "techCompany": "TC",
+      "softwareCompany": "SC",
+      "techUniversity": "TU",
+      "computerUniversity": "CU"
+    },
+    "dates": {
+      "present": "2020 - Present",
+      "developer": "2018 - 2020",
+      "master": "2016 - 2018",
+      "bachelor": "2012 - 2016"
+    },
+    "contactEmail": "contact@example.com",
+    "telegramUsername": "@username",
+    "projects": {
+      "ecommerce": {
+        "title": "E-commerce Platform",
+        "description": "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing."
+      },
+      "taskManagement": {
+        "title": "Task Management App",
+        "description": "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard."
+      }
+    }
   },
   "services": {
     "title": "Our Services",

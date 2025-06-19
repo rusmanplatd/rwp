@@ -125,7 +125,8 @@
   "footer": {
     "copyright": "© {{year}} Hak Cipta Dilindungi",
     "quickLinks": "Link Cepat",
-    "follow": "Ikuti"
+    "follow": "Ikuti",
+    "devPortfolio": "Dev<span>Portfolio</span>"
   },
   "languageSwitcher": {
     "language": "Bahasa",
@@ -191,7 +192,31 @@
     "bachelorComputerScience": "Sarjana Ilmu Komputer",
     "computerUniversity": "Universitas Komputer",
     "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
-    "followMe": "Ikuti Saya"
+    "followMe": "Ikuti Saya",
+    "companyInitials": {
+      "techCompany": "TC",
+      "softwareCompany": "SC",
+      "techUniversity": "TU",
+      "computerUniversity": "CU"
+    },
+    "dates": {
+      "present": "2020 - Sekarang",
+      "developer": "2018 - 2020",
+      "master": "2016 - 2018",
+      "bachelor": "2012 - 2016"
+    },
+    "contactEmail": "contact@example.com",
+    "telegramUsername": "@username",
+    "projects": {
+      "ecommerce": {
+        "title": "Platform E-commerce",
+        "description": "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, autentikasi pengguna, dan pemrosesan pembayaran."
+      },
+      "taskManagement": {
+        "title": "Aplikasi Manajemen Tugas",
+        "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time, ruang kerja tim, dan dasbor analitik."
+      }
+    }
   },
   "services": {
     "title": "Layanan Kami",

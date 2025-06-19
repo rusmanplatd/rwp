@@ -23,9 +23,7 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
           <div>
-            <h3 className="text-lg font-semibold mb-4">
-              <span className="text-blue-600">Dev</span>Portfolio
-            </h3>
+            <h3 className="text-lg font-semibold mb-4" dangerouslySetInnerHTML={{ __html: t('footer.devPortfolio') }} />
             <p className="text-sm">
               {t('portfolio.buildingRobust')}
             </p>
