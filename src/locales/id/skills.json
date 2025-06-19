@@ -34,6 +34,7 @@
   "testing": "Pengujian",
   "agile": "Agile",
   "devops": "DevOps",
+  "containers": "Kontainer",
   "notFound": "Keterampilan Tidak Ditemukan",
   "notFoundDescription": "Keterampilan yang Anda cari tidak ada atau telah dipindahkan.",
   "backToSkills": "Kembali ke Keterampilan",
@@ -65,12 +66,15 @@
     "kubernetes": "Kubernetes adalah platform orkestrasi kontainer open-source yang mengotomatisasi banyak proses manual yang terlibat dalam menerapkan, mengelola, dan menskalakan aplikasi dalam kontainer.",
     "testing": "Pengujian perangkat lunak adalah proses mengevaluasi dan memverifikasi bahwa produk atau aplikasi perangkat lunak melakukan apa yang seharusnya dilakukan. Ini melibatkan menjalankan program dengan maksud menemukan bug perangkat lunak.",
     "agile": "Agile adalah pendekatan iteratif untuk manajemen proyek dan pengembangan perangkat lunak yang membantu tim memberikan nilai kepada pelanggan mereka lebih cepat dan dengan lebih sedikit masalah.",
-    "devops": "DevOps adalah seperangkat praktik yang menggabungkan pengembangan perangkat lunak (Dev) dan operasi TI (Ops) yang bertujuan untuk mempersingkat siklus pengembangan sistem dan menyediakan pengiriman berkelanjutan dengan kualitas perangkat lunak yang tinggi."
+    "devops": "DevOps adalah seperangkat praktik yang menggabungkan pengembangan perangkat lunak (Dev) dan operasi TI (Ops) yang bertujuan untuk mempersingkat siklus pengembangan sistem dan menyediakan pengiriman berkelanjutan dengan kualitas perangkat lunak yang tinggi.",
+    "containers": "Kontainer adalah paket yang ringan, mandiri, dan dapat dieksekusi yang mencakup semua yang diperlukan untuk menjalankan perangkat lunak, termasuk kode, runtime, alat sistem, pustaka, dan pengaturan."
   },
   "experiences": {
     "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun segala hal dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
     "typescript": "Saya telah menggunakan TypeScript dalam produksi selama lebih dari 4 tahun, mengimplementasikan sistem tipe yang kompleks dan mengintegrasikan dengan berbagai library dan framework.",
-    "docker": "Saya memiliki pengalaman 4+ tahun dengan Docker, mengontainerisasi aplikasi, membuat build multi-stage, dan mengorkestrasi kontainer dengan Docker Compose. Saya telah mengimplementasikan pipeline CI/CD dengan Docker untuk berbagai proyek."
+    "docker": "Saya memiliki pengalaman 4+ tahun dengan Docker, mengontainerisasi aplikasi, membuat build multi-stage, dan mengorkestrasi kontainer dengan Docker Compose. Saya telah mengimplementasikan pipeline CI/CD dengan Docker untuk berbagai proyek.",
+    "containers": "Saya memiliki pengalaman 4+ tahun bekerja dengan teknologi kontainer, terutama Docker dan platform orkestrasi kontainer seperti Kubernetes. Saya telah mengontainerisasi berbagai aplikasi, mengoptimalkan image kontainer, dan mengimplementasikan pipeline CI/CD untuk deployment terkontainerisasi.",
+    "kubernetes": "Saya memiliki pengalaman 3+ tahun dengan Kubernetes, men-deploy dan mengelola aplikasi dalam kontainer pada skala besar. Saya telah bekerja dengan Helm charts, operator kustom, dan mengimplementasikan pipeline CI/CD untuk deployment Kubernetes."
   },
   "useCases": {
     "react": {
@@ -90,6 +94,18 @@
       "1": "Lingkungan pengembangan yang konsisten",
       "2": "Deployment microservices",
       "3": "Pipeline CI/CD"
+    },
+    "containers": {
+      "0": "Isolasi aplikasi",
+      "1": "Lingkungan pengembangan yang konsisten",
+      "2": "Arsitektur microservices",
+      "3": "Deployment yang dapat diskalakan"
+    },
+    "kubernetes": {
+      "0": "Orkestrasi kontainer",
+      "1": "Deployment microservices",
+      "2": "Aplikasi penskalaan otomatis dan self-healing",
+      "3": "Service discovery dan load balancing"
     }
   }
 } 

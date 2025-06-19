@@ -34,6 +34,7 @@
   "testing": "Testing",
   "agile": "Agile",
   "devops": "DevOps",
+  "containers": "Containers",
   "notFound": "Skill Not Found",
   "notFoundDescription": "The skill you're looking for doesn't exist or has been moved.",
   "backToSkills": "Back to Skills",
@@ -65,12 +66,15 @@
     "kubernetes": "Kubernetes is an open-source container orchestration platform that automates many of the manual processes involved in deploying, managing, and scaling containerized applications.",
     "testing": "Software testing is the process of evaluating and verifying that a software product or application does what it is supposed to do. It involves executing a program with the intent of finding software bugs.",
     "agile": "Agile is an iterative approach to project management and software development that helps teams deliver value to their customers faster and with fewer headaches.",
-    "devops": "DevOps is a set of practices that combines software development (Dev) and IT operations (Ops) aiming to shorten the systems development life cycle and provide continuous delivery with high software quality."
+    "devops": "DevOps is a set of practices that combines software development (Dev) and IT operations (Ops) aiming to shorten the systems development life cycle and provide continuous delivery with high software quality.",
+    "containers": "Containers are lightweight, standalone, executable packages that include everything needed to run a piece of software, including the code, runtime, system tools, libraries, and settings."
   },
   "experiences": {
     "react": "I've been using React for over 5 years, building everything from small components to large-scale applications. I'm experienced with hooks, context, and modern React patterns.",
     "typescript": "I've used TypeScript in production for 4+ years, implementing complex type systems and integrating with various libraries and frameworks.",
-    "docker": "I have 4+ years of experience with Docker, containerizing applications, creating multi-stage builds, and orchestrating containers with Docker Compose. I've implemented CI/CD pipelines with Docker for various projects."
+    "docker": "I have 4+ years of experience with Docker, containerizing applications, creating multi-stage builds, and orchestrating containers with Docker Compose. I've implemented CI/CD pipelines with Docker for various projects.",
+    "containers": "I have 4+ years of experience working with container technologies, primarily Docker and container orchestration platforms like Kubernetes. I've containerized various applications, optimized container images, and implemented CI/CD pipelines for containerized deployments.",
+    "kubernetes": "I have 3+ years of experience with Kubernetes, deploying and managing containerized applications at scale. I've worked with Helm charts, custom operators, and implemented CI/CD pipelines for Kubernetes deployments."
   },
   "useCases": {
     "react": {
@@ -90,6 +94,18 @@
       "1": "Consistent development environments",
       "2": "Microservices deployment",
       "3": "CI/CD pipelines"
+    },
+    "containers": {
+      "0": "Application isolation",
+      "1": "Consistent development environments",
+      "2": "Microservices architecture",
+      "3": "Scalable deployments"
+    },
+    "kubernetes": {
+      "0": "Container orchestration",
+      "1": "Microservices deployment",
+      "2": "Auto-scaling and self-healing applications",
+      "3": "Service discovery and load balancing"
     }
   }
 } 
