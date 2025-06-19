@@ -224,6 +224,7 @@
     "laravel": "Laravel",
     "nginx": "Nginx",
     "mysql": "MySQL",
+    "vercel": "Vercel",
     "notFound": "Keterampilan Tidak Ditemukan",
     "notFoundDescription": "Keterampilan yang Anda cari tidak ada atau telah dipindahkan.",
     "backToSkills": "Kembali ke Keterampilan",
@@ -328,6 +329,228 @@
         "1": "Deployment layanan independen",
         "2": "Keragaman teknologi dan persistensi poliglot",
         "3": "Desain sistem yang tangguh"
+      },
+      "tailwindcss": {
+        "0": "Membangun antarmuka pengguna dengan cepat",
+        "1": "Mempertahankan sistem desain yang konsisten",
+        "2": "Desain web responsif",
+        "3": "Implementasi mode gelap"
+      },
+      "redux": {
+        "0": "Mengelola state global dalam aplikasi besar",
+        "1": "Alur data dan transisi state yang kompleks",
+        "2": "Fungsionalitas undo/redo",
+        "3": "Menyimpan dan mengembalikan state"
+      },
+      "reactQuery": {
+        "0": "Pengambilan dan caching data API yang efisien",
+        "1": "Sinkronisasi data real-time",
+        "2": "Pagination dan infinite scrolling",
+        "3": "Pembaruan UI optimistik"
+      },
+      "htmlCss": {
+        "0": "Membangun struktur dan styling halaman web",
+        "1": "Membuat layout responsif",
+        "2": "Mengimplementasikan sistem desain",
+        "3": "Memastikan aksesibilitas web"
+      },
+      "responsiveDesign": {
+        "0": "Memastikan website berfungsi di semua ukuran perangkat",
+        "1": "Pengembangan mobile-first",
+        "2": "Layout dan konten adaptif",
+        "3": "Mengoptimalkan gambar dan media untuk berbagai ukuran layar"
+      },
+      "express": {
+        "0": "Membangun API RESTful",
+        "1": "Middleware untuk autentikasi dan otorisasi",
+        "2": "Routing dan penanganan permintaan",
+        "3": "Integrasi dengan database dan layanan eksternal"
+      },
+      "postgresql": {
+        "0": "Penyimpanan data relasional",
+        "1": "Transaksi kompleks dan integritas data",
+        "2": "Kueri dan indeks yang dioptimalkan",
+        "3": "Prosedur tersimpan dan pemicu"
+      },
+      "mongodb": {
+        "0": "Penyimpanan data dokumen fleksibel",
+        "1": "Skema yang dapat berkembang",
+        "2": "Penskalaan horizontal",
+        "3": "Kueri dan agregasi performa tinggi"
+      },
+      "restApi": {
+        "0": "Antarmuka layanan web standar",
+        "1": "Integrasi sistem",
+        "2": "Pengembangan aplikasi mobile dan web",
+        "3": "Arsitektur microservices"
+      },
+      "git": {
+        "0": "Kontrol versi dan kolaborasi kode",
+        "1": "Manajemen branch dan workflow",
+        "2": "Pelacakan perubahan dan riwayat kode",
+        "3": "Integrasi dengan CI/CD"
+      },
+      "cicd": {
+        "0": "Otomatisasi build dan deployment",
+        "1": "Pengujian otomatis dan jaminan kualitas",
+        "2": "Deployment berkelanjutan",
+        "3": "Rollback dan pemantauan otomatis"
+      },
+      "testing": {
+        "0": "Pengujian unit dan integrasi",
+        "1": "Pengujian end-to-end",
+        "2": "Pengujian performa dan beban",
+        "3": "Pengujian otomatis dan CI/CD"
+      },
+      "agile": {
+        "0": "Manajemen proyek adaptif",
+        "1": "Iterasi dan pengiriman berkelanjutan",
+        "2": "Kolaborasi tim dan komunikasi",
+        "3": "Peningkatan proses berkelanjutan"
+      },
+      "authentication": {
+        "0": "Sistem login dan pendaftaran pengguna",
+        "1": "Otentikasi multi-faktor",
+        "2": "Integrasi OAuth dan SSO",
+        "3": "Manajemen sesi dan token"
+      },
+      "crud": {
+        "0": "Operasi dasar aplikasi",
+        "1": "Manajemen data pengguna",
+        "2": "Antarmuka admin",
+        "3": "Manajemen konten"
+      },
+      "server": {
+        "0": "Hosting aplikasi web",
+        "1": "Layanan API",
+        "2": "Manajemen database",
+        "3": "Penyimpanan dan distribusi file"
+      },
+      "azure": {
+        "0": "Hosting aplikasi cloud-native",
+        "1": "Arsitektur serverless dengan Azure Functions",
+        "2": "Manajemen database dengan Azure SQL",
+        "3": "Pipeline CI/CD dengan Azure DevOps"
+      },
+      "firebase": {
+        "0": "Autentikasi pengguna",
+        "1": "Database real-time",
+        "2": "Penyimpanan file",
+        "3": "Notifikasi push dan analitik"
+      },
+      "oauth": {
+        "0": "Login sosial",
+        "1": "Otorisasi API",
+        "2": "Sistem izin berbasis peran",
+        "3": "Integrasi layanan pihak ketiga"
+      },
+      "websecurity": {
+        "0": "Perlindungan terhadap serangan umum",
+        "1": "Enkripsi data dan komunikasi",
+        "2": "Keamanan API",
+        "3": "Audit dan pengujian keamanan"
+      },
+      "vue": {
+        "0": "Aplikasi web interaktif",
+        "1": "Komponen UI yang dapat digunakan kembali",
+        "2": "Aplikasi single-page",
+        "3": "Pengalaman pengguna yang responsif"
+      },
+      "svelte": {
+        "0": "Aplikasi web ringan dan cepat",
+        "1": "Animasi dan transisi UI",
+        "2": "Aplikasi web progresif",
+        "3": "Pengembangan komponen"
+      },
+      "javascript": {
+        "0": "Interaktivitas halaman web",
+        "1": "Manipulasi DOM",
+        "2": "Komunikasi asinkron",
+        "3": "Validasi formulir dan interaksi pengguna"
+      },
+      "terraform": {
+        "0": "Infrastruktur sebagai kode",
+        "1": "Otomatisasi penyediaan cloud",
+        "2": "Manajemen konfigurasi multi-cloud",
+        "3": "Penerapan infrastruktur yang dapat direproduksi"
+      },
+      "githubactions": {
+        "0": "Otomatisasi CI/CD",
+        "1": "Pengujian otomatis",
+        "2": "Deployment otomatis",
+        "3": "Integrasi dengan GitHub"
+      },
+      "reactnative": {
+        "0": "Aplikasi mobile cross-platform",
+        "1": "Pengalaman pengguna native",
+        "2": "Berbagi kode antara web dan mobile",
+        "3": "Akses ke fitur perangkat native"
+      },
+      "flutter": {
+        "0": "Aplikasi mobile cross-platform",
+        "1": "UI yang sangat disesuaikan",
+        "2": "Animasi dan transisi",
+        "3": "Pengembangan MVP dan prototipe"
+      },
+      "python": {
+        "0": "Analisis dan visualisasi data",
+        "1": "Pengembangan model machine learning",
+        "2": "Pengembangan web backend",
+        "3": "Otomatisasi proses dan skrip"
+      },
+      "datascience": {
+        "0": "Analisis data eksploratori",
+        "1": "Pemodelan prediktif",
+        "2": "Visualisasi data dan pelaporan",
+        "3": "Business intelligence"
+      },
+      "machinelearning": {
+        "0": "Analitik prediktif",
+        "1": "Pengenalan gambar dan suara",
+        "2": "Pemrosesan bahasa alami",
+        "3": "Sistem rekomendasi"
+      },
+      "redis": {
+        "0": "Caching dan optimasi performa",
+        "1": "Penyimpanan sesi",
+        "2": "Analitik real-time",
+        "3": "Antrian pesan dan pub/sub"
+      },
+      "elasticsearch": {
+        "0": "Pencarian teks lengkap",
+        "1": "Analisis log dan data kejadian",
+        "2": "Pemantauan performa aplikasi",
+        "3": "Dasbor analitik real-time"
+      },
+      "graphdatabases": {
+        "0": "Analisis jaringan sosial",
+        "1": "Mesin rekomendasi",
+        "2": "Deteksi penipuan",
+        "3": "Grafik pengetahuan dan web semantik"
+      },
+      "php": {
+        "0": "Pengembangan web sisi server",
+        "1": "Sistem manajemen konten",
+        "2": "Pengembangan API",
+        "3": "Platform e-commerce"
+      },
+      "laravel": {
+        "0": "Aplikasi web full-stack",
+        "1": "Pengembangan API RESTful",
+        "2": "Sistem manajemen konten",
+        "3": "Platform e-commerce"
+      },
+      "jwt": {
+        "0": "Otentikasi API stateless",
+        "1": "Pertukaran informasi aman",
+        "2": "Manajemen sesi pengguna",
+        "3": "Integrasi layanan mikro"
+      },
+      "vercel": {
+        "0": "Deployment aplikasi frontend",
+        "1": "Hosting statis dan serverless",
+        "2": "Preview deployment untuk setiap branch",
+        "3": "Integrasi dengan Next.js"
       }
     },
     "descriptions": {
@@ -2557,7 +2780,7 @@
             "management": "Manajemen dan pemantauan terpusat di semua lokasi"
           }
         }
-            }
+      }
     }
   }
 } 
