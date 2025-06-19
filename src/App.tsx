@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
+import { AnimatedBackground } from "./components/ui/AnimatedBackground";
 import HomePage from "./pages/HomePage";
 import ProjectDetailsPage from "./pages/ProjectDetailsPage";
 import ServicesPage from "./pages/ServicesPage";
@@ -13,6 +14,11 @@ function App() {
   return (
     <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
       <div className="bg-white dark:bg-gray-900 min-h-screen text-gray-900 dark:text-gray-100">
+        <AnimatedBackground 
+          particleCount={70} 
+          particleSpeed={0.3} 
+          connectionDistance={120}
+        />
         <Router>
           <Layout>
             <Routes>
