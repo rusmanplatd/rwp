@@ -202,13 +202,14 @@ func GenerateToken(user models.User) (string, error) {
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(expirationTime),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			NotBefore: jwt.NewNumericDate(time.Now()),
 		},
 	}
 	
-	// Create token
+	// Create token with claims
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	
-	// Sign token with secret key
+	// Generate encoded token
 	tokenString, err := token.SignedString([]byte(jwtSecret))
 	if err != nil {
 		return "", err
@@ -217,16 +218,16 @@ func GenerateToken(user models.User) (string, error) {
 	return tokenString, nil
 }
 
-func ValidateToken(signedToken string) (*JWTClaim, error) {
+func ValidateToken(tokenString string) (*JWTClaim, error) {
 	// Get JWT secret from environment
 	jwtSecret := os.Getenv("JWT_SECRET")
 	if jwtSecret == "" {
 		jwtSecret = "default_secret" // For development only
 	}
 	
-	// Parse token
+	// Parse the token
 	token, err := jwt.ParseWithClaims(
-		signedToken,
+		tokenString,
 		&JWTClaim{},
 		func(token *jwt.Token) (interface{}, error) {
 			return []byte(jwtSecret), nil
@@ -238,9 +239,14 @@ func ValidateToken(signedToken string) (*JWTClaim, error) {
 	}
 	
 	// Validate token
-	claims, ok := token.Claims.(*JWTClaim)
-	if !ok || !token.Valid {
+	if !token.Valid {
 		return nil, errors.New("invalid token")
+	}
+	
+	// Type assertion to get claims
+	claims, ok := token.Claims.(*JWTClaim)
+	if !ok {
+		return nil, errors.New("couldn't parse claims")
 	}
 	
 	// Check if token is expired
@@ -254,60 +260,85 @@ func ValidateToken(signedToken string) (*JWTClaim, error) {
 
 ## Step 5: User Repository
 
-Let's create a repository to handle database operations for users:
+Let's create a repository layer to handle database operations:
 
 \`\`\`go
 // internal/repository/user_repository.go
 package repository
 
 import (
+	"errors"
+
 	"github.com/yourusername/go-rest-api/internal/models"
 	"github.com/yourusername/go-rest-api/pkg/database"
 	"gorm.io/gorm"
 )
 
-type UserRepository struct {
-	DB *gorm.DB
+type UserRepository interface {
+	Create(user *models.User) error
+	FindByID(id uint) (*models.User, error)
+	FindByEmail(email string) (*models.User, error)
+	Update(user *models.User) error
+	Delete(id uint) error
+	List() ([]models.User, error)
 }
 
-func NewUserRepository() *UserRepository {
-	return &UserRepository{DB: database.DB}
+type userRepository struct {
+	db *gorm.DB
 }
 
-func (r *UserRepository) Create(user *models.User) error {
-	return r.DB.Create(user).Error
+func NewUserRepository() UserRepository {
+	return &userRepository{
+		db: database.DB,
+	}
 }
 
-func (r *UserRepository) FindByID(id uint) (*models.User, error) {
+func (r *userRepository) Create(user *models.User) error {
+	return r.db.Create(user).Error
+}
+
+func (r *userRepository) FindByID(id uint) (*models.User, error) {
 	var user models.User
-	err := r.DB.First(&user, id).Error
-	return &user, err
+	result := r.db.First(&user, id)
+	if result.Error != nil {
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, errors.New("user not found")
+		}
+		return nil, result.Error
+	}
+	return &user, nil
 }
 
-func (r *UserRepository) FindByEmail(email string) (*models.User, error) {
+func (r *userRepository) FindByEmail(email string) (*models.User, error) {
 	var user models.User
-	err := r.DB.Where("email = ?", email).First(&user).Error
-	return &user, err
+	result := r.db.Where("email = ?", email).First(&user)
+	if result.Error != nil {
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, errors.New("user not found")
+		}
+		return nil, result.Error
+	}
+	return &user, nil
 }
 
-func (r *UserRepository) Update(user *models.User) error {
-	return r.DB.Save(user).Error
+func (r *userRepository) Update(user *models.User) error {
+	return r.db.Save(user).Error
 }
 
-func (r *UserRepository) Delete(id uint) error {
-	return r.DB.Delete(&models.User{}, id).Error
+func (r *userRepository) Delete(id uint) error {
+	return r.db.Delete(&models.User{}, id).Error
 }
 
-func (r *UserRepository) List() ([]models.User, error) {
+func (r *userRepository) List() ([]models.User, error) {
 	var users []models.User
-	err := r.DB.Find(&users).Error
-	return users, err
+	result := r.db.Find(&users)
+	return users, result.Error
 }
 \`\`\`
 
 ## Step 6: Authentication Service
 
-Now let's create our authentication service:
+Now, let's create a service layer for authentication:
 
 \`\`\`go
 // internal/service/auth_service.go
@@ -321,26 +352,33 @@ import (
 	"github.com/yourusername/go-rest-api/pkg/jwt"
 )
 
-type AuthService struct {
-	userRepo *repository.UserRepository
+type AuthService interface {
+	Register(user *models.User) error
+	Login(email, password string) (string, error)
 }
 
-func NewAuthService(userRepo *repository.UserRepository) *AuthService {
-	return &AuthService{userRepo: userRepo}
+type authService struct {
+	userRepo repository.UserRepository
 }
 
-func (s *AuthService) Register(user *models.User) error {
-	// Check if user already exists
+func NewAuthService(userRepo repository.UserRepository) AuthService {
+	return &authService{
+		userRepo: userRepo,
+	}
+}
+
+func (s *authService) Register(user *models.User) error {
+	// Check if user with same email exists
 	existingUser, err := s.userRepo.FindByEmail(user.Email)
-	if err == nil && existingUser.ID != 0 {
+	if err == nil && existingUser != nil {
 		return errors.New("user with this email already exists")
 	}
 	
-	// Create new user
+	// Create the user
 	return s.userRepo.Create(user)
 }
 
-func (s *AuthService) Login(email, password string) (string, error) {
+func (s *authService) Login(email, password string) (string, error) {
 	// Find user by email
 	user, err := s.userRepo.FindByEmail(email)
 	if err != nil {
@@ -348,7 +386,8 @@ func (s *AuthService) Login(email, password string) (string, error) {
 	}
 	
 	// Compare password
-	if err := user.ComparePassword(password); err != nil {
+	err = user.ComparePassword(password)
+	if err != nil {
 		return "", errors.New("invalid email or password")
 	}
 	
@@ -364,7 +403,7 @@ func (s *AuthService) Login(email, password string) (string, error) {
 
 ## Step 7: User Service
 
-Let's create a service to handle user operations:
+Let's create a service for user operations:
 
 \`\`\`go
 // internal/service/user_service.go
@@ -375,34 +414,43 @@ import (
 	"github.com/yourusername/go-rest-api/internal/repository"
 )
 
-type UserService struct {
-	userRepo *repository.UserRepository
+type UserService interface {
+	GetUser(id uint) (*models.User, error)
+	UpdateUser(user *models.User) error
+	DeleteUser(id uint) error
+	ListUsers() ([]models.User, error)
 }
 
-func NewUserService(userRepo *repository.UserRepository) *UserService {
-	return &UserService{userRepo: userRepo}
+type userService struct {
+	userRepo repository.UserRepository
 }
 
-func (s *UserService) GetUserByID(id uint) (*models.User, error) {
+func NewUserService(userRepo repository.UserRepository) UserService {
+	return &userService{
+		userRepo: userRepo,
+	}
+}
+
+func (s *userService) GetUser(id uint) (*models.User, error) {
 	return s.userRepo.FindByID(id)
 }
 
-func (s *UserService) UpdateUser(user *models.User) error {
+func (s *userService) UpdateUser(user *models.User) error {
 	return s.userRepo.Update(user)
 }
 
-func (s *UserService) DeleteUser(id uint) error {
+func (s *userService) DeleteUser(id uint) error {
 	return s.userRepo.Delete(id)
 }
 
-func (s *UserService) ListUsers() ([]models.User, error) {
+func (s *userService) ListUsers() ([]models.User, error) {
 	return s.userRepo.List()
 }
 \`\`\`
 
 ## Step 8: Authentication Middleware
 
-Let's create middleware to protect our routes:
+Let's create middleware to protect routes that require authentication:
 
 \`\`\`go
 // internal/middleware/auth_middleware.go
@@ -418,6 +466,7 @@ import (
 
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
+		// Get Authorization header
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "authorization header is required"})
@@ -425,7 +474,7 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 		
-		// Extract token from bearer
+		// Check if it's a Bearer token
 		parts := strings.Split(authHeader, " ")
 		if len(parts) != 2 || parts[0] != "Bearer" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid authorization header format"})
@@ -434,7 +483,8 @@ func AuthMiddleware() gin.HandlerFunc {
 		}
 		
 		// Validate token
-		claims, err := jwt.ValidateToken(parts[1])
+		tokenString := parts[1]
+		claims, err := jwt.ValidateToken(tokenString)
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 			c.Abort()
@@ -452,7 +502,7 @@ func AuthMiddleware() gin.HandlerFunc {
 
 ## Step 9: Authentication Handler
 
-Now let's create our authentication handler:
+Now, let's create handlers for authentication:
 
 \`\`\`go
 // internal/handlers/auth_handler.go
@@ -467,19 +517,41 @@ import (
 )
 
 type AuthHandler struct {
-	authService *service.AuthService
+	authService service.AuthService
 }
 
-func NewAuthHandler(authService *service.AuthService) *AuthHandler {
-	return &AuthHandler{authService: authService}
+func NewAuthHandler(authService service.AuthService) *AuthHandler {
+	return &AuthHandler{
+		authService: authService,
+	}
+}
+
+type RegisterRequest struct {
+	Name     string \`json:"name" binding:"required"\`
+	Email    string \`json:"email" binding:"required,email"\`
+	Password string \`json:"password" binding:"required,min=6"\`
+}
+
+type LoginRequest struct {
+	Email    string \`json:"email" binding:"required,email"\`
+	Password string \`json:"password" binding:"required"\`
+}
+
+type AuthResponse struct {
+	Token string \`json:"token"\`
 }
 
 func (h *AuthHandler) Register(c *gin.Context) {
-	var user models.User
-	
-	if err := c.ShouldBindJSON(&user); err != nil {
+	var req RegisterRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
+	}
+	
+	user := models.User{
+		Name:     req.Name,
+		Email:    req.Email,
+		Password: req.Password,
 	}
 	
 	if err := h.authService.Register(&user); err != nil {
@@ -487,25 +559,11 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 	
-	// Don't return the user object with the password hash
-	c.JSON(http.StatusCreated, gin.H{
-		"message": "user registered successfully",
-		"user": gin.H{
-			"id":    user.ID,
-			"name":  user.Name,
-			"email": user.Email,
-		},
-	})
-}
-
-type LoginRequest struct {
-	Email    string \`json:"email" binding:"required,email"\`
-	Password string \`json:"password" binding:"required,min=6"\`
+	c.JSON(http.StatusCreated, gin.H{"message": "user registered successfully"})
 }
 
 func (h *AuthHandler) Login(c *gin.Context) {
 	var req LoginRequest
-	
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -517,13 +575,13 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 	
-	c.JSON(http.StatusOK, gin.H{"token": token})
+	c.JSON(http.StatusOK, AuthResponse{Token: token})
 }
 \`\`\`
 
 ## Step 10: User Handler
 
-Let's create the user handler for CRUD operations:
+Let's create handlers for user operations:
 
 \`\`\`go
 // internal/handlers/user_handler.go
@@ -539,11 +597,18 @@ import (
 )
 
 type UserHandler struct {
-	userService *service.UserService
+	userService service.UserService
 }
 
-func NewUserHandler(userService *service.UserService) *UserHandler {
-	return &UserHandler{userService: userService}
+func NewUserHandler(userService service.UserService) *UserHandler {
+	return &UserHandler{
+		userService: userService,
+	}
+}
+
+type UpdateUserRequest struct {
+	Name  string \`json:"name"\`
+	Email string \`json:"email" binding:"omitempty,email"\`
 }
 
 func (h *UserHandler) GetUser(c *gin.Context) {
@@ -554,9 +619,9 @@ func (h *UserHandler) GetUser(c *gin.Context) {
 		return
 	}
 	
-	user, err := h.userService.GetUserByID(uint(id))
+	user, err := h.userService.GetUser(uint(id))
 	if err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "user not found"})
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 		return
 	}
 	
@@ -572,35 +637,34 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 	}
 	
 	// Check if user exists
-	user, err := h.userService.GetUserByID(uint(id))
+	user, err := h.userService.GetUser(uint(id))
 	if err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "user not found"})
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 		return
 	}
 	
-	// Get current user ID from context (set by auth middleware)
-	userID, exists := c.Get("userID")
-	if !exists || userID.(uint) != user.ID {
-		c.JSON(http.StatusForbidden, gin.H{"error": "you can only update your own profile"})
-		return
-	}
-	
-	// Bind updated user data
-	var updatedUser models.User
-	if err := c.ShouldBindJSON(&updatedUser); err != nil {
+	// Parse request body
+	var req UpdateUserRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	
-	// Set ID to ensure we're updating the correct user
-	updatedUser.ID = user.ID
+	// Update user fields
+	if req.Name != "" {
+		user.Name = req.Name
+	}
+	if req.Email != "" {
+		user.Email = req.Email
+	}
 	
-	if err := h.userService.UpdateUser(&updatedUser); err != nil {
+	// Save changes
+	if err := h.userService.UpdateUser(user); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 	
-	c.JSON(http.StatusOK, gin.H{"message": "user updated successfully"})
+	c.JSON(http.StatusOK, user)
 }
 
 func (h *UserHandler) DeleteUser(c *gin.Context) {
@@ -608,13 +672,6 @@ func (h *UserHandler) DeleteUser(c *gin.Context) {
 	id, err := strconv.ParseUint(idStr, 10, 32)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid user ID"})
-		return
-	}
-	
-	// Get current user ID from context (set by auth middleware)
-	userID, exists := c.Get("userID")
-	if !exists || userID.(uint) != uint(id) {
-		c.JSON(http.StatusForbidden, gin.H{"error": "you can only delete your own account"})
 		return
 	}
 	
@@ -634,6 +691,23 @@ func (h *UserHandler) ListUsers(c *gin.Context) {
 	}
 	
 	c.JSON(http.StatusOK, users)
+}
+
+func (h *UserHandler) GetProfile(c *gin.Context) {
+	// Get user ID from context (set by auth middleware)
+	userID, exists := c.Get("userID")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
+		return
+	}
+	
+	user, err := h.userService.GetUser(userID.(uint))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	
+	c.JSON(http.StatusOK, user)
 }
 \`\`\`
 
@@ -665,7 +739,7 @@ func main() {
 	if err != nil {
 		log.Println("Error loading .env file, using environment variables")
 	}
-
+	
 	// Initialize database
 	database.InitDB()
 	
@@ -684,20 +758,24 @@ func main() {
 	userHandler := handlers.NewUserHandler(userService)
 	
 	// Setup router
-	r := gin.Default()
+	router := gin.Default()
 	
 	// Public routes
-	r.POST("/api/register", authHandler.Register)
-	r.POST("/api/login", authHandler.Login)
+	router.POST("/api/auth/register", authHandler.Register)
+	router.POST("/api/auth/login", authHandler.Login)
 	
 	// Protected routes
-	api := r.Group("/api")
+	api := router.Group("/api")
 	api.Use(middleware.AuthMiddleware())
 	{
+		// User routes
 		api.GET("/users", userHandler.ListUsers)
 		api.GET("/users/:id", userHandler.GetUser)
 		api.PUT("/users/:id", userHandler.UpdateUser)
 		api.DELETE("/users/:id", userHandler.DeleteUser)
+		
+		// Profile route
+		api.GET("/profile", userHandler.GetProfile)
 	}
 	
 	// Get port from environment or use default
@@ -708,13 +786,15 @@ func main() {
 	
 	// Start server
 	log.Printf("Server running on port %s", port)
-	r.Run(":" + port)
+	if err := router.Run(":" + port); err != nil {
+		log.Fatal("Failed to start server:", err)
+	}
 }
 \`\`\`
 
-## Step 12: Environment Configuration
+## Step 12: Create .env File
 
-Create a .env file in the project root:
+Create a .env file in the root of your project:
 
 \`\`\`
 DB_USER=postgres
@@ -726,89 +806,75 @@ JWT_SECRET=your_secret_key
 PORT=8080
 \`\`\`
 
-## Step 13: Installing Dependencies
+## Step 13: Setting Up Dependencies
 
-Install the required dependencies:
+Initialize your Go modules and install dependencies:
 
 \`\`\`bash
-go get github.com/gin-gonic/gin
-go get gorm.io/gorm
-go get gorm.io/driver/postgres
-go get github.com/joho/godotenv
-go get github.com/golang-jwt/jwt/v4
-go get golang.org/x/crypto/bcrypt
+go mod init github.com/yourusername/go-rest-api
+go get -u github.com/gin-gonic/gin
+go get -u gorm.io/gorm
+go get -u gorm.io/driver/postgres
+go get -u github.com/joho/godotenv
+go get -u github.com/golang-jwt/jwt/v4
+go get -u golang.org/x/crypto/bcrypt
 \`\`\`
 
 ## Step 14: Running the Application
 
-Build and run the application:
+Now you can run your application:
 
 \`\`\`bash
-go build -o api ./cmd/api
-./api
+go run cmd/api/main.go
 \`\`\`
 
 ## Testing the API
 
-### Register a new user:
+You can test your API using tools like Postman or curl:
+
+### Register a new user
 
 \`\`\`bash
-curl -X POST http://localhost:8080/api/register \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:8080/api/auth/register \
+  -H "Content-Type: application/json" \
   -d '{"name":"John Doe","email":"john@example.com","password":"password123"}'
 \`\`\`
 
-### Login:
+### Login
 
 \`\`\`bash
-curl -X POST http://localhost:8080/api/login \\
-  -H "Content-Type: application/json" \\
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
   -d '{"email":"john@example.com","password":"password123"}'
 \`\`\`
 
-### Get user details (protected route):
+This will return a JWT token that you can use for authenticated requests.
+
+### Get user profile (authenticated)
 
 \`\`\`bash
-curl -X GET http://localhost:8080/api/users/1 \\
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
-\`\`\`
-
-### Update user (protected route):
-
-\`\`\`bash
-curl -X PUT http://localhost:8080/api/users/1 \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer YOUR_JWT_TOKEN" \\
-  -d '{"name":"John Updated","email":"john@example.com"}'
-\`\`\`
-
-### Delete user (protected route):
-
-\`\`\`bash
-curl -X DELETE http://localhost:8080/api/users/1 \\
+curl -X GET http://localhost:8080/api/profile \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"
 \`\`\`
 
 ## Conclusion
 
-In this tutorial, we've built a complete REST API in Go with database integration, CRUD operations, and JWT authentication. This API can serve as a foundation for more complex applications, providing secure user management and authentication.
+You've successfully built a complete REST API in Go with database integration and JWT authentication. This API provides a solid foundation for your web applications, with secure user authentication and full CRUD operations.
 
-The clean architecture approach we've used makes the code easy to maintain and extend. You can add more models, repositories, services, and handlers to implement additional features while keeping the codebase organized and testable.
+Some potential improvements you might consider:
 
-For production use, consider adding more features such as:
+1. Add refresh tokens for better security
+2. Implement role-based access control
+3. Add rate limiting to prevent abuse
+4. Add logging and monitoring
+5. Implement input validation middleware
+6. Add unit and integration tests
 
-1. Refresh tokens for better security
-2. Rate limiting to prevent abuse
-3. Logging and monitoring
-4. Input validation
-5. Unit and integration tests
-6. Docker containerization
-
-Happy coding!
+The clean architecture approach used in this project makes it easy to extend and maintain as your application grows.
 `,
     coverImage: "/images/projects/golang-api.jpg",
-    tags: ["Golang", "REST API", "JWT", "Database", "CRUD"],
-    readTime: "20 min",
+    tags: ["golang", "api", "rest", "database", "jwt", "authentication", "crud"],
+    readTime: "15 min"
   },
   {
     id: "0",
@@ -1446,7 +1512,7 @@ Building RESTful APIs with Node.js and Express provides a flexible and powerful 
 
 Remember to implement proper error handling, validation, and authentication to ensure your API is secure and robust.
     `,
-    coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop",
+    coverImage: "https://images.unsplash.com/photo-1555066931-bf19f8fd1085?q=80&w=1000&auto=format&fit=crop",
     tags: ["Node.js", "Express", "API", "Backend", "JavaScript"],
     readTime: "7 min"
   },
