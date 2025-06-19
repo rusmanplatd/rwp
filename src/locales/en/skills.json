@@ -69,7 +69,8 @@
   },
   "experiences": {
     "react": "I've been using React for over 5 years, building everything from small components to large-scale applications. I'm experienced with hooks, context, and modern React patterns.",
-    "typescript": "I've used TypeScript in production for 4+ years, implementing complex type systems and integrating with various libraries and frameworks."
+    "typescript": "I've used TypeScript in production for 4+ years, implementing complex type systems and integrating with various libraries and frameworks.",
+    "docker": "I have 4+ years of experience with Docker, containerizing applications, creating multi-stage builds, and orchestrating containers with Docker Compose. I've implemented CI/CD pipelines with Docker for various projects."
   },
   "useCases": {
     "react": {
@@ -83,6 +84,12 @@
       "1": "Team collaboration",
       "2": "API integration",
       "3": "Refactoring and maintenance"
+    },
+    "docker": {
+      "0": "Application containerization",
+      "1": "Consistent development environments",
+      "2": "Microservices deployment",
+      "3": "CI/CD pipelines"
     }
   }
 } 
