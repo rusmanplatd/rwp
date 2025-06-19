@@ -1,16 +1,19 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Trophy } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { services } from "./Services";
+import serviceDetails from "../data/serviceDetails";
+import { Badge } from "./ui/badge";
 
 const ServiceDetails = () => {
   const { serviceId } = useParams();
   const { t } = useTranslation();
   
   const service = services.find(s => s.id === serviceId);
+  const details = serviceId ? serviceDetails[serviceId] : undefined;
   
   if (!service) {
     return (
@@ -29,50 +32,6 @@ const ServiceDetails = () => {
     );
   }
   
-  // Mock data for service details
-  const serviceDetails = {
-    process: [
-      "Initial Consultation",
-      "Requirements Analysis",
-      "Design and Planning",
-      "Implementation",
-      "Testing and Quality Assurance",
-      "Deployment",
-      "Maintenance and Support"
-    ],
-    pricing: [
-      {
-        name: "Basic",
-        price: "$1,000",
-        features: ["Core functionality", "Basic design", "30-day support"]
-      },
-      {
-        name: "Standard",
-        price: "$2,500",
-        features: ["Advanced functionality", "Custom design", "90-day support", "SEO optimization"]
-      },
-      {
-        name: "Premium",
-        price: "$5,000+",
-        features: ["Full-featured solution", "Premium design", "1-year support", "SEO optimization", "Performance optimization", "Regular updates"]
-      }
-    ],
-    faqs: [
-      {
-        question: "How long does the process take?",
-        answer: "The timeline varies depending on the complexity of the project. Simple projects can be completed in 2-4 weeks, while more complex ones may take 2-3 months."
-      },
-      {
-        question: "Do you provide ongoing support?",
-        answer: "Yes, we offer various support packages to ensure your service continues to run smoothly after launch."
-      },
-      {
-        question: "Can you work with existing systems?",
-        answer: "Absolutely! We can integrate with your existing systems or build new solutions from scratch."
-      }
-    ]
-  };
-  
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <Link to="/services" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-6">
@@ -82,17 +41,22 @@ const ServiceDetails = () => {
       
       <div className="mb-12">
         <div className="text-6xl mb-6">{service.icon}</div>
-        <h1 className="text-3xl font-bold mb-4">{t(service.titleKey as any)}</h1>
+        <h1 className="text-3xl font-bold mb-4">{t(service.titleKey)}</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-          {t(service.descriptionKey as any)}
+          {t(service.descriptionKey)}
         </p>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {service.featuresKeys.map((featureKey, index) => (
+            <Badge key={index} variant="outline" className="text-sm">{t(featureKey)}</Badge>
+          ))}
+        </div>
       </div>
       
       {/* Process Section */}
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.process")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {serviceDetails.process.map((step, index) => (
+          {details?.process.map((step, index) => (
             <Card key={index}>
               <CardContent className="pt-6">
                 <div className="flex items-center mb-2">
@@ -107,11 +71,38 @@ const ServiceDetails = () => {
         </div>
       </section>
       
+      {/* Benefits Section */}
+      {details?.benefits && (
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">{t("services.benefits")}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {details.benefits.map((benefit, index) => (
+              <div key={index} className="flex items-start">
+                <Check className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-1" />
+                <p className="text-gray-600 dark:text-gray-300">{benefit}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      
+      {/* Technologies Section */}
+      {details?.technologies && (
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">{t("services.technologies")}</h2>
+          <div className="flex flex-wrap gap-2">
+            {details.technologies.map((tech, index) => (
+              <Badge key={index} variant="secondary" className="text-sm py-1 px-3">{tech}</Badge>
+            ))}
+          </div>
+        </section>
+      )}
+      
       {/* Pricing Section */}
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.pricing")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {serviceDetails.pricing.map((plan, index) => (
+          {details?.pricing.map((plan, index) => (
             <Card key={index} className={index === 1 ? "border-blue-500 dark:border-blue-400 border-2" : ""}>
               {index === 1 && (
                 <div className="bg-blue-500 text-white text-center py-1 text-sm font-medium">
@@ -138,11 +129,40 @@ const ServiceDetails = () => {
         </div>
       </section>
       
+      {/* Case Studies Section */}
+      {details?.caseStudies && (
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6">{t("services.caseStudies")}</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {details.caseStudies.map((study, index) => (
+              <Card key={index}>
+                <CardContent className="pt-6">
+                  <h3 className="font-semibold text-lg mb-2 flex items-center">
+                    <Trophy className="h-5 w-5 text-yellow-500 mr-2" />
+                    {study.title}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">{study.description}</p>
+                  <h4 className="font-medium mb-2">{t("services.results")}:</h4>
+                  <ul className="space-y-1">
+                    {study.results.map((result, rIndex) => (
+                      <li key={rIndex} className="flex items-start">
+                        <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-600 dark:text-gray-300">{result}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+      
       {/* FAQ Section */}
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.faq")}</h2>
         <div className="space-y-4">
-          {serviceDetails.faqs.map((faq, index) => (
+          {details?.faqs.map((faq, index) => (
             <Card key={index}>
               <CardContent className="pt-6">
                 <h3 className="font-semibold text-lg mb-2">{faq.question}</h3>
