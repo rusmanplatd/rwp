@@ -35,6 +35,20 @@
   "agile": "Agile",
   "devops": "DevOps",
   "containers": "Kontainer",
+  "server": "Server",
+  "azure": "Azure",
+  "firebase": "Firebase",
+  "oauth": "OAuth",
+  "websecurity": "Keamanan Web",
+  "vue": "Vue.js",
+  "terraform": "Terraform",
+  "githubactions": "GitHub Actions",
+  "reactnative": "React Native",
+  "flutter": "Flutter",
+  "python": "Python",
+  "datascience": "Data Science",
+  "machinelearning": "Machine Learning",
+  "redis": "Redis",
   "notFound": "Keterampilan Tidak Ditemukan",
   "notFoundDescription": "Keterampilan yang Anda cari tidak ada atau telah dipindahkan.",
   "backToSkills": "Kembali ke Keterampilan",
@@ -67,14 +81,55 @@
     "testing": "Pengujian perangkat lunak adalah proses mengevaluasi dan memverifikasi bahwa produk atau aplikasi perangkat lunak melakukan apa yang seharusnya dilakukan. Ini melibatkan menjalankan program dengan maksud menemukan bug perangkat lunak.",
     "agile": "Agile adalah pendekatan iteratif untuk manajemen proyek dan pengembangan perangkat lunak yang membantu tim memberikan nilai kepada pelanggan mereka lebih cepat dan dengan lebih sedikit masalah.",
     "devops": "DevOps adalah seperangkat praktik yang menggabungkan pengembangan perangkat lunak (Dev) dan operasi TI (Ops) yang bertujuan untuk mempersingkat siklus pengembangan sistem dan menyediakan pengiriman berkelanjutan dengan kualitas perangkat lunak yang tinggi.",
-    "containers": "Kontainer adalah paket yang ringan, mandiri, dan dapat dieksekusi yang mencakup semua yang diperlukan untuk menjalankan perangkat lunak, termasuk kode, runtime, alat sistem, pustaka, dan pengaturan."
+    "containers": "Kontainer adalah paket yang ringan, mandiri, dan dapat dieksekusi yang mencakup semua yang diperlukan untuk menjalankan perangkat lunak, termasuk kode, runtime, alat sistem, pustaka, dan pengaturan.",
+    "server": "Server adalah program komputer atau perangkat yang menyediakan fungsionalitas atau layanan kepada program atau perangkat lain, yang dikenal sebagai klien, melalui jaringan.",
+    "azure": "Microsoft Azure adalah platform komputasi awan yang menawarkan berbagai layanan termasuk komputasi, analitik, penyimpanan, dan jaringan.",
+    "firebase": "Firebase adalah platform pengembangan aplikasi mobile dan web Google yang menyediakan alat dan infrastruktur untuk membantu pengembang membangun aplikasi berkualitas tinggi.",
+    "oauth": "OAuth adalah standar terbuka untuk delegasi akses, umumnya digunakan sebagai cara bagi pengguna untuk memberikan izin kepada situs web atau aplikasi untuk mengakses informasi mereka tanpa memberikan kata sandi.",
+    "websecurity": "Keamanan Web mencakup praktik dan teknologi untuk melindungi aplikasi web dari berbagai ancaman dan kerentanan, memastikan kerahasiaan, integritas, dan ketersediaan data.",
+    "vue": "Vue.js adalah framework JavaScript progresif untuk membangun antarmuka pengguna. Dirancang untuk dapat diadopsi secara bertahap dan dapat diintegrasikan ke dalam proyek yang menggunakan pustaka JavaScript lainnya.",
+    "terraform": "Terraform adalah alat perangkat lunak infrastruktur sebagai kode open-source yang memungkinkan Anda untuk dengan aman dan dapat diprediksi membuat, mengubah, dan meningkatkan infrastruktur.",
+    "githubactions": "GitHub Actions adalah platform CI/CD yang memungkinkan Anda mengotomatisasi pipeline build, pengujian, dan deployment langsung dari repositori GitHub Anda.",
+    "reactnative": "React Native adalah framework untuk membangun aplikasi mobile native menggunakan React dan JavaScript. Ini memungkinkan pengembang untuk menggunakan satu basis kode untuk aplikasi iOS dan Android.",
+    "flutter": "Flutter adalah toolkit UI Google untuk membangun aplikasi yang indah, dikompilasi secara native untuk mobile, web, dan desktop dari satu basis kode menggunakan bahasa pemrograman Dart.",
+    "python": "Python adalah bahasa pemrograman tingkat tinggi, ditafsirkan yang dikenal karena keterbacaan dan keserbagunaan, khususnya populer dalam data science, machine learning, dan pengembangan backend.",
+    "datascience": "Data Science adalah bidang interdisipliner yang menggunakan metode ilmiah, proses, algoritma, dan sistem untuk mengekstrak pengetahuan dan wawasan dari data terstruktur dan tidak terstruktur.",
+    "machinelearning": "Machine Learning adalah subset dari kecerdasan buatan yang berfokus pada membangun sistem yang belajar dari data, mengidentifikasi pola, dan membuat keputusan dengan intervensi manusia yang minimal.",
+    "redis": "Redis adalah penyimpanan struktur data dalam memori open-source yang digunakan sebagai database, cache, broker pesan, dan mesin streaming."
   },
   "experiences": {
     "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun segala hal dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
     "typescript": "Saya telah menggunakan TypeScript dalam produksi selama lebih dari 4 tahun, mengimplementasikan sistem tipe yang kompleks dan mengintegrasikan dengan berbagai library dan framework.",
     "docker": "Saya memiliki pengalaman 4+ tahun dengan Docker, mengontainerisasi aplikasi, membuat build multi-stage, dan mengorkestrasi kontainer dengan Docker Compose. Saya telah mengimplementasikan pipeline CI/CD dengan Docker untuk berbagai proyek.",
     "containers": "Saya memiliki pengalaman 4+ tahun bekerja dengan teknologi kontainer, terutama Docker dan platform orkestrasi kontainer seperti Kubernetes. Saya telah mengontainerisasi berbagai aplikasi, mengoptimalkan image kontainer, dan mengimplementasikan pipeline CI/CD untuk deployment terkontainerisasi.",
-    "kubernetes": "Saya memiliki pengalaman 3+ tahun dengan Kubernetes, men-deploy dan mengelola aplikasi dalam kontainer pada skala besar. Saya telah bekerja dengan Helm charts, operator kustom, dan mengimplementasikan pipeline CI/CD untuk deployment Kubernetes."
+    "kubernetes": "Saya memiliki pengalaman 3+ tahun dengan Kubernetes, men-deploy dan mengelola aplikasi dalam kontainer pada skala besar. Saya telah bekerja dengan Helm charts, operator kustom, dan mengimplementasikan pipeline CI/CD untuk deployment Kubernetes.",
+    "nodejs": "Saya memiliki pengalaman 6+ tahun dengan Node.js, membangun layanan backend yang dapat diskalakan, API, dan aplikasi full-stack. Saya mahir dengan ekosistem Node.js, pola pemrograman asinkron, dan optimasi kinerja.",
+    "express": "Saya memiliki pengalaman 5+ tahun dengan Express, membuat API RESTful, middleware, dan aplikasi yang dirender server. Saya telah membangun layanan kelas produksi dengan penanganan kesalahan, validasi, dan langkah-langkah keamanan yang tepat.",
+    "go": "Saya memiliki pengalaman 3+ tahun dengan Go, membangun microservices berkinerja tinggi, alat CLI, dan aplikasi backend. Saya familiar dengan model konkurensi Go, library standar, dan framework umum.",
+    "postgresql": "Saya memiliki pengalaman 5+ tahun dengan PostgreSQL, merancang skema database, mengoptimalkan query, dan mengimplementasikan model data kompleks. Saya familiar dengan fitur lanjutan seperti dukungan JSON, pencarian teks lengkap, dan trigger.",
+    "mongodb": "Saya memiliki pengalaman 4+ tahun dengan MongoDB, merancang skema dokumen, mengimplementasikan pipeline agregasi, dan mengoptimalkan kinerja. Saya telah bekerja dengan MongoDB Atlas dan mengimplementasikan strategi migrasi data.",
+    "restApi": "Saya memiliki pengalaman 6+ tahun merancang dan mengimplementasikan API RESTful, mengikuti praktik terbaik untuk pemodelan sumber daya, versioning, dan dokumentasi. Saya telah membangun API dengan berbagai framework dan bahasa.",
+    "graphql": "Saya memiliki pengalaman 3+ tahun dengan GraphQL, membangun API schema-first dengan resolver, directive kustom, dan integrasi dengan berbagai sumber data. Saya telah mengimplementasikan strategi autentikasi, otorisasi, dan caching.",
+    "git": "Saya memiliki pengalaman 7+ tahun dengan Git, mengelola alur kerja kompleks, strategi branching, dan pengembangan kolaboratif. Saya mahir dengan fitur Git lanjutan seperti rebasing, cherry-picking, dan hooks.",
+    "cicd": "Saya memiliki pengalaman 4+ tahun mengimplementasikan pipeline CI/CD menggunakan GitHub Actions, GitLab CI, dan Jenkins. Saya telah mengotomatisasi proses pengujian, build, dan deployment untuk berbagai aplikasi.",
+    "aws": "Saya memiliki pengalaman 4+ tahun dengan AWS, merancang dan men-deploy solusi cloud yang dapat diskalakan menggunakan layanan seperti EC2, Lambda, S3, DynamoDB, dan CloudFormation. Saya telah mengimplementasikan arsitektur serverless dan infrastruktur sebagai kode.",
+    "testing": "Saya memiliki pengalaman 5+ tahun dengan berbagai metodologi pengujian, termasuk unit testing, integration testing, dan end-to-end testing. Saya mahir dengan framework pengujian seperti Jest, React Testing Library, dan Cypress.",
+    "agile": "Saya memiliki pengalaman 5+ tahun bekerja di lingkungan Agile, berpartisipasi dalam upacara Scrum, dan berkolaborasi dengan tim lintas fungsi. Saya telah menggunakan alat seperti Jira dan Trello untuk perencanaan sprint dan manajemen backlog.",
+    "devops": "Saya memiliki pengalaman 4+ tahun dengan praktik DevOps, mengimplementasikan infrastruktur sebagai kode, deployment otomatis, dan solusi pemantauan. Saya telah bekerja dengan kontainerisasi, orkestrasi, dan pipeline CI/CD.",
+    "server": "Saya memiliki pengalaman 6+ tahun mengonfigurasi dan mengelola berbagai jenis server, termasuk server web (Nginx, Apache), server aplikasi, dan server database. Saya mahir dengan konfigurasi server, penyetelan kinerja, dan penguatan keamanan.",
+    "azure": "Saya memiliki pengalaman 3+ tahun dengan Azure, men-deploy dan mengelola aplikasi menggunakan layanan seperti Azure App Service, Azure Functions, Azure SQL Database, dan Azure Storage. Saya telah mengimplementasikan pipeline CI/CD dengan Azure DevOps dan mengelola infrastruktur dengan Azure Resource Manager.",
+    "firebase": "Saya memiliki pengalaman 3+ tahun dengan Firebase, membangun aplikasi real-time dengan Firestore, mengimplementasikan autentikasi, dan memanfaatkan Cloud Functions. Saya juga telah bekerja dengan Firebase Hosting, Storage, dan Analytics.",
+    "oauth": "Saya memiliki pengalaman 4+ tahun mengimplementasikan alur autentikasi OAuth 2.0 dalam aplikasi web dan mobile. Saya telah bekerja dengan berbagai penyedia OAuth termasuk Google, Facebook, GitHub, dan server OAuth kustom.",
+    "websecurity": "Saya memiliki pengalaman 5+ tahun mengimplementasikan praktik keamanan terbaik dalam aplikasi web, termasuk perlindungan terhadap XSS, CSRF, injeksi SQL, dan kerentanan OWASP Top 10 lainnya. Saya telah melakukan audit keamanan dan mengimplementasikan praktik pengkodean yang aman.",
+    "vue": "Saya memiliki pengalaman 2+ tahun dengan Vue.js, membangun aplikasi single-page dan komponen interaktif. Saya familiar dengan sistem reaktivitas Vue, arsitektur komponen, Vuex untuk manajemen state, dan Vue Router.",
+    "terraform": "Saya memiliki pengalaman 2+ tahun dengan Terraform, mengelola infrastruktur cloud di AWS, Azure, dan GCP. Saya telah mengimplementasikan praktik infrastruktur sebagai kode, membuat modul yang dapat digunakan kembali, dan mengotomatisasi deployment infrastruktur.",
+    "githubactions": "Saya memiliki pengalaman 3+ tahun dengan GitHub Actions, mengotomatisasi alur kerja untuk pengujian, build, dan deployment aplikasi. Saya telah membuat action kustom, mengimplementasikan build matriks, dan mengoptimalkan pipeline CI/CD untuk berbagai jenis proyek.",
+    "reactnative": "Saya memiliki pengalaman 2+ tahun dengan React Native, membangun aplikasi mobile lintas platform dengan kinerja seperti native. Saya telah bekerja dengan navigasi, manajemen state, modul native, dan deployment aplikasi ke app store.",
+    "flutter": "Saya memiliki pengalaman 1+ tahun dengan Flutter, mengembangkan aplikasi lintas platform dengan fokus pada UI yang indah dan animasi yang mulus. Saya telah bekerja dengan solusi manajemen state, navigasi, dan integrasi khusus platform.",
+    "python": "Saya memiliki pengalaman 5+ tahun dengan Python, mengembangkan pipeline analisis data, model machine learning, dan layanan backend. Saya mahir dengan library seperti NumPy, Pandas, scikit-learn, TensorFlow, dan Flask.",
+    "datascience": "Saya memiliki pengalaman 3+ tahun dalam data science, bekerja pada proyek yang melibatkan analisis data, visualisasi, pemodelan statistik, dan machine learning. Saya telah menggunakan alat seperti Python, R, SQL, dan berbagai library visualisasi.",
+    "machinelearning": "Saya memiliki pengalaman 2+ tahun mengimplementasikan model machine learning untuk klasifikasi, regresi, clustering, dan sistem rekomendasi. Saya telah bekerja dengan library seperti scikit-learn, TensorFlow, dan PyTorch.",
+    "redis": "Saya memiliki pengalaman 3+ tahun menggunakan Redis untuk caching, penyimpanan sesi, pesan pub/sub, dan sebagai database primer untuk kasus penggunaan tertentu. Saya telah mengimplementasikan Redis dalam aplikasi lalu lintas tinggi untuk meningkatkan kinerja dan mengurangi beban database."
   },
   "useCases": {
     "react": {
@@ -106,6 +161,168 @@
       "1": "Deployment microservices",
       "2": "Aplikasi penskalaan otomatis dan self-healing",
       "3": "Service discovery dan load balancing"
+    },
+    "nodejs": {
+      "0": "Layanan backend yang dapat diskalakan",
+      "1": "API RESTful",
+      "2": "Aplikasi real-time",
+      "3": "Microservices"
+    },
+    "express": {
+      "0": "Pengembangan API web",
+      "1": "Implementasi middleware",
+      "2": "Rendering sisi server",
+      "3": "Autentikasi dan otorisasi"
+    },
+    "go": {
+      "0": "Membangun microservices berkinerja tinggi",
+      "1": "Aplikasi cloud-native",
+      "2": "Alat command-line",
+      "3": "Pemrograman sistem"
+    },
+    "postgresql": {
+      "0": "Penyimpanan data relasional",
+      "1": "Pemodelan data kompleks",
+      "2": "Sistem informasi geografis",
+      "3": "Pencarian teks lengkap"
+    },
+    "mongodb": {
+      "0": "Penyimpanan data berbasis dokumen",
+      "1": "Solusi database yang dapat diskalakan",
+      "2": "Analitik real-time",
+      "3": "Sistem manajemen konten"
+    },
+    "restApi": {
+      "0": "Integrasi layanan web",
+      "1": "Backend aplikasi mobile",
+      "2": "Komunikasi microservices",
+      "3": "Integrasi API pihak ketiga"
+    },
+    "graphql": {
+      "0": "Pengambilan data yang fleksibel",
+      "1": "Mengurangi over-fetching dan under-fetching",
+      "2": "API dengan endpoint tunggal",
+      "3": "Data real-time dengan subscription"
+    },
+    "git": {
+      "0": "Kontrol versi untuk kode dan aset",
+      "1": "Pengembangan perangkat lunak kolaboratif",
+      "2": "Branching fitur dan manajemen rilis",
+      "3": "Alur kerja tinjauan kode"
+    },
+    "cicd": {
+      "0": "Pengujian dan validasi otomatis",
+      "1": "Integrasi berkelanjutan perubahan kode",
+      "2": "Deployment otomatis ke staging dan produksi",
+      "3": "Infrastruktur sebagai kode"
+    },
+    "aws": {
+      "0": "Infrastruktur cloud yang dapat diskalakan",
+      "1": "Aplikasi serverless",
+      "2": "Layanan database terkelola",
+      "3": "Jaringan pengiriman konten"
+    },
+    "testing": {
+      "0": "Memastikan kualitas dan keandalan kode",
+      "1": "Mencegah regresi",
+      "2": "Pengembangan berbasis pengujian",
+      "3": "Pengujian otomatis dalam pipeline CI/CD"
+    },
+    "agile": {
+      "0": "Pengembangan perangkat lunak iteratif",
+      "1": "Perencanaan adaptif dan perbaikan berkelanjutan",
+      "2": "Kolaborasi tim lintas fungsi",
+      "3": "Merespon perubahan daripada mengikuti rencana"
+    },
+    "devops": {
+      "0": "Otomatisasi infrastruktur",
+      "1": "Pengiriman berkelanjutan",
+      "2": "Pemantauan dan observabilitas",
+      "3": "Respons dan manajemen insiden"
+    },
+    "server": {
+      "0": "Hosting aplikasi web",
+      "1": "Layanan API",
+      "2": "Manajemen database",
+      "3": "Penyimpanan dan distribusi file"
+    },
+    "azure": {
+      "0": "Hosting aplikasi cloud-native",
+      "1": "Arsitektur serverless dengan Azure Functions",
+      "2": "Manajemen database dengan Azure SQL",
+      "3": "Pipeline CI/CD dengan Azure DevOps"
+    },
+    "firebase": {
+      "0": "Aplikasi database real-time",
+      "1": "Autentikasi dan otorisasi pengguna",
+      "2": "Backend serverless dengan Cloud Functions",
+      "3": "Hosting website statis"
+    },
+    "oauth": {
+      "0": "Integrasi login sosial",
+      "1": "Otorisasi API",
+      "2": "Sistem single sign-on (SSO)",
+      "3": "Akses terdelegasi ke sumber daya"
+    },
+    "websecurity": {
+      "0": "Sistem autentikasi yang aman",
+      "1": "Enkripsi dan perlindungan data",
+      "2": "Validasi dan sanitasi input",
+      "3": "Header keamanan dan implementasi CSP"
+    },
+    "vue": {
+      "0": "Aplikasi single-page",
+      "1": "Peningkatan progresif halaman yang ada",
+      "2": "Dasbor dan antarmuka interaktif",
+      "3": "Prototyping dan pengembangan cepat"
+    },
+    "terraform": {
+      "0": "Infrastruktur sebagai kode",
+      "1": "Deployment multi-cloud",
+      "2": "Konsistensi lingkungan",
+      "3": "Penyediaan infrastruktur otomatis"
+    },
+    "githubactions": {
+      "0": "Integrasi dan pengujian berkelanjutan",
+      "1": "Deployment otomatis",
+      "2": "Pemeriksaan kualitas kode",
+      "3": "Manajemen rilis"
+    },
+    "reactnative": {
+      "0": "Aplikasi mobile lintas platform",
+      "1": "Pengalaman pengguna seperti native",
+      "2": "Berbagi kode antara web dan mobile",
+      "3": "Pengembangan aplikasi mobile yang cepat"
+    },
+    "flutter": {
+      "0": "Aplikasi mobile lintas platform",
+      "1": "UI yang sangat disesuaikan",
+      "2": "Animasi dan transisi",
+      "3": "Pengembangan MVP dan prototipe"
+    },
+    "python": {
+      "0": "Analisis dan visualisasi data",
+      "1": "Pengembangan model machine learning",
+      "2": "Pengembangan web backend",
+      "3": "Otomatisasi proses dan skripting"
+    },
+    "datascience": {
+      "0": "Analisis data eksploratori",
+      "1": "Pemodelan prediktif",
+      "2": "Visualisasi data dan pelaporan",
+      "3": "Intelijen bisnis"
+    },
+    "machinelearning": {
+      "0": "Analitik prediktif",
+      "1": "Pengenalan gambar dan suara",
+      "2": "Pemrosesan bahasa alami",
+      "3": "Sistem rekomendasi"
+    },
+    "redis": {
+      "0": "Caching dan optimasi kinerja",
+      "1": "Penyimpanan sesi",
+      "2": "Analitik real-time",
+      "3": "Antrian pesan dan pub/sub"
     }
   }
 } 

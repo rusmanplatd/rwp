@@ -35,6 +35,20 @@
   "agile": "Agile",
   "devops": "DevOps",
   "containers": "Containers",
+  "server": "Server",
+  "azure": "Azure",
+  "firebase": "Firebase",
+  "oauth": "OAuth",
+  "websecurity": "Web Security",
+  "vue": "Vue.js",
+  "terraform": "Terraform",
+  "githubactions": "GitHub Actions",
+  "reactnative": "React Native",
+  "flutter": "Flutter",
+  "python": "Python",
+  "datascience": "Data Science",
+  "machinelearning": "Machine Learning",
+  "redis": "Redis",
   "notFound": "Skill Not Found",
   "notFoundDescription": "The skill you're looking for doesn't exist or has been moved.",
   "backToSkills": "Back to Skills",
@@ -67,14 +81,55 @@
     "testing": "Software testing is the process of evaluating and verifying that a software product or application does what it is supposed to do. It involves executing a program with the intent of finding software bugs.",
     "agile": "Agile is an iterative approach to project management and software development that helps teams deliver value to their customers faster and with fewer headaches.",
     "devops": "DevOps is a set of practices that combines software development (Dev) and IT operations (Ops) aiming to shorten the systems development life cycle and provide continuous delivery with high software quality.",
-    "containers": "Containers are lightweight, standalone, executable packages that include everything needed to run a piece of software, including the code, runtime, system tools, libraries, and settings."
+    "containers": "Containers are lightweight, standalone, executable packages that include everything needed to run a piece of software, including the code, runtime, system tools, libraries, and settings.",
+    "server": "A server is a computer program or device that provides functionality or services to other programs or devices, known as clients, over a network.",
+    "azure": "Microsoft Azure is a cloud computing platform that offers a wide range of services including computing, analytics, storage, and networking.",
+    "firebase": "Firebase is Google's mobile and web application development platform that provides tools and infrastructure to help developers build high-quality apps.",
+    "oauth": "OAuth is an open standard for access delegation, commonly used as a way for users to grant websites or applications access to their information without giving them passwords.",
+    "websecurity": "Web Security encompasses practices and technologies for protecting web applications from various threats and vulnerabilities, ensuring data confidentiality, integrity, and availability.",
+    "vue": "Vue.js is a progressive JavaScript framework for building user interfaces. It's designed to be incrementally adoptable and can be integrated into projects that use other JavaScript libraries.",
+    "terraform": "Terraform is an open-source infrastructure as code software tool that enables you to safely and predictably create, change, and improve infrastructure.",
+    "githubactions": "GitHub Actions is a CI/CD platform that allows you to automate your build, test, and deployment pipeline directly from your GitHub repository.",
+    "reactnative": "React Native is a framework for building native mobile applications using React and JavaScript. It allows developers to use a single codebase for iOS and Android apps.",
+    "flutter": "Flutter is Google's UI toolkit for building beautiful, natively compiled applications for mobile, web, and desktop from a single codebase using the Dart programming language.",
+    "python": "Python is a high-level, interpreted programming language known for its readability and versatility, particularly popular in data science, machine learning, and backend development.",
+    "datascience": "Data Science is an interdisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data.",
+    "machinelearning": "Machine Learning is a subset of artificial intelligence that focuses on building systems that learn from data, identify patterns, and make decisions with minimal human intervention.",
+    "redis": "Redis is an open-source, in-memory data structure store used as a database, cache, message broker, and streaming engine."
   },
   "experiences": {
     "react": "I've been using React for over 5 years, building everything from small components to large-scale applications. I'm experienced with hooks, context, and modern React patterns.",
     "typescript": "I've used TypeScript in production for 4+ years, implementing complex type systems and integrating with various libraries and frameworks.",
     "docker": "I have 4+ years of experience with Docker, containerizing applications, creating multi-stage builds, and orchestrating containers with Docker Compose. I've implemented CI/CD pipelines with Docker for various projects.",
     "containers": "I have 4+ years of experience working with container technologies, primarily Docker and container orchestration platforms like Kubernetes. I've containerized various applications, optimized container images, and implemented CI/CD pipelines for containerized deployments.",
-    "kubernetes": "I have 3+ years of experience with Kubernetes, deploying and managing containerized applications at scale. I've worked with Helm charts, custom operators, and implemented CI/CD pipelines for Kubernetes deployments."
+    "kubernetes": "I have 3+ years of experience with Kubernetes, deploying and managing containerized applications at scale. I've worked with Helm charts, custom operators, and implemented CI/CD pipelines for Kubernetes deployments.",
+    "nodejs": "I have 6+ years of experience with Node.js, building scalable backend services, APIs, and full-stack applications. I'm proficient with the Node.js ecosystem, async programming patterns, and performance optimization.",
+    "express": "I have 5+ years of experience with Express, creating RESTful APIs, middleware, and server-rendered applications. I've built production-grade services with proper error handling, validation, and security measures.",
+    "go": "I have 3+ years of experience with Go, building high-performance microservices, CLI tools, and backend applications. I'm familiar with Go's concurrency model, standard library, and common frameworks.",
+    "postgresql": "I have 5+ years of experience with PostgreSQL, designing database schemas, optimizing queries, and implementing complex data models. I'm familiar with advanced features like JSON support, full-text search, and triggers.",
+    "mongodb": "I have 4+ years of experience with MongoDB, designing document schemas, implementing aggregation pipelines, and optimizing for performance. I've worked with MongoDB Atlas and implemented data migration strategies.",
+    "restApi": "I have 6+ years of experience designing and implementing RESTful APIs, following best practices for resource modeling, versioning, and documentation. I've built APIs with various frameworks and languages.",
+    "graphql": "I have 3+ years of experience with GraphQL, building schema-first APIs with resolvers, custom directives, and integrations with various data sources. I've implemented authentication, authorization, and caching strategies.",
+    "git": "I have 7+ years of experience with Git, managing complex workflows, branching strategies, and collaborative development. I'm proficient with advanced Git features like rebasing, cherry-picking, and hooks.",
+    "cicd": "I have 4+ years of experience implementing CI/CD pipelines using GitHub Actions, GitLab CI, and Jenkins. I've automated testing, building, and deployment processes for various applications.",
+    "aws": "I have 4+ years of experience with AWS, architecting and deploying scalable cloud solutions using services like EC2, Lambda, S3, DynamoDB, and CloudFormation. I've implemented serverless architectures and infrastructure as code.",
+    "testing": "I have 5+ years of experience with various testing methodologies, including unit testing, integration testing, and end-to-end testing. I'm proficient with testing frameworks like Jest, React Testing Library, and Cypress.",
+    "agile": "I have 5+ years of experience working in Agile environments, participating in Scrum ceremonies, and collaborating with cross-functional teams. I've used tools like Jira and Trello for sprint planning and backlog management.",
+    "devops": "I have 4+ years of experience with DevOps practices, implementing infrastructure as code, automated deployments, and monitoring solutions. I've worked with containerization, orchestration, and CI/CD pipelines.",
+    "server": "I have 6+ years of experience configuring and managing various types of servers, including web servers (Nginx, Apache), application servers, and database servers. I'm proficient with server configuration, performance tuning, and security hardening.",
+    "azure": "I have 3+ years of experience with Azure, deploying and managing applications using services like Azure App Service, Azure Functions, Azure SQL Database, and Azure Storage. I've implemented CI/CD pipelines with Azure DevOps and managed infrastructure with Azure Resource Manager.",
+    "firebase": "I have 3+ years of experience with Firebase, building real-time applications with Firestore, implementing authentication, and utilizing Cloud Functions. I've also worked with Firebase Hosting, Storage, and Analytics.",
+    "oauth": "I have 4+ years of experience implementing OAuth 2.0 authentication flows in web and mobile applications. I've worked with various OAuth providers including Google, Facebook, GitHub, and custom OAuth servers.",
+    "websecurity": "I have 5+ years of experience implementing security best practices in web applications, including protection against XSS, CSRF, SQL injection, and other OWASP Top 10 vulnerabilities. I've conducted security audits and implemented secure coding practices.",
+    "vue": "I have 2+ years of experience with Vue.js, building single-page applications and interactive components. I'm familiar with Vue's reactivity system, component architecture, Vuex for state management, and Vue Router.",
+    "terraform": "I have 2+ years of experience with Terraform, managing cloud infrastructure across AWS, Azure, and GCP. I've implemented infrastructure as code practices, created reusable modules, and automated infrastructure deployments.",
+    "githubactions": "I have 3+ years of experience with GitHub Actions, automating workflows for testing, building, and deploying applications. I've created custom actions, implemented matrix builds, and optimized CI/CD pipelines for various project types.",
+    "reactnative": "I have 2+ years of experience with React Native, building cross-platform mobile applications with native-like performance. I've worked with navigation, state management, native modules, and app deployment to app stores.",
+    "flutter": "I have 1+ year of experience with Flutter, developing cross-platform applications with a focus on beautiful UIs and smooth animations. I've worked with state management solutions, navigation, and platform-specific integrations.",
+    "python": "I have 5+ years of experience with Python, developing data analysis pipelines, machine learning models, and backend services. I'm proficient with libraries like NumPy, Pandas, scikit-learn, TensorFlow, and Flask.",
+    "datascience": "I have 3+ years of experience in data science, working on projects involving data analysis, visualization, statistical modeling, and machine learning. I've used tools like Python, R, SQL, and various visualization libraries.",
+    "machinelearning": "I have 2+ years of experience implementing machine learning models for classification, regression, clustering, and recommendation systems. I've worked with libraries like scikit-learn, TensorFlow, and PyTorch.",
+    "redis": "I have 3+ years of experience using Redis for caching, session storage, pub/sub messaging, and as a primary database for specific use cases. I've implemented Redis in high-traffic applications to improve performance and reduce database load."
   },
   "useCases": {
     "react": {
@@ -106,6 +161,168 @@
       "1": "Microservices deployment",
       "2": "Auto-scaling and self-healing applications",
       "3": "Service discovery and load balancing"
+    },
+    "nodejs": {
+      "0": "Scalable backend services",
+      "1": "RESTful APIs",
+      "2": "Real-time applications",
+      "3": "Microservices"
+    },
+    "express": {
+      "0": "Web API development",
+      "1": "Middleware implementation",
+      "2": "Server-side rendering",
+      "3": "Authentication and authorization"
+    },
+    "go": {
+      "0": "Building high-performance microservices",
+      "1": "Cloud-native applications",
+      "2": "Command-line tools",
+      "3": "System programming"
+    },
+    "postgresql": {
+      "0": "Relational data storage",
+      "1": "Complex data modeling",
+      "2": "Geographic information systems",
+      "3": "Full-text search"
+    },
+    "mongodb": {
+      "0": "Document-based data storage",
+      "1": "Scalable database solutions",
+      "2": "Real-time analytics",
+      "3": "Content management systems"
+    },
+    "restApi": {
+      "0": "Web service integration",
+      "1": "Mobile app backends",
+      "2": "Microservices communication",
+      "3": "Third-party API integration"
+    },
+    "graphql": {
+      "0": "Flexible data fetching",
+      "1": "Reducing over-fetching and under-fetching",
+      "2": "Single endpoint APIs",
+      "3": "Real-time data with subscriptions"
+    },
+    "git": {
+      "0": "Version control for code and assets",
+      "1": "Collaborative software development",
+      "2": "Feature branching and release management",
+      "3": "Code review workflows"
+    },
+    "cicd": {
+      "0": "Automated testing and validation",
+      "1": "Continuous integration of code changes",
+      "2": "Automated deployment to staging and production",
+      "3": "Infrastructure as code"
+    },
+    "aws": {
+      "0": "Scalable cloud infrastructure",
+      "1": "Serverless applications",
+      "2": "Managed database services",
+      "3": "Content delivery networks"
+    },
+    "testing": {
+      "0": "Ensuring code quality and reliability",
+      "1": "Preventing regressions",
+      "2": "Test-driven development",
+      "3": "Automated testing in CI/CD pipelines"
+    },
+    "agile": {
+      "0": "Iterative software development",
+      "1": "Adaptive planning and continuous improvement",
+      "2": "Cross-functional team collaboration",
+      "3": "Responding to change over following a plan"
+    },
+    "devops": {
+      "0": "Infrastructure automation",
+      "1": "Continuous delivery",
+      "2": "Monitoring and observability",
+      "3": "Incident response and management"
+    },
+    "server": {
+      "0": "Web application hosting",
+      "1": "API services",
+      "2": "Database management",
+      "3": "File storage and distribution"
+    },
+    "azure": {
+      "0": "Cloud-native application hosting",
+      "1": "Serverless architectures with Azure Functions",
+      "2": "Database management with Azure SQL",
+      "3": "CI/CD pipelines with Azure DevOps"
+    },
+    "firebase": {
+      "0": "Real-time database applications",
+      "1": "User authentication and authorization",
+      "2": "Serverless backend with Cloud Functions",
+      "3": "Static website hosting"
+    },
+    "oauth": {
+      "0": "Social login integration",
+      "1": "API authorization",
+      "2": "Single sign-on (SSO) systems",
+      "3": "Delegated access to resources"
+    },
+    "websecurity": {
+      "0": "Secure authentication systems",
+      "1": "Data encryption and protection",
+      "2": "Input validation and sanitization",
+      "3": "Security headers and CSP implementation"
+    },
+    "vue": {
+      "0": "Single-page applications",
+      "1": "Progressive enhancement of existing pages",
+      "2": "Interactive dashboards and interfaces",
+      "3": "Prototyping and rapid development"
+    },
+    "terraform": {
+      "0": "Infrastructure as code",
+      "1": "Multi-cloud deployments",
+      "2": "Environment consistency",
+      "3": "Automated infrastructure provisioning"
+    },
+    "githubactions": {
+      "0": "Continuous integration and testing",
+      "1": "Automated deployments",
+      "2": "Code quality checks",
+      "3": "Release management"
+    },
+    "reactnative": {
+      "0": "Cross-platform mobile applications",
+      "1": "Native-like user experiences",
+      "2": "Code sharing between web and mobile",
+      "3": "Rapid mobile app development"
+    },
+    "flutter": {
+      "0": "Cross-platform mobile applications",
+      "1": "Highly customized UIs",
+      "2": "Animations and transitions",
+      "3": "MVP and prototype development"
+    },
+    "python": {
+      "0": "Data analysis and visualization",
+      "1": "Machine learning model development",
+      "2": "Backend web development",
+      "3": "Process automation and scripting"
+    },
+    "datascience": {
+      "0": "Exploratory data analysis",
+      "1": "Predictive modeling",
+      "2": "Data visualization and reporting",
+      "3": "Business intelligence"
+    },
+    "machinelearning": {
+      "0": "Predictive analytics",
+      "1": "Image and speech recognition",
+      "2": "Natural language processing",
+      "3": "Recommendation systems"
+    },
+    "redis": {
+      "0": "Caching and performance optimization",
+      "1": "Session storage",
+      "2": "Real-time analytics",
+      "3": "Message queuing and pub/sub"
     }
   }
 } 
