@@ -127,37 +127,145 @@
     "followMe": "Follow Me"
   },
   "services": {
-    "title": "My Services",
-    "description": "Professional services I offer to help businesses and individuals achieve their goals.",
+    "title": "Our Services",
+    "description": "We offer a wide range of digital services to help businesses grow and succeed in the digital landscape.",
+    "pageTitle": "Our Services",
+    "pageDescription": "Explore our comprehensive range of digital services designed to help your business thrive in today's competitive landscape.",
     "learnMore": "Learn more",
-    "pageTitle": "Services",
-    "pageDescription": "Explore the range of professional services I offer to help you achieve your goals.",
-    "backToServices": "Back to Services",
-    "notFound": "Service Not Found",
-    "notFoundDescription": "The service you are looking for does not exist or has been removed.",
-    "detailsNotFound": "Service Details Not Found",
-    "detailsNotFoundDescription": "The details for this service are not available at the moment.",
+    "backToServices": "Back to services",
     "process": "Our Process",
     "benefits": "Key Benefits",
     "technologies": "Technologies We Use",
-    "pricing": "Pricing",
-    "faq": "Frequently Asked Questions",
+    "pricing": "Pricing Options",
+    "mostPopular": "Most Popular",
+    "getStarted": "Get Started",
     "caseStudies": "Case Studies",
     "results": "Results",
-    "readyToStart": "Ready to get started?",
-    "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your goals.",
+    "faq": "Frequently Asked Questions",
+    "readyToStart": "Ready to Start Your Project?",
+    "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your business goals.",
     "contactUs": "Contact Us",
-    "getStarted": "Get Started",
-    "mostPopular": "Most Popular",
+    "notFound": "Service Not Found",
+    "notFoundDescription": "The service you're looking for doesn't exist or has been moved.",
     
     "webDevelopment": {
       "title": "Web Development",
-      "description": "Custom web application development using modern frameworks and technologies.",
+      "description": "Custom web solutions tailored to your business needs, from simple websites to complex web applications.",
       "features": {
         "responsive": "Responsive Design",
         "frontend": "Frontend Development",
-        "backend": "Backend Integration",
-        "api": "API Development"
+        "backend": "Backend Development",
+        "api": "API Integration"
+      },
+      "process": {
+        "discovery": "Discovery & Requirements Analysis",
+        "design": "UI/UX Design & Wireframing",
+        "frontend": "Frontend Development",
+        "backend": "Backend Development",
+        "testing": "Testing & Quality Assurance",
+        "deployment": "Deployment & Launch",
+        "maintenance": "Maintenance & Support"
+      },
+      "benefits": {
+        "customSolutions": "Custom solutions tailored to your specific business needs",
+        "responsiveDesign": "Responsive design that works on all devices",
+        "scalableArchitecture": "Scalable architecture to grow with your business",
+        "seoFriendly": "SEO-friendly code structure for better visibility",
+        "performanceOptimization": "Performance optimization for faster loading times",
+        "secureDevelopment": "Secure development practices to protect your data"
+      },
+      "technologies": {
+        "react": "React.js / Next.js",
+        "angular": "Angular / Vue.js",
+        "node": "Node.js / Express",
+        "django": "Django / Flask / Laravel",
+        "database": "PostgreSQL / MongoDB / MySQL",
+        "cloud": "AWS / Azure / Google Cloud",
+        "api": "GraphQL / RESTful APIs"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic Website",
+          "price": "$3,000 - $8,000",
+          "features": {
+            "pages": "5-10 pages",
+            "responsive": "Responsive design",
+            "seo": "Basic SEO setup",
+            "cms": "Content management system",
+            "contact": "Contact form",
+            "support": "3 months support"
+          }
+        },
+        "advanced": {
+          "name": "Advanced Web Application",
+          "price": "$8,000 - $25,000",
+          "features": {
+            "functionality": "Custom functionality",
+            "authentication": "User authentication",
+            "database": "Database integration",
+            "api": "Third-party API integration",
+            "dashboard": "Admin dashboard",
+            "analytics": "Advanced analytics",
+            "support": "6 months support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise Solution",
+          "price": "$25,000+",
+          "features": {
+            "logic": "Complex business logic",
+            "api": "Custom API development",
+            "architecture": "High-performance architecture",
+            "security": "Advanced security features",
+            "infrastructure": "Scalable infrastructure",
+            "integrations": "Multiple integrations",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "timeline": {
+          "question": "How long does it take to build a website?",
+          "answer": "The timeline varies based on complexity. A basic website can be completed in 4-6 weeks, while complex web applications may take 3-6 months. We'll provide a detailed timeline during the discovery phase."
+        },
+        "mobile": {
+          "question": "Will my website be mobile-friendly?",
+          "answer": "Absolutely! We design all websites with a mobile-first approach, ensuring they look and function perfectly on all devices including smartphones, tablets, and desktops."
+        },
+        "maintenance": {
+          "question": "Can you help with website maintenance after launch?",
+          "answer": "Yes, we offer various maintenance packages to keep your website secure, up-to-date, and performing optimally. This includes regular updates, security patches, performance monitoring, and content updates."
+        },
+        "hosting": {
+          "question": "Do you provide hosting services?",
+          "answer": "While we don't provide hosting directly, we can recommend reliable hosting providers based on your needs and help set up your website on your chosen hosting platform."
+        },
+        "redesign": {
+          "question": "Can you redesign my existing website?",
+          "answer": "Yes, we specialize in website redesigns. We'll analyze your current website, identify improvement areas, and create a modern, effective design while preserving or enhancing your SEO value."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Platform Redesign",
+          "description": "Redesigned and rebuilt an outdated e-commerce platform for a retail client, improving the shopping experience and modernizing the technology stack.",
+          "results": {
+            "conversion": "43% increase in conversion rate",
+            "speed": "65% improvement in page load speed",
+            "abandonment": "27% reduction in cart abandonment",
+            "mobile": "Mobile traffic increased by 58%"
+          }
+        },
+        "saas": {
+          "title": "SaaS Application Development",
+          "description": "Developed a cloud-based SaaS application for project management with real-time collaboration features and comprehensive reporting.",
+          "results": {
+            "users": "Acquired 10,000+ users within first 6 months",
+            "uptime": "Achieved 99.9% uptime",
+            "tasks": "Processed over 1 million tasks monthly",
+            "completion": "Reduced project completion time by 35% for users"
+          }
+        }
       }
     },
     "mobileDevelopment": {

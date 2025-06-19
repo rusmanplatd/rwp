@@ -1,4 +1,5 @@
-export interface ServiceDetail {
+// Legacy service detail interface
+export interface LegacyServiceDetail {
   id: string;
   process: string[];
   benefits: string[];
@@ -19,6 +20,31 @@ export interface ServiceDetail {
   }[];
 }
 
+// i18n service detail interface
+export interface I18nServiceDetail {
+  id: string;
+  processKeys: string[];
+  benefitsKeys: string[];
+  technologiesKeys: string[];
+  pricing: {
+    nameKey: string;
+    priceKey: string;
+    featureKeys: string[];
+  }[];
+  faqs: {
+    questionKey: string;
+    answerKey: string;
+  }[];
+  caseStudies: {
+    titleKey: string;
+    descriptionKey: string;
+    resultKeys: string[];
+  }[];
+}
+
+// Union type for service details
+export type ServiceDetail = LegacyServiceDetail | I18nServiceDetail;
+
 export type ServiceDetailsMap = {
   [key: string]: ServiceDetail;
 };
@@ -26,113 +52,113 @@ export type ServiceDetailsMap = {
 const serviceDetails: ServiceDetailsMap = {
   "1": {
     id: "1",
-    process: [
-      "Discovery & Requirements Analysis",
-      "UI/UX Design & Wireframing",
-      "Frontend Development",
-      "Backend Development",
-      "Testing & Quality Assurance",
-      "Deployment & Launch",
-      "Maintenance & Support"
+    processKeys: [
+      "services.webDevelopment.process.discovery",
+      "services.webDevelopment.process.design",
+      "services.webDevelopment.process.frontend",
+      "services.webDevelopment.process.backend",
+      "services.webDevelopment.process.testing",
+      "services.webDevelopment.process.deployment",
+      "services.webDevelopment.process.maintenance"
     ],
-    benefits: [
-      "Custom solutions tailored to your specific business needs",
-      "Responsive design that works on all devices",
-      "Scalable architecture to grow with your business",
-      "SEO-friendly code structure for better visibility",
-      "Performance optimization for faster loading times",
-      "Secure development practices to protect your data"
+    benefitsKeys: [
+      "services.webDevelopment.benefits.customSolutions",
+      "services.webDevelopment.benefits.responsiveDesign",
+      "services.webDevelopment.benefits.scalableArchitecture",
+      "services.webDevelopment.benefits.seoFriendly",
+      "services.webDevelopment.benefits.performanceOptimization",
+      "services.webDevelopment.benefits.secureDevelopment"
     ],
-    technologies: [
-      "React.js / Next.js",
-      "Angular / Vue.js",
-      "Node.js / Express",
-      "Django / Flask / Laravel",
-      "PostgreSQL / MongoDB / MySQL",
-      "AWS / Azure / Google Cloud",
-      "GraphQL / RESTful APIs"
+    technologiesKeys: [
+      "services.webDevelopment.technologies.react",
+      "services.webDevelopment.technologies.angular",
+      "services.webDevelopment.technologies.node",
+      "services.webDevelopment.technologies.django",
+      "services.webDevelopment.technologies.database",
+      "services.webDevelopment.technologies.cloud",
+      "services.webDevelopment.technologies.api"
     ],
     pricing: [
       {
-        name: "Basic Website",
-        price: "$3,000 - $8,000",
-        features: [
-          "5-10 pages",
-          "Responsive design",
-          "Basic SEO setup",
-          "Content management system",
-          "Contact form",
-          "3 months support"
+        nameKey: "services.webDevelopment.pricing.basic.name",
+        priceKey: "services.webDevelopment.pricing.basic.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.basic.features.pages",
+          "services.webDevelopment.pricing.basic.features.responsive",
+          "services.webDevelopment.pricing.basic.features.seo",
+          "services.webDevelopment.pricing.basic.features.cms",
+          "services.webDevelopment.pricing.basic.features.contact",
+          "services.webDevelopment.pricing.basic.features.support"
         ]
       },
       {
-        name: "Advanced Web Application",
-        price: "$8,000 - $25,000",
-        features: [
-          "Custom functionality",
-          "User authentication",
-          "Database integration",
-          "Third-party API integration",
-          "Admin dashboard",
-          "Advanced analytics",
-          "6 months support"
+        nameKey: "services.webDevelopment.pricing.advanced.name",
+        priceKey: "services.webDevelopment.pricing.advanced.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.advanced.features.functionality",
+          "services.webDevelopment.pricing.advanced.features.authentication",
+          "services.webDevelopment.pricing.advanced.features.database",
+          "services.webDevelopment.pricing.advanced.features.api",
+          "services.webDevelopment.pricing.advanced.features.dashboard",
+          "services.webDevelopment.pricing.advanced.features.analytics",
+          "services.webDevelopment.pricing.advanced.features.support"
         ]
       },
       {
-        name: "Enterprise Solution",
-        price: "$25,000+",
-        features: [
-          "Complex business logic",
-          "Custom API development",
-          "High-performance architecture",
-          "Advanced security features",
-          "Scalable infrastructure",
-          "Multiple integrations",
-          "12 months support & maintenance"
+        nameKey: "services.webDevelopment.pricing.enterprise.name",
+        priceKey: "services.webDevelopment.pricing.enterprise.price",
+        featureKeys: [
+          "services.webDevelopment.pricing.enterprise.features.logic",
+          "services.webDevelopment.pricing.enterprise.features.api",
+          "services.webDevelopment.pricing.enterprise.features.architecture",
+          "services.webDevelopment.pricing.enterprise.features.security",
+          "services.webDevelopment.pricing.enterprise.features.infrastructure",
+          "services.webDevelopment.pricing.enterprise.features.integrations",
+          "services.webDevelopment.pricing.enterprise.features.support"
         ]
       }
     ],
     faqs: [
       {
-        question: "How long does it take to build a website?",
-        answer: "The timeline varies based on complexity. A basic website can be completed in 4-6 weeks, while complex web applications may take 3-6 months. We'll provide a detailed timeline during the discovery phase."
+        questionKey: "services.webDevelopment.faqs.timeline.question",
+        answerKey: "services.webDevelopment.faqs.timeline.answer"
       },
       {
-        question: "Will my website be mobile-friendly?",
-        answer: "Absolutely! We design all websites with a mobile-first approach, ensuring they look and function perfectly on all devices including smartphones, tablets, and desktops."
+        questionKey: "services.webDevelopment.faqs.mobile.question",
+        answerKey: "services.webDevelopment.faqs.mobile.answer"
       },
       {
-        question: "Can you help with website maintenance after launch?",
-        answer: "Yes, we offer various maintenance packages to keep your website secure, up-to-date, and performing optimally. This includes regular updates, security patches, performance monitoring, and content updates."
+        questionKey: "services.webDevelopment.faqs.maintenance.question",
+        answerKey: "services.webDevelopment.faqs.maintenance.answer"
       },
       {
-        question: "Do you provide hosting services?",
-        answer: "While we don't provide hosting directly, we can recommend reliable hosting providers based on your needs and help set up your website on your chosen hosting platform."
+        questionKey: "services.webDevelopment.faqs.hosting.question",
+        answerKey: "services.webDevelopment.faqs.hosting.answer"
       },
       {
-        question: "Can you redesign my existing website?",
-        answer: "Yes, we specialize in website redesigns. We'll analyze your current website, identify improvement areas, and create a modern, effective design while preserving or enhancing your SEO value."
+        questionKey: "services.webDevelopment.faqs.redesign.question",
+        answerKey: "services.webDevelopment.faqs.redesign.answer"
       }
     ],
     caseStudies: [
       {
-        title: "E-commerce Platform Redesign",
-        description: "Redesigned and rebuilt an outdated e-commerce platform for a retail client, improving the shopping experience and modernizing the technology stack.",
-        results: [
-          "43% increase in conversion rate",
-          "65% improvement in page load speed",
-          "27% reduction in cart abandonment",
-          "Mobile traffic increased by 58%"
+        titleKey: "services.webDevelopment.caseStudies.ecommerce.title",
+        descriptionKey: "services.webDevelopment.caseStudies.ecommerce.description",
+        resultKeys: [
+          "services.webDevelopment.caseStudies.ecommerce.results.conversion",
+          "services.webDevelopment.caseStudies.ecommerce.results.speed",
+          "services.webDevelopment.caseStudies.ecommerce.results.abandonment",
+          "services.webDevelopment.caseStudies.ecommerce.results.mobile"
         ]
       },
       {
-        title: "SaaS Application Development",
-        description: "Developed a cloud-based SaaS application for project management with real-time collaboration features and comprehensive reporting.",
-        results: [
-          "Acquired 10,000+ users within first 6 months",
-          "Achieved 99.9% uptime",
-          "Processed over 1 million tasks monthly",
-          "Reduced project completion time by 35% for users"
+        titleKey: "services.webDevelopment.caseStudies.saas.title",
+        descriptionKey: "services.webDevelopment.caseStudies.saas.description",
+        resultKeys: [
+          "services.webDevelopment.caseStudies.saas.results.users",
+          "services.webDevelopment.caseStudies.saas.results.uptime",
+          "services.webDevelopment.caseStudies.saas.results.tasks",
+          "services.webDevelopment.caseStudies.saas.results.completion"
         ]
       }
     ]

@@ -127,37 +127,145 @@
     "followMe": "Ikuti Saya"
   },
   "services": {
-    "title": "Layanan Saya",
-    "description": "Layanan profesional yang saya tawarkan untuk membantu bisnis dan individu mencapai tujuan mereka.",
+    "title": "Layanan Kami",
+    "description": "Kami menawarkan berbagai layanan digital untuk membantu bisnis Anda berkembang dan sukses di era digital.",
+    "pageTitle": "Layanan Kami",
+    "pageDescription": "Jelajahi berbagai layanan digital komprehensif kami yang dirancang untuk membantu bisnis Anda berkembang di lanskap kompetitif saat ini.",
     "learnMore": "Pelajari lebih lanjut",
-    "pageTitle": "Layanan",
-    "pageDescription": "Jelajahi berbagai layanan profesional yang saya tawarkan untuk membantu Anda mencapai tujuan Anda.",
-    "backToServices": "Kembali ke Layanan",
-    "notFound": "Layanan Tidak Ditemukan",
-    "notFoundDescription": "Layanan yang Anda cari tidak ada atau telah dihapus.",
-    "detailsNotFound": "Detail Layanan Tidak Ditemukan",
-    "detailsNotFoundDescription": "Detail untuk layanan ini tidak tersedia saat ini.",
+    "backToServices": "Kembali ke layanan",
     "process": "Proses Kami",
     "benefits": "Manfaat Utama",
     "technologies": "Teknologi yang Kami Gunakan",
-    "pricing": "Harga",
-    "faq": "Pertanyaan yang Sering Diajukan",
+    "pricing": "Pilihan Harga",
+    "mostPopular": "Paling Populer",
+    "getStarted": "Mulai Sekarang",
     "caseStudies": "Studi Kasus",
     "results": "Hasil",
-    "readyToStart": "Siap untuk memulai?",
-    "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan persyaratan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
+    "faq": "Pertanyaan yang Sering Diajukan",
+    "readyToStart": "Siap Memulai Proyek Anda?",
+    "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan kebutuhan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan bisnis Anda.",
     "contactUs": "Hubungi Kami",
-    "getStarted": "Mulai",
-    "mostPopular": "Paling Populer",
+    "notFound": "Layanan Tidak Ditemukan",
+    "notFoundDescription": "Layanan yang Anda cari tidak ada atau telah dipindahkan.",
     
     "webDevelopment": {
       "title": "Pengembangan Web",
-      "description": "Pengembangan aplikasi web kustom menggunakan framework dan teknologi modern.",
+      "description": "Solusi web kustom yang disesuaikan dengan kebutuhan bisnis Anda, dari website sederhana hingga aplikasi web kompleks.",
       "features": {
         "responsive": "Desain Responsif",
         "frontend": "Pengembangan Frontend",
-        "backend": "Integrasi Backend",
-        "api": "Pengembangan API"
+        "backend": "Pengembangan Backend",
+        "api": "Integrasi API"
+      },
+      "process": {
+        "discovery": "Penemuan & Analisis Kebutuhan",
+        "design": "Desain UI/UX & Wireframing",
+        "frontend": "Pengembangan Frontend",
+        "backend": "Pengembangan Backend",
+        "testing": "Pengujian & Jaminan Kualitas",
+        "deployment": "Deployment & Peluncuran",
+        "maintenance": "Pemeliharaan & Dukungan"
+      },
+      "benefits": {
+        "customSolutions": "Solusi kustom yang disesuaikan dengan kebutuhan bisnis spesifik Anda",
+        "responsiveDesign": "Desain responsif yang berfungsi di semua perangkat",
+        "scalableArchitecture": "Arsitektur yang dapat diskalakan untuk tumbuh bersama bisnis Anda",
+        "seoFriendly": "Struktur kode yang ramah SEO untuk visibilitas lebih baik",
+        "performanceOptimization": "Optimasi kinerja untuk waktu pemuatan yang lebih cepat",
+        "secureDevelopment": "Praktik pengembangan yang aman untuk melindungi data Anda"
+      },
+      "technologies": {
+        "react": "React.js / Next.js",
+        "angular": "Angular / Vue.js",
+        "node": "Node.js / Express",
+        "django": "Django / Flask / Laravel",
+        "database": "PostgreSQL / MongoDB / MySQL",
+        "cloud": "AWS / Azure / Google Cloud",
+        "api": "GraphQL / RESTful APIs"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Website Dasar",
+          "price": "Rp 45 juta - Rp 120 juta",
+          "features": {
+            "pages": "5-10 halaman",
+            "responsive": "Desain responsif",
+            "seo": "Pengaturan SEO dasar",
+            "cms": "Sistem manajemen konten",
+            "contact": "Formulir kontak",
+            "support": "Dukungan 3 bulan"
+          }
+        },
+        "advanced": {
+          "name": "Aplikasi Web Lanjutan",
+          "price": "Rp 120 juta - Rp 375 juta",
+          "features": {
+            "functionality": "Fungsionalitas kustom",
+            "authentication": "Otentikasi pengguna",
+            "database": "Integrasi database",
+            "api": "Integrasi API pihak ketiga",
+            "dashboard": "Dasbor admin",
+            "analytics": "Analitik lanjutan",
+            "support": "Dukungan 6 bulan"
+          }
+        },
+        "enterprise": {
+          "name": "Solusi Enterprise",
+          "price": "Rp 375 juta+",
+          "features": {
+            "logic": "Logika bisnis kompleks",
+            "api": "Pengembangan API kustom",
+            "architecture": "Arsitektur berkinerja tinggi",
+            "security": "Fitur keamanan lanjutan",
+            "infrastructure": "Infrastruktur yang dapat diskalakan",
+            "integrations": "Beberapa integrasi",
+            "support": "Dukungan & pemeliharaan 12 bulan"
+          }
+        }
+      },
+      "faqs": {
+        "timeline": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk membangun sebuah website?",
+          "answer": "Waktunya bervariasi berdasarkan kompleksitas. Website dasar dapat diselesaikan dalam 4-6 minggu, sementara aplikasi web kompleks mungkin membutuhkan waktu 3-6 bulan. Kami akan memberikan timeline detail selama fase penemuan."
+        },
+        "mobile": {
+          "question": "Apakah website saya akan ramah seluler?",
+          "answer": "Tentu saja! Kami mendesain semua website dengan pendekatan mobile-first, memastikan mereka terlihat dan berfungsi dengan sempurna di semua perangkat termasuk smartphone, tablet, dan desktop."
+        },
+        "maintenance": {
+          "question": "Bisakah Anda membantu pemeliharaan website setelah peluncuran?",
+          "answer": "Ya, kami menawarkan berbagai paket pemeliharaan untuk menjaga website Anda tetap aman, up-to-date, dan berkinerja optimal. Ini termasuk pembaruan rutin, patch keamanan, pemantauan kinerja, dan pembaruan konten."
+        },
+        "hosting": {
+          "question": "Apakah Anda menyediakan layanan hosting?",
+          "answer": "Meskipun kami tidak menyediakan hosting secara langsung, kami dapat merekomendasikan penyedia hosting yang andal berdasarkan kebutuhan Anda dan membantu mengatur website Anda pada platform hosting pilihan Anda."
+        },
+        "redesign": {
+          "question": "Bisakah Anda mendesain ulang website saya yang sudah ada?",
+          "answer": "Ya, kami mengkhususkan diri dalam redesain website. Kami akan menganalisis website Anda saat ini, mengidentifikasi area perbaikan, dan membuat desain yang modern dan efektif sambil mempertahankan atau meningkatkan nilai SEO Anda."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "Redesain Platform E-commerce",
+          "description": "Mendesain ulang dan membangun kembali platform e-commerce yang ketinggalan zaman untuk klien ritel, meningkatkan pengalaman berbelanja dan memodernisasi tumpukan teknologi.",
+          "results": {
+            "conversion": "Peningkatan 43% dalam tingkat konversi",
+            "speed": "Peningkatan 65% dalam kecepatan pemuatan halaman",
+            "abandonment": "Pengurangan 27% dalam penghentian keranjang belanja",
+            "mobile": "Trafik mobile meningkat sebesar 58%"
+          }
+        },
+        "saas": {
+          "title": "Pengembangan Aplikasi SaaS",
+          "description": "Mengembangkan aplikasi SaaS berbasis cloud untuk manajemen proyek dengan fitur kolaborasi real-time dan pelaporan komprehensif.",
+          "results": {
+            "users": "Memperoleh 10.000+ pengguna dalam 6 bulan pertama",
+            "uptime": "Mencapai uptime 99,9%",
+            "tasks": "Memproses lebih dari 1 juta tugas bulanan",
+            "completion": "Mengurangi waktu penyelesaian proyek sebesar 35% bagi pengguna"
+          }
+        }
       }
     },
     "mobileDevelopment": {
