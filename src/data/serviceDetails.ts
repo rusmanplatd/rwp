@@ -254,6 +254,233 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "3": {
+    id: "3",
+    processKeys: [
+      "services.uiUxDesign.process.discovery",
+      "services.uiUxDesign.process.userPersonas",
+      "services.uiUxDesign.process.wireframing",
+      "services.uiUxDesign.process.prototyping",
+      "services.uiUxDesign.process.usability",
+      "services.uiUxDesign.process.visualDesign",
+      "services.uiUxDesign.process.handoff"
+    ],
+    benefitsKeys: [
+      "services.uiUxDesign.benefits.userCentric",
+      "services.uiUxDesign.benefits.increased",
+      "services.uiUxDesign.benefits.reduced",
+      "services.uiUxDesign.benefits.consistent",
+      "services.uiUxDesign.benefits.accessibility",
+      "services.uiUxDesign.benefits.conversion"
+    ],
+    technologiesKeys: [
+      "services.uiUxDesign.technologies.figma",
+      "services.uiUxDesign.technologies.sketch",
+      "services.uiUxDesign.technologies.principle",
+      "services.uiUxDesign.technologies.adobe",
+      "services.uiUxDesign.technologies.zeplin",
+      "services.uiUxDesign.technologies.maze",
+      "services.uiUxDesign.technologies.axure"
+    ],
+    pricing: [
+      {
+        nameKey: "services.uiUxDesign.pricing.basic.name",
+        priceKey: "services.uiUxDesign.pricing.basic.price",
+        featureKeys: [
+          "services.uiUxDesign.pricing.basic.features.screens",
+          "services.uiUxDesign.pricing.basic.features.responsive",
+          "services.uiUxDesign.pricing.basic.features.components",
+          "services.uiUxDesign.pricing.basic.features.style",
+          "services.uiUxDesign.pricing.basic.features.handoff",
+          "services.uiUxDesign.pricing.basic.features.revisions"
+        ]
+      },
+      {
+        nameKey: "services.uiUxDesign.pricing.standard.name",
+        priceKey: "services.uiUxDesign.pricing.standard.price",
+        featureKeys: [
+          "services.uiUxDesign.pricing.standard.features.research",
+          "services.uiUxDesign.pricing.standard.features.flows",
+          "services.uiUxDesign.pricing.standard.features.wireframes",
+          "services.uiUxDesign.pricing.standard.features.screens",
+          "services.uiUxDesign.pricing.standard.features.prototype",
+          "services.uiUxDesign.pricing.standard.features.handoff",
+          "services.uiUxDesign.pricing.standard.features.revisions"
+        ]
+      },
+      {
+        nameKey: "services.uiUxDesign.pricing.premium.name",
+        priceKey: "services.uiUxDesign.pricing.premium.price",
+        featureKeys: [
+          "services.uiUxDesign.pricing.premium.features.research",
+          "services.uiUxDesign.pricing.premium.features.testing",
+          "services.uiUxDesign.pricing.premium.features.system",
+          "services.uiUxDesign.pricing.premium.features.screens",
+          "services.uiUxDesign.pricing.premium.features.prototype",
+          "services.uiUxDesign.pricing.premium.features.accessibility",
+          "services.uiUxDesign.pricing.premium.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.uiUxDesign.faqs.process.question",
+        answerKey: "services.uiUxDesign.faqs.process.answer"
+      },
+      {
+        questionKey: "services.uiUxDesign.faqs.difference.question",
+        answerKey: "services.uiUxDesign.faqs.difference.answer"
+      },
+      {
+        questionKey: "services.uiUxDesign.faqs.timeline.question",
+        answerKey: "services.uiUxDesign.faqs.timeline.answer"
+      },
+      {
+        questionKey: "services.uiUxDesign.faqs.revisions.question",
+        answerKey: "services.uiUxDesign.faqs.revisions.answer"
+      },
+      {
+        questionKey: "services.uiUxDesign.faqs.handoff.question",
+        answerKey: "services.uiUxDesign.faqs.handoff.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.uiUxDesign.caseStudies.finance.title",
+        descriptionKey: "services.uiUxDesign.caseStudies.finance.description",
+        resultKeys: [
+          "services.uiUxDesign.caseStudies.finance.results.satisfaction",
+          "services.uiUxDesign.caseStudies.finance.results.completion",
+          "services.uiUxDesign.caseStudies.finance.results.support",
+          "services.uiUxDesign.caseStudies.finance.results.engagement"
+        ]
+      },
+      {
+        titleKey: "services.uiUxDesign.caseStudies.ecommerce.title",
+        descriptionKey: "services.uiUxDesign.caseStudies.ecommerce.description",
+        resultKeys: [
+          "services.uiUxDesign.caseStudies.ecommerce.results.conversion",
+          "services.uiUxDesign.caseStudies.ecommerce.results.abandonment",
+          "services.uiUxDesign.caseStudies.ecommerce.results.discovery",
+          "services.uiUxDesign.caseStudies.ecommerce.results.retention"
+        ]
+      }
+    ]
+  },
+  
+  "4": {
+    id: "4",
+    processKeys: [
+      "services.cloudServices.process.assessment",
+      "services.cloudServices.process.strategy",
+      "services.cloudServices.process.planning",
+      "services.cloudServices.process.execution",
+      "services.cloudServices.process.optimization",
+      "services.cloudServices.process.management",
+      "services.cloudServices.process.security"
+    ],
+    benefitsKeys: [
+      "services.cloudServices.benefits.scalability",
+      "services.cloudServices.benefits.costEffective",
+      "services.cloudServices.benefits.reliability",
+      "services.cloudServices.benefits.security",
+      "services.cloudServices.benefits.performance",
+      "services.cloudServices.benefits.innovation"
+    ],
+    technologiesKeys: [
+      "services.cloudServices.technologies.aws",
+      "services.cloudServices.technologies.azure",
+      "services.cloudServices.technologies.gcp",
+      "services.cloudServices.technologies.kubernetes",
+      "services.cloudServices.technologies.terraform",
+      "services.cloudServices.technologies.serverless",
+      "services.cloudServices.technologies.monitoring"
+    ],
+    pricing: [
+      {
+        nameKey: "services.cloudServices.pricing.basic.name",
+        priceKey: "services.cloudServices.pricing.basic.price",
+        featureKeys: [
+          "services.cloudServices.pricing.basic.features.assessment",
+          "services.cloudServices.pricing.basic.features.strategy",
+          "services.cloudServices.pricing.basic.features.architecture",
+          "services.cloudServices.pricing.basic.features.roadmap",
+          "services.cloudServices.pricing.basic.features.cost",
+          "services.cloudServices.pricing.basic.features.report"
+        ]
+      },
+      {
+        nameKey: "services.cloudServices.pricing.standard.name",
+        priceKey: "services.cloudServices.pricing.standard.price",
+        featureKeys: [
+          "services.cloudServices.pricing.standard.features.planning",
+          "services.cloudServices.pricing.standard.features.architecture",
+          "services.cloudServices.pricing.standard.features.migration",
+          "services.cloudServices.pricing.standard.features.testing",
+          "services.cloudServices.pricing.standard.features.training",
+          "services.cloudServices.pricing.standard.features.support"
+        ]
+      },
+      {
+        nameKey: "services.cloudServices.pricing.premium.name",
+        priceKey: "services.cloudServices.pricing.premium.price",
+        featureKeys: [
+          "services.cloudServices.pricing.premium.features.strategy",
+          "services.cloudServices.pricing.premium.features.architecture",
+          "services.cloudServices.pricing.premium.features.migration",
+          "services.cloudServices.pricing.premium.features.integration",
+          "services.cloudServices.pricing.premium.features.security",
+          "services.cloudServices.pricing.premium.features.automation",
+          "services.cloudServices.pricing.premium.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.cloudServices.faqs.migrate.question",
+        answerKey: "services.cloudServices.faqs.migrate.answer"
+      },
+      {
+        questionKey: "services.cloudServices.faqs.provider.question",
+        answerKey: "services.cloudServices.faqs.provider.answer"
+      },
+      {
+        questionKey: "services.cloudServices.faqs.security.question",
+        answerKey: "services.cloudServices.faqs.security.answer"
+      },
+      {
+        questionKey: "services.cloudServices.faqs.cost.question",
+        answerKey: "services.cloudServices.faqs.cost.answer"
+      },
+      {
+        questionKey: "services.cloudServices.faqs.timeline.question",
+        answerKey: "services.cloudServices.faqs.timeline.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.cloudServices.caseStudies.retail.title",
+        descriptionKey: "services.cloudServices.caseStudies.retail.description",
+        resultKeys: [
+          "services.cloudServices.caseStudies.retail.results.cost",
+          "services.cloudServices.caseStudies.retail.results.performance",
+          "services.cloudServices.caseStudies.retail.results.scalability",
+          "services.cloudServices.caseStudies.retail.results.deployment"
+        ]
+      },
+      {
+        titleKey: "services.cloudServices.caseStudies.healthcare.title",
+        descriptionKey: "services.cloudServices.caseStudies.healthcare.description",
+        resultKeys: [
+          "services.cloudServices.caseStudies.healthcare.results.compliance",
+          "services.cloudServices.caseStudies.healthcare.results.security",
+          "services.cloudServices.caseStudies.healthcare.results.efficiency",
+          "services.cloudServices.caseStudies.healthcare.results.scalability"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

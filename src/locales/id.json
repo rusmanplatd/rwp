@@ -391,22 +391,241 @@
     },
     "uiUxDesign": {
       "title": "Desain UI/UX",
-      "description": "Solusi desain yang berpusat pada pengguna yang meningkatkan pengalaman dan keterlibatan pengguna.",
+      "description": "Layanan desain yang berpusat pada pengguna yang menciptakan pengalaman digital yang intuitif, menarik, dan mudah diakses untuk pelanggan Anda.",
       "features": {
         "wireframing": "Wireframing",
         "prototyping": "Prototyping",
         "userResearch": "Riset Pengguna",
         "visualDesign": "Desain Visual"
+      },
+      "process": {
+        "discovery": "Riset & Penemuan",
+        "userPersonas": "Persona Pengguna & Pemetaan Perjalanan",
+        "wireframing": "Arsitektur Informasi & Wireframing",
+        "prototyping": "Prototyping Interaktif",
+        "usability": "Pengujian Kegunaan",
+        "visualDesign": "Desain Visual & Branding",
+        "handoff": "Serah Terima & Dukungan Developer"
+      },
+      "benefits": {
+        "userCentric": "Pendekatan yang berpusat pada pengguna yang memprioritaskan kebutuhan pelanggan",
+        "increased": "Peningkatan keterlibatan dan kepuasan pengguna",
+        "reduced": "Pengurangan biaya pengembangan dengan mengidentifikasi masalah lebih awal",
+        "consistent": "Pengalaman pengguna yang konsisten dan kohesif di semua platform",
+        "accessibility": "Desain yang fokus pada aksesibilitas untuk semua pengguna",
+        "conversion": "Tingkat konversi yang lebih tinggi melalui alur pengguna yang dioptimalkan"
+      },
+      "technologies": {
+        "figma": "Figma / Adobe XD",
+        "sketch": "Sketch / InVision",
+        "principle": "Principle / Framer",
+        "adobe": "Adobe Creative Suite",
+        "zeplin": "Zeplin / Abstract",
+        "maze": "Maze / UserTesting",
+        "axure": "Axure RP / Balsamiq"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Paket Desain UI",
+          "price": "Rp 37 - 112 juta",
+          "features": {
+            "screens": "5-10 desain layar",
+            "responsive": "Desain responsif untuk web atau mobile",
+            "components": "Pustaka komponen UI",
+            "style": "Panduan gaya",
+            "handoff": "Aset serah terima developer",
+            "revisions": "2 putaran revisi"
+          }
+        },
+        "standard": {
+          "name": "Paket UX/UI",
+          "price": "Rp 112 - 225 juta",
+          "features": {
+            "research": "Riset pengguna & persona",
+            "flows": "Alur pengguna & peta perjalanan",
+            "wireframes": "Wireframe & arsitektur informasi",
+            "screens": "10-20 desain layar",
+            "prototype": "Prototipe interaktif",
+            "handoff": "Serah terima developer lengkap",
+            "revisions": "3 putaran revisi"
+          }
+        },
+        "premium": {
+          "name": "Solusi UX/UI Enterprise",
+          "price": "Rp 225 juta+",
+          "features": {
+            "research": "Riset pengguna komprehensif",
+            "testing": "Pengujian kegunaan dengan pengguna nyata",
+            "system": "Sistem desain lengkap",
+            "screens": "20+ desain layar",
+            "prototype": "Prototipe interaktif high-fidelity",
+            "accessibility": "Kepatuhan aksesibilitas",
+            "support": "Dukungan desain 3 bulan"
+          }
+        }
+      },
+      "faqs": {
+        "process": {
+          "question": "Bagaimana proses desain UI/UX Anda?",
+          "answer": "Proses kami dimulai dengan riset dan penemuan untuk memahami pengguna dan tujuan bisnis Anda. Kemudian kami membuat persona pengguna, peta perjalanan, dan arsitektur informasi. Selanjutnya, kami mengembangkan wireframe dan prototipe interaktif untuk pengujian. Terakhir, kami membuat desain visual high-fidelity dan menyiapkan aset untuk serah terima pengembangan."
+        },
+        "difference": {
+          "question": "Apa perbedaan antara desain UI dan UX?",
+          "answer": "Desain UX (User Experience) berfokus pada keseluruhan nuansa produk dan bagaimana pengguna berinteraksi dengannya, termasuk riset, wireframing, dan pengujian. Desain UI (User Interface) berfokus pada elemen visual yang digunakan pengguna, termasuk warna, tipografi, tombol, dan tata letak. Keduanya sangat penting untuk menciptakan produk digital yang sukses."
+        },
+        "timeline": {
+          "question": "Berapa lama proses desain berlangsung?",
+          "answer": "Proyek desain UI dasar biasanya membutuhkan waktu 2-4 minggu, sementara proyek UX/UI komprehensif mungkin membutuhkan waktu 4-12 minggu tergantung pada kompleksitas, jumlah layar, dan persyaratan riset. Kami akan memberikan jadwal terperinci selama konsultasi awal."
+        },
+        "revisions": {
+          "question": "Berapa banyak revisi yang disertakan?",
+          "answer": "Paket kami mencakup 2-3 putaran revisi tergantung pada tingkat layanan. Putaran revisi tambahan dapat diatur jika diperlukan. Kami bekerja secara kolaboratif untuk memastikan Anda puas dengan desain akhir."
+        },
+        "handoff": {
+          "question": "Apa yang Anda berikan kepada developer di akhir proyek?",
+          "answer": "Kami menyediakan paket serah terima developer lengkap termasuk spesifikasi desain, aset, prototipe interaktif, panduan gaya, dan pustaka komponen. Kami menggunakan alat seperti Zeplin atau Figma yang memudahkan developer untuk mengakses ukuran, warna, dan aset."
+        }
+      },
+      "caseStudies": {
+        "finance": {
+          "title": "Redesain Aplikasi Keuangan",
+          "description": "Mendesain ulang aplikasi manajemen keuangan yang kompleks untuk meningkatkan kegunaan dan kepuasan pengguna sambil mempertahankan fungsionalitas yang kuat.",
+          "results": {
+            "satisfaction": "Kepuasan pengguna meningkat sebesar 48%",
+            "completion": "Tingkat penyelesaian tugas meningkat sebesar 35%",
+            "support": "Permintaan dukungan pelanggan menurun sebesar 27%",
+            "engagement": "Pengguna aktif harian meningkat sebesar 41%"
+          }
+        },
+        "ecommerce": {
+          "title": "Optimasi UX E-commerce",
+          "description": "Mengoptimalkan pengalaman pengguna untuk platform e-commerce dengan menyederhanakan proses checkout dan meningkatkan penemuan produk.",
+          "results": {
+            "conversion": "Tingkat konversi meningkat sebesar 24%",
+            "abandonment": "Abandonment keranjang berkurang sebesar 31%",
+            "discovery": "Penemuan produk meningkat sebesar 53%",
+            "retention": "Retensi pelanggan meningkat sebesar 18%"
+          }
+        }
       }
     },
     "cloudServices": {
       "title": "Layanan Cloud",
-      "description": "Pengaturan, pengelolaan, dan optimasi infrastruktur cloud untuk aplikasi yang dapat diskalakan.",
+      "description": "Solusi cloud yang skalabel, aman, dan hemat biaya untuk membantu bisnis memanfaatkan potensi penuh dari komputasi cloud.",
       "features": {
         "aws": "AWS",
-        "azure": "Azure",
+        "azure": "Microsoft Azure",
         "gcp": "Google Cloud",
         "serverless": "Arsitektur Serverless"
+      },
+      "process": {
+        "assessment": "Penilaian Kesiapan Cloud",
+        "strategy": "Pengembangan Strategi Cloud",
+        "planning": "Perencanaan Migrasi",
+        "execution": "Eksekusi Migrasi",
+        "optimization": "Optimasi Cloud",
+        "management": "Manajemen Berkelanjutan",
+        "security": "Keamanan & Kepatuhan"
+      },
+      "benefits": {
+        "scalability": "Infrastruktur yang skalabel yang tumbuh bersama bisnis Anda",
+        "costEffective": "Model harga bayar-sesuai-penggunaan yang hemat biaya",
+        "reliability": "Peningkatan keandalan dan waktu aktif",
+        "security": "Kemampuan keamanan dan kepatuhan yang ditingkatkan",
+        "performance": "Jangkauan global dan performa yang lebih baik",
+        "innovation": "Siklus inovasi dan deployment yang lebih cepat"
+      },
+      "technologies": {
+        "aws": "Amazon Web Services (AWS)",
+        "azure": "Microsoft Azure",
+        "gcp": "Google Cloud Platform",
+        "kubernetes": "Kubernetes / Docker",
+        "terraform": "Terraform / CloudFormation",
+        "serverless": "Serverless (Lambda, Functions)",
+        "monitoring": "Alat Pemantauan Cloud"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Penilaian Cloud",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "assessment": "Penilaian kesiapan cloud",
+            "strategy": "Rekomendasi strategi cloud",
+            "architecture": "Desain arsitektur tingkat tinggi",
+            "roadmap": "Roadmap migrasi",
+            "cost": "Analisis optimasi biaya",
+            "report": "Laporan & presentasi komprehensif"
+          }
+        },
+        "standard": {
+          "name": "Migrasi Cloud",
+          "price": "Rp 225 - 750 juta",
+          "features": {
+            "planning": "Perencanaan migrasi detail",
+            "architecture": "Desain arsitektur cloud",
+            "migration": "Migrasi aplikasi",
+            "testing": "Pengujian & validasi",
+            "training": "Transfer pengetahuan & pelatihan",
+            "support": "Dukungan 30 hari pasca-migrasi"
+          }
+        },
+        "premium": {
+          "name": "Solusi Cloud Enterprise",
+          "price": "Rp 750 juta+",
+          "features": {
+            "strategy": "Strategi cloud enterprise",
+            "architecture": "Arsitektur cloud kustom",
+            "migration": "Migrasi infrastruktur penuh",
+            "integration": "Integrasi sistem",
+            "security": "Pengaturan keamanan & kepatuhan",
+            "automation": "Implementasi pipeline CI/CD",
+            "support": "Layanan terkelola berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "migrate": {
+          "question": "Bagaimana saya tahu jika bisnis saya harus bermigrasi ke cloud?",
+          "answer": "Migrasi cloud dapat menguntungkan bisnis yang mencari skalabilitas, efisiensi biaya, dan peningkatan kinerja. Penilaian kesiapan cloud kami mengevaluasi infrastruktur, aplikasi, persyaratan keamanan, dan tujuan bisnis Anda saat ini untuk menentukan apakah dan bagaimana migrasi cloud akan menguntungkan organisasi Anda."
+        },
+        "provider": {
+          "question": "Penyedia cloud mana yang terbaik untuk bisnis saya?",
+          "answer": "Penyedia terbaik tergantung pada kebutuhan spesifik Anda. AWS menawarkan rentang layanan terluas, Azure terintegrasi dengan baik dengan produk Microsoft, dan Google Cloud unggul dalam analitik data dan pembelajaran mesin. Kami akan membantu Anda mengevaluasi opsi berdasarkan persyaratan, teknologi yang ada, anggaran, dan tujuan jangka panjang Anda."
+        },
+        "security": {
+          "question": "Apakah cloud aman untuk data bisnis saya?",
+          "answer": "Penyedia cloud utama menawarkan fitur keamanan yang kuat yang sering melebihi apa yang dapat diimplementasikan oleh sebagian besar organisasi di tempat. Kami menerapkan praktik terbaik industri untuk keamanan cloud termasuk enkripsi, kontrol akses, keamanan jaringan, dan kerangka kepatuhan. Kami akan bekerja dengan Anda untuk mengembangkan strategi keamanan komprehensif yang disesuaikan dengan persyaratan spesifik Anda."
+        },
+        "cost": {
+          "question": "Bagaimana cara mengendalikan biaya cloud?",
+          "answer": "Kami menerapkan strategi optimasi biaya termasuk pengukuran sumber daya yang tepat, memanfaatkan instance terpesan, menggunakan penskalaan otomatis, menerapkan kebijakan siklus hidup, dan menggunakan alat manajemen biaya. Kami menyediakan analisis biaya reguler dan rekomendasi optimasi untuk memastikan Anda mendapatkan nilai maksimal dari investasi cloud Anda."
+        },
+        "timeline": {
+          "question": "Berapa lama migrasi cloud membutuhkan waktu?",
+          "answer": "Jadwal migrasi bervariasi berdasarkan kompleksitas. Migrasi kecil mungkin membutuhkan waktu 1-2 bulan, sementara migrasi tingkat enterprise dapat memakan waktu 6-12 bulan atau lebih. Kami mengembangkan pendekatan bertahap yang meminimalkan gangguan sambil memastikan pengujian dan validasi menyeluruh di setiap tahap."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Migrasi Cloud Jaringan Retail",
+          "description": "Memigrasikan infrastruktur on-premises jaringan retail ke AWS, menerapkan arsitektur yang skalabel untuk menangani lonjakan lalu lintas musiman dan mendukung platform e-commerce mereka.",
+          "results": {
+            "cost": "Mengurangi biaya infrastruktur sebesar 42%",
+            "performance": "Uptime 99,99% selama musim belanja puncak",
+            "scalability": "Menangani peningkatan lalu lintas 300% selama event penjualan",
+            "deployment": "Mengurangi waktu deployment dari hari menjadi jam"
+          }
+        },
+        "healthcare": {
+          "title": "Solusi Cloud Aman untuk Penyedia Layanan Kesehatan",
+          "description": "Merancang dan mengimplementasikan lingkungan cloud yang sesuai dengan HIPAA di Azure untuk penyedia layanan kesehatan, memungkinkan manajemen data pasien yang aman dan layanan telemedicine.",
+          "results": {
+            "compliance": "Mencapai kepatuhan HIPAA 100%",
+            "security": "Meningkatkan keamanan data tanpa pelanggaran",
+            "efficiency": "Meningkatkan efisiensi operasional sebesar 35%",
+            "scalability": "Dengan mulus menskalakan untuk mendukung pertumbuhan pasien 200%"
+          }
+        }
       }
     },
     "devOps": {

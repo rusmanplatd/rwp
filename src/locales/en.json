@@ -391,22 +391,241 @@
     },
     "uiUxDesign": {
       "title": "UI/UX Design",
-      "description": "User-centered design solutions that enhance user experience and engagement.",
+      "description": "User-centered design services that create intuitive, engaging, and accessible digital experiences for your customers.",
       "features": {
         "wireframing": "Wireframing",
         "prototyping": "Prototyping",
         "userResearch": "User Research",
         "visualDesign": "Visual Design"
+      },
+      "process": {
+        "discovery": "Research & Discovery",
+        "userPersonas": "User Personas & Journey Mapping",
+        "wireframing": "Information Architecture & Wireframing",
+        "prototyping": "Interactive Prototyping",
+        "usability": "Usability Testing",
+        "visualDesign": "Visual Design & Branding",
+        "handoff": "Developer Handoff & Support"
+      },
+      "benefits": {
+        "userCentric": "User-centric approach that prioritizes customer needs",
+        "increased": "Increased user engagement and satisfaction",
+        "reduced": "Reduced development costs by identifying issues early",
+        "consistent": "Consistent and cohesive user experience across platforms",
+        "accessibility": "Accessibility-focused design for all users",
+        "conversion": "Higher conversion rates through optimized user flows"
+      },
+      "technologies": {
+        "figma": "Figma / Adobe XD",
+        "sketch": "Sketch / InVision",
+        "principle": "Principle / Framer",
+        "adobe": "Adobe Creative Suite",
+        "zeplin": "Zeplin / Abstract",
+        "maze": "Maze / UserTesting",
+        "axure": "Axure RP / Balsamiq"
+      },
+      "pricing": {
+        "basic": {
+          "name": "UI Design Package",
+          "price": "$2,500 - $7,500",
+          "features": {
+            "screens": "5-10 screen designs",
+            "responsive": "Responsive design for web or mobile",
+            "components": "UI component library",
+            "style": "Style guide",
+            "handoff": "Developer handoff assets",
+            "revisions": "2 rounds of revisions"
+          }
+        },
+        "standard": {
+          "name": "UX/UI Package",
+          "price": "$7,500 - $15,000",
+          "features": {
+            "research": "User research & personas",
+            "flows": "User flows & journey maps",
+            "wireframes": "Wireframes & information architecture",
+            "screens": "10-20 screen designs",
+            "prototype": "Interactive prototype",
+            "handoff": "Complete developer handoff",
+            "revisions": "3 rounds of revisions"
+          }
+        },
+        "premium": {
+          "name": "Enterprise UX/UI Solution",
+          "price": "$15,000+",
+          "features": {
+            "research": "Comprehensive user research",
+            "testing": "Usability testing with real users",
+            "system": "Complete design system",
+            "screens": "20+ screen designs",
+            "prototype": "High-fidelity interactive prototype",
+            "accessibility": "Accessibility compliance",
+            "support": "3 months design support"
+          }
+        }
+      },
+      "faqs": {
+        "process": {
+          "question": "What is your UI/UX design process?",
+          "answer": "Our process begins with research and discovery to understand your users and business goals. We then create user personas, journey maps, and information architecture. Next, we develop wireframes and interactive prototypes for testing. Finally, we create high-fidelity visual designs and prepare assets for development handoff."
+        },
+        "difference": {
+          "question": "What's the difference between UI and UX design?",
+          "answer": "UX (User Experience) design focuses on the overall feel of the product and how users interact with it, including research, wireframing, and testing. UI (User Interface) design focuses on the visual elements users interact with, including colors, typography, buttons, and layout. Both are crucial for creating successful digital products."
+        },
+        "timeline": {
+          "question": "How long does the design process take?",
+          "answer": "A basic UI design project typically takes 2-4 weeks, while a comprehensive UX/UI project may take 4-12 weeks depending on complexity, number of screens, and research requirements. We'll provide a detailed timeline during our initial consultation."
+        },
+        "revisions": {
+          "question": "How many revisions are included?",
+          "answer": "Our packages include 2-3 rounds of revisions depending on the service level. Additional revision rounds can be arranged if needed. We work collaboratively to ensure you're satisfied with the final design."
+        },
+        "handoff": {
+          "question": "What do you provide to developers at the end of the project?",
+          "answer": "We provide a complete developer handoff package including design specifications, assets, interactive prototypes, style guides, and component libraries. We use tools like Zeplin or Figma that make it easy for developers to access measurements, colors, and assets."
+        }
+      },
+      "caseStudies": {
+        "finance": {
+          "title": "Financial App Redesign",
+          "description": "Redesigned a complex financial management application to improve usability and user satisfaction while maintaining robust functionality.",
+          "results": {
+            "satisfaction": "User satisfaction increased by 48%",
+            "completion": "Task completion rates improved by 35%",
+            "support": "Customer support requests decreased by 27%",
+            "engagement": "Daily active users increased by 41%"
+          }
+        },
+        "ecommerce": {
+          "title": "E-commerce UX Optimization",
+          "description": "Optimized the user experience for an e-commerce platform by streamlining the checkout process and improving product discovery.",
+          "results": {
+            "conversion": "Conversion rate increased by 24%",
+            "abandonment": "Cart abandonment reduced by 31%",
+            "discovery": "Product discovery improved by 53%",
+            "retention": "Customer retention increased by 18%"
+          }
+        }
       }
     },
     "cloudServices": {
       "title": "Cloud Services",
-      "description": "Cloud infrastructure setup, management, and optimization for scalable applications.",
+      "description": "Scalable, secure, and cost-effective cloud solutions to help businesses leverage the full potential of cloud computing.",
       "features": {
         "aws": "AWS",
-        "azure": "Azure",
+        "azure": "Microsoft Azure",
         "gcp": "Google Cloud",
         "serverless": "Serverless Architecture"
+      },
+      "process": {
+        "assessment": "Cloud Readiness Assessment",
+        "strategy": "Cloud Strategy Development",
+        "planning": "Migration Planning",
+        "execution": "Migration Execution",
+        "optimization": "Cloud Optimization",
+        "management": "Ongoing Management",
+        "security": "Security & Compliance"
+      },
+      "benefits": {
+        "scalability": "Scalable infrastructure that grows with your business",
+        "costEffective": "Cost-effective pay-as-you-go pricing models",
+        "reliability": "Improved reliability and uptime",
+        "security": "Enhanced security and compliance capabilities",
+        "performance": "Global reach and improved performance",
+        "innovation": "Faster innovation and deployment cycles"
+      },
+      "technologies": {
+        "aws": "Amazon Web Services (AWS)",
+        "azure": "Microsoft Azure",
+        "gcp": "Google Cloud Platform",
+        "kubernetes": "Kubernetes / Docker",
+        "terraform": "Terraform / CloudFormation",
+        "serverless": "Serverless (Lambda, Functions)",
+        "monitoring": "Cloud Monitoring Tools"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Cloud Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Cloud readiness assessment",
+            "strategy": "Cloud strategy recommendations",
+            "architecture": "High-level architecture design",
+            "roadmap": "Migration roadmap",
+            "cost": "Cost optimization analysis",
+            "report": "Comprehensive report & presentation"
+          }
+        },
+        "standard": {
+          "name": "Cloud Migration",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "planning": "Detailed migration planning",
+            "architecture": "Cloud architecture design",
+            "migration": "Application migration",
+            "testing": "Testing & validation",
+            "training": "Knowledge transfer & training",
+            "support": "30 days post-migration support"
+          }
+        },
+        "premium": {
+          "name": "Enterprise Cloud Solution",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise cloud strategy",
+            "architecture": "Custom cloud architecture",
+            "migration": "Full infrastructure migration",
+            "integration": "Systems integration",
+            "security": "Security & compliance setup",
+            "automation": "CI/CD pipeline implementation",
+            "support": "Ongoing managed services"
+          }
+        }
+      },
+      "faqs": {
+        "migrate": {
+          "question": "How do I know if my business should migrate to the cloud?",
+          "answer": "Cloud migration can benefit businesses seeking scalability, cost efficiency, and improved performance. Our cloud readiness assessment evaluates your current infrastructure, applications, security requirements, and business goals to determine if and how cloud migration would benefit your organization."
+        },
+        "provider": {
+          "question": "Which cloud provider is best for my business?",
+          "answer": "The best provider depends on your specific needs. AWS offers the broadest service range, Azure integrates well with Microsoft products, and Google Cloud excels in data analytics and machine learning. We'll help you evaluate options based on your requirements, existing technology stack, budget, and long-term goals."
+        },
+        "security": {
+          "question": "Is the cloud secure for my business data?",
+          "answer": "Major cloud providers offer robust security features that often exceed what most organizations can implement on-premises. We implement industry best practices for cloud security including encryption, access controls, network security, and compliance frameworks. We'll work with you to develop a comprehensive security strategy tailored to your specific requirements."
+        },
+        "cost": {
+          "question": "How can I control cloud costs?",
+          "answer": "We implement cost optimization strategies including right-sizing resources, leveraging reserved instances, utilizing auto-scaling, implementing lifecycle policies, and using cost management tools. We provide regular cost analysis and optimization recommendations to ensure you're getting maximum value from your cloud investment."
+        },
+        "timeline": {
+          "question": "How long does cloud migration take?",
+          "answer": "Migration timelines vary based on complexity. Small migrations may take 1-2 months, while enterprise-level migrations can take 6-12 months or more. We develop a phased approach that minimizes disruption while ensuring thorough testing and validation at each stage."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Cloud Migration",
+          "description": "Migrated a retail chain's on-premises infrastructure to AWS, implementing a scalable architecture to handle seasonal traffic spikes and support their e-commerce platform.",
+          "results": {
+            "cost": "Reduced infrastructure costs by 42%",
+            "performance": "99.99% uptime during peak shopping seasons",
+            "scalability": "Handled 300% traffic increase during sales events",
+            "deployment": "Reduced deployment time from days to hours"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider's Secure Cloud Solution",
+          "description": "Designed and implemented a HIPAA-compliant cloud environment on Azure for a healthcare provider, enabling secure patient data management and telemedicine services.",
+          "results": {
+            "compliance": "Achieved 100% HIPAA compliance",
+            "security": "Enhanced data security with zero breaches",
+            "efficiency": "Improved operational efficiency by 35%",
+            "scalability": "Seamlessly scaled to support 200% patient growth"
+          }
+        }
       }
     },
     "devOps": {
