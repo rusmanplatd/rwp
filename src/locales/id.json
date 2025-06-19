@@ -1348,14 +1348,124 @@
         }
       }
     },
-    "aiMl": {
+    "ai": {
       "title": "AI & Machine Learning",
-      "description": "Manfaatkan kekuatan kecerdasan buatan dan pembelajaran mesin untuk mengotomatisasi proses dan mendapatkan wawasan.",
+      "description": "Manfaatkan kekuatan kecerdasan buatan dan pembelajaran mesin untuk mentransformasi bisnis Anda dengan wawasan berbasis data dan otomatisasi cerdas.",
       "features": {
-        "machineLearning": "Model Machine Learning",
+        "predictive": "Analitik Prediktif",
         "nlp": "Pemrosesan Bahasa Alami",
-        "computerVision": "Computer Vision",
-        "dataScience": "Data Science & Analitik"
+        "vision": "Computer Vision",
+        "automation": "Otomatisasi Cerdas"
+      },
+      "process": {
+        "discovery": "Penemuan Bisnis & Identifikasi Use Case",
+        "assessment": "Penilaian & Kesiapan Data",
+        "strategy": "Pengembangan Strategi AI",
+        "data": "Persiapan & Rekayasa Data",
+        "development": "Pengembangan & Pelatihan Model",
+        "deployment": "Deployment & Integrasi",
+        "monitoring": "Pemantauan & Optimasi"
+      },
+      "benefits": {
+        "insights": "Ekstrak wawasan yang dapat ditindaklanjuti dari data Anda",
+        "efficiency": "Tingkatkan efisiensi operasional dan produktivitas",
+        "automation": "Otomatisasi proses dan alur kerja yang kompleks",
+        "decisions": "Aktifkan pengambilan keputusan berbasis data",
+        "personalization": "Berikan pengalaman pelanggan yang dipersonalisasi",
+        "innovation": "Dorong inovasi dan keunggulan kompetitif"
+      },
+      "technologies": {
+        "ml": "Machine Learning (Supervised, Unsupervised, Reinforcement)",
+        "deeplearning": "Deep Learning & Neural Networks",
+        "nlp": "Pemrosesan & Generasi Bahasa Alami",
+        "vision": "Computer Vision & Pengenalan Gambar",
+        "predictive": "Analitik Prediktif & Peramalan",
+        "platforms": "Platform AI/ML (AWS, Azure, GCP, TensorFlow, PyTorch)",
+        "data": "Teknologi Big Data & Analitik"
+      },
+      "pricing": {
+        "poc": {
+          "name": "Proof of Concept",
+          "price": "Rp 300 - 750 juta",
+          "features": {
+            "assessment": "Penilaian kesiapan AI",
+            "usecase": "Definisi & lingkup use case",
+            "prototype": "Pengembangan prototipe",
+            "data": "Analisis & persiapan data awal",
+            "evaluation": "Evaluasi & validasi model",
+            "recommendations": "Rekomendasi implementasi"
+          }
+        },
+        "solution": {
+          "name": "Solusi AI Kustom",
+          "price": "Rp 750 juta - 3 miliar",
+          "features": {
+            "strategy": "Pengembangan strategi AI",
+            "development": "Pengembangan model kustom",
+            "integration": "Integrasi sistem",
+            "testing": "Pengujian & validasi",
+            "deployment": "Deployment ke produksi",
+            "training": "Transfer pengetahuan & pelatihan",
+            "support": "Dukungan 3 bulan pasca-deployment"
+          }
+        },
+        "enterprise": {
+          "name": "Program AI Enterprise",
+          "price": "Rp 3 miliar+",
+          "features": {
+            "transformation": "Transformasi digital berbasis AI",
+            "platform": "Implementasi platform AI enterprise",
+            "solutions": "Pengembangan beberapa solusi AI",
+            "governance": "Kerangka tata kelola & etika AI",
+            "integration": "Integrasi seluruh enterprise",
+            "support": "Dukungan & pemeliharaan berkelanjutan",
+            "optimization": "Optimasi & peningkatan berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "business": {
+          "question": "Bagaimana AI dapat menguntungkan bisnis saya secara spesifik?",
+          "answer": "AI dapat menguntungkan bisnis Anda dalam berbagai cara tergantung pada industri dan tantangan spesifik Anda. Aplikasi umum termasuk mengoptimalkan operasi melalui pemeliharaan prediktif dan otomatisasi proses, meningkatkan pengalaman pelanggan melalui personalisasi dan asisten cerdas, meningkatkan pengambilan keputusan dengan analitik prediktif dan wawasan data, mengembangkan produk dan layanan inovatif, dan mengidentifikasi peluang pendapatan baru. Kami mulai dengan memahami tujuan dan tantangan bisnis Anda untuk mengidentifikasi aplikasi AI yang paling berharga untuk situasi spesifik Anda."
+        },
+        "data": {
+          "question": "Data seperti apa yang kami butuhkan untuk implementasi AI?",
+          "answer": "Implementasi AI yang sukses biasanya membutuhkan kuantitas dan kualitas data yang relevan yang memadai. Ini mungkin termasuk data bisnis historis, data interaksi pelanggan, data operasional, sumber data eksternal, atau aliran data real-time. Persyaratan spesifik tergantung pada use case Anda. Kami melakukan penilaian data menyeluruh untuk mengevaluasi aset data Anda saat ini, mengidentifikasi kesenjangan, dan merekomendasikan strategi pengumpulan atau pengayaan data jika diperlukan. Bahkan dengan data awal yang terbatas, kami sering dapat memulai dengan proyek yang lebih kecil yang menghasilkan nilai sambil membangun aset data Anda."
+        },
+        "implementation": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengimplementasikan solusi AI?",
+          "answer": "Jangka waktu implementasi bervariasi berdasarkan kompleksitas solusi, kesiapan data, dan persyaratan integrasi. Proof of concept biasanya membutuhkan waktu 4-8 minggu, sementara solusi produksi lengkap mungkin membutuhkan waktu 3-6 bulan. Program AI seluruh perusahaan sering dibagi menjadi beberapa fase selama 1-2 tahun. Kami mengikuti metodologi agile untuk memberikan nilai tambah secara bertahap sepanjang proses implementasi, dengan tonggak yang jelas dan peninjauan rutin untuk memastikan keselarasan dengan tujuan bisnis Anda."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari investasi AI?",
+          "answer": "ROI dari investasi AI sangat bervariasi tergantung pada use case, kualitas implementasi, dan kesiapan organisasi. Sumber ROI yang umum termasuk pengurangan biaya melalui otomatisasi dan peningkatan efisiensi (biasanya 15-40%), pertumbuhan pendapatan melalui peningkatan pengalaman pelanggan dan penawaran baru (10-30% di area yang ditargetkan), dan nilai strategis melalui pengambilan keputusan yang lebih baik dan keunggulan kompetitif. Kami bekerja sama dengan Anda untuk menentukan metrik keberhasilan yang jelas sejak awal dan melacaknya sepanjang implementasi untuk memastikan investasi AI Anda memberikan nilai bisnis yang terukur."
+        },
+        "ethics": {
+          "question": "Bagaimana Anda menangani masalah etika dan bias dalam AI?",
+          "answer": "Kami menganggap serius etika AI dan memasukkan pertimbangan etis di seluruh proses pengembangan kami. Ini termasuk pemilihan data yang cermat dan pra-pemrosesan untuk meminimalkan bias, pengembangan model transparan dengan teknik AI yang dapat dijelaskan jika sesuai, pengujian ketat untuk keadilan di berbagai kelompok pengguna, dan pemantauan berkelanjutan untuk perilaku atau hasil yang tidak terduga. Kami juga membantu klien mengembangkan kerangka tata kelola AI yang menetapkan kebijakan yang jelas untuk penggunaan AI yang bertanggung jawab, termasuk perlindungan privasi, langkah-langkah keamanan, dan pengawasan manusia terhadap sistem AI."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Peramalan Permintaan & Personalisasi Retail",
+          "description": "Mengembangkan platform peramalan permintaan dan personalisasi berbasis AI untuk pengecer multi-saluran, memungkinkan manajemen inventaris yang tepat dan pengalaman pelanggan yang disesuaikan.",
+          "results": {
+            "revenue": "Peningkatan 12% dalam tingkat konversi online",
+            "inventory": "Pengurangan 28% dalam biaya kelebihan inventaris",
+            "customer": "Peningkatan 35% dalam metrik keterlibatan pelanggan",
+            "efficiency": "Peningkatan 22% dalam efisiensi rantai pasokan"
+          }
+        },
+        "manufacturing": {
+          "title": "Pemeliharaan Prediktif untuk Manufaktur",
+          "description": "Mengimplementasikan solusi pemeliharaan prediktif untuk perusahaan manufaktur, menggunakan machine learning untuk menganalisis data sensor peralatan dan memprediksi kegagalan sebelum terjadi.",
+          "results": {
+            "quality": "Pengurangan 43% dalam cacat kualitas",
+            "maintenance": "Penurunan 37% dalam waktu henti yang tidak direncanakan",
+            "efficiency": "Peningkatan 18% dalam efektivitas peralatan secara keseluruhan",
+            "cost": "Pengurangan 25% dalam biaya pemeliharaan"
+          }
+        }
       }
     },
     "cybersecurity": {
@@ -1556,6 +1666,246 @@
         "processReengineering": "Rekayasa Ulang Proses",
         "technologyModernization": "Modernisasi Teknologi",
         "changeManagement": "Manajemen Perubahan"
+      }
+    },
+    "bi": {
+      "title": "Business Intelligence",
+      "description": "Transformasikan data Anda menjadi wawasan yang dapat ditindaklanjuti dengan dashboard kustom, laporan, dan solusi analitik.",
+      "features": {
+        "dashboards": "Dashboard Interaktif",
+        "reporting": "Pelaporan Kustom",
+        "analytics": "Analitik Lanjutan",
+        "dataIntegration": "Integrasi Data"
+      },
+      "process": {
+        "discovery": "Penemuan Kebutuhan Bisnis",
+        "assessment": "Penilaian & Analisis Data",
+        "strategy": "Pengembangan Strategi BI",
+        "architecture": "Desain Arsitektur Data",
+        "development": "Pengembangan Dashboard & Laporan",
+        "deployment": "Implementasi & Deployment",
+        "training": "Pelatihan Pengguna & Adopsi"
+      },
+      "benefits": {
+        "decisions": "Pengambilan keputusan berbasis data yang lebih cepat",
+        "insights": "Wawasan yang dapat ditindaklanjuti dari data bisnis Anda",
+        "efficiency": "Peningkatan efisiensi operasional",
+        "visibility": "Visibilitas real-time ke metrik utama",
+        "competitive": "Peningkatan keunggulan kompetitif",
+        "collaboration": "Kolaborasi antar departemen yang lebih baik"
+      },
+      "technologies": {
+        "platforms": "Platform BI (Power BI, Tableau, Looker)",
+        "visualization": "Alat Visualisasi Data",
+        "etl": "Alat & Proses ETL/ELT",
+        "warehouse": "Solusi Data Warehouse",
+        "reporting": "Kerangka Pelaporan",
+        "analytics": "Alat Analitik Lanjutan",
+        "cloud": "Layanan Data Cloud (AWS, Azure, GCP)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian BI",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "discovery": "Penemuan kebutuhan bisnis",
+            "data": "Penilaian sumber data",
+            "requirements": "Analisis kebutuhan pelaporan",
+            "roadmap": "Roadmap implementasi BI",
+            "recommendations": "Rekomendasi teknologi",
+            "presentation": "Presentasi eksekutif"
+          }
+        },
+        "implementation": {
+          "name": "Implementasi BI",
+          "price": "Rp 225 - 750 juta",
+          "features": {
+            "architecture": "Pengaturan arsitektur data",
+            "dashboards": "Pengembangan dashboard kustom",
+            "etl": "Implementasi proses ETL/ELT",
+            "reports": "Pengembangan laporan",
+            "testing": "Pengujian & validasi",
+            "training": "Pelatihan pengguna",
+            "support": "Dukungan 3 bulan pasca-implementasi"
+          }
+        },
+        "enterprise": {
+          "name": "Program BI Enterprise",
+          "price": "Rp 750 juta+",
+          "features": {
+            "strategy": "Strategi BI enterprise",
+            "platform": "Platform BI seluruh enterprise",
+            "integration": "Integrasi beberapa sumber data",
+            "advanced": "Kemampuan analitik lanjutan",
+            "governance": "Kerangka tata kelola data",
+            "change": "Manajemen perubahan & adopsi",
+            "support": "Dukungan & peningkatan berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "solution": {
+          "question": "Solusi BI apa yang tepat untuk bisnis saya?",
+          "answer": "Solusi BI yang tepat tergantung pada kebutuhan bisnis spesifik Anda, teknologi yang ada, kemampuan teknis pengguna, persyaratan skalabilitas, dan anggaran. Opsi populer termasuk Power BI, Tableau, Looker, dan Qlik, masing-masing dengan kekuatan berbeda. Kami menilai kebutuhan spesifik Anda dan merekomendasikan yang paling sesuai berdasarkan faktor-faktor seperti kompleksitas data, kebutuhan visualisasi, persyaratan integrasi, dan total biaya kepemilikan. Kami bersifat platform-agnostik dan fokus pada menemukan solusi yang akan memberikan nilai paling banyak untuk organisasi Anda."
+        },
+        "data": {
+          "question": "Bagaimana Anda menangani data dari beberapa sumber?",
+          "answer": "Kami menerapkan strategi integrasi data yang kuat yang menyatukan data dari berbagai sumber menjadi tampilan terpadu. Ini biasanya melibatkan pembuatan data warehouse atau data lake sebagai repositori pusat, merancang proses ETL/ELT untuk mengekstrak, mentransformasi, dan memuat data dari sistem sumber, menerapkan pemeriksaan kualitas data untuk memastikan akurasi, dan menetapkan jadwal penyegaran otomatis. Kami memiliki pengalaman mengintegrasikan data dari sistem CRM, platform ERP, alat pemasaran, perangkat lunak keuangan, database operasional, dan aplikasi kustom."
+        },
+        "implementation": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk implementasi BI?",
+          "answer": "Jangka waktu implementasi bervariasi berdasarkan ruang lingkup dan kompleksitas. Implementasi dasar dengan beberapa sumber data dan dashboard biasanya membutuhkan waktu 4-8 minggu. Implementasi enterprise yang lebih kompleks yang melibatkan beberapa sumber data, proses ETL kustom, dan dashboard yang luas dapat memakan waktu 3-6 bulan. Kami mengikuti pendekatan agile, memberikan nilai secara bertahap dengan dashboard awal sering tersedia dalam beberapa minggu pertama, memungkinkan Anda mulai mendapatkan manfaat dari solusi sementara kami terus meningkatkan dan memperluas."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari investasi BI?",
+          "answer": "ROI dari investasi BI biasanya berasal dari peningkatan kecepatan dan akurasi pengambilan keputusan, peningkatan efisiensi operasional, dan peluang pendapatan baru yang diidentifikasi melalui wawasan data. Klien kami biasanya melihat ROI di area seperti pengurangan waktu pelaporan (sering 70-90% pengurangan), pengambilan keputusan yang lebih cepat (peningkatan 30-50%), penghematan biaya operasional melalui optimasi proses (10-30%), dan pertumbuhan pendapatan melalui wawasan pelanggan yang lebih baik (5-15% di area yang ditargetkan). Kami bekerja sama dengan Anda untuk menetapkan KPI yang jelas pada awal proyek untuk mengukur dan melacak manfaat ini."
+        },
+        "adoption": {
+          "question": "Bagaimana Anda memastikan adopsi pengguna terhadap alat BI?",
+          "answer": "Adopsi pengguna sangat penting untuk keberhasilan BI. Pendekatan kami meliputi melibatkan pengguna akhir sejak awal dalam proses desain untuk memastikan dashboard memenuhi kebutuhan mereka, membuat dashboard intuitif dan spesifik peran yang menjawab pertanyaan bisnis utama, menyediakan pelatihan komprehensif yang disesuaikan dengan kelompok pengguna yang berbeda, mengembangkan dokumentasi dan sumber daya layanan mandiri, membentuk champion BI dalam organisasi Anda, dan menawarkan dukungan berkelanjutan untuk menjawab pertanyaan dan meningkatkan kemampuan. Kami fokus pada membuat data dapat diakses dan berharga bagi pengguna di semua tingkat kemampuan teknis."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Platform Analitik Retail",
+          "description": "Mengembangkan platform analitik retail komprehensif untuk pengecer multi-lokasi, mengintegrasikan data POS, inventaris, e-commerce, dan pemasaran ke dalam dashboard yang dapat ditindaklanjuti.",
+          "results": {
+            "insights": "Tampilan terpadu perilaku pelanggan di seluruh saluran",
+            "efficiency": "Pengurangan 75% dalam waktu pelaporan",
+            "revenue": "Peningkatan 12% dalam nilai transaksi rata-rata",
+            "adoption": "Adopsi pengguna 90% di semua departemen"
+          }
+        },
+        "finance": {
+          "title": "Dashboard Kinerja Keuangan",
+          "description": "Membuat dashboard kinerja keuangan eksekutif untuk perusahaan jasa keuangan, memberikan visibilitas real-time ke indikator kinerja utama dan metrik keuangan.",
+          "results": {
+            "visibility": "Visibilitas real-time ke kinerja keuangan",
+            "decisions": "Proses pengambilan keputusan 40% lebih cepat",
+            "efficiency": "Pengurangan 65% dalam upaya pelaporan manual",
+            "compliance": "Kepatuhan pelaporan regulasi yang efisien"
+          }
+        }
+      }
+    },
+    "erp": {
+      "title": "Enterprise Resource Planning",
+      "description": "Efisienkan operasi bisnis Anda dengan solusi ERP terintegrasi yang menghubungkan semua aspek organisasi Anda.",
+      "features": {
+        "finance": "Manajemen Keuangan",
+        "inventory": "Manajemen Inventaris",
+        "hr": "Sumber Daya Manusia",
+        "manufacturing": "Manufaktur"
+      },
+      "process": {
+        "assessment": "Penilaian Proses Bisnis",
+        "planning": "Perencanaan Implementasi",
+        "design": "Desain & Konfigurasi Sistem",
+        "development": "Kustomisasi & Pengembangan",
+        "testing": "Pengujian & Jaminan Kualitas",
+        "deployment": "Deployment & Go-Live",
+        "support": "Dukungan Pasca-Implementasi"
+      },
+      "benefits": {
+        "integration": "Integrasi mulus antar departemen",
+        "efficiency": "Peningkatan efisiensi operasional",
+        "visibility": "Visibilitas yang lebih baik ke operasi bisnis",
+        "decisions": "Pengambilan keputusan yang lebih baik dengan data real-time",
+        "scalability": "Skalabilitas untuk mendukung pertumbuhan bisnis",
+        "compliance": "Peningkatan kepatuhan terhadap regulasi"
+      },
+      "technologies": {
+        "sap": "SAP Business One & S/4HANA",
+        "oracle": "Oracle NetSuite & JD Edwards",
+        "microsoft": "Microsoft Dynamics 365",
+        "netsuite": "Oracle NetSuite",
+        "odoo": "Odoo",
+        "sage": "Sage Intacct & X3",
+        "infor": "Infor CloudSuite"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian & Pemilihan ERP",
+          "price": "Rp 150 - 450 juta",
+          "features": {
+            "requirements": "Pengumpulan kebutuhan bisnis",
+            "process": "Analisis & pemetaan proses",
+            "selection": "Evaluasi & pemilihan vendor",
+            "roadmap": "Roadmap implementasi",
+            "cost": "Analisis total biaya kepemilikan",
+            "presentation": "Presentasi eksekutif & rekomendasi"
+          }
+        },
+        "implementation": {
+          "name": "Implementasi ERP",
+          "price": "Rp 750 juta - 3,75 miliar",
+          "features": {
+            "configuration": "Konfigurasi sistem",
+            "customization": "Kustomisasi & pengembangan",
+            "integration": "Integrasi dengan sistem lain",
+            "migration": "Migrasi data",
+            "testing": "Pengujian & validasi",
+            "training": "Pelatihan pengguna",
+            "support": "Dukungan go-live"
+          }
+        },
+        "enterprise": {
+          "name": "Transformasi ERP Enterprise",
+          "price": "Rp 3,75 miliar+",
+          "features": {
+            "transformation": "Transformasi proses bisnis",
+            "integration": "Integrasi seluruh enterprise",
+            "customization": "Kustomisasi lanjutan",
+            "change": "Manajemen perubahan",
+            "governance": "Tata kelola data",
+            "optimization": "Optimasi berkelanjutan",
+            "support": "Dukungan & pemeliharaan berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "system": {
+          "question": "Sistem ERP mana yang tepat untuk bisnis saya?",
+          "answer": "Sistem ERP yang tepat tergantung pada ukuran bisnis, industri, kebutuhan spesifik, anggaran, dan rencana pertumbuhan Anda. Untuk bisnis kecil hingga menengah, solusi seperti NetSuite, Dynamics 365 Business Central, atau Odoo sering memberikan keseimbangan yang baik antara fungsionalitas dan biaya. Perusahaan yang lebih besar biasanya mendapat manfaat dari sistem seperti SAP S/4HANA, Oracle ERP Cloud, atau Dynamics 365 Finance & Operations. Kebutuhan khusus industri juga memengaruhi pilihan—perusahaan manufaktur mungkin lebih menyukai sistem dengan kemampuan perencanaan produksi yang kuat, sementara organisasi jasa mungkin memprioritaskan manajemen proyek dan fitur alokasi sumber daya. Kami melakukan analisis kebutuhan dan evaluasi vendor yang menyeluruh untuk merekomendasikan yang paling sesuai dengan situasi spesifik Anda."
+        },
+        "implementation": {
+          "question": "Berapa lama implementasi ERP membutuhkan waktu?",
+          "answer": "Jangka waktu implementasi ERP bervariasi berdasarkan ukuran organisasi Anda, kompleksitas proses bisnis, ruang lingkup implementasi, dan tingkat kustomisasi yang diperlukan. Implementasi kecil hingga menengah biasanya membutuhkan waktu 3-6 bulan, sementara implementasi tingkat enterprise dapat memakan waktu 9-18 bulan atau lebih. Kami mengikuti pendekatan bertahap, sering dimulai dengan keuangan inti dan kemudian memperluas ke modul lain, yang memungkinkan Anda merealisasikan nilai lebih awal dalam proses. Faktor kunci yang memengaruhi jangka waktu termasuk kompleksitas migrasi data, persyaratan integrasi, kebutuhan kustomisasi, dan kesiapan organisasi untuk perubahan. Metodologi implementasi kami menekankan perencanaan yang tepat, tonggak yang jelas, dan peninjauan kemajuan secara teratur untuk menjaga proyek tetap pada jalurnya."
+        },
+        "migration": {
+          "question": "Bagaimana Anda menangani migrasi data ke sistem ERP baru?",
+          "answer": "Migrasi data adalah komponen penting dari implementasi ERP. Pendekatan kami mencakup penilaian data (mengidentifikasi data apa yang perlu dimigrasikan), pembersihan data (menghapus duplikat dan memperbaiki kesalahan), pemetaan (mendefinisikan bagaimana data akan diterjemahkan ke sistem baru), ekstraksi dan transformasi, pengujian validasi, dan migrasi akhir. Kami biasanya melakukan beberapa migrasi uji sebelum cutover akhir untuk memastikan akurasi. Kami juga membantu menetapkan prosedur tata kelola data untuk mempertahankan kualitas data dalam sistem baru. Untuk migrasi yang kompleks, kami mungkin merekomendasikan pendekatan bertahap atau menggunakan alat migrasi khusus untuk merampingkan proses. Tujuan kami adalah memastikan data historis Anda dipertahankan secara akurat sambil memanfaatkan kemampuan sistem baru."
+        },
+        "customization": {
+          "question": "Haruskah kami menyesuaikan sistem ERP kami atau mengadaptasi proses kami?",
+          "answer": "Ini adalah keputusan strategis penting dalam setiap implementasi ERP. Kami umumnya merekomendasikan untuk mengadopsi fungsionalitas ERP standar dan praktik terbaik jika memungkinkan, karena kustomisasi yang berlebihan dapat meningkatkan biaya, kompleksitas, dan persyaratan pemeliharaan, sambil berpotensi mempersulit upgrade di masa depan. Namun, kami menyadari bahwa proses bisnis tertentu mungkin memberikan keunggulan kompetitif atau diperlukan untuk kepatuhan terhadap regulasi, yang memerlukan kustomisasi. Pendekatan kami adalah mengevaluasi setiap proses dengan cermat, mengidentifikasi di mana fungsionalitas standar memenuhi kebutuhan Anda dan di mana kustomisasi benar-benar menambah nilai. Kami membantu Anda mencapai keseimbangan yang tepat antara konfigurasi sistem, adaptasi proses, dan kustomisasi yang diperlukan untuk memaksimalkan ROI sambil mempertahankan fleksibilitas untuk mendukung kebutuhan bisnis unik Anda."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari implementasi ERP?",
+          "answer": "ROI dari implementasi ERP biasanya berasal dari peningkatan efisiensi operasional, pengambilan keputusan yang lebih baik, pengurangan upaya manual, dan wawasan bisnis yang lebih baik. Area pengembalian yang umum termasuk optimasi inventaris (biasanya pengurangan 20-30% dalam biaya penyimpanan), peningkatan produktivitas (10-20% dalam fungsi administratif), pengurangan siklus penutupan keuangan (penghematan waktu 40-70%), peningkatan pemenuhan pesanan (pengiriman tepat waktu 80-90%), dan manajemen kas yang lebih baik. Jangka waktu untuk mencapai ROI bervariasi, dengan beberapa manfaat direalisasikan segera setelah go-live dan yang lain terakumulasi selama 1-3 tahun seiring dengan matangnya proses. Kami bekerja sama dengan Anda untuk menetapkan KPI yang jelas dan kerangka pengukuran untuk melacak dan mengukur manfaat ini sepanjang implementasi dan seterusnya."
+        }
+      },
+      "caseStudies": {
+        "manufacturing": {
+          "title": "Implementasi ERP Manufaktur",
+          "description": "Mengimplementasikan solusi ERP terintegrasi untuk produsen menengah, menghubungkan produksi, inventaris, penjualan, dan operasi keuangan ke dalam sistem terpadu.",
+          "results": {
+            "efficiency": "Peningkatan 32% dalam efisiensi produksi",
+            "visibility": "Visibilitas real-time ke status dan biaya produksi",
+            "inventory": "Pengurangan 24% dalam biaya penyimpanan inventaris",
+            "costs": "Penurunan 18% dalam biaya operasional keseluruhan"
+          }
+        },
+        "distribution": {
+          "title": "Transformasi Digital Perusahaan Distribusi",
+          "description": "Mentransformasi operasi perusahaan distribusi yang sedang berkembang dengan sistem ERP berbasis cloud, memungkinkan pemrosesan pesanan yang mulus, manajemen inventaris, dan pelaporan keuangan.",
+          "results": {
+            "operations": "Siklus order-to-cash 65% lebih cepat",
+            "fulfillment": "Akurasi pemenuhan pesanan 99,8%",
+            "accuracy": "Akurasi inventaris hampir sempurna",
+            "scalability": "Platform yang dapat diskalakan mendukung pertumbuhan bisnis 300%"
+          }
+        }
       }
     }
   }

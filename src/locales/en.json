@@ -1557,6 +1557,366 @@
         "technologyModernization": "Technology Modernization",
         "changeManagement": "Change Management"
       }
+    },
+    "ai": {
+      "title": "AI & Machine Learning",
+      "description": "Harness the power of artificial intelligence and machine learning to transform your business with data-driven insights and intelligent automation.",
+      "features": {
+        "predictive": "Predictive Analytics",
+        "nlp": "Natural Language Processing",
+        "vision": "Computer Vision",
+        "automation": "Intelligent Automation"
+      },
+      "process": {
+        "discovery": "Business Discovery & Use Case Identification",
+        "assessment": "Data Assessment & Readiness",
+        "strategy": "AI Strategy Development",
+        "data": "Data Preparation & Engineering",
+        "development": "Model Development & Training",
+        "deployment": "Deployment & Integration",
+        "monitoring": "Monitoring & Optimization"
+      },
+      "benefits": {
+        "insights": "Extract actionable insights from your data",
+        "efficiency": "Improve operational efficiency and productivity",
+        "automation": "Automate complex processes and workflows",
+        "decisions": "Enable data-driven decision making",
+        "personalization": "Deliver personalized customer experiences",
+        "innovation": "Drive innovation and competitive advantage"
+      },
+      "technologies": {
+        "ml": "Machine Learning (Supervised, Unsupervised, Reinforcement)",
+        "deeplearning": "Deep Learning & Neural Networks",
+        "nlp": "Natural Language Processing & Generation",
+        "vision": "Computer Vision & Image Recognition",
+        "predictive": "Predictive Analytics & Forecasting",
+        "platforms": "AI/ML Platforms (AWS, Azure, GCP, TensorFlow, PyTorch)",
+        "data": "Big Data & Analytics Technologies"
+      },
+      "pricing": {
+        "poc": {
+          "name": "Proof of Concept",
+          "price": "$20,000 - $50,000",
+          "features": {
+            "assessment": "AI readiness assessment",
+            "usecase": "Use case definition & scoping",
+            "prototype": "Prototype development",
+            "data": "Initial data analysis & preparation",
+            "evaluation": "Model evaluation & validation",
+            "recommendations": "Implementation recommendations"
+          }
+        },
+        "solution": {
+          "name": "Custom AI Solution",
+          "price": "$50,000 - $200,000",
+          "features": {
+            "strategy": "AI strategy development",
+            "development": "Custom model development",
+            "integration": "System integration",
+            "testing": "Testing & validation",
+            "deployment": "Deployment to production",
+            "training": "Knowledge transfer & training",
+            "support": "3 months post-deployment support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise AI Program",
+          "price": "$200,000+",
+          "features": {
+            "transformation": "AI-driven digital transformation",
+            "platform": "Enterprise AI platform implementation",
+            "solutions": "Multiple AI solutions development",
+            "governance": "AI governance & ethics framework",
+            "integration": "Enterprise-wide integration",
+            "support": "Ongoing support & maintenance",
+            "optimization": "Continuous optimization & enhancement"
+          }
+        }
+      },
+      "faqs": {
+        "business": {
+          "question": "How can AI benefit my specific business?",
+          "answer": "AI can benefit your business in multiple ways depending on your industry and specific challenges. Common applications include optimizing operations through predictive maintenance and process automation, enhancing customer experiences through personalization and intelligent assistants, improving decision-making with predictive analytics and data insights, developing innovative products and services, and identifying new revenue opportunities. We start by understanding your business goals and challenges to identify the most valuable AI applications for your specific situation."
+        },
+        "data": {
+          "question": "What kind of data do we need for AI implementation?",
+          "answer": "Successful AI implementation typically requires sufficient quantity and quality of relevant data. This may include historical business data, customer interaction data, operational data, external data sources, or real-time data streams. The specific requirements depend on your use case. We conduct a thorough data assessment to evaluate your current data assets, identify gaps, and recommend data collection or enrichment strategies if needed. Even with limited initial data, we can often start with smaller projects that generate value while building your data assets."
+        },
+        "implementation": {
+          "question": "How long does it take to implement an AI solution?",
+          "answer": "Implementation timelines vary based on the complexity of the solution, data readiness, and integration requirements. A proof of concept typically takes 4-8 weeks, while a full production solution may take 3-6 months. Enterprise-wide AI programs are often phased over 1-2 years. We follow an agile methodology to deliver incremental value throughout the implementation process, with clear milestones and regular reviews to ensure alignment with your business objectives."
+        },
+        "roi": {
+          "question": "What ROI can we expect from AI investments?",
+          "answer": "ROI from AI investments varies widely depending on the use case, implementation quality, and organizational readiness. Common sources of ROI include cost reduction through automation and efficiency gains (typically 15-40%), revenue growth through improved customer experiences and new offerings (10-30% in targeted areas), and strategic value through better decision-making and competitive advantage. We work with you to define clear success metrics at the outset and track them throughout implementation to ensure your AI investments deliver measurable business value."
+        },
+        "ethics": {
+          "question": "How do you address ethical concerns and bias in AI?",
+          "answer": "We take AI ethics seriously and incorporate ethical considerations throughout our development process. This includes careful data selection and preprocessing to minimize bias, transparent model development with explainable AI techniques where appropriate, rigorous testing for fairness across different user groups, and ongoing monitoring for unexpected behaviors or outcomes. We also help clients develop AI governance frameworks that establish clear policies for responsible AI use, including privacy protection, security measures, and human oversight of AI systems."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Demand Forecasting & Personalization",
+          "description": "Developed an AI-powered demand forecasting and personalization platform for a multi-channel retailer, enabling precise inventory management and tailored customer experiences.",
+          "results": {
+            "revenue": "12% increase in online conversion rates",
+            "inventory": "28% reduction in excess inventory costs",
+            "customer": "35% improvement in customer engagement metrics",
+            "efficiency": "22% increase in supply chain efficiency"
+          }
+        },
+        "manufacturing": {
+          "title": "Predictive Maintenance for Manufacturing",
+          "description": "Implemented a predictive maintenance solution for a manufacturing company, using machine learning to analyze equipment sensor data and predict failures before they occur.",
+          "results": {
+            "quality": "43% reduction in quality defects",
+            "maintenance": "37% decrease in unplanned downtime",
+            "efficiency": "18% improvement in overall equipment effectiveness",
+            "cost": "25% reduction in maintenance costs"
+          }
+        }
+      }
+    },
+    "bi": {
+      "title": "Business Intelligence",
+      "description": "Transform your data into actionable insights with custom dashboards, reports, and analytics solutions.",
+      "features": {
+        "dashboards": "Interactive Dashboards",
+        "reporting": "Custom Reporting",
+        "analytics": "Advanced Analytics",
+        "dataIntegration": "Data Integration"
+      },
+      "process": {
+        "discovery": "Business Requirements Discovery",
+        "assessment": "Data Assessment & Analysis",
+        "strategy": "BI Strategy Development",
+        "architecture": "Data Architecture Design",
+        "development": "Dashboard & Report Development",
+        "deployment": "Implementation & Deployment",
+        "training": "User Training & Adoption"
+      },
+      "benefits": {
+        "decisions": "Faster, data-driven decision making",
+        "insights": "Actionable insights from your business data",
+        "efficiency": "Improved operational efficiency",
+        "visibility": "Real-time visibility into key metrics",
+        "competitive": "Enhanced competitive advantage",
+        "collaboration": "Better cross-departmental collaboration"
+      },
+      "technologies": {
+        "platforms": "BI Platforms (Power BI, Tableau, Looker)",
+        "visualization": "Data Visualization Tools",
+        "etl": "ETL/ELT Tools & Processes",
+        "warehouse": "Data Warehouse Solutions",
+        "reporting": "Reporting Frameworks",
+        "analytics": "Advanced Analytics Tools",
+        "cloud": "Cloud Data Services (AWS, Azure, GCP)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "BI Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "discovery": "Business requirements discovery",
+            "data": "Data source assessment",
+            "requirements": "Reporting requirements analysis",
+            "roadmap": "BI implementation roadmap",
+            "recommendations": "Technology recommendations",
+            "presentation": "Executive presentation"
+          }
+        },
+        "implementation": {
+          "name": "BI Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "architecture": "Data architecture setup",
+            "dashboards": "Custom dashboard development",
+            "etl": "ETL/ELT process implementation",
+            "reports": "Report development",
+            "testing": "Testing & validation",
+            "training": "User training",
+            "support": "3 months post-implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise BI Program",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise BI strategy",
+            "platform": "Enterprise-wide BI platform",
+            "integration": "Multiple data source integration",
+            "advanced": "Advanced analytics capabilities",
+            "governance": "Data governance framework",
+            "change": "Change management & adoption",
+            "support": "Ongoing support & enhancement"
+          }
+        }
+      },
+      "faqs": {
+        "solution": {
+          "question": "What BI solution is right for my business?",
+          "answer": "The right BI solution depends on your specific business needs, existing technology stack, user technical proficiency, scalability requirements, and budget. Popular options include Power BI, Tableau, Looker, and Qlik, each with different strengths. We assess your specific requirements and recommend the best fit based on factors like data complexity, visualization needs, integration requirements, and total cost of ownership. We're platform-agnostic and focus on finding the solution that will deliver the most value for your organization."
+        },
+        "data": {
+          "question": "How do you handle data from multiple sources?",
+          "answer": "We implement a robust data integration strategy that brings together data from various sources into a unified view. This typically involves creating a data warehouse or data lake as a central repository, designing ETL/ELT processes to extract, transform, and load data from source systems, implementing data quality checks to ensure accuracy, and establishing automated refresh schedules. We have experience integrating data from CRM systems, ERP platforms, marketing tools, financial software, operational databases, and custom applications."
+        },
+        "implementation": {
+          "question": "How long does a typical BI implementation take?",
+          "answer": "Implementation timelines vary based on scope and complexity. A basic implementation with a few data sources and dashboards typically takes 4-8 weeks. More complex enterprise implementations involving multiple data sources, custom ETL processes, and extensive dashboards can take 3-6 months. We follow an agile approach, delivering value incrementally with initial dashboards often available within the first few weeks, allowing you to start benefiting from the solution while we continue to enhance and expand it."
+        },
+        "roi": {
+          "question": "What ROI can we expect from a BI investment?",
+          "answer": "ROI from BI investments typically comes from improved decision-making speed and accuracy, operational efficiency gains, and new revenue opportunities identified through data insights. Our clients typically see ROI in areas like reduced reporting time (often 70-90% reduction), faster decision-making (30-50% improvement), operational cost savings through process optimization (10-30%), and revenue growth through better customer insights (5-15% in targeted areas). We work with you to establish clear KPIs at the project outset to measure and track these benefits."
+        },
+        "adoption": {
+          "question": "How do you ensure user adoption of BI tools?",
+          "answer": "User adoption is critical to BI success. Our approach includes involving end users early in the design process to ensure dashboards meet their needs, creating intuitive, role-specific dashboards that answer key business questions, providing comprehensive training tailored to different user groups, developing documentation and self-service resources, establishing BI champions within your organization, and offering ongoing support to address questions and enhance capabilities. We focus on making data accessible and valuable to users at all levels of technical proficiency."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Analytics Platform",
+          "description": "Developed a comprehensive retail analytics platform for a multi-location retailer, integrating POS, inventory, e-commerce, and marketing data into actionable dashboards.",
+          "results": {
+            "insights": "Unified view of customer behavior across channels",
+            "efficiency": "75% reduction in reporting time",
+            "revenue": "12% increase in average transaction value",
+            "adoption": "90% user adoption across all departments"
+          }
+        },
+        "finance": {
+          "title": "Financial Performance Dashboard",
+          "description": "Created an executive financial performance dashboard for a financial services firm, providing real-time visibility into key performance indicators and financial metrics.",
+          "results": {
+            "visibility": "Real-time visibility into financial performance",
+            "decisions": "40% faster decision-making process",
+            "efficiency": "65% reduction in manual reporting effort",
+            "compliance": "Streamlined regulatory reporting compliance"
+          }
+        }
+      }
+    },
+    "erp": {
+      "title": "Enterprise Resource Planning",
+      "description": "Streamline your business operations with integrated ERP solutions that connect all aspects of your organization.",
+      "features": {
+        "finance": "Financial Management",
+        "inventory": "Inventory Management",
+        "hr": "Human Resources",
+        "manufacturing": "Manufacturing"
+      },
+      "process": {
+        "assessment": "Business Process Assessment",
+        "planning": "Implementation Planning",
+        "design": "System Design & Configuration",
+        "development": "Customization & Development",
+        "testing": "Testing & Quality Assurance",
+        "deployment": "Deployment & Go-Live",
+        "support": "Post-Implementation Support"
+      },
+      "benefits": {
+        "integration": "Seamless integration across departments",
+        "efficiency": "Improved operational efficiency",
+        "visibility": "Enhanced visibility into business operations",
+        "decisions": "Better decision-making with real-time data",
+        "scalability": "Scalability to support business growth",
+        "compliance": "Improved regulatory compliance"
+      },
+      "technologies": {
+        "sap": "SAP Business One & S/4HANA",
+        "oracle": "Oracle NetSuite & JD Edwards",
+        "microsoft": "Microsoft Dynamics 365",
+        "netsuite": "Oracle NetSuite",
+        "odoo": "Odoo",
+        "sage": "Sage Intacct & X3",
+        "infor": "Infor CloudSuite"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "ERP Assessment & Selection",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "requirements": "Business requirements gathering",
+            "process": "Process analysis & mapping",
+            "selection": "Vendor evaluation & selection",
+            "roadmap": "Implementation roadmap",
+            "cost": "Total cost of ownership analysis",
+            "presentation": "Executive presentation & recommendations"
+          }
+        },
+        "implementation": {
+          "name": "ERP Implementation",
+          "price": "$50,000 - $250,000",
+          "features": {
+            "configuration": "System configuration",
+            "customization": "Customization & development",
+            "integration": "Integration with other systems",
+            "migration": "Data migration",
+            "testing": "Testing & validation",
+            "training": "User training",
+            "support": "Go-live support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise ERP Transformation",
+          "price": "$250,000+",
+          "features": {
+            "transformation": "Business process transformation",
+            "integration": "Enterprise-wide integration",
+            "customization": "Advanced customization",
+            "change": "Change management",
+            "governance": "Data governance",
+            "optimization": "Continuous optimization",
+            "support": "Ongoing support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "system": {
+          "question": "Which ERP system is right for my business?",
+          "answer": "The right ERP system depends on your business size, industry, specific requirements, budget, and growth plans. For small to mid-sized businesses, solutions like NetSuite, Dynamics 365 Business Central, or Odoo often provide a good balance of functionality and cost. Larger enterprises typically benefit from systems like SAP S/4HANA, Oracle ERP Cloud, or Dynamics 365 Finance & Operations. Industry-specific needs also influence the choice—manufacturing companies might prefer systems with strong production planning capabilities, while service organizations might prioritize project management and resource allocation features. We conduct a thorough requirements analysis and vendor evaluation to recommend the best fit for your specific situation."
+        },
+        "implementation": {
+          "question": "How long does an ERP implementation take?",
+          "answer": "ERP implementation timelines vary based on the size of your organization, complexity of business processes, scope of the implementation, and level of customization required. Small to mid-sized implementations typically take 3-6 months, while enterprise-level implementations can take 9-18 months or longer. We follow a phased approach, often starting with core financials and then expanding to other modules, which allows you to realize value earlier in the process. Key factors that influence timeline include data migration complexity, integration requirements, customization needs, and organizational readiness for change. Our implementation methodology emphasizes proper planning, clear milestones, and regular progress reviews to keep projects on track."
+        },
+        "migration": {
+          "question": "How do you handle data migration to a new ERP system?",
+          "answer": "Data migration is a critical component of ERP implementation. Our approach includes data assessment (identifying what data needs to be migrated), data cleansing (removing duplicates and correcting errors), mapping (defining how data will translate to the new system), extraction and transformation, validation testing, and final migration. We typically perform multiple test migrations before the final cutover to ensure accuracy. We also help establish data governance procedures to maintain data quality in the new system. For complex migrations, we may recommend a phased approach or use specialized migration tools to streamline the process. Our goal is to ensure your historical data is accurately preserved while taking advantage of the new system's capabilities."
+        },
+        "customization": {
+          "question": "Should we customize our ERP system or adapt our processes?",
+          "answer": "This is an important strategic decision in any ERP implementation. We generally recommend adopting standard ERP functionality and best practices where possible, as excessive customization can increase costs, complexity, and maintenance requirements, while potentially complicating future upgrades. However, we recognize that certain business processes may provide competitive advantage or be required for regulatory compliance, warranting customization. Our approach is to carefully evaluate each process, identifying where standard functionality meets your needs and where customization truly adds value. We help you strike the right balance between system configuration, process adaptation, and necessary customization to maximize ROI while maintaining the flexibility to support your unique business requirements."
+        },
+        "roi": {
+          "question": "What ROI can we expect from an ERP implementation?",
+          "answer": "ROI from ERP implementations typically comes from operational efficiency gains, improved decision-making, reduced manual effort, and better business insights. Common areas of return include inventory optimization (typically 20-30% reduction in carrying costs), productivity improvements (10-20% in administrative functions), financial close cycle reduction (40-70% time savings), improved order fulfillment (80-90% on-time delivery), and better cash management. The timeline for achieving ROI varies, with some benefits realized immediately after go-live and others accruing over 1-3 years as processes mature. We work with you to establish clear KPIs and measurement frameworks to track and quantify these benefits throughout the implementation and beyond."
+        }
+      },
+      "caseStudies": {
+        "manufacturing": {
+          "title": "Manufacturing ERP Implementation",
+          "description": "Implemented an integrated ERP solution for a mid-sized manufacturer, connecting production, inventory, sales, and financial operations into a unified system.",
+          "results": {
+            "efficiency": "32% improvement in production efficiency",
+            "visibility": "Real-time visibility into production status and costs",
+            "inventory": "24% reduction in inventory carrying costs",
+            "costs": "18% decrease in overall operational costs"
+          }
+        },
+        "distribution": {
+          "title": "Distribution Company Digital Transformation",
+          "description": "Transformed a growing distribution company's operations with a cloud-based ERP system, enabling seamless order processing, inventory management, and financial reporting.",
+          "results": {
+            "operations": "65% faster order-to-cash cycle",
+            "fulfillment": "99.8% order fulfillment accuracy",
+            "accuracy": "Near-perfect inventory accuracy",
+            "scalability": "Scalable platform supporting 300% business growth"
+          }
+        }
+      }
     }
   }
 } 

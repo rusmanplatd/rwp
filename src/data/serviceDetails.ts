@@ -1393,6 +1393,348 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "13": {
+    id: "13",
+    processKeys: [
+      "services.ai.process.discovery",
+      "services.ai.process.assessment",
+      "services.ai.process.strategy",
+      "services.ai.process.data",
+      "services.ai.process.development",
+      "services.ai.process.deployment",
+      "services.ai.process.monitoring"
+    ],
+    benefitsKeys: [
+      "services.ai.benefits.insights",
+      "services.ai.benefits.efficiency",
+      "services.ai.benefits.automation",
+      "services.ai.benefits.decisions",
+      "services.ai.benefits.personalization",
+      "services.ai.benefits.innovation"
+    ],
+    technologiesKeys: [
+      "services.ai.technologies.ml",
+      "services.ai.technologies.deeplearning",
+      "services.ai.technologies.nlp",
+      "services.ai.technologies.vision",
+      "services.ai.technologies.predictive",
+      "services.ai.technologies.platforms",
+      "services.ai.technologies.data"
+    ],
+    pricing: [
+      {
+        nameKey: "services.ai.pricing.poc.name",
+        priceKey: "services.ai.pricing.poc.price",
+        featureKeys: [
+          "services.ai.pricing.poc.features.assessment",
+          "services.ai.pricing.poc.features.usecase",
+          "services.ai.pricing.poc.features.prototype",
+          "services.ai.pricing.poc.features.data",
+          "services.ai.pricing.poc.features.evaluation",
+          "services.ai.pricing.poc.features.recommendations"
+        ]
+      },
+      {
+        nameKey: "services.ai.pricing.solution.name",
+        priceKey: "services.ai.pricing.solution.price",
+        featureKeys: [
+          "services.ai.pricing.solution.features.strategy",
+          "services.ai.pricing.solution.features.development",
+          "services.ai.pricing.solution.features.integration",
+          "services.ai.pricing.solution.features.testing",
+          "services.ai.pricing.solution.features.deployment",
+          "services.ai.pricing.solution.features.training",
+          "services.ai.pricing.solution.features.support"
+        ]
+      },
+      {
+        nameKey: "services.ai.pricing.enterprise.name",
+        priceKey: "services.ai.pricing.enterprise.price",
+        featureKeys: [
+          "services.ai.pricing.enterprise.features.transformation",
+          "services.ai.pricing.enterprise.features.platform",
+          "services.ai.pricing.enterprise.features.solutions",
+          "services.ai.pricing.enterprise.features.governance",
+          "services.ai.pricing.enterprise.features.integration",
+          "services.ai.pricing.enterprise.features.support",
+          "services.ai.pricing.enterprise.features.optimization"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.ai.faqs.business.question",
+        answerKey: "services.ai.faqs.business.answer"
+      },
+      {
+        questionKey: "services.ai.faqs.data.question",
+        answerKey: "services.ai.faqs.data.answer"
+      },
+      {
+        questionKey: "services.ai.faqs.implementation.question",
+        answerKey: "services.ai.faqs.implementation.answer"
+      },
+      {
+        questionKey: "services.ai.faqs.roi.question",
+        answerKey: "services.ai.faqs.roi.answer"
+      },
+      {
+        questionKey: "services.ai.faqs.ethics.question",
+        answerKey: "services.ai.faqs.ethics.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.ai.caseStudies.retail.title",
+        descriptionKey: "services.ai.caseStudies.retail.description",
+        resultKeys: [
+          "services.ai.caseStudies.retail.results.revenue",
+          "services.ai.caseStudies.retail.results.inventory",
+          "services.ai.caseStudies.retail.results.customer",
+          "services.ai.caseStudies.retail.results.efficiency"
+        ]
+      },
+      {
+        titleKey: "services.ai.caseStudies.manufacturing.title",
+        descriptionKey: "services.ai.caseStudies.manufacturing.description",
+        resultKeys: [
+          "services.ai.caseStudies.manufacturing.results.quality",
+          "services.ai.caseStudies.manufacturing.results.maintenance",
+          "services.ai.caseStudies.manufacturing.results.efficiency",
+          "services.ai.caseStudies.manufacturing.results.cost"
+        ]
+      }
+    ]
+  },
+  
+  "14": {
+    id: "14",
+    processKeys: [
+      "services.bi.process.discovery",
+      "services.bi.process.assessment",
+      "services.bi.process.strategy",
+      "services.bi.process.architecture",
+      "services.bi.process.development",
+      "services.bi.process.deployment",
+      "services.bi.process.training"
+    ],
+    benefitsKeys: [
+      "services.bi.benefits.decisions",
+      "services.bi.benefits.insights",
+      "services.bi.benefits.efficiency",
+      "services.bi.benefits.visibility",
+      "services.bi.benefits.competitive",
+      "services.bi.benefits.collaboration"
+    ],
+    technologiesKeys: [
+      "services.bi.technologies.platforms",
+      "services.bi.technologies.visualization",
+      "services.bi.technologies.etl",
+      "services.bi.technologies.warehouse",
+      "services.bi.technologies.reporting",
+      "services.bi.technologies.analytics",
+      "services.bi.technologies.cloud"
+    ],
+    pricing: [
+      {
+        nameKey: "services.bi.pricing.assessment.name",
+        priceKey: "services.bi.pricing.assessment.price",
+        featureKeys: [
+          "services.bi.pricing.assessment.features.discovery",
+          "services.bi.pricing.assessment.features.data",
+          "services.bi.pricing.assessment.features.requirements",
+          "services.bi.pricing.assessment.features.roadmap",
+          "services.bi.pricing.assessment.features.recommendations",
+          "services.bi.pricing.assessment.features.presentation"
+        ]
+      },
+      {
+        nameKey: "services.bi.pricing.implementation.name",
+        priceKey: "services.bi.pricing.implementation.price",
+        featureKeys: [
+          "services.bi.pricing.implementation.features.architecture",
+          "services.bi.pricing.implementation.features.dashboards",
+          "services.bi.pricing.implementation.features.etl",
+          "services.bi.pricing.implementation.features.reports",
+          "services.bi.pricing.implementation.features.testing",
+          "services.bi.pricing.implementation.features.training",
+          "services.bi.pricing.implementation.features.support"
+        ]
+      },
+      {
+        nameKey: "services.bi.pricing.enterprise.name",
+        priceKey: "services.bi.pricing.enterprise.price",
+        featureKeys: [
+          "services.bi.pricing.enterprise.features.strategy",
+          "services.bi.pricing.enterprise.features.platform",
+          "services.bi.pricing.enterprise.features.integration",
+          "services.bi.pricing.enterprise.features.advanced",
+          "services.bi.pricing.enterprise.features.governance",
+          "services.bi.pricing.enterprise.features.change",
+          "services.bi.pricing.enterprise.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.bi.faqs.solution.question",
+        answerKey: "services.bi.faqs.solution.answer"
+      },
+      {
+        questionKey: "services.bi.faqs.data.question",
+        answerKey: "services.bi.faqs.data.answer"
+      },
+      {
+        questionKey: "services.bi.faqs.implementation.question",
+        answerKey: "services.bi.faqs.implementation.answer"
+      },
+      {
+        questionKey: "services.bi.faqs.roi.question",
+        answerKey: "services.bi.faqs.roi.answer"
+      },
+      {
+        questionKey: "services.bi.faqs.adoption.question",
+        answerKey: "services.bi.faqs.adoption.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.bi.caseStudies.retail.title",
+        descriptionKey: "services.bi.caseStudies.retail.description",
+        resultKeys: [
+          "services.bi.caseStudies.retail.results.insights",
+          "services.bi.caseStudies.retail.results.efficiency",
+          "services.bi.caseStudies.retail.results.revenue",
+          "services.bi.caseStudies.retail.results.adoption"
+        ]
+      },
+      {
+        titleKey: "services.bi.caseStudies.finance.title",
+        descriptionKey: "services.bi.caseStudies.finance.description",
+        resultKeys: [
+          "services.bi.caseStudies.finance.results.visibility",
+          "services.bi.caseStudies.finance.results.decisions",
+          "services.bi.caseStudies.finance.results.efficiency",
+          "services.bi.caseStudies.finance.results.compliance"
+        ]
+      }
+    ]
+  },
+  
+  "15": {
+    id: "15",
+    processKeys: [
+      "services.erp.process.assessment",
+      "services.erp.process.planning",
+      "services.erp.process.design",
+      "services.erp.process.development",
+      "services.erp.process.testing",
+      "services.erp.process.deployment",
+      "services.erp.process.support"
+    ],
+    benefitsKeys: [
+      "services.erp.benefits.integration",
+      "services.erp.benefits.efficiency",
+      "services.erp.benefits.visibility",
+      "services.erp.benefits.decisions",
+      "services.erp.benefits.scalability",
+      "services.erp.benefits.compliance"
+    ],
+    technologiesKeys: [
+      "services.erp.technologies.sap",
+      "services.erp.technologies.oracle",
+      "services.erp.technologies.microsoft",
+      "services.erp.technologies.netsuite",
+      "services.erp.technologies.odoo",
+      "services.erp.technologies.sage",
+      "services.erp.technologies.infor"
+    ],
+    pricing: [
+      {
+        nameKey: "services.erp.pricing.assessment.name",
+        priceKey: "services.erp.pricing.assessment.price",
+        featureKeys: [
+          "services.erp.pricing.assessment.features.requirements",
+          "services.erp.pricing.assessment.features.process",
+          "services.erp.pricing.assessment.features.selection",
+          "services.erp.pricing.assessment.features.roadmap",
+          "services.erp.pricing.assessment.features.cost",
+          "services.erp.pricing.assessment.features.presentation"
+        ]
+      },
+      {
+        nameKey: "services.erp.pricing.implementation.name",
+        priceKey: "services.erp.pricing.implementation.price",
+        featureKeys: [
+          "services.erp.pricing.implementation.features.configuration",
+          "services.erp.pricing.implementation.features.customization",
+          "services.erp.pricing.implementation.features.integration",
+          "services.erp.pricing.implementation.features.migration",
+          "services.erp.pricing.implementation.features.testing",
+          "services.erp.pricing.implementation.features.training",
+          "services.erp.pricing.implementation.features.support"
+        ]
+      },
+      {
+        nameKey: "services.erp.pricing.enterprise.name",
+        priceKey: "services.erp.pricing.enterprise.price",
+        featureKeys: [
+          "services.erp.pricing.enterprise.features.transformation",
+          "services.erp.pricing.enterprise.features.integration",
+          "services.erp.pricing.enterprise.features.customization",
+          "services.erp.pricing.enterprise.features.change",
+          "services.erp.pricing.enterprise.features.governance",
+          "services.erp.pricing.enterprise.features.optimization",
+          "services.erp.pricing.enterprise.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.erp.faqs.system.question",
+        answerKey: "services.erp.faqs.system.answer"
+      },
+      {
+        questionKey: "services.erp.faqs.implementation.question",
+        answerKey: "services.erp.faqs.implementation.answer"
+      },
+      {
+        questionKey: "services.erp.faqs.migration.question",
+        answerKey: "services.erp.faqs.migration.answer"
+      },
+      {
+        questionKey: "services.erp.faqs.customization.question",
+        answerKey: "services.erp.faqs.customization.answer"
+      },
+      {
+        questionKey: "services.erp.faqs.roi.question",
+        answerKey: "services.erp.faqs.roi.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.erp.caseStudies.manufacturing.title",
+        descriptionKey: "services.erp.caseStudies.manufacturing.description",
+        resultKeys: [
+          "services.erp.caseStudies.manufacturing.results.efficiency",
+          "services.erp.caseStudies.manufacturing.results.visibility",
+          "services.erp.caseStudies.manufacturing.results.inventory",
+          "services.erp.caseStudies.manufacturing.results.costs"
+        ]
+      },
+      {
+        titleKey: "services.erp.caseStudies.distribution.title",
+        descriptionKey: "services.erp.caseStudies.distribution.description",
+        resultKeys: [
+          "services.erp.caseStudies.distribution.results.operations",
+          "services.erp.caseStudies.distribution.results.fulfillment",
+          "services.erp.caseStudies.distribution.results.accuracy",
+          "services.erp.caseStudies.distribution.results.scalability"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 
