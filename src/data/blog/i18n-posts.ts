@@ -908,15 +908,15 @@ To further enhance your API, consider implementing:
 Go's simplicity, performance, and concurrency features make it an excellent choice for building robust APIs. By following the patterns in this tutorial, you've created a solid foundation that can be extended to support more complex business requirements.
 
 Happy coding!
-`
+        `
       },
       id: {
         title: "Membangun REST API CRUD Golang dengan Database dan Autentikasi JWT",
-        excerpt: "Pelajari cara membangun REST API lengkap di Go dengan integrasi database, CRUD operations, dan autentikasi JWT yang aman untuk aplikasi web Anda.",
+        excerpt: "Pelajari cara membangun REST API lengkap di Go dengan integrasi database, operasi CRUD, dan autentikasi JWT yang aman untuk aplikasi web Anda.",
         content: `
 # Membangun REST API CRUD Golang dengan Database dan Autentikasi JWT
 
-Dalam tutorial ini, kita akan membangun REST API lengkap menggunakan Go (Golang) dengan database integration dan autentikasi JWT. API ini akan mendukung semua operasi CRUD (Create, Read, Update, Delete) dan mengamankan endpoint menggunakan JSON Web Tokens.
+Dalam tutorial ini, kita akan membangun REST API lengkap menggunakan Go (Golang) dengan integrasi database dan autentikasi JWT. API ini akan mendukung semua operasi CRUD (Create, Read, Update, Delete) dan mengamankan endpoint menggunakan JSON Web Tokens.
 
 ## Prasyarat
 
@@ -964,12 +964,12 @@ Pertama, mari buat proyek kita dan inisialisasi modul Go:
 \`\`\`bash
 mkdir -p go-rest-api/cmd/api
 cd go-rest-api
-go mod init github.com/yourusername/go-rest-api
+go mod init github.com/username-anda/go-rest-api
 \`\`\`
 
-## Langkah 2: Database Configuration
+## Langkah 2: Konfigurasi Database
 
-We'll use GORM, a popular ORM library for Go, to interact with our database. Let's create our database package:
+Kita akan menggunakan GORM, library ORM populer untuk Go, untuk berinteraksi dengan database kita. Mari buat package database kita:
 
 \`\`\`go
 // pkg/database/database.go
@@ -1011,9 +1011,9 @@ func InitDB() {
 }
 \`\`\`
 
-## Langkah 3: Creating Models
+## Langkah 3: Membuat Model
 
-Let's define our User model:
+Mari definisikan model User kita:
 
 \`\`\`go
 // internal/models/user.go
@@ -1056,9 +1056,9 @@ func (u *User) BeforeCreate(tx *gorm.DB) error {
 }
 \`\`\`
 
-## Langkah 4: JWT Authentication Package
+## Langkah 4: Package Autentikasi JWT
 
-Let's create a package to handle JWT token generation and validation:
+Mari buat package untuk menangani pembuatan dan validasi token JWT:
 
 \`\`\`go
 // pkg/jwt/jwt.go
@@ -1070,7 +1070,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
-	"github.com/yourusername/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/models"
 )
 
 type JWTClaim struct {
@@ -1163,8 +1163,8 @@ package repository
 import (
 	"errors"
 
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/pkg/database"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/pkg/database"
 	"gorm.io/gorm"
 )
 
@@ -1241,9 +1241,9 @@ package service
 import (
 	"errors"
 
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/internal/repository"
-	"github.com/yourusername/go-rest-api/pkg/jwt"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/repository"
+	"github.com/username-anda/go-rest-api/pkg/jwt"
 )
 
 type AuthService interface {
@@ -1304,8 +1304,8 @@ Mari buat service untuk operasi user:
 package service
 
 import (
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/internal/repository"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/repository"
 )
 
 type UserService interface {
@@ -1355,7 +1355,7 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourusername/go-rest-api/pkg/jwt"
+	"github.com/username-anda/go-rest-api/pkg/jwt"
 )
 
 func AuthMiddleware() gin.HandlerFunc {
@@ -1406,8 +1406,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/internal/service"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/service"
 )
 
 type AuthHandler struct {
@@ -1486,8 +1486,8 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/internal/service"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/service"
 )
 
 type UserHandler struct {
@@ -1530,21 +1530,21 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 		return
 	}
 	
-	// Check if user exists
+	// Periksa apakah user ada
 	user, err := h.userService.GetUser(uint(id))
 	if err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 		return
 	}
 	
-	// Parse request body
+	// Parse body request
 	var req UpdateUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	
-	// Update user fields
+	// Perbarui field user
 	if req.Name != "" {
 		user.Name = req.Name
 	}
@@ -1552,7 +1552,7 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 		user.Email = req.Email
 	}
 	
-	// Save changes
+	// Simpan perubahan
 	if err := h.userService.UpdateUser(user); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -1588,7 +1588,7 @@ func (h *UserHandler) ListUsers(c *gin.Context) {
 }
 
 func (h *UserHandler) GetProfile(c *gin.Context) {
-	// Get user ID from context (set by auth middleware)
+	// Ambil ID user dari konteks (ditetapkan oleh middleware auth)
 	userID, exists := c.Get("userID")
 	if !exists {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "tidak diotorisasi"})
@@ -1607,7 +1607,7 @@ func (h *UserHandler) GetProfile(c *gin.Context) {
 
 ## Langkah 11: Aplikasi Utama
 
-Finally, let's create our main application file:
+Akhirnya, mari buat file aplikasi utama kita:
 
 \`\`\`go
 // cmd/api/main.go
@@ -1619,76 +1619,76 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
-	"github.com/yourusername/go-rest-api/internal/handlers"
-	"github.com/yourusername/go-rest-api/internal/middleware"
-	"github.com/yourusername/go-rest-api/internal/models"
-	"github.com/yourusername/go-rest-api/internal/repository"
-	"github.com/yourusername/go-rest-api/internal/service"
-	"github.com/yourusername/go-rest-api/pkg/database"
+	"github.com/username-anda/go-rest-api/internal/handlers"
+	"github.com/username-anda/go-rest-api/internal/middleware"
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/internal/repository"
+	"github.com/username-anda/go-rest-api/internal/service"
+	"github.com/username-anda/go-rest-api/pkg/database"
 )
 
 func main() {
-	// Load environment variables
+	// Muat variabel lingkungan
 	err := godotenv.Load()
 	if err != nil {
 		log.Println("Error loading .env file, using environment variables")
 	}
 	
-	// Initialize database
+	// Inisialisasi database
 	database.InitDB()
 	
-	// Auto migrate models
+	// Auto migrate model
 	database.DB.AutoMigrate(&models.User{})
 	
-	// Initialize repositories
+	// Inisialisasi repository
 	userRepo := repository.NewUserRepository()
 	
-	// Initialize services
+	// Inisialisasi service
 	authService := service.NewAuthService(userRepo)
 	userService := service.NewUserService(userRepo)
 	
-	// Initialize handlers
+	// Inisialisasi handler
 	authHandler := handlers.NewAuthHandler(authService)
 	userHandler := handlers.NewUserHandler(userService)
 	
 	// Setup router
 	router := gin.Default()
 	
-	// Public routes
+	// Route publik
 	router.POST("/api/auth/register", authHandler.Register)
 	router.POST("/api/auth/login", authHandler.Login)
 	
-	// Protected routes
+	// Route terproteksi
 	api := router.Group("/api")
 	api.Use(middleware.AuthMiddleware())
 	{
-		// User routes
+		// Route user
 		api.GET("/users", userHandler.ListUsers)
 		api.GET("/users/:id", userHandler.GetUser)
 		api.PUT("/users/:id", userHandler.UpdateUser)
 		api.DELETE("/users/:id", userHandler.DeleteUser)
 		
-		// Profile route
+		// Route profil
 		api.GET("/profile", userHandler.GetProfile)
 	}
 	
-	// Get port from environment or use default
+	// Ambil port dari lingkungan atau gunakan default
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 	
-	// Start server
-	log.Printf("Server running on port %s", port)
+	// Mulai server
+	log.Printf("Server berjalan di port %s", port)
 	if err := router.Run(":" + port); err != nil {
-		log.Fatal("Failed to start server:", err)
+		log.Fatal("Gagal memulai server:", err)
 	}
 }
 \`\`\`
 
 ## Langkah 12: Buat File .env
 
-Create a .env file in the root proyek Anda:
+Buat file .env di root proyek Anda:
 
 \`\`\`
 DB_USER=postgres
@@ -1705,7 +1705,7 @@ PORT=8080
 Inisialisasi modul Go Anda dan instal dependensi:
 
 \`\`\`bash
-go mod init github.com/yourusername/go-rest-api
+go mod init github.com/username-anda/go-rest-api
 go get -u github.com/gin-gonic/gin
 go get -u gorm.io/gorm
 go get -u gorm.io/driver/postgres
@@ -1766,7 +1766,7 @@ Anda telah berhasil membangun REST API lengkap di Go dengan integrasi database d
 4. **Abstraksi Database** - GORM menyediakan antarmuka yang bersih untuk bekerja dengan database tanpa menulis SQL mentah.
 
 Selamat coding dengan Go!
-`
+        `
       }
     },
     author: "Developer Team",
