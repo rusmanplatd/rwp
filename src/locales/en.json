@@ -130,6 +130,7 @@
     "title": "Our Services",
     "description": "We offer a wide range of digital services to help businesses grow and succeed in the digital landscape.",
     "pageTitle": "Our Services",
+    "detailsPageTitle": "Service Details",
     "pageDescription": "Explore our comprehensive range of digital services designed to help your business thrive in today's competitive landscape.",
     "learnMore": "Learn more",
     "backToServices": "Back to services",
@@ -1550,12 +1551,121 @@
     },
     "digitalTransformation": {
       "title": "Digital Transformation",
-      "description": "Transform your business with comprehensive digital strategies and implementation.",
+      "description": "Comprehensive digital transformation solutions to help your organization leverage technology for improved efficiency, innovation, and competitive advantage.",
       "features": {
         "strategyDevelopment": "Digital Strategy Development",
         "processReengineering": "Process Reengineering",
         "technologyModernization": "Technology Modernization",
         "changeManagement": "Change Management"
+      },
+      "process": {
+        "assessment": "Digital Maturity Assessment",
+        "strategy": "Digital Strategy Development",
+        "roadmap": "Transformation Roadmap Creation",
+        "implementation": "Technology Implementation",
+        "change": "Change Management & Adoption",
+        "adoption": "Digital Skills Development",
+        "optimization": "Continuous Improvement & Optimization"
+      },
+      "benefits": {
+        "agility": "Increased business agility and responsiveness",
+        "efficiency": "Improved operational efficiency and productivity",
+        "experience": "Enhanced customer and employee experiences",
+        "innovation": "Accelerated innovation and new business models",
+        "data": "Data-driven decision making capabilities",
+        "resilience": "Greater organizational resilience and adaptability"
+      },
+      "technologies": {
+        "cloud": "Cloud Computing & Infrastructure",
+        "data": "Data Analytics & Business Intelligence",
+        "automation": "Process Automation & Workflow Management",
+        "ai": "Artificial Intelligence & Machine Learning",
+        "experience": "Digital Experience Platforms",
+        "integration": "API & System Integration",
+        "security": "Digital Security & Governance"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Digital Readiness Assessment",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "maturity": "Digital maturity evaluation",
+            "analysis": "Current state analysis",
+            "opportunities": "Digital opportunity identification",
+            "benchmarking": "Industry benchmarking",
+            "recommendations": "Strategic recommendations",
+            "presentation": "Executive presentation and report"
+          }
+        },
+        "strategy": {
+          "name": "Digital Strategy & Roadmap",
+          "price": "$30,000 - $75,000",
+          "features": {
+            "vision": "Digital vision and strategy development",
+            "roadmap": "Multi-year transformation roadmap",
+            "architecture": "Target architecture design",
+            "governance": "Digital governance framework",
+            "prioritization": "Initiative prioritization framework",
+            "planning": "Implementation planning and budgeting"
+          }
+        },
+        "implementation": {
+          "name": "Transformation Implementation",
+          "price": "$75,000 - $250,000+",
+          "features": {
+            "execution": "Program execution management",
+            "solutions": "Technology solution implementation",
+            "integration": "Systems integration and data migration",
+            "change": "Change management and communication",
+            "training": "Digital skills training and enablement",
+            "measurement": "Performance measurement framework",
+            "support": "Post-implementation support"
+          }
+        }
+      },
+      "faqs": {
+        "meaning": {
+          "question": "What exactly is digital transformation?",
+          "answer": "Digital transformation is the strategic adoption of digital technologies to fundamentally change how an organization operates and delivers value to its customers. It goes beyond simply digitizing existing processes and involves reimagining business models, customer experiences, operational processes, and organizational culture. The goal is to leverage technology to become more agile, data-driven, customer-centric, and competitive in an increasingly digital marketplace."
+        },
+        "approach": {
+          "question": "What approach do you take to digital transformation?",
+          "answer": "Our approach to digital transformation is holistic and business-outcome focused. We begin with understanding your organization's strategic objectives and challenges, assess your current digital maturity, identify high-impact opportunities, develop a comprehensive strategy and roadmap, implement solutions incrementally to deliver quick wins while building toward long-term goals, and establish metrics to measure success. Throughout the process, we emphasize change management, skills development, and creating a culture of continuous innovation."
+        },
+        "challenges": {
+          "question": "What are the biggest challenges in digital transformation?",
+          "answer": "The most significant challenges in digital transformation include resistance to change, legacy systems and technical debt, lack of digital skills and talent, siloed organizational structures, unclear vision and strategy, data quality and integration issues, security and compliance concerns, and maintaining momentum throughout multi-year initiatives. Our approach addresses these challenges through comprehensive change management, phased implementation, skills development, and governance frameworks that ensure sustained progress."
+        },
+        "metrics": {
+          "question": "How do you measure the success of digital transformation?",
+          "answer": "We measure digital transformation success through both business outcomes and digital capabilities. Key metrics typically include operational efficiency improvements (cost reduction, productivity gains, process cycle times), customer impact (satisfaction scores, retention rates, digital engagement), financial performance (revenue growth, profit margins, new digital revenue streams), and organizational capabilities (digital adoption rates, employee satisfaction, innovation metrics). We establish baseline measurements and track progress throughout the transformation journey."
+        },
+        "timeline": {
+          "question": "How long does digital transformation typically take?",
+          "answer": "Digital transformation is a continuous journey rather than a one-time project. While initial phases focusing on specific processes or functions can show results within 3-6 months, comprehensive enterprise-wide transformation typically spans 2-5 years. We structure our approach to deliver incremental value through quick wins while building toward longer-term strategic goals. The timeline depends on your organization's size, complexity, starting point, ambition level, and capacity for change."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Digital Transformation",
+          "description": "A national retail chain with 200+ locations needed to transform their operations and customer experience to compete with digital-first competitors and changing consumer expectations.",
+          "results": {
+            "revenue": "30% increase in digital revenue within 18 months",
+            "experience": "Customer satisfaction scores improved by 42 points",
+            "efficiency": "Operational costs reduced by 18% through automation",
+            "agility": "New feature deployment time reduced from months to weeks"
+          }
+        },
+        "manufacturing": {
+          "title": "Manufacturing Company Modernization",
+          "description": "A traditional manufacturing company sought to modernize operations through digital technologies to improve efficiency, quality, and competitiveness in an increasingly challenging market.",
+          "results": {
+            "productivity": "Manufacturing productivity increased by 27%",
+            "quality": "Product defect rates reduced by 32%",
+            "costs": "Maintenance costs reduced by 24% through predictive analytics",
+            "innovation": "New product development cycle shortened by 40%"
+          }
+        }
       }
     },
     "ai": {

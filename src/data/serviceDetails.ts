@@ -2191,6 +2191,119 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "20": {
+    id: "20",
+    processKeys: [
+      "services.digitalTransformation.process.assessment",
+      "services.digitalTransformation.process.strategy",
+      "services.digitalTransformation.process.roadmap",
+      "services.digitalTransformation.process.implementation",
+      "services.digitalTransformation.process.change",
+      "services.digitalTransformation.process.adoption",
+      "services.digitalTransformation.process.optimization"
+    ],
+    benefitsKeys: [
+      "services.digitalTransformation.benefits.agility",
+      "services.digitalTransformation.benefits.efficiency",
+      "services.digitalTransformation.benefits.experience",
+      "services.digitalTransformation.benefits.innovation",
+      "services.digitalTransformation.benefits.data",
+      "services.digitalTransformation.benefits.resilience"
+    ],
+    technologiesKeys: [
+      "services.digitalTransformation.technologies.cloud",
+      "services.digitalTransformation.technologies.data",
+      "services.digitalTransformation.technologies.automation",
+      "services.digitalTransformation.technologies.ai",
+      "services.digitalTransformation.technologies.experience",
+      "services.digitalTransformation.technologies.integration",
+      "services.digitalTransformation.technologies.security"
+    ],
+    pricing: [
+      {
+        nameKey: "services.digitalTransformation.pricing.assessment.name",
+        priceKey: "services.digitalTransformation.pricing.assessment.price",
+        featureKeys: [
+          "services.digitalTransformation.pricing.assessment.features.maturity",
+          "services.digitalTransformation.pricing.assessment.features.analysis",
+          "services.digitalTransformation.pricing.assessment.features.opportunities",
+          "services.digitalTransformation.pricing.assessment.features.benchmarking",
+          "services.digitalTransformation.pricing.assessment.features.recommendations",
+          "services.digitalTransformation.pricing.assessment.features.presentation"
+        ]
+      },
+      {
+        nameKey: "services.digitalTransformation.pricing.strategy.name",
+        priceKey: "services.digitalTransformation.pricing.strategy.price",
+        featureKeys: [
+          "services.digitalTransformation.pricing.strategy.features.vision",
+          "services.digitalTransformation.pricing.strategy.features.roadmap",
+          "services.digitalTransformation.pricing.strategy.features.architecture",
+          "services.digitalTransformation.pricing.strategy.features.governance",
+          "services.digitalTransformation.pricing.strategy.features.prioritization",
+          "services.digitalTransformation.pricing.strategy.features.planning"
+        ]
+      },
+      {
+        nameKey: "services.digitalTransformation.pricing.implementation.name",
+        priceKey: "services.digitalTransformation.pricing.implementation.price",
+        featureKeys: [
+          "services.digitalTransformation.pricing.implementation.features.execution",
+          "services.digitalTransformation.pricing.implementation.features.solutions",
+          "services.digitalTransformation.pricing.implementation.features.integration",
+          "services.digitalTransformation.pricing.implementation.features.change",
+          "services.digitalTransformation.pricing.implementation.features.training",
+          "services.digitalTransformation.pricing.implementation.features.measurement",
+          "services.digitalTransformation.pricing.implementation.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.digitalTransformation.faqs.meaning.question",
+        answerKey: "services.digitalTransformation.faqs.meaning.answer"
+      },
+      {
+        questionKey: "services.digitalTransformation.faqs.approach.question",
+        answerKey: "services.digitalTransformation.faqs.approach.answer"
+      },
+      {
+        questionKey: "services.digitalTransformation.faqs.challenges.question",
+        answerKey: "services.digitalTransformation.faqs.challenges.answer"
+      },
+      {
+        questionKey: "services.digitalTransformation.faqs.metrics.question",
+        answerKey: "services.digitalTransformation.faqs.metrics.answer"
+      },
+      {
+        questionKey: "services.digitalTransformation.faqs.timeline.question",
+        answerKey: "services.digitalTransformation.faqs.timeline.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.digitalTransformation.caseStudies.retail.title",
+        descriptionKey: "services.digitalTransformation.caseStudies.retail.description",
+        resultKeys: [
+          "services.digitalTransformation.caseStudies.retail.results.revenue",
+          "services.digitalTransformation.caseStudies.retail.results.experience",
+          "services.digitalTransformation.caseStudies.retail.results.efficiency",
+          "services.digitalTransformation.caseStudies.retail.results.agility"
+        ]
+      },
+      {
+        titleKey: "services.digitalTransformation.caseStudies.manufacturing.title",
+        descriptionKey: "services.digitalTransformation.caseStudies.manufacturing.description",
+        resultKeys: [
+          "services.digitalTransformation.caseStudies.manufacturing.results.productivity",
+          "services.digitalTransformation.caseStudies.manufacturing.results.quality",
+          "services.digitalTransformation.caseStudies.manufacturing.results.costs",
+          "services.digitalTransformation.caseStudies.manufacturing.results.innovation"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 
