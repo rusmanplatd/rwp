@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useTheme } from "../ThemeProvider";
 
 interface AnimatedBackgroundProps {
@@ -16,13 +16,11 @@ export function AnimatedBackground({
 }: AnimatedBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
   
   useEffect(() => {
     // Determine if dark theme is active
     const darkMode = theme === "dark" || 
       (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    setIsDarkTheme(darkMode);
     
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -32,16 +30,14 @@ export function AnimatedBackground({
     
     // Set canvas dimensions to match window size
     const resizeCanvas = () => {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      
       // Set display size (css pixels)
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
       
       // Set actual size in memory (scaled for device pixel ratio)
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
       
       // Scale context to match device pixel ratio
       ctx.scale(dpr, dpr);
@@ -83,42 +79,50 @@ export function AnimatedBackground({
     const interval = 1000 / fps;
     
     const animate = (timestamp: number) => {
-      const deltaTime = timestamp - lastTime;
-      
-      if (deltaTime >= interval) {
-        ctx.clearRect(0, 0, canvas.width / window.devicePixelRatio, canvas.height / window.devicePixelRatio);
-        
-        // Update and draw particles
-        particles.forEach(particle => {
-          particle.update();
-          particle.draw(ctx);
-          
-          // Add mouse interaction
-          if (mouseX !== null && mouseY !== null) {
-            const dx = particle.x - mouseX;
-            const dy = particle.y - mouseY;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            const maxDistance = 100;
-            
-            if (distance < maxDistance) {
-              const force = (maxDistance - distance) / maxDistance;
-              const angle = Math.atan2(dy, dx);
-              particle.x += Math.cos(angle) * force * 1;
-              particle.y += Math.sin(angle) * force * 1;
-            }
-          }
-        });
-        
-        // Draw connections between particles
-        drawConnections(particles, ctx, darkMode, connectionDistance);
-        
-        lastTime = timestamp - (deltaTime % interval);
-      }
-      
       animationFrameId = requestAnimationFrame(animate);
+      
+      const deltaTime = timestamp - lastTime;
+      if (deltaTime < interval) return;
+      
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      
+      // Update and draw particles
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw(ctx);
+        
+        // Add mouse interaction
+        if (mouseX !== null && mouseY !== null) {
+          const dx = particle.x - mouseX;
+          const dy = particle.y - mouseY;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const maxDistance = 100;
+          
+          if (distance < maxDistance) {
+            const force = (maxDistance - distance) / maxDistance;
+            const angle = Math.atan2(dy, dx);
+            particle.x += Math.cos(angle) * force * 1;
+            particle.y += Math.sin(angle) * force * 1;
+          }
+        }
+      });
+      
+      // Draw connections between particles
+      drawConnections(particles, ctx, darkMode, connectionDistance);
+      
+      lastTime = timestamp - (deltaTime % interval);
     };
     
-    animate(0);
+    // Start animation
+    animationFrameId = requestAnimationFrame(animate);
+    
+    // Log to confirm the animation is running
+    console.log("Animation started", { 
+      canvasWidth: canvas.width,
+      canvasHeight: canvas.height,
+      particleCount: particles.length,
+      isDarkTheme: darkMode
+    });
     
     // Cleanup
     return () => {
@@ -132,10 +136,16 @@ export function AnimatedBackground({
   return (
     <canvas 
       ref={canvasRef}
-      className={`fixed top-0 left-0 w-full h-full -z-10 pointer-events-none transition-opacity duration-1000 ${className}`}
+      className={`fixed top-0 left-0 w-full h-full pointer-events-none ${className}`}
       style={{ 
-        opacity: 0.7,
-        background: isDarkTheme ? 'transparent' : 'transparent'
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: -1,
+        opacity: 1,
+        background: 'transparent'
       }}
     />
   );
@@ -161,19 +171,19 @@ class Particle {
     this.speedX = (Math.random() - 0.5) * speedFactor;
     this.speedY = (Math.random() - 0.5) * speedFactor;
     
-    // Theme-adaptive colors with slight color variation
+    // Theme-adaptive colors with higher opacity
     if (isDarkTheme) {
       // For dark theme - light particles with slight blue tint
       const blueHue = Math.random() * 20 + 200; // Blue hue range
       const saturation = Math.random() * 30 + 10; // Low saturation
       const lightness = Math.random() * 20 + 70; // High lightness
-      this.color = `hsla(${blueHue}, ${saturation}%, ${lightness}%, ${Math.random() * 0.3 + 0.1})`;
+      this.color = `hsla(${blueHue}, ${saturation}%, ${lightness}%, ${Math.random() * 0.4 + 0.2})`;
     } else {
       // For light theme - dark particles with slight purple tint
       const purpleHue = Math.random() * 40 + 240; // Purple-blue hue range
       const saturation = Math.random() * 30 + 20; // Medium saturation
       const lightness = Math.random() * 20 + 10; // Low lightness
-      this.color = `hsla(${purpleHue}, ${saturation}%, ${lightness}%, ${Math.random() * 0.15 + 0.05})`;
+      this.color = `hsla(${purpleHue}, ${saturation}%, ${lightness}%, ${Math.random() * 0.3 + 0.1})`;
     }
   }
   
@@ -245,8 +255,8 @@ function drawConnections(
             particles[j].x, 
             particles[j].y
           );
-          gradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.12})`);
-          gradient.addColorStop(1, `rgba(180, 200, 255, ${opacity * 0.12})`);
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${opacity * 0.25})`);
+          gradient.addColorStop(1, `rgba(180, 200, 255, ${opacity * 0.25})`);
           ctx.strokeStyle = gradient;
         } else {
           const gradient = ctx.createLinearGradient(
@@ -255,12 +265,12 @@ function drawConnections(
             particles[j].x, 
             particles[j].y
           );
-          gradient.addColorStop(0, `rgba(0, 0, 0, ${opacity * 0.06})`);
-          gradient.addColorStop(1, `rgba(50, 0, 100, ${opacity * 0.06})`);
+          gradient.addColorStop(0, `rgba(0, 0, 0, ${opacity * 0.15})`);
+          gradient.addColorStop(1, `rgba(50, 0, 100, ${opacity * 0.15})`);
           ctx.strokeStyle = gradient;
         }
         
-        ctx.lineWidth = opacity * 0.8;
+        ctx.lineWidth = opacity * 1.2;
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);

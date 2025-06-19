@@ -149,23 +149,9 @@
       "crud": "CRUD"
     }
   },
-  "contact": {
-    "title": "Get in Touch",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "send": "Send Message",
-    "contactMe": "Contact Me",
-    "contactIntro": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
-    "sendEmail": "Send Email",
-    "connectLinkedIn": "Connect on LinkedIn",
-    "telegram": "Telegram",
-    "linkedin": "LinkedIn"
-  },
   "footer": {
     "copyright": "© {{year}} All Rights Reserved",
     "quickLinks": "Quick Links",
-    "follow": "Follow",
     "devPortfolio": "Dev<span>Portfolio</span>"
   },
   "languageSwitcher": {
@@ -231,15 +217,6 @@
     "bachelorComputerScience": "Bachelor of Science in Computer Science",
     "computerUniversity": "Computer University",
     "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
-    "followMe": "Follow Me",
-    "socialMedia": {
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "twitter": "Twitter",
-      "youtube": "YouTube",
-      "instagram": "Instagram",
-      "telegram": "Telegram"
-    },
     "companyInitials": {
       "techCompany": "TC",
       "softwareCompany": "SC",

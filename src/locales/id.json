@@ -149,23 +149,9 @@
       "crud": "CRUD"
     }
   },
-  "contact": {
-    "title": "Hubungi Saya",
-    "name": "Nama",
-    "email": "Email",
-    "message": "Pesan",
-    "send": "Kirim Pesan",
-    "contactMe": "Hubungi Saya",
-    "contactIntro": "Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan untuk menjadi bagian dari visi Anda.",
-    "sendEmail": "Kirim Email",
-    "connectLinkedIn": "Terhubung di LinkedIn",
-    "telegram": "Telegram",
-    "linkedin": "LinkedIn"
-  },
   "footer": {
     "copyright": "© {{year}} Hak Cipta Dilindungi",
     "quickLinks": "Link Cepat",
-    "follow": "Ikuti",
     "devPortfolio": "Dev<span>Portfolio</span>"
   },
   "languageSwitcher": {
@@ -231,15 +217,6 @@
     "bachelorComputerScience": "Sarjana Ilmu Komputer",
     "computerUniversity": "Universitas Komputer",
     "bachelorDescription": "Lulus dengan pujian. Fokus pada pengembangan web dan algoritma.",
-    "followMe": "Ikuti Saya",
-    "socialMedia": {
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "twitter": "Twitter",
-      "youtube": "YouTube",
-      "instagram": "Instagram",
-      "telegram": "Telegram"
-    },
     "companyInitials": {
       "techCompany": "TC",
       "softwareCompany": "SC",
