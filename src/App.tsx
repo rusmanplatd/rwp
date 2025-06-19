@@ -15,9 +15,9 @@ function App() {
     <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
       <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
         <AnimatedBackground 
-          particleCount={120} 
-          particleSpeed={0.4} 
-          connectionDistance={180}
+          particleCount={90} 
+          particleSpeed={0.3} 
+          connectionDistance={150}
         />
         <Router>
           <Layout>

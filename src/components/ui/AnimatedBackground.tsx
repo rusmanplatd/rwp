@@ -91,18 +91,18 @@ export function AnimatedBackground({
         particle.update();
         particle.draw(ctx);
         
-        // Add mouse interaction
+        // Add subtle mouse interaction
         if (mouseX !== null && mouseY !== null) {
           const dx = particle.x - mouseX;
           const dy = particle.y - mouseY;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          const maxDistance = 100;
+          const maxDistance = 80;
           
           if (distance < maxDistance) {
-            const force = (maxDistance - distance) / maxDistance;
+            const force = (maxDistance - distance) / maxDistance * 0.5;
             const angle = Math.atan2(dy, dx);
-            particle.x += Math.cos(angle) * force * 1;
-            particle.y += Math.sin(angle) * force * 1;
+            particle.x += Math.cos(angle) * force * 0.8;
+            particle.y += Math.sin(angle) * force * 0.8;
           }
         }
       });
@@ -153,34 +153,25 @@ class Particle {
   color: string;
   canvas: HTMLCanvasElement;
   originalSpeedFactor: number;
-  glowSize: number;
-  hue: number;
-  saturation: number;
-  lightness: number;
   
   constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean, speedFactor: number) {
     this.canvas = canvas;
     this.originalSpeedFactor = speedFactor;
     this.x = Math.random() * (canvas.width / window.devicePixelRatio);
     this.y = Math.random() * (canvas.height / window.devicePixelRatio);
-    this.size = Math.random() * 3 + 1; // Larger particles
+    this.size = Math.random() * 2 + 1; // Increased size for visibility
     this.speedX = (Math.random() - 0.5) * speedFactor;
     this.speedY = (Math.random() - 0.5) * speedFactor;
-    this.glowSize = Math.random() * 10 + 5;
     
-    // Theme-adaptive colors with higher opacity and more vibrant colors
+    // More visible but still professional colors
     if (isDarkTheme) {
-      // For dark theme - light particles with blue tint
-      this.hue = Math.random() * 40 + 190; // Blue-purple hue range
-      this.saturation = Math.random() * 40 + 60; // Medium-high saturation
-      this.lightness = Math.random() * 30 + 60; // High lightness
-      this.color = `hsla(${this.hue}, ${this.saturation}%, ${this.lightness}%, ${Math.random() * 0.4 + 0.3})`;
+      // For dark theme - blue/purple tones with higher opacity
+      const opacity = Math.random() * 0.25 + 0.15; // Higher opacity
+      this.color = `rgba(180, 200, 255, ${opacity})`;
     } else {
-      // For light theme - colorful particles with higher contrast
-      this.hue = Math.random() * 360; // Full color spectrum
-      this.saturation = Math.random() * 40 + 60; // Medium-high saturation
-      this.lightness = Math.random() * 30 + 20; // Lower lightness for contrast
-      this.color = `hsla(${this.hue}, ${this.saturation}%, ${this.lightness}%, ${Math.random() * 0.5 + 0.25})`;
+      // For light theme - blue/indigo tones with higher opacity
+      const opacity = Math.random() * 0.25 + 0.15; // Higher opacity
+      this.color = `rgba(60, 80, 170, ${opacity})`;
     }
   }
   
@@ -220,26 +211,28 @@ class Particle {
   }
   
   draw(ctx: CanvasRenderingContext2D) {
-    // Add glow effect
+    // Add a subtle glow effect
+    const glow = this.size * 2;
     const gradient = ctx.createRadialGradient(
       this.x, this.y, 0,
-      this.x, this.y, this.glowSize
+      this.x, this.y, glow
     );
     
-    // Extract color components for the glow
-    const baseColor = `hsla(${this.hue}, ${this.saturation}%, ${this.lightness}%, 0.1)`;
-    const coreColor = `hsla(${this.hue}, ${this.saturation}%, ${this.lightness}%, 0.8)`;
+    // Extract base color (assuming rgba format)
+    const baseColor = this.color.replace(/rgba?\(([^)]+)\)/, '$1').split(',');
+    const r = baseColor[0].trim();
+    const g = baseColor[1].trim();
+    const b = baseColor[2].trim();
     
-    gradient.addColorStop(0, coreColor);
-    gradient.addColorStop(1, baseColor);
+    gradient.addColorStop(0, this.color);
+    gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
     
-    // Draw glow
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.glowSize, 0, Math.PI * 2);
+    ctx.arc(this.x, this.y, glow, 0, Math.PI * 2);
     ctx.fill();
     
-    // Draw particle core
+    // Draw the core particle
     ctx.fillStyle = this.color;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -264,31 +257,14 @@ function drawConnections(
         // Calculate opacity based on distance
         const opacity = 1 - (distance / maxDistance);
         
-        // Set line color based on theme with gradient effect
+        // Set line color based on theme with subtle gradient effect
         if (isDarkTheme) {
-          const gradient = ctx.createLinearGradient(
-            particles[i].x, 
-            particles[i].y, 
-            particles[j].x, 
-            particles[j].y
-          );
-          gradient.addColorStop(0, `hsla(${particles[i].hue}, ${particles[i].saturation}%, ${particles[i].lightness}%, ${opacity * 0.3})`);
-          gradient.addColorStop(1, `hsla(${particles[j].hue}, ${particles[j].saturation}%, ${particles[j].lightness}%, ${opacity * 0.3})`);
-          ctx.strokeStyle = gradient;
+          ctx.strokeStyle = `rgba(180, 200, 255, ${opacity * 0.25})`; // Higher opacity
         } else {
-          // More vibrant connections for light mode
-          const gradient = ctx.createLinearGradient(
-            particles[i].x, 
-            particles[i].y, 
-            particles[j].x, 
-            particles[j].y
-          );
-          gradient.addColorStop(0, `hsla(${particles[i].hue}, ${particles[i].saturation}%, ${particles[i].lightness}%, ${opacity * 0.4})`);
-          gradient.addColorStop(1, `hsla(${particles[j].hue}, ${particles[j].saturation}%, ${particles[j].lightness}%, ${opacity * 0.4})`);
-          ctx.strokeStyle = gradient;
+          ctx.strokeStyle = `rgba(60, 80, 170, ${opacity * 0.2})`; // Higher opacity
         }
         
-        ctx.lineWidth = opacity * 1.5;
+        ctx.lineWidth = opacity * 0.8; // Slightly thicker lines
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
