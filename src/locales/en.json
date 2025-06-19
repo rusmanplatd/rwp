@@ -1360,120 +1360,120 @@
     },
     "cybersecurity": {
       "title": "Cybersecurity",
-      "description": "Comprehensive security solutions to protect your digital assets, data, and infrastructure from evolving threats.",
+      "description": "Protect your organization with comprehensive cybersecurity services that safeguard your data, systems, and reputation against evolving threats.",
       "features": {
         "assessment": "Security Assessment",
-        "monitoring": "24/7 Security Monitoring",
-        "incident": "Incident Response",
+        "protection": "Threat Protection",
+        "monitoring": "Security Monitoring",
         "compliance": "Compliance Management"
       },
       "process": {
-        "assessment": "Security Assessment & Audit",
+        "assessment": "Security Assessment & Risk Analysis",
         "planning": "Security Strategy & Planning",
         "implementation": "Security Controls Implementation",
-        "testing": "Penetration Testing & Validation",
+        "testing": "Security Testing & Validation",
         "monitoring": "Continuous Monitoring & Detection",
         "training": "Security Awareness Training",
         "response": "Incident Response Planning"
       },
       "benefits": {
-        "protection": "Protection of critical business data and systems",
-        "compliance": "Compliance with industry regulations and standards",
-        "confidence": "Customer and stakeholder confidence",
-        "prevention": "Proactive threat prevention and detection",
-        "reputation": "Brand and reputation protection",
-        "resilience": "Business continuity and cyber resilience"
+        "protection": "Enhanced protection against cyber threats",
+        "compliance": "Regulatory compliance assurance",
+        "detection": "Early threat detection capabilities",
+        "response": "Improved incident response readiness",
+        "trust": "Increased customer and partner trust",
+        "continuity": "Business continuity protection"
       },
       "technologies": {
-        "network": "Network Security (Firewalls, IDS/IPS)",
-        "endpoint": "Endpoint Protection & EDR",
-        "cloud": "Cloud Security & CASB",
+        "endpoint": "Endpoint Protection",
+        "network": "Network Security",
         "identity": "Identity & Access Management",
-        "data": "Data Protection & Encryption",
-        "monitoring": "SIEM & Security Monitoring",
-        "response": "Incident Response Tools"
+        "siem": "SIEM Solutions",
+        "encryption": "Data Encryption",
+        "cloud": "Cloud Security",
+        "threat": "Threat Intelligence"
       },
       "pricing": {
         "assessment": {
           "name": "Security Assessment",
-          "price": "$5,000 - $25,000",
+          "price": "$10,000 - $30,000",
           "features": {
+            "audit": "Comprehensive security audit",
             "vulnerability": "Vulnerability assessment",
-            "network": "Network security analysis",
             "compliance": "Compliance gap analysis",
             "risk": "Risk assessment",
-            "report": "Detailed findings report",
-            "recommendations": "Remediation recommendations"
+            "recommendations": "Security recommendations",
+            "report": "Executive summary report"
           }
         },
-        "managed": {
-          "name": "Managed Security",
-          "price": "$2,000 - $10,000/month",
-          "features": {
-            "monitoring": "24/7 security monitoring",
-            "updates": "Security patching & updates",
-            "response": "Incident response",
-            "scanning": "Vulnerability scanning",
-            "firewall": "Firewall management",
-            "reporting": "Monthly security reporting",
-            "support": "Security support & advice"
-          }
-        },
-        "enterprise": {
-          "name": "Enterprise Security Program",
-          "price": "Custom Pricing",
+        "implementation": {
+          "name": "Security Implementation",
+          "price": "$30,000 - $150,000",
           "features": {
             "strategy": "Security strategy development",
             "architecture": "Security architecture design",
-            "testing": "Advanced penetration testing",
-            "response": "Incident response team",
-            "training": "Security awareness program",
-            "compliance": "Regulatory compliance management",
-            "governance": "Security governance framework"
+            "deployment": "Security controls deployment",
+            "configuration": "System hardening & configuration",
+            "testing": "Security testing & validation",
+            "documentation": "Security documentation",
+            "training": "Staff security training"
+          }
+        },
+        "managed": {
+          "name": "Managed Security Services",
+          "price": "$5,000 - $25,000/month",
+          "features": {
+            "monitoring": "24/7 security monitoring",
+            "detection": "Threat detection & analysis",
+            "response": "Incident response",
+            "updates": "Security updates & patches",
+            "compliance": "Compliance management",
+            "reporting": "Security reporting",
+            "support": "Security advisory support"
           }
         }
       },
       "faqs": {
         "threats": {
-          "question": "What are the most common cybersecurity threats businesses face today?",
-          "answer": "The most prevalent threats include ransomware attacks, phishing and social engineering, data breaches, insider threats, supply chain attacks, and cloud security vulnerabilities. Small and medium businesses are increasingly targeted due to typically having fewer security resources. The threat landscape evolves constantly, with attackers developing more sophisticated techniques, which is why ongoing security monitoring and regular assessments are essential."
-        },
-        "assessment": {
-          "question": "What does a cybersecurity assessment involve?",
-          "answer": "Our cybersecurity assessments typically include vulnerability scanning, penetration testing, security control reviews, policy and procedure evaluation, compliance gap analysis, and risk assessment. We examine your technical infrastructure, human factors, and procedural elements to provide a comprehensive view of your security posture and identify areas for improvement. The assessment concludes with a detailed report and prioritized recommendations."
+          "question": "What are the most significant cybersecurity threats we should be concerned about?",
+          "answer": "The cybersecurity threat landscape is constantly evolving, but several persistent threats remain significant concerns for organizations: Ransomware attacks continue to grow in sophistication, targeting critical systems and demanding increasingly higher payments. Phishing attacks remain highly effective, with attackers creating convincing impersonations to steal credentials or deploy malware. Supply chain attacks target trusted vendors and software to compromise multiple organizations simultaneously. Cloud security misconfigurations expose sensitive data as organizations rapidly adopt cloud services. Insider threats from employees or contractors with legitimate access pose significant risks. Zero-day vulnerabilities provide attackers with opportunities before patches are available. IoT device vulnerabilities create new attack vectors as more devices connect to corporate networks. The specific threats most relevant to your organization depend on your industry, size, data assets, and existing security posture. We conduct thorough threat assessments to identify which threats pose the greatest risk to your specific environment and develop targeted strategies to address them."
         },
         "compliance": {
-          "question": "How do you help with regulatory compliance?",
-          "answer": "We assist with compliance by first identifying which regulations apply to your business (such as GDPR, HIPAA, PCI DSS, etc.), conducting gap assessments against those requirements, implementing necessary controls and documentation, preparing for audits, and providing ongoing compliance monitoring. Our approach integrates compliance requirements into your broader security program rather than treating them as separate checkboxes."
+          "question": "How do you help with regulatory compliance requirements?",
+          "answer": "Our approach to regulatory compliance combines technical expertise with deep knowledge of industry-specific requirements. We begin with a comprehensive compliance assessment to identify which regulations apply to your organization (such as GDPR, HIPAA, PCI DSS, SOX, CCPA, etc.) and evaluate your current compliance status. We then develop a detailed compliance roadmap that outlines the specific controls, policies, and procedures needed to achieve and maintain compliance. Our implementation services include deploying technical controls, developing required documentation, establishing governance frameworks, and implementing monitoring systems to track compliance status. We provide regular compliance audits and assessments to verify adherence to requirements and identify any gaps that need addressing. Our team stays current with evolving regulatory requirements and can help you adapt your compliance program as regulations change. We also offer compliance training for staff and can assist with preparing for formal compliance audits or certifications. Throughout the process, we focus on integrating compliance requirements into your security program efficiently, avoiding redundant efforts while ensuring all regulatory obligations are met."
         },
         "breach": {
-          "question": "What happens if we experience a security breach?",
-          "answer": "In the event of a breach, our incident response process includes immediate containment to limit damage, thorough investigation to understand the scope and method of the breach, eradication of the threat, recovery of affected systems, and post-incident analysis to prevent recurrence. We also assist with necessary notifications to regulators and affected parties in accordance with applicable laws and regulations."
+          "question": "What is your approach to incident response if we experience a security breach?",
+          "answer": "Our incident response approach follows a structured methodology designed to minimize damage and reduce recovery time. We begin by helping you develop a comprehensive incident response plan tailored to your organization, defining roles, communication protocols, and response procedures before an incident occurs. When a security breach is detected, our team immediately engages in containment activities to limit the scope and impact of the breach, isolating affected systems while preserving evidence. We conduct thorough forensic investigation to determine the breach's cause, extent, and affected data or systems. Throughout the incident, we manage communication with stakeholders, including executives, employees, customers, and when necessary, regulatory authorities or law enforcement. After containing the breach, we assist with eradication of the threat and recovery of systems to normal operation. Following resolution, we conduct a post-incident analysis to identify lessons learned and implement improvements to prevent similar incidents. Our approach emphasizes both rapid tactical response and strategic improvements to your security posture based on real-world incidents affecting your environment."
         },
-        "employees": {
-          "question": "How important is employee training for cybersecurity?",
-          "answer": "Employee security awareness training is critical as human error remains one of the leading causes of security incidents. Our training programs include phishing simulations, security awareness sessions, role-specific training, and ongoing education about emerging threats. We focus on creating a security-conscious culture rather than just completing training modules, measuring improvements in behavior over time."
+        "remote": {
+          "question": "How can we secure our remote workforce?",
+          "answer": "Securing a remote workforce requires a comprehensive approach that balances security with productivity. We recommend implementing a robust identity and access management solution with multi-factor authentication for all remote access to company resources. Secure remote access technologies such as VPN or zero-trust network access should be deployed to create encrypted connections for remote workers. Endpoint security solutions should be installed on all devices accessing corporate resources, with capabilities for remote monitoring, management, and enforcement of security policies. Data protection measures including encryption, data loss prevention, and controlled access to sensitive information are essential for preventing data leakage. Cloud security controls should be implemented to protect cloud-based applications and services commonly used by remote workers. Regular security awareness training specific to remote work scenarios helps employees recognize and avoid threats like phishing attempts targeting remote workers. Continuous monitoring and logging of remote access activities enables detection of suspicious behavior. We also recommend establishing clear security policies for remote work, covering acceptable use, personal device policies, and incident reporting procedures. Our approach is tailored to your specific environment, workforce needs, and risk profile."
+        },
+        "budget": {
+          "question": "How should we allocate our cybersecurity budget for maximum protection?",
+          "answer": "Effective cybersecurity budget allocation should be risk-based rather than simply following industry benchmarks. We recommend beginning with a comprehensive risk assessment to identify your most critical assets and significant threats, which allows for prioritized investment in the areas that matter most to your organization. Establish a baseline security program that addresses fundamental controls across people, processes, and technology, including security awareness training, vulnerability management, access controls, and basic monitoring capabilities. Allocate resources to address compliance requirements relevant to your industry, as non-compliance can result in significant financial penalties. Consider your organization's specific threat landscape and allocate additional resources to areas of elevated risk. Balance investment between prevention, detection, and response capabilities, as a comprehensive security program needs all three elements. Consider operational models that maximize efficiency, such as managed security services for 24/7 coverage or cloud-based security solutions that reduce infrastructure costs. Reserve budget for incident response readiness and potential incident handling. We help organizations develop multi-year security investment roadmaps that build capabilities over time while addressing the most critical risks first, ensuring that security investments align with business objectives and provide measurable risk reduction."
         }
       },
       "caseStudies": {
         "financial": {
-          "title": "Financial Services Security Program",
-          "description": "Implemented a comprehensive security program for a mid-sized financial services firm, including enhanced controls, continuous monitoring, and regulatory compliance management.",
+          "title": "Financial Services Security Transformation",
+          "description": "Implemented comprehensive security controls and monitoring for a mid-sized financial services firm, protecting sensitive customer data and ensuring regulatory compliance.",
           "results": {
-            "threats": "95% reduction in successful phishing attempts",
-            "compliance": "Achieved full compliance with financial regulations",
-            "response": "Reduced incident response time from days to hours",
-            "confidence": "Passed external security audits with zero critical findings"
+            "protection": "Zero successful breaches since implementation",
+            "compliance": "Achieved 100% compliance with financial regulations",
+            "detection": "Reduced threat detection time from days to minutes",
+            "confidence": "Increased customer confidence in data protection"
           }
         },
         "healthcare": {
-          "title": "Healthcare Data Protection",
-          "description": "Developed and implemented a data protection strategy for a healthcare provider with multiple locations, focusing on patient data security, HIPAA compliance, and staff security awareness.",
+          "title": "Healthcare Provider Security Program",
+          "description": "Developed and implemented a complete security program for a healthcare organization, protecting patient data while enabling secure digital transformation initiatives.",
           "results": {
-            "protection": "Secured PHI across all systems and endpoints",
+            "protection": "Protected over 1 million patient records",
             "compliance": "Maintained continuous HIPAA compliance",
-            "incidents": "Zero reportable security incidents over 24 months",
-            "efficiency": "Streamlined security operations reducing overhead by 35%"
+            "incidents": "Reduced security incidents by 75%",
+            "efficiency": "Improved operational efficiency while enhancing security"
           }
         }
       }
@@ -2154,6 +2154,126 @@
             "success": "32% improvement in on-time, on-budget delivery",
             "resources": "25% increase in resource utilization",
             "alignment": "Improved strategic alignment of project portfolio"
+          }
+        }
+      }
+    },
+    "infrastructure": {
+      "title": "IT Infrastructure",
+      "description": "Build a robust, scalable IT foundation with our infrastructure services that optimize performance, security, and reliability.",
+      "features": {
+        "cloud": "Cloud Infrastructure",
+        "network": "Network Architecture",
+        "servers": "Server Solutions",
+        "storage": "Storage Systems"
+      },
+      "process": {
+        "assessment": "Infrastructure Assessment",
+        "planning": "Strategic Planning",
+        "design": "Architecture Design",
+        "implementation": "Implementation",
+        "migration": "Migration Services",
+        "testing": "Testing & Validation",
+        "support": "Ongoing Support & Maintenance"
+      },
+      "benefits": {
+        "reliability": "Improved system reliability",
+        "performance": "Enhanced performance",
+        "scalability": "Flexible scalability",
+        "security": "Strengthened security posture",
+        "costs": "Reduced operational costs",
+        "agility": "Increased business agility"
+      },
+      "technologies": {
+        "cloud": "Cloud Platforms (AWS, Azure, GCP)",
+        "virtualization": "Virtualization Technologies",
+        "networking": "Enterprise Networking",
+        "storage": "Storage Solutions",
+        "servers": "Server Infrastructure",
+        "security": "Security Systems",
+        "automation": "Infrastructure Automation"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Infrastructure Assessment",
+          "price": "$5,000 - $20,000",
+          "features": {
+            "audit": "Comprehensive infrastructure audit",
+            "analysis": "Performance & capacity analysis",
+            "gaps": "Gap identification",
+            "recommendations": "Detailed recommendations",
+            "roadmap": "Implementation roadmap",
+            "presentation": "Executive presentation"
+          }
+        },
+        "implementation": {
+          "name": "Infrastructure Implementation",
+          "price": "$20,000 - $100,000",
+          "features": {
+            "design": "Architecture design",
+            "deployment": "Infrastructure deployment",
+            "migration": "Data & system migration",
+            "configuration": "System configuration",
+            "testing": "Testing & validation",
+            "documentation": "Complete documentation",
+            "support": "Post-implementation support"
+          }
+        },
+        "managed": {
+          "name": "Managed Infrastructure Services",
+          "price": "$3,000 - $15,000/month",
+          "features": {
+            "monitoring": "24/7 monitoring",
+            "management": "Proactive management",
+            "maintenance": "Regular maintenance",
+            "security": "Security management",
+            "support": "Technical support",
+            "reporting": "Performance reporting",
+            "optimization": "Continuous optimization"
+          }
+        }
+      },
+      "faqs": {
+        "cloud": {
+          "question": "Should we migrate to the cloud or maintain on-premises infrastructure?",
+          "answer": "This decision depends on your specific business needs, applications, data requirements, budget, and long-term strategy. Cloud infrastructure offers advantages like scalability, reduced capital expenditure, built-in redundancy, and rapid deployment capabilities. On-premises solutions provide maximum control, potentially lower long-term costs for stable workloads, and may be necessary for certain compliance requirements or specialized applications. Many organizations benefit from a hybrid approach, keeping some systems on-premises while leveraging cloud for others. We conduct a thorough assessment of your current environment, workloads, security requirements, and business objectives to recommend the optimal infrastructure strategy that balances performance, security, compliance, and cost considerations."
+        },
+        "hybrid": {
+          "question": "How do you implement and manage hybrid cloud environments?",
+          "answer": "Our approach to hybrid cloud implementation begins with workload assessment to determine which applications and data should reside where based on performance, security, compliance, and cost factors. We then design a unified architecture that enables seamless operation across environments, implement secure connectivity between on-premises and cloud resources, establish identity and access management that works consistently across all environments, and deploy management tools that provide visibility across the entire infrastructure. For ongoing management, we implement consistent governance policies, automated deployment processes, unified monitoring and alerting, and regular optimization reviews. Our goal is to create a hybrid environment that leverages the strengths of each platform while appearing as a cohesive system to users and administrators."
+        },
+        "security": {
+          "question": "How do you ensure infrastructure security?",
+          "answer": "We implement a defense-in-depth approach to infrastructure security that addresses multiple layers of protection. This includes network security (firewalls, segmentation, intrusion detection/prevention), identity and access management (least privilege principles, multi-factor authentication, role-based access control), data protection (encryption at rest and in transit, backup and recovery), endpoint security, and continuous monitoring and threat detection. We follow security best practices for each platform and technology, implement automated compliance checks, conduct regular vulnerability assessments and penetration testing, and establish incident response procedures. Our security approach is both proactive in preventing breaches and prepared to detect and respond to potential incidents quickly. We also ensure security measures are documented and regularly reviewed to adapt to evolving threats."
+        },
+        "migration": {
+          "question": "What is your approach to infrastructure migration?",
+          "answer": "Our infrastructure migration methodology follows a structured approach to minimize risk and business disruption. We begin with a comprehensive discovery and assessment phase to understand your current environment, dependencies, and performance requirements. Next, we develop a detailed migration strategy and plan, including prioritization of workloads, migration methods for each system, and rollback procedures. We establish the target environment and test migration procedures with non-critical systems first. During execution, we use appropriate migration techniques (rehost, replatform, refactor) based on each workload's requirements, perform thorough testing before cutover, and follow established communication and approval processes. Post-migration, we verify functionality, optimize performance, and provide knowledge transfer to your team. Throughout the process, we maintain clear communication and adapt the plan as needed."
+        },
+        "costs": {
+          "question": "How can we optimize our infrastructure costs?",
+          "answer": "Infrastructure cost optimization requires a multi-faceted approach. We begin by analyzing your current environment to identify underutilized resources, inefficient configurations, and opportunities for consolidation or modernization. For cloud environments, we implement right-sizing of resources, use of reserved instances or savings plans, auto-scaling to match demand, and scheduled shutdowns of non-production environments. For on-premises infrastructure, we focus on virtualization efficiency, storage tiering, and lifecycle management. Across all environments, we implement monitoring and governance to prevent resource sprawl, analyze usage patterns to forecast needs accurately, and regularly review configurations against best practices. We also evaluate whether certain workloads should be migrated between on-premises and cloud to optimize costs. Our goal is to align your infrastructure spending with actual business value while maintaining required performance and reliability."
+        }
+      },
+      "caseStudies": {
+        "cloud": {
+          "title": "Cloud Migration & Optimization",
+          "description": "Migrated a mid-sized financial services company from legacy on-premises infrastructure to a secure, scalable cloud environment, optimizing costs and improving performance.",
+          "results": {
+            "performance": "40% improvement in application performance",
+            "costs": "35% reduction in total infrastructure costs",
+            "scalability": "Ability to scale resources on-demand during peak periods",
+            "agility": "Reduced new environment provisioning from weeks to hours"
+          }
+        },
+        "network": {
+          "title": "Network Infrastructure Modernization",
+          "description": "Redesigned and implemented a modern network architecture for a growing healthcare organization, improving reliability, performance, and security across multiple locations.",
+          "results": {
+            "reliability": "99.99% network uptime, up from 98.5%",
+            "performance": "65% increase in network throughput",
+            "security": "Enhanced security with segmentation and advanced threat protection",
+            "management": "Centralized management and monitoring across all locations"
           }
         }
       }

@@ -2147,6 +2147,246 @@
           }
         }
       }
+    },
+    "infrastructure": {
+      "title": "Infrastruktur IT",
+      "description": "Bangun fondasi IT yang kuat dan dapat diskalakan dengan layanan infrastruktur kami yang mengoptimalkan kinerja, keamanan, dan keandalan.",
+      "features": {
+        "cloud": "Infrastruktur Cloud",
+        "network": "Arsitektur Jaringan",
+        "servers": "Solusi Server",
+        "storage": "Sistem Penyimpanan"
+      },
+      "process": {
+        "assessment": "Penilaian Infrastruktur",
+        "planning": "Perencanaan Strategis",
+        "design": "Desain Arsitektur",
+        "implementation": "Implementasi",
+        "migration": "Layanan Migrasi",
+        "testing": "Pengujian & Validasi",
+        "support": "Dukungan & Pemeliharaan Berkelanjutan"
+      },
+      "benefits": {
+        "reliability": "Peningkatan keandalan sistem",
+        "performance": "Peningkatan kinerja",
+        "scalability": "Skalabilitas yang fleksibel",
+        "security": "Penguatan postur keamanan",
+        "costs": "Pengurangan biaya operasional",
+        "agility": "Peningkatan kelincahan bisnis"
+      },
+      "technologies": {
+        "cloud": "Platform Cloud (AWS, Azure, GCP)",
+        "virtualization": "Teknologi Virtualisasi",
+        "networking": "Jaringan Enterprise",
+        "storage": "Solusi Penyimpanan",
+        "servers": "Infrastruktur Server",
+        "security": "Sistem Keamanan",
+        "automation": "Otomatisasi Infrastruktur"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian Infrastruktur",
+          "price": "Rp 75 - 300 juta",
+          "features": {
+            "audit": "Audit infrastruktur komprehensif",
+            "analysis": "Analisis kinerja & kapasitas",
+            "gaps": "Identifikasi kesenjangan",
+            "recommendations": "Rekomendasi terperinci",
+            "roadmap": "Roadmap implementasi",
+            "presentation": "Presentasi eksekutif"
+          }
+        },
+        "implementation": {
+          "name": "Implementasi Infrastruktur",
+          "price": "Rp 300 juta - 1,5 miliar",
+          "features": {
+            "design": "Desain arsitektur",
+            "deployment": "Deployment infrastruktur",
+            "migration": "Migrasi data & sistem",
+            "configuration": "Konfigurasi sistem",
+            "testing": "Pengujian & validasi",
+            "documentation": "Dokumentasi lengkap",
+            "support": "Dukungan pasca-implementasi"
+          }
+        },
+        "managed": {
+          "name": "Layanan Infrastruktur Terkelola",
+          "price": "Rp 45 - 225 juta/bulan",
+          "features": {
+            "monitoring": "Pemantauan 24/7",
+            "management": "Manajemen proaktif",
+            "maintenance": "Pemeliharaan rutin",
+            "security": "Manajemen keamanan",
+            "support": "Dukungan teknis",
+            "reporting": "Pelaporan kinerja",
+            "optimization": "Optimasi berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "cloud": {
+          "question": "Haruskah kami bermigrasi ke cloud atau mempertahankan infrastruktur on-premises?",
+          "answer": "Keputusan ini tergantung pada kebutuhan bisnis spesifik, aplikasi, persyaratan data, anggaran, dan strategi jangka panjang Anda. Infrastruktur cloud menawarkan keuntungan seperti skalabilitas, pengurangan pengeluaran modal, redundansi bawaan, dan kemampuan deployment yang cepat. Solusi on-premises memberikan kontrol maksimum, potensi biaya jangka panjang yang lebih rendah untuk beban kerja yang stabil, dan mungkin diperlukan untuk persyaratan kepatuhan tertentu atau aplikasi khusus. Banyak organisasi mendapat manfaat dari pendekatan hybrid, menjaga beberapa sistem on-premises sambil memanfaatkan cloud untuk yang lain. Kami melakukan penilaian menyeluruh terhadap lingkungan Anda saat ini, beban kerja, persyaratan keamanan, dan tujuan bisnis untuk merekomendasikan strategi infrastruktur optimal yang menyeimbangkan kinerja, keamanan, kepatuhan, dan pertimbangan biaya."
+        },
+        "hybrid": {
+          "question": "Bagaimana Anda mengimplementasikan dan mengelola lingkungan hybrid cloud?",
+          "answer": "Pendekatan kami untuk implementasi hybrid cloud dimulai dengan penilaian beban kerja untuk menentukan aplikasi dan data mana yang harus berada di mana berdasarkan faktor kinerja, keamanan, kepatuhan, dan biaya. Kami kemudian merancang arsitektur terpadu yang memungkinkan operasi yang mulus di seluruh lingkungan, mengimplementasikan konektivitas yang aman antara sumber daya on-premises dan cloud, menetapkan manajemen identitas dan akses yang bekerja secara konsisten di semua lingkungan, dan menerapkan alat manajemen yang memberikan visibilitas di seluruh infrastruktur. Untuk manajemen berkelanjutan, kami menerapkan kebijakan tata kelola yang konsisten, proses deployment otomatis, pemantauan dan peringatan terpadu, dan tinjauan optimasi rutin. Tujuan kami adalah menciptakan lingkungan hybrid yang memanfaatkan kekuatan setiap platform sambil tampil sebagai sistem yang kohesif bagi pengguna dan administrator."
+        },
+        "security": {
+          "question": "Bagaimana Anda memastikan keamanan infrastruktur?",
+          "answer": "Kami menerapkan pendekatan pertahanan berlapis untuk keamanan infrastruktur yang menangani beberapa lapisan perlindungan. Ini termasuk keamanan jaringan (firewall, segmentasi, deteksi/pencegahan intrusi), manajemen identitas dan akses (prinsip hak istimewa paling rendah, otentikasi multi-faktor, kontrol akses berbasis peran), perlindungan data (enkripsi saat istirahat dan dalam transit, backup dan pemulihan), keamanan endpoint, dan pemantauan berkelanjutan serta deteksi ancaman. Kami mengikuti praktik terbaik keamanan untuk setiap platform dan teknologi, menerapkan pemeriksaan kepatuhan otomatis, melakukan penilaian kerentanan dan pengujian penetrasi secara teratur, dan menetapkan prosedur respons insiden. Pendekatan keamanan kami bersifat proaktif dalam mencegah pelanggaran dan siap untuk mendeteksi serta merespons potensi insiden dengan cepat. Kami juga memastikan langkah-langkah keamanan didokumentasikan dan ditinjau secara teratur untuk beradaptasi dengan ancaman yang berkembang."
+        },
+        "migration": {
+          "question": "Apa pendekatan Anda untuk migrasi infrastruktur?",
+          "answer": "Metodologi migrasi infrastruktur kami mengikuti pendekatan terstruktur untuk meminimalkan risiko dan gangguan bisnis. Kami memulai dengan fase penemuan dan penilaian komprehensif untuk memahami lingkungan Anda saat ini, dependensi, dan persyaratan kinerja. Selanjutnya, kami mengembangkan strategi dan rencana migrasi terperinci, termasuk prioritas beban kerja, metode migrasi untuk setiap sistem, dan prosedur rollback. Kami membangun lingkungan target dan menguji prosedur migrasi dengan sistem non-kritis terlebih dahulu. Selama eksekusi, kami menggunakan teknik migrasi yang sesuai (rehost, replatform, refactor) berdasarkan persyaratan setiap beban kerja, melakukan pengujian menyeluruh sebelum cutover, dan mengikuti proses komunikasi dan persetujuan yang ditetapkan. Pasca-migrasi, kami memverifikasi fungsionalitas, mengoptimalkan kinerja, dan memberikan transfer pengetahuan kepada tim Anda. Sepanjang proses, kami mempertahankan komunikasi yang jelas dan menyesuaikan rencana sesuai kebutuhan."
+        },
+        "costs": {
+          "question": "Bagaimana kami dapat mengoptimalkan biaya infrastruktur kami?",
+          "answer": "Optimasi biaya infrastruktur membutuhkan pendekatan multi-faset. Kami mulai dengan menganalisis lingkungan Anda saat ini untuk mengidentifikasi sumber daya yang kurang dimanfaatkan, konfigurasi yang tidak efisien, dan peluang untuk konsolidasi atau modernisasi. Untuk lingkungan cloud, kami menerapkan right-sizing sumber daya, penggunaan instans terpesan atau paket penghematan, penskalaan otomatis untuk menyesuaikan permintaan, dan shutdown terjadwal lingkungan non-produksi. Untuk infrastruktur on-premises, kami fokus pada efisiensi virtualisasi, penataan penyimpanan, dan manajemen siklus hidup. Di semua lingkungan, kami menerapkan pemantauan dan tata kelola untuk mencegah penyebaran sumber daya, menganalisis pola penggunaan untuk memperkirakan kebutuhan secara akurat, dan secara teratur meninjau konfigurasi terhadap praktik terbaik. Kami juga mengevaluasi apakah beban kerja tertentu harus dimigrasikan antara on-premises dan cloud untuk mengoptimalkan biaya. Tujuan kami adalah menyelaraskan pengeluaran infrastruktur Anda dengan nilai bisnis aktual sambil mempertahankan kinerja dan keandalan yang diperlukan."
+        }
+      },
+      "caseStudies": {
+        "cloud": {
+          "title": "Migrasi & Optimasi Cloud",
+          "description": "Memigrasikan perusahaan jasa keuangan menengah dari infrastruktur on-premises lama ke lingkungan cloud yang aman dan dapat diskalakan, mengoptimalkan biaya dan meningkatkan kinerja.",
+          "results": {
+            "performance": "Peningkatan 40% dalam kinerja aplikasi",
+            "costs": "Pengurangan 35% dalam total biaya infrastruktur",
+            "scalability": "Kemampuan untuk menskalakan sumber daya sesuai permintaan selama periode puncak",
+            "agility": "Mengurangi penyediaan lingkungan baru dari berminggu-minggu menjadi berjam-jam"
+          }
+        },
+        "network": {
+          "title": "Modernisasi Infrastruktur Jaringan",
+          "description": "Mendesain ulang dan mengimplementasikan arsitektur jaringan modern untuk organisasi kesehatan yang sedang berkembang, meningkatkan keandalan, kinerja, dan keamanan di beberapa lokasi.",
+          "results": {
+            "reliability": "Uptime jaringan 99,99%, naik dari 98,5%",
+            "performance": "Peningkatan 65% dalam throughput jaringan",
+            "security": "Peningkatan keamanan dengan segmentasi dan perlindungan ancaman lanjutan",
+            "management": "Manajemen dan pemantauan terpusat di semua lokasi"
+          }
+        }
+      }
+    },
+    "cybersecurity": {
+      "title": "Keamanan Siber",
+      "description": "Lindungi organisasi Anda dengan layanan keamanan siber komprehensif yang melindungi data, sistem, dan reputasi Anda dari ancaman yang terus berkembang.",
+      "features": {
+        "assessment": "Penilaian Keamanan",
+        "protection": "Perlindungan Ancaman",
+        "monitoring": "Pemantauan Keamanan",
+        "compliance": "Manajemen Kepatuhan"
+      },
+      "process": {
+        "assessment": "Penilaian Keamanan & Analisis Risiko",
+        "planning": "Strategi & Perencanaan Keamanan",
+        "implementation": "Implementasi Kontrol Keamanan",
+        "testing": "Pengujian & Validasi Keamanan",
+        "monitoring": "Pemantauan & Deteksi Berkelanjutan",
+        "training": "Pelatihan Kesadaran Keamanan",
+        "response": "Perencanaan Respons Insiden"
+      },
+      "benefits": {
+        "protection": "Perlindungan yang ditingkatkan terhadap ancaman siber",
+        "compliance": "Jaminan kepatuhan terhadap regulasi",
+        "detection": "Kemampuan deteksi ancaman dini",
+        "response": "Kesiapan respons insiden yang lebih baik",
+        "trust": "Peningkatan kepercayaan pelanggan dan mitra",
+        "continuity": "Perlindungan kelangsungan bisnis"
+      },
+      "technologies": {
+        "endpoint": "Perlindungan Endpoint",
+        "network": "Keamanan Jaringan",
+        "identity": "Manajemen Identitas & Akses",
+        "siem": "Solusi SIEM",
+        "encryption": "Enkripsi Data",
+        "cloud": "Keamanan Cloud",
+        "threat": "Intelijen Ancaman"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian Keamanan",
+          "price": "Rp 150 - 450 juta",
+          "features": {
+            "audit": "Audit keamanan komprehensif",
+            "vulnerability": "Penilaian kerentanan",
+            "compliance": "Analisis kesenjangan kepatuhan",
+            "risk": "Penilaian risiko",
+            "recommendations": "Rekomendasi keamanan",
+            "report": "Laporan ringkasan eksekutif"
+          }
+        },
+        "implementation": {
+          "name": "Implementasi Keamanan",
+          "price": "Rp 450 juta - 2,25 miliar",
+          "features": {
+            "strategy": "Pengembangan strategi keamanan",
+            "architecture": "Desain arsitektur keamanan",
+            "deployment": "Penerapan kontrol keamanan",
+            "configuration": "Pengerasan & konfigurasi sistem",
+            "testing": "Pengujian & validasi keamanan",
+            "documentation": "Dokumentasi keamanan",
+            "training": "Pelatihan keamanan staf"
+          }
+        },
+        "managed": {
+          "name": "Layanan Keamanan Terkelola",
+          "price": "Rp 75 - 375 juta/bulan",
+          "features": {
+            "monitoring": "Pemantauan keamanan 24/7",
+            "detection": "Deteksi & analisis ancaman",
+            "response": "Respons insiden",
+            "updates": "Pembaruan & patch keamanan",
+            "compliance": "Manajemen kepatuhan",
+            "reporting": "Pelaporan keamanan",
+            "support": "Dukungan penasehat keamanan"
+          }
+        }
+      },
+      "faqs": {
+        "threats": {
+          "question": "Apa ancaman keamanan siber yang paling signifikan yang harus kami perhatikan?",
+          "answer": "Lanskap ancaman keamanan siber terus berkembang, tetapi beberapa ancaman persisten tetap menjadi perhatian signifikan bagi organisasi: Serangan ransomware terus meningkat dalam kecanggihan, menargetkan sistem kritis dan menuntut pembayaran yang semakin tinggi. Serangan phishing tetap sangat efektif, dengan penyerang menciptakan peniruan yang meyakinkan untuk mencuri kredensial atau menyebarkan malware. Serangan rantai pasokan menargetkan vendor dan perangkat lunak tepercaya untuk mengkompromikan beberapa organisasi secara bersamaan. Kesalahan konfigurasi keamanan cloud mengekspos data sensitif saat organisasi dengan cepat mengadopsi layanan cloud. Ancaman orang dalam dari karyawan atau kontraktor dengan akses yang sah menimbulkan risiko signifikan. Kerentanan zero-day memberikan kesempatan bagi penyerang sebelum patch tersedia. Kerentanan perangkat IoT menciptakan vektor serangan baru karena semakin banyak perangkat yang terhubung ke jaringan perusahaan. Ancaman spesifik yang paling relevan dengan organisasi Anda bergantung pada industri, ukuran, aset data, dan postur keamanan yang ada. Kami melakukan penilaian ancaman menyeluruh untuk mengidentifikasi ancaman mana yang menimbulkan risiko terbesar bagi lingkungan spesifik Anda dan mengembangkan strategi yang ditargetkan untuk mengatasinya."
+        },
+        "compliance": {
+          "question": "Bagaimana Anda membantu dengan persyaratan kepatuhan regulasi?",
+          "answer": "Pendekatan kami terhadap kepatuhan regulasi menggabungkan keahlian teknis dengan pengetahuan mendalam tentang persyaratan khusus industri. Kami memulai dengan penilaian kepatuhan komprehensif untuk mengidentifikasi regulasi mana yang berlaku untuk organisasi Anda (seperti GDPR, HIPAA, PCI DSS, SOX, CCPA, dll.) dan mengevaluasi status kepatuhan Anda saat ini. Kami kemudian mengembangkan peta jalan kepatuhan terperinci yang menguraikan kontrol, kebijakan, dan prosedur spesifik yang diperlukan untuk mencapai dan mempertahankan kepatuhan. Layanan implementasi kami mencakup penerapan kontrol teknis, pengembangan dokumentasi yang diperlukan, pembentukan kerangka kerja tata kelola, dan implementasi sistem pemantauan untuk melacak status kepatuhan. Kami menyediakan audit dan penilaian kepatuhan secara teratur untuk memverifikasi kepatuhan terhadap persyaratan dan mengidentifikasi kesenjangan yang perlu ditangani. Tim kami selalu mengikuti perkembangan persyaratan regulasi dan dapat membantu Anda menyesuaikan program kepatuhan Anda saat regulasi berubah. Kami juga menawarkan pelatihan kepatuhan untuk staf dan dapat membantu mempersiapkan audit atau sertifikasi kepatuhan formal. Sepanjang proses, kami fokus pada mengintegrasikan persyaratan kepatuhan ke dalam program keamanan Anda secara efisien, menghindari upaya yang berlebihan sambil memastikan semua kewajiban regulasi terpenuhi."
+        },
+        "breach": {
+          "question": "Apa pendekatan Anda untuk respons insiden jika kami mengalami pelanggaran keamanan?",
+          "answer": "Pendekatan respons insiden kami mengikuti metodologi terstruktur yang dirancang untuk meminimalkan kerusakan dan mengurangi waktu pemulihan. Kami mulai dengan membantu Anda mengembangkan rencana respons insiden komprehensif yang disesuaikan dengan organisasi Anda, mendefinisikan peran, protokol komunikasi, dan prosedur respons sebelum insiden terjadi. Ketika pelanggaran keamanan terdeteksi, tim kami segera terlibat dalam aktivitas penahanan untuk membatasi ruang lingkup dan dampak pelanggaran, mengisolasi sistem yang terkena dampak sambil mempertahankan bukti. Kami melakukan investigasi forensik menyeluruh untuk menentukan penyebab pelanggaran, luasnya, dan data atau sistem yang terkena dampak. Sepanjang insiden, kami mengelola komunikasi dengan pemangku kepentingan, termasuk eksekutif, karyawan, pelanggan, dan bila perlu, otoritas regulasi atau penegak hukum. Setelah membatasi pelanggaran, kami membantu dengan pemberantasan ancaman dan pemulihan sistem ke operasi normal. Setelah resolusi, kami melakukan analisis pasca-insiden untuk mengidentifikasi pelajaran yang dipetik dan menerapkan perbaikan untuk mencegah insiden serupa. Pendekatan kami menekankan respons taktis yang cepat dan peningkatan strategis terhadap postur keamanan Anda berdasarkan insiden dunia nyata yang mempengaruhi lingkungan Anda."
+        },
+        "remote": {
+          "question": "Bagaimana kami dapat mengamankan tenaga kerja jarak jauh kami?",
+          "answer": "Mengamankan tenaga kerja jarak jauh membutuhkan pendekatan komprehensif yang menyeimbangkan keamanan dengan produktivitas. Kami merekomendasikan implementasi solusi manajemen identitas dan akses yang kuat dengan otentikasi multi-faktor untuk semua akses jarak jauh ke sumber daya perusahaan. Teknologi akses jarak jauh yang aman seperti VPN atau akses jaringan zero-trust harus digunakan untuk menciptakan koneksi terenkripsi bagi pekerja jarak jauh. Solusi keamanan endpoint harus dipasang pada semua perangkat yang mengakses sumber daya perusahaan, dengan kemampuan untuk pemantauan jarak jauh, manajemen, dan penegakan kebijakan keamanan. Langkah-langkah perlindungan data termasuk enkripsi, pencegahan kehilangan data, dan akses terkontrol ke informasi sensitif sangat penting untuk mencegah kebocoran data. Kontrol keamanan cloud harus diimplementasikan untuk melindungi aplikasi dan layanan berbasis cloud yang umum digunakan oleh pekerja jarak jauh. Pelatihan kesadaran keamanan rutin khusus untuk skenario kerja jarak jauh membantu karyawan mengenali dan menghindari ancaman seperti upaya phishing yang menargetkan pekerja jarak jauh. Pemantauan dan pencatatan berkelanjutan dari aktivitas akses jarak jauh memungkinkan deteksi perilaku mencurigakan. Kami juga merekomendasikan pembentukan kebijakan keamanan yang jelas untuk kerja jarak jauh, mencakup penggunaan yang dapat diterima, kebijakan perangkat pribadi, dan prosedur pelaporan insiden. Pendekatan kami disesuaikan dengan lingkungan spesifik, kebutuhan tenaga kerja, dan profil risiko Anda."
+        },
+        "budget": {
+          "question": "Bagaimana kami harus mengalokasikan anggaran keamanan siber kami untuk perlindungan maksimal?",
+          "answer": "Alokasi anggaran keamanan siber yang efektif harus berbasis risiko daripada sekadar mengikuti tolok ukur industri. Kami merekomendasikan untuk memulai dengan penilaian risiko komprehensif untuk mengidentifikasi aset paling kritis dan ancaman signifikan, yang memungkinkan investasi prioritas di area yang paling penting bagi organisasi Anda. Tetapkan program keamanan dasar yang menangani kontrol fundamental di seluruh orang, proses, dan teknologi, termasuk pelatihan kesadaran keamanan, manajemen kerentanan, kontrol akses, dan kemampuan pemantauan dasar. Alokasikan sumber daya untuk menangani persyaratan kepatuhan yang relevan dengan industri Anda, karena ketidakpatuhan dapat mengakibatkan penalti finansial yang signifikan. Pertimbangkan lanskap ancaman spesifik organisasi Anda dan alokasikan sumber daya tambahan ke area dengan risiko tinggi. Seimbangkan investasi antara kemampuan pencegahan, deteksi, dan respons, karena program keamanan yang komprehensif membutuhkan ketiga elemen tersebut. Pertimbangkan model operasional yang memaksimalkan efisiensi, seperti layanan keamanan terkelola untuk cakupan 24/7 atau solusi keamanan berbasis cloud yang mengurangi biaya infrastruktur. Cadangkan anggaran untuk kesiapan respons insiden dan penanganan insiden potensial. Kami membantu organisasi mengembangkan peta jalan investasi keamanan multi-tahun yang membangun kemampuan dari waktu ke waktu sambil menangani risiko paling kritis terlebih dahulu, memastikan bahwa investasi keamanan selaras dengan tujuan bisnis dan memberikan pengurangan risiko yang terukur."
+        }
+      },
+      "caseStudies": {
+        "financial": {
+          "title": "Transformasi Keamanan Layanan Keuangan",
+          "description": "Mengimplementasikan kontrol dan pemantauan keamanan komprehensif untuk perusahaan jasa keuangan menengah, melindungi data pelanggan yang sensitif dan memastikan kepatuhan terhadap regulasi.",
+          "results": {
+            "protection": "Nol pelanggaran berhasil sejak implementasi",
+            "compliance": "Mencapai kepatuhan 100% dengan regulasi keuangan",
+            "detection": "Mengurangi waktu deteksi ancaman dari hari menjadi menit",
+            "confidence": "Meningkatkan kepercayaan pelanggan dalam perlindungan data"
+          }
+        },
+        "healthcare": {
+          "title": "Program Keamanan Penyedia Layanan Kesehatan",
+          "description": "Mengembangkan dan mengimplementasikan program keamanan lengkap untuk organisasi kesehatan, melindungi data pasien sambil memungkinkan inisiatif transformasi digital yang aman.",
+          "results": {
+            "protection": "Melindungi lebih dari 1 juta catatan pasien",
+            "compliance": "Mempertahankan kepatuhan HIPAA secara berkelanjutan",
+            "incidents": "Mengurangi insiden keamanan sebesar 75%",
+            "efficiency": "Meningkatkan efisiensi operasional sambil meningkatkan keamanan"
+          }
+        }
+      }
     }
   }
 } 
