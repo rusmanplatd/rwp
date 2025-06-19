@@ -42,7 +42,7 @@ const SkillsPage = () => {
       
       {categories.map(category => (
         <div key={category} className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{category}</h2>
+          <h2 className="text-2xl font-bold mb-6">{tDynamic(`skills.categories.${category}`)}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillsByCategory[category].map(skill => (
               <Link to={`/skills/${skill.id}`} key={skill.id}>
@@ -50,7 +50,7 @@ const SkillsPage = () => {
                   <CardContent className="pt-6">
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="font-semibold text-lg">{tDynamic(`skills.${skill.id}`)}</h3>
-                      <Badge variant="outline">{category}</Badge>
+                      <Badge variant="outline">{tDynamic(`skills.categories.${category}`)}</Badge>
                     </div>
                     <p className="text-gray-600 dark:text-gray-400">
                       {skill.description}

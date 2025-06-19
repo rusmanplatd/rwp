@@ -38,10 +38,15 @@ const SkillDetailsPage = () => {
     );
   }
 
+  // Get translated skill name
+  const skillName = tDynamic(`skills.${skill.id}`);
+  // Get translated category name
+  const categoryName = tDynamic(`skills.categories.${skill.category}`);
+
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
       <Helmet>
-        <title>{skill.name} | {t("portfolio.fullstack")}</title>
+        <title>{skillName} | {t("portfolio.fullstack")}</title>
         <meta name="description" content={skill.description} />
       </Helmet>
       
@@ -50,8 +55,8 @@ const SkillDetailsPage = () => {
           <ArrowLeft className="mr-2 h-4 w-4" />
           {tDynamic('skills.backToSkills')}
         </Link>
-        <h1 className="text-4xl font-bold mb-2">{skill.name}</h1>
-        <Badge variant="outline" className="text-sm">{skill.category}</Badge>
+        <h1 className="text-4xl font-bold mb-2">{skillName}</h1>
+        <Badge variant="outline" className="text-sm">{categoryName}</Badge>
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -90,7 +95,7 @@ const SkillDetailsPage = () => {
                 {skill.relatedSkills && skill.relatedSkills.map((relatedSkill, index) => (
                   <Link to={`/skills/${relatedSkill.id}`} key={index}>
                     <Badge variant="outline" className="hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
-                      {relatedSkill.name}
+                      {tDynamic(`skills.${relatedSkill.id}`)}
                     </Badge>
                   </Link>
                 ))}
