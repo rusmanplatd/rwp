@@ -33,36 +33,36 @@ const projects = {
       "https://images.unsplash.com/photo-1600267204091-5c1ab8b10c02?q=80&w=1000&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1607082349566-187342175e2f?q=80&w=1000&auto=format&fit=crop"
     ],
-    tags: ["React", "Node.js", "PostgreSQL", "Stripe", "Redux", "Express"],
+    tags: ["skills.react", "skills.nodejs", "skills.postgresql", "projects.tags.stripe", "skills.redux", "skills.express"],
     links: {
       github: "https://github.com/username/ecommerce-platform",
       live: "https://ecommerce-platform-demo.com"
     },
     features: [
-      "User authentication and profiles",
-      "Product catalog with categories and search",
-      "Shopping cart and checkout process",
-      "Payment processing with Stripe",
-      "Order tracking and history",
-      "Admin dashboard for inventory management",
-      "Sales analytics and reporting"
+      "projects.features.userAuth",
+      "projects.features.productCatalog",
+      "projects.features.shoppingCart",
+      "projects.features.paymentProcessing",
+      "projects.features.orderTracking",
+      "projects.features.adminDashboard",
+      "projects.features.salesAnalytics"
     ],
     techStack: {
-      frontend: ["React", "TypeScript", "Redux", "Tailwind CSS"],
-      backend: ["Node.js", "Express", "PostgreSQL"],
-      deployment: ["Docker", "AWS", "CI/CD Pipeline"]
+      frontend: ["skills.react", "skills.typescript", "skills.redux", "skills.tailwindcss"],
+      backend: ["skills.nodejs", "skills.express", "skills.postgresql"],
+      deployment: ["skills.docker", "skills.aws", "skills.cicd"]
     },
     timeline: "3 months",
     team: "3 developers",
     challenges: [
-      "Implementing real-time inventory updates across multiple sessions",
-      "Building a secure payment processing system",
-      "Optimizing database queries for large product catalogs"
+      "projects.challenges.realTimeInventory",
+      "projects.challenges.securePayment",
+      "projects.challenges.dbOptimization"
     ],
     solutions: [
-      "Used WebSockets for real-time updates between clients",
-      "Integrated Stripe's secure payment API with custom checkout flow",
-      "Implemented database indexing and query caching strategies"
+      "projects.solutions.websockets",
+      "projects.solutions.stripeIntegration",
+      "projects.solutions.dbIndexing"
     ]
   },
   "2": {
@@ -83,36 +83,36 @@ const projects = {
       "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1000&auto=format&fit=crop"
     ],
-    tags: ["TypeScript", "Next.js", "MongoDB", "WebSockets", "React Query", "Express"],
+    tags: ["skills.typescript", "skills.nextjs", "skills.mongodb", "projects.tags.websockets", "projects.tags.reactQuery", "skills.express"],
     links: {
       github: "https://github.com/username/task-management-app",
       live: "https://task-management-demo.com"
     },
     features: [
-      "Drag-and-drop task management",
-      "Real-time collaboration",
-      "Team workspaces and permissions",
-      "Task comments and attachments",
-      "Customizable workflows and labels",
-      "Calendar and timeline views",
-      "Performance analytics dashboard"
+      "projects.features.dragDrop",
+      "projects.features.realTimeCollab",
+      "projects.features.teamWorkspaces",
+      "projects.features.taskComments",
+      "projects.features.customWorkflows",
+      "projects.features.calendarViews",
+      "projects.features.analyticsBoard"
     ],
     techStack: {
-      frontend: ["TypeScript", "Next.js", "React Query", "TailwindCSS"],
-      backend: ["Node.js", "Express", "MongoDB", "Socket.io"],
-      deployment: ["Vercel", "MongoDB Atlas", "GitHub Actions"]
+      frontend: ["skills.typescript", "skills.nextjs", "projects.tags.reactQuery", "skills.tailwindcss"],
+      backend: ["skills.nodejs", "skills.express", "skills.mongodb", "projects.tags.socketio"],
+      deployment: ["projects.tags.vercel", "projects.tags.mongodbAtlas", "projects.tags.githubActions"]
     },
     timeline: "4 months",
     team: "2 developers",
     challenges: [
-      "Implementing real-time updates without performance degradation",
-      "Building a flexible permission system for different team roles",
-      "Creating an intuitive drag-and-drop interface across devices"
+      "projects.challenges.realTimePerformance",
+      "projects.challenges.permissionSystem",
+      "projects.challenges.dragDropInterface"
     ],
     solutions: [
-      "Used Socket.io with optimized event handling for real-time updates",
-      "Developed a role-based access control system with granular permissions",
-      "Implemented a responsive drag-and-drop system with touch support"
+      "projects.solutions.socketio",
+      "projects.solutions.roleBasedAccess",
+      "projects.solutions.responsiveDragDrop"
     ]
   }
 };
@@ -125,6 +125,9 @@ const projectsBySlug = Object.values(projects).reduce((acc, project) => {
 
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) => {
   const { t } = useTranslation();
+  // Suppress TypeScript errors with dynamic translation keys
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const tDynamic = t as any;
   
   // Get the project data based on the projectSlug or default to the first project
   const project = projectSlug ? projectsBySlug[projectSlug] || Object.values(projects)[0] : Object.values(projects)[0];
@@ -143,7 +146,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
           <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((tag, index) => (
-              <Badge key={index} variant="secondary">{tag}</Badge>
+              <Badge key={index} variant="secondary">{tDynamic(tag)}</Badge>
             ))}
           </div>
           <div className="flex gap-4">
@@ -184,7 +187,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
               </div>
               <div className="flex flex-wrap gap-1">
                 {project.techStack.frontend.map((tech, index) => (
-                  <Badge key={index} variant="outline">{tech}</Badge>
+                  <Badge key={index} variant="outline">{tDynamic(tech)}</Badge>
                 ))}
               </div>
             </CardContent>
@@ -201,81 +204,59 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
         </div>
         
         {/* Project Details Tabs */}
-        <Tabs defaultValue="overview" className="mt-6">
-          <TabsList>
+        <Tabs defaultValue="overview" className="w-full">
+          <TabsList className="grid grid-cols-3 mb-8">
             <TabsTrigger value="overview">{t('projects.overview')}</TabsTrigger>
             <TabsTrigger value="features">{t('projects.features')}</TabsTrigger>
             <TabsTrigger value="challenges">{t('projects.challengesSolutions')}</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="mt-4">
+          
+          <TabsContent value="overview">
             <Card>
               <CardContent className="pt-6">
-                <p className="whitespace-pre-line text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p className="whitespace-pre-line text-gray-700 dark:text-gray-300">
                   {project.longDescription}
                 </p>
-                <Separator className="my-6" />
-                <h3 className="font-semibold mb-3">{t('projects.techStack')}</h3>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.frontend')}</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.frontend.map((tech, index) => (
-                        <Badge key={index}>{tech}</Badge>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.backend')}</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.backend.map((tech, index) => (
-                        <Badge key={index}>{tech}</Badge>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-medium text-gray-500 mb-2">{t('projects.deployment')}</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.deployment.map((tech, index) => (
-                        <Badge key={index}>{tech}</Badge>
-                      ))}
-                    </div>
-                  </div>
-                </div>
               </CardContent>
             </Card>
           </TabsContent>
-          <TabsContent value="features" className="mt-4">
+          
+          <TabsContent value="features">
             <Card>
               <CardContent className="pt-6">
                 <ul className="space-y-2">
                   {project.features.map((feature, index) => (
-                    <li key={index} className="flex items-start">
-                      <Tag className="h-5 w-5 text-blue-500 mr-2 mt-0.5" />
-                      <span>{feature}</span>
+                    <li key={index} className="flex items-center gap-2">
+                      <Tag className="h-4 w-4 text-blue-500" />
+                      <span>{tDynamic(feature)}</span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
             </Card>
           </TabsContent>
-          <TabsContent value="challenges" className="mt-4">
+          
+          <TabsContent value="challenges">
             <Card>
               <CardContent className="pt-6">
-                <h3 className="font-semibold mb-3">{t('projects.challenges')}</h3>
+                <h3 className="font-medium mb-4">{t('projects.challenges')}</h3>
                 <ul className="space-y-2 mb-6">
                   {project.challenges.map((challenge, index) => (
-                    <li key={index} className="flex items-start">
-                      <Tag className="h-5 w-5 text-red-500 mr-2 mt-0.5" />
-                      <span>{challenge}</span>
+                    <li key={index} className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-red-500" />
+                      <span>{tDynamic(challenge)}</span>
                     </li>
                   ))}
                 </ul>
-                <h3 className="font-semibold mb-3">{t('projects.solutions')}</h3>
+                
+                <Separator className="my-6" />
+                
+                <h3 className="font-medium mb-4">{t('projects.solutions')}</h3>
                 <ul className="space-y-2">
                   {project.solutions.map((solution, index) => (
-                    <li key={index} className="flex items-start">
-                      <Tag className="h-5 w-5 text-green-500 mr-2 mt-0.5" />
-                      <span>{solution}</span>
+                    <li key={index} className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-green-500" />
+                      <span>{tDynamic(solution)}</span>
                     </li>
                   ))}
                 </ul>
@@ -284,8 +265,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
           </TabsContent>
         </Tabs>
         
-        {/* Contact Section */}
-        <div className="mt-8 text-center">
+        <div className="text-center py-8">
           <h3 className="text-xl font-semibold mb-4">{t('projects.interestedWorking')}</h3>
           <a href={socialLinks.email}>
             <Button>

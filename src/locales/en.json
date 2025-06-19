@@ -48,7 +48,48 @@
     "imageNotAvailable": "Image Not Available",
     "goToSlide": "Go to slide {{number}}",
     "previousSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "nextSlide": "Next slide",
+    "tags": {
+      "stripe": "Stripe",
+      "websockets": "WebSockets",
+      "reactQuery": "React Query",
+      "socketio": "Socket.io",
+      "vercel": "Vercel",
+      "mongodbAtlas": "MongoDB Atlas",
+      "githubActions": "GitHub Actions"
+    },
+    "features": {
+      "userAuth": "User authentication and profiles",
+      "productCatalog": "Product catalog with categories and search",
+      "shoppingCart": "Shopping cart and checkout process",
+      "paymentProcessing": "Payment processing with Stripe",
+      "orderTracking": "Order tracking and history",
+      "adminDashboard": "Admin dashboard for inventory management",
+      "salesAnalytics": "Sales analytics and reporting",
+      "dragDrop": "Drag-and-drop task management",
+      "realTimeCollab": "Real-time collaboration",
+      "teamWorkspaces": "Team workspaces and permissions",
+      "taskComments": "Task comments and attachments",
+      "customWorkflows": "Customizable workflows and labels",
+      "calendarViews": "Calendar and timeline views",
+      "analyticsBoard": "Performance analytics dashboard"
+    },
+    "challenges": {
+      "realTimeInventory": "Implementing real-time inventory updates across multiple sessions",
+      "securePayment": "Building a secure payment processing system",
+      "dbOptimization": "Optimizing database queries for large product catalogs",
+      "realTimePerformance": "Implementing real-time updates without performance degradation",
+      "permissionSystem": "Building a flexible permission system for different team roles",
+      "dragDropInterface": "Creating an intuitive drag-and-drop interface across devices"
+    },
+    "solutions": {
+      "websockets": "Used WebSockets for real-time updates between clients",
+      "stripeIntegration": "Integrated Stripe's secure payment API with custom checkout flow",
+      "dbIndexing": "Implemented database indexing and query caching strategies",
+      "socketio": "Used Socket.io with optimized event handling for real-time updates",
+      "roleBasedAccess": "Developed a role-based access control system with granular permissions",
+      "responsiveDragDrop": "Implemented a responsive drag-and-drop system with touch support"
+    }
   },
   "blog": {
     "title": "Blog",
@@ -95,6 +136,32 @@
     "toggleTheme": "Toggle theme",
     "light": "Light mode",
     "dark": "Dark mode"
+  },
+  "skills": {
+    "react": "React",
+    "typescript": "TypeScript",
+    "nextjs": "Next.js",
+    "tailwindcss": "Tailwind CSS",
+    "redux": "Redux",
+    "reactQuery": "React Query",
+    "htmlCss": "HTML/CSS",
+    "responsiveDesign": "Responsive Design",
+    "nodejs": "Node.js",
+    "express": "Express",
+    "go": "Go",
+    "postgresql": "PostgreSQL",
+    "mongodb": "MongoDB",
+    "restApi": "REST API",
+    "graphql": "GraphQL",
+    "docker": "Docker",
+    "git": "Git",
+    "cicd": "CI/CD",
+    "aws": "AWS",
+    "kubernetes": "Kubernetes",
+    "testing": "Testing",
+    "agile": "Agile",
+    "devops": "DevOps",
+    "microservices": "Microservices"
   },
   "portfolio": {
     "fullstack": "Fullstack",

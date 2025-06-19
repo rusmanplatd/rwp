@@ -32,7 +32,7 @@
     "viewSource": "Lihat Kode Sumber",
     "liveDemo": "Demo Langsung",
     "timeline": "Timeline",
-    "techStack": "Tech Stack",
+    "techStack": "Stack Teknologi",
     "teamSize": "Ukuran Tim",
     "overview": "Ikhtisar",
     "features": "Fitur",
@@ -48,7 +48,48 @@
     "imageNotAvailable": "Gambar Tidak Tersedia",
     "goToSlide": "Pergi ke slide {{number}}",
     "previousSlide": "Slide sebelumnya",
-    "nextSlide": "Slide berikutnya"
+    "nextSlide": "Slide berikutnya",
+    "tags": {
+      "stripe": "Stripe",
+      "websockets": "WebSockets",
+      "reactQuery": "React Query",
+      "socketio": "Socket.io",
+      "vercel": "Vercel",
+      "mongodbAtlas": "MongoDB Atlas",
+      "githubActions": "GitHub Actions"
+    },
+    "features": {
+      "userAuth": "Autentikasi dan profil pengguna",
+      "productCatalog": "Katalog produk dengan kategori dan pencarian",
+      "shoppingCart": "Keranjang belanja dan proses checkout",
+      "paymentProcessing": "Pemrosesan pembayaran dengan Stripe",
+      "orderTracking": "Pelacakan dan riwayat pesanan",
+      "adminDashboard": "Dashboard admin untuk manajemen inventaris",
+      "salesAnalytics": "Analitik dan pelaporan penjualan",
+      "dragDrop": "Manajemen tugas dengan drag-and-drop",
+      "realTimeCollab": "Kolaborasi real-time",
+      "teamWorkspaces": "Ruang kerja tim dan izin",
+      "taskComments": "Komentar dan lampiran tugas",
+      "customWorkflows": "Alur kerja dan label yang dapat disesuaikan",
+      "calendarViews": "Tampilan kalender dan timeline",
+      "analyticsBoard": "Dashboard analitik kinerja"
+    },
+    "challenges": {
+      "realTimeInventory": "Mengimplementasikan pembaruan inventaris real-time di beberapa sesi",
+      "securePayment": "Membangun sistem pemrosesan pembayaran yang aman",
+      "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk yang besar",
+      "realTimePerformance": "Mengimplementasikan pembaruan real-time tanpa penurunan kinerja",
+      "permissionSystem": "Membangun sistem izin yang fleksibel untuk berbagai peran tim",
+      "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di semua perangkat"
+    },
+    "solutions": {
+      "websockets": "Menggunakan WebSockets untuk pembaruan real-time antar klien",
+      "stripeIntegration": "Mengintegrasikan API pembayaran aman Stripe dengan alur checkout khusus",
+      "dbIndexing": "Mengimplementasikan strategi pengindeksan database dan caching kueri",
+      "socketio": "Menggunakan Socket.io dengan penanganan peristiwa yang dioptimalkan untuk pembaruan real-time",
+      "roleBasedAccess": "Mengembangkan sistem kontrol akses berbasis peran dengan izin terperinci",
+      "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh"
+    }
   },
   "blog": {
     "title": "Blog",
@@ -92,9 +133,35 @@
     "indonesian": "Indonesia"
   },
   "theme": {
-    "toggleTheme": "Alihkan tema",
+    "toggleTheme": "Ganti tema",
     "light": "Mode terang",
     "dark": "Mode gelap"
+  },
+  "skills": {
+    "react": "React",
+    "typescript": "TypeScript",
+    "nextjs": "Next.js",
+    "tailwindcss": "Tailwind CSS",
+    "redux": "Redux",
+    "reactQuery": "React Query",
+    "htmlCss": "HTML/CSS",
+    "responsiveDesign": "Desain Responsif",
+    "nodejs": "Node.js",
+    "express": "Express",
+    "go": "Go",
+    "postgresql": "PostgreSQL",
+    "mongodb": "MongoDB",
+    "restApi": "REST API",
+    "graphql": "GraphQL",
+    "docker": "Docker",
+    "git": "Git",
+    "cicd": "CI/CD",
+    "aws": "AWS",
+    "kubernetes": "Kubernetes",
+    "testing": "Pengujian",
+    "agile": "Agile",
+    "devops": "DevOps",
+    "microservices": "Microservices"
   },
   "portfolio": {
     "fullstack": "Fullstack",
