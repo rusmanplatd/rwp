@@ -17,7 +17,7 @@ const BlogPostHeader: React.FC<BlogPostHeaderProps> = ({ post }) => {
         <div className="flex flex-wrap gap-2 mb-3">
           {post.tags.map((tag, index) => (
             <Badge key={index} variant="secondary">
-              {tag}
+              {t(`blog.tags.${tag}`, tag)}
             </Badge>
           ))}
         </div>

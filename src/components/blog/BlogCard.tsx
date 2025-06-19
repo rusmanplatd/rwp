@@ -26,7 +26,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
         <div className="flex flex-wrap gap-2 mb-3">
           {post.tags.slice(0, 2).map((tag, index) => (
             <Badge key={index} variant="secondary" className="text-xs">
-              {tag}
+              {t(`blog.tags.${tag}`, tag)}
             </Badge>
           ))}
           {post.tags.length > 2 && (

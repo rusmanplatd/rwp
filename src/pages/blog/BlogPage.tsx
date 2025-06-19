@@ -68,7 +68,7 @@ const BlogPage: React.FC = () => {
               className="cursor-pointer"
               onClick={() => setSelectedTag(tag)}
             >
-              {tag}
+              {t(`blog.tags.${tag}`, tag)}
             </Badge>
           ))}
         </div>

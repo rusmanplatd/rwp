@@ -129,7 +129,15 @@
     "author": "Author",
     "date": "Date",
     "readTime": "Read time",
-    "copyCode": "Copy code"
+    "copyCode": "Copy code",
+    "tags": {
+      "PHP": "PHP",
+      "Laravel": "Laravel",
+      "Ubuntu": "Ubuntu",
+      "DevOps": "DevOps",
+      "Nginx": "Nginx",
+      "Development Environment": "Development Environment"
+    }
   },
   "contact": {
     "title": "Get in Touch",

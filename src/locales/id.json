@@ -129,7 +129,15 @@
     "author": "Penulis",
     "date": "Tanggal",
     "readTime": "Waktu baca",
-    "copyCode": "Salin kode"
+    "copyCode": "Salin kode",
+    "tags": {
+      "PHP": "PHP",
+      "Laravel": "Laravel",
+      "Ubuntu": "Ubuntu",
+      "DevOps": "DevOps",
+      "Nginx": "Nginx",
+      "Development Environment": "Lingkungan Pengembangan"
+    }
   },
   "contact": {
     "title": "Hubungi Saya",
