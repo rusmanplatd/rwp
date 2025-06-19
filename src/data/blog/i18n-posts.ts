@@ -913,7 +913,339 @@ Happy coding!
       id: {
         title: "Membangun REST API CRUD Golang dengan Database dan Autentikasi JWT",
         excerpt: "Pelajari cara membangun REST API lengkap di Go dengan integrasi database, operasi CRUD, dan autentikasi JWT yang aman untuk aplikasi web Anda.",
-        content: ``
+        content: `
+# Membangun REST API CRUD Golang dengan Database dan Autentikasi JWT
+
+Dalam tutorial ini, kita akan membangun REST API lengkap menggunakan Go (Golang) dengan integrasi database dan autentikasi JWT. API ini akan mendukung semua operasi CRUD (Create, Read, Update, Delete) dan mengamankan endpoint menggunakan JSON Web Tokens.
+
+## Prasyarat
+
+- Go 1.18 atau lebih tinggi terinstal
+- Pengetahuan dasar tentang sintaks dan konsep Go
+- Database PostgreSQL atau MySQL
+- Git untuk kontrol versi
+
+## Struktur Proyek
+
+Kita akan mengorganisir proyek kita dengan pendekatan arsitektur bersih:
+
+\`\`\`
+├── cmd/
+│   └── api/
+│       └── main.go
+├── internal/
+│   ├── config/
+│   │   └── config.go
+│   ├── handlers/
+│   │   ├── auth_handler.go
+│   │   └── user_handler.go
+│   ├── middleware/
+│   │   └── auth_middleware.go
+│   ├── models/
+│   │   └── user.go
+│   ├── repository/
+│   │   └── user_repository.go
+│   └── service/
+│       ├── auth_service.go
+│       └── user_service.go
+├── pkg/
+│   ├── database/
+│   │   └── database.go
+│   └── jwt/
+│       └── jwt.go
+├── go.mod
+└── go.sum
+\`\`\`
+
+## Langkah 1: Menyiapkan Proyek
+
+Pertama, mari buat proyek kita dan inisialisasi modul Go:
+
+\`\`\`bash
+mkdir -p go-rest-api/cmd/api
+cd go-rest-api
+go mod init github.com/username-anda/go-rest-api
+\`\`\`
+
+## Langkah 2: Konfigurasi Database
+
+Kita akan menggunakan GORM, library ORM populer untuk Go, untuk berinteraksi dengan database kita. Mari buat package database kita:
+
+\`\`\`go
+// pkg/database/database.go
+package database
+
+import (
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/joho/godotenv"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
+)
+
+var DB *gorm.DB
+
+func InitDB() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("Error loading .env file, using environment variables")
+	}
+
+	dbUser := os.Getenv("DB_USER")
+	dbPassword := os.Getenv("DB_PASSWORD")
+	dbHost := os.Getenv("DB_HOST")
+	dbPort := os.Getenv("DB_PORT")
+	dbName := os.Getenv("DB_NAME")
+
+	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable",
+		dbHost, dbUser, dbPassword, dbName, dbPort)
+
+	DB, err = gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	if err != nil {
+		log.Fatal("Failed to connect to database:", err)
+	}
+
+	log.Println("Database connected successfully")
+}
+\`\`\`
+
+## Langkah 3: Membuat Model
+
+Mari definisikan model User kita:
+
+\`\`\`go
+// internal/models/user.go
+package models
+
+import (
+	"time"
+
+	"golang.org/x/crypto/bcrypt"
+	"gorm.io/gorm"
+)
+
+type User struct {
+	ID        uint      \`json:"id" gorm:"primaryKey"\`
+	Name      string    \`json:"name"\`
+	Email     string    \`json:"email" gorm:"unique"\`
+	Password  string    \`json:"-"\` // Password tidak akan disertakan dalam respons JSON
+	CreatedAt time.Time \`json:"created_at"\`
+	UpdatedAt time.Time \`json:"updated_at"\`
+}
+
+// HashPassword mengenkripsi password pengguna sebelum menyimpan ke database
+func (u *User) HashPassword() error {
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(u.Password), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+	u.Password = string(hashedPassword)
+	return nil
+}
+
+// ComparePassword membandingkan password yang diberikan dengan hash yang tersimpan
+func (u *User) ComparePassword(password string) error {
+	return bcrypt.CompareHashAndPassword([]byte(u.Password), []byte(password))
+}
+
+// BeforeCreate hook untuk mengenkripsi password sebelum membuat user
+func (u *User) BeforeCreate(tx *gorm.DB) error {
+	return u.HashPassword()
+}
+\`\`\`
+
+## Langkah 4: Package Autentikasi JWT
+
+Mari buat package untuk menangani pembuatan dan validasi token JWT:
+
+\`\`\`go
+// pkg/jwt/jwt.go
+package jwt
+
+import (
+	"errors"
+	"os"
+	"time"
+
+	"github.com/golang-jwt/jwt/v4"
+	"github.com/username-anda/go-rest-api/internal/models"
+)
+
+type JWTClaim struct {
+	UserID uint   \`json:"user_id"\`
+	Email  string \`json:"email"\`
+	jwt.RegisteredClaims
+}
+
+func GenerateToken(user models.User) (string, error) {
+	// Ambil JWT secret dari environment
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if jwtSecret == "" {
+		jwtSecret = "default_secret" // Hanya untuk pengembangan
+	}
+
+	// Atur waktu kedaluwarsa
+	expirationTime := time.Now().Add(24 * time.Hour)
+	
+	// Buat klaim
+	claims := &JWTClaim{
+		UserID: user.ID,
+		Email:  user.Email,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expirationTime),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			NotBefore: jwt.NewNumericDate(time.Now()),
+		},
+	}
+	
+	// Buat token dengan klaim
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	
+	// Generate token terenkripsi
+	tokenString, err := token.SignedString([]byte(jwtSecret))
+	if err != nil {
+		return "", err
+	}
+	
+	return tokenString, nil
+}
+
+func ValidateToken(tokenString string) (*JWTClaim, error) {
+	// Ambil JWT secret dari environment
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if jwtSecret == "" {
+		jwtSecret = "default_secret" // Hanya untuk pengembangan
+	}
+	
+	// Parse token
+	token, err := jwt.ParseWithClaims(
+		tokenString,
+		&JWTClaim{},
+		func(token *jwt.Token) (interface{}, error) {
+			return []byte(jwtSecret), nil
+		},
+	)
+	
+	if err != nil {
+		return nil, err
+	}
+	
+	// Validasi token
+	if !token.Valid {
+		return nil, errors.New("token tidak valid")
+	}
+	
+	// Type assertion untuk mendapatkan klaim
+	claims, ok := token.Claims.(*JWTClaim)
+	if !ok {
+		return nil, errors.New("tidak bisa mengurai klaim")
+	}
+	
+	// Periksa apakah token sudah kedaluwarsa
+	if claims.ExpiresAt.Time.Before(time.Now()) {
+		return nil, errors.New("token kedaluwarsa")
+	}
+	
+	return claims, nil
+}
+\`\`\`
+
+## Langkah 5: Repository User
+
+Mari buat layer repository untuk menangani operasi database:
+
+\`\`\`go
+// internal/repository/user_repository.go
+package repository
+
+import (
+	"errors"
+
+	"github.com/username-anda/go-rest-api/internal/models"
+	"github.com/username-anda/go-rest-api/pkg/database"
+	"gorm.io/gorm"
+)
+
+type UserRepository interface {
+	Create(user *models.User) error
+	FindByID(id uint) (*models.User, error)
+	FindByEmail(email string) (*models.User, error)
+	Update(user *models.User) error
+	Delete(id uint) error
+	List() ([]models.User, error)
+}
+
+type userRepository struct {
+	db *gorm.DB
+}
+
+func NewUserRepository() UserRepository {
+	return &userRepository{
+		db: database.DB,
+	}
+}
+
+func (r *userRepository) Create(user *models.User) error {
+	return r.db.Create(user).Error
+}
+
+func (r *userRepository) FindByID(id uint) (*models.User, error) {
+	var user models.User
+	result := r.db.First(&user, id)
+	if result.Error != nil {
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, errors.New("user tidak ditemukan")
+		}
+		return nil, result.Error
+	}
+	return &user, nil
+}
+
+func (r *userRepository) FindByEmail(email string) (*models.User, error) {
+	var user models.User
+	result := r.db.Where("email = ?", email).First(&user)
+	if result.Error != nil {
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, errors.New("user tidak ditemukan")
+		}
+		return nil, result.Error
+	}
+	return &user, nil
+}
+
+func (r *userRepository) Update(user *models.User) error {
+	return r.db.Save(user).Error
+}
+
+func (r *userRepository) Delete(id uint) error {
+	return r.db.Delete(&models.User{}, id).Error
+}
+
+func (r *userRepository) List() ([]models.User, error) {
+	var users []models.User
+	result := r.db.Find(&users)
+	return users, result.Error
+}
+\`\`\`
+
+## Kesimpulan
+
+Anda telah berhasil membangun REST API lengkap di Go dengan integrasi database dan autentikasi JWT. API ini menyediakan fondasi yang kuat untuk aplikasi web Anda, dengan autentikasi pengguna yang aman dan operasi CRUD lengkap.
+
+### Manfaat Utama Arsitektur Ini
+
+1. **Pemisahan Kepentingan yang Bersih** - Arsitektur berlapis kita (handlers, services, repositories) membuat kode dapat dipelihara dan diuji.
+
+2. **Keamanan** - Dengan autentikasi JWT dan enkripsi password, API kita menerapkan praktik keamanan penting.
+
+3. **Skalabilitas** - Desain modular memungkinkan ekstensi yang mudah saat aplikasi Anda berkembang.
+
+4. **Abstraksi Database** - GORM menyediakan antarmuka yang bersih untuk bekerja dengan database tanpa menulis SQL mentah.
+
+Selamat coding dengan Go!
+`
       }
     },
     author: "Developer Team",
