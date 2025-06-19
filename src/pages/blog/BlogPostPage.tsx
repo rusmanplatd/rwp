@@ -5,7 +5,7 @@ import { getPostBySlug } from "../../data/blog/posts";
 import { getI18nPostBySlug } from "../../data/blog/i18n-posts";
 import BlogPostHeader from "../../components/blog/BlogPostHeader";
 import MarkdownRenderer from "../../components/blog/MarkdownRenderer";
-import { Button } from "../../components/ui/button";
+
 import { ArrowLeft } from "lucide-react";
 import { SEO } from "../../components/SEO";
 
@@ -54,6 +54,8 @@ const BlogPostPage: React.FC = () => {
           date={post.date}
           readTime={post.readTime}
           tags={post.tags}
+          excerpt={post.excerpt}
+          coverImage={post.coverImage}
         />
       </div>
       

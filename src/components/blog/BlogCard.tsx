@@ -11,7 +11,7 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('blog');
   
   return (
     <Card className="overflow-hidden h-full flex flex-col">
@@ -26,7 +26,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
         <div className="flex flex-wrap gap-2 mb-3">
           {post.tags.slice(0, 2).map((tag, index) => (
             <Badge key={index} variant="secondary" className="text-xs">
-              {t(`blog.tags.${tag}`, tag)}
+              {t(`tags.${tag}`, tag)}
             </Badge>
           ))}
           {post.tags.length > 2 && (
@@ -40,11 +40,11 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           {post.excerpt}
         </p>
         <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mt-auto">
-          <div className="flex items-center gap-1" title={t('blog.date')}>
+          <div className="flex items-center gap-1" title={t('date')}>
             <Calendar className="h-4 w-4" />
             <span>{new Date(post.date).toLocaleDateString()}</span>
           </div>
-          <div className="flex items-center gap-1" title={t('blog.readTime')}>
+          <div className="flex items-center gap-1" title={t('readTime')}>
             <Clock className="h-4 w-4" />
             <span>{post.readTime}</span>
           </div>
@@ -53,7 +53,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           to={`/blog/${post.slug}`} 
           className="mt-4 text-blue-600 dark:text-blue-400 hover:underline font-medium"
         >
-          {t('blog.readMore')}
+          {t('readMore')}
         </Link>
       </CardContent>
     </Card>

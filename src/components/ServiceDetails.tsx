@@ -10,7 +10,7 @@ import { Badge } from "./ui/badge";
 
 const ServiceDetails = () => {
   const { serviceSlug } = useParams<{ serviceSlug: string }>();
-  const { t } = useTranslation();
+  const { t } = useTranslation('services');
   
   const service = services.find(s => s.slug === serviceSlug);
   const details = service ? serviceDetails[service.id] : undefined;
@@ -18,14 +18,14 @@ const ServiceDetails = () => {
   if (!service) {
     return (
       <div className="container mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4">{t("services.notFound")}</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("notFound")}</h2>
         <p className="mb-8 text-gray-600 dark:text-gray-300">
-          {t("services.notFoundDescription")}
+          {t("notFoundDescription")}
         </p>
         <Link to="/services">
           <Button>
             <ArrowLeft className="mr-2 h-4 w-4" />
-            {t("services.backToServices")}
+            {t("backToServices")}
           </Button>
         </Link>
       </div>
@@ -35,14 +35,14 @@ const ServiceDetails = () => {
   if (!details) {
     return (
       <div className="container mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4">{t("services.notFound")}</h2>
+        <h2 className="text-2xl font-bold mb-4">{t("notFound")}</h2>
         <p className="mb-8 text-gray-600 dark:text-gray-300">
-          {t("services.notFoundDescription")}
+          {t("notFoundDescription")}
         </p>
         <Link to="/services">
           <Button>
             <ArrowLeft className="mr-2 h-4 w-4" />
-            {t("services.backToServices")}
+            {t("backToServices")}
           </Button>
         </Link>
       </div>
@@ -57,7 +57,7 @@ const ServiceDetails = () => {
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <Link to="/services" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-6">
         <ArrowLeft className="mr-2 h-4 w-4" />
-        {t("services.backToServices")}
+        {t("backToServices")}
       </Link>
       
       <div className="mb-12">
@@ -75,7 +75,7 @@ const ServiceDetails = () => {
       
       {/* Process Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t("services.process")}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("process")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {details.processKeys.map((key, index) => (
             <Card key={index}>
@@ -95,7 +95,7 @@ const ServiceDetails = () => {
       {/* Benefits Section */}
       {details.benefitsKeys && (
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{t("services.benefits")}</h2>
+          <h2 className="text-2xl font-bold mb-6">{t("benefits")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {details.benefitsKeys.map((key, index) => (
               <div key={index} className="flex items-start">
@@ -110,7 +110,7 @@ const ServiceDetails = () => {
       {/* Technologies Section */}
       {details.technologiesKeys && (
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{t("services.technologies")}</h2>
+          <h2 className="text-2xl font-bold mb-6">{t("technologies")}</h2>
           <div className="flex flex-wrap gap-2">
             {details.technologiesKeys.map((key, index) => (
               <Badge key={index} variant="secondary" className="text-sm py-1 px-3">{tDynamic(key)}</Badge>
@@ -121,13 +121,13 @@ const ServiceDetails = () => {
       
       {/* Pricing Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t("services.pricing")}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("pricing")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {details.pricing.map((plan, index) => (
             <Card key={index} className={index === 1 ? "border-blue-500 dark:border-blue-400 border-2" : ""}>
               {index === 1 && (
                 <div className="bg-blue-500 text-white text-center py-1 text-sm font-medium">
-                  {t("services.mostPopular")}
+                  {t("mostPopular")}
                 </div>
               )}
               <CardContent className="pt-6">
@@ -146,7 +146,7 @@ const ServiceDetails = () => {
                   ))}
                 </ul>
                 <Button className="w-full">
-                  {t("services.getStarted")}
+                  {t("getStarted")}
                 </Button>
               </CardContent>
             </Card>
@@ -157,7 +157,7 @@ const ServiceDetails = () => {
       {/* Case Studies Section */}
       {details.caseStudies && (
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">{t("services.caseStudies")}</h2>
+          <h2 className="text-2xl font-bold mb-6">{t("caseStudies")}</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {details.caseStudies.map((study, index) => (
               <Card key={index}>
@@ -169,7 +169,7 @@ const ServiceDetails = () => {
                   <p className="text-gray-600 dark:text-gray-300 mb-4">
                     {tDynamic(study.descriptionKey)}
                   </p>
-                  <h4 className="font-medium mb-2">{t("services.results")}:</h4>
+                  <h4 className="font-medium mb-2">{t("results")}:</h4>
                   <ul className="space-y-1">
                     {study.resultKeys.map((key, rIndex) => (
                       <li key={rIndex} className="flex items-start">
@@ -187,7 +187,7 @@ const ServiceDetails = () => {
       
       {/* FAQ Section */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">{t("services.faq")}</h2>
+        <h2 className="text-2xl font-bold mb-6">{t("faq")}</h2>
         <div className="space-y-4">
           {details.faqs.map((faq, index) => (
             <Card key={index}>
@@ -205,13 +205,13 @@ const ServiceDetails = () => {
       </section>
       
       {/* CTA Section */}
-      <section className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-8 text-center">
-        <h2 className="text-2xl font-bold mb-4">{t("services.readyToStart")}</h2>
-        <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
-          {t("services.ctaDescription")}
+      <section className="text-center p-8 bg-gray-50 dark:bg-gray-800 rounded-lg">
+        <h2 className="text-2xl font-bold mb-4">{t("readyToStart")}</h2>
+        <p className="mb-6 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          {t("ctaDescription")}
         </p>
         <Button size="lg">
-          {t("services.contactUs")}
+          {t("contactUs")}
         </Button>
       </section>
     </div>

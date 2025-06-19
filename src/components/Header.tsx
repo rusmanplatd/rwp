@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 export function Header() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'projects', 'blog', 'services', 'skills']);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll to section when nav link is clicked
@@ -29,28 +29,28 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <div className="font-bold text-xl">
             <Link to="/" className="flex items-center">
-              <span className="text-blue-600">{t('portfolio.fullstack')}</span>{t('portfolio.softwareEngineer')}
+              <span className="text-blue-600">{t('common:portfolio.fullstack')}</span>{t('common:portfolio.softwareEngineer')}
             </Link>
           </div>
           
           {/* Desktop Navigation */}
           {isHomePage ? (
             <nav className="hidden md:flex items-center gap-6 text-sm">
-              <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="transition-colors hover:text-blue-600">{t('portfolio.aboutMe')}</a>
-              <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="transition-colors hover:text-blue-600">{t('portfolio.skills')}</a>
-              <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="transition-colors hover:text-blue-600">{t('projects.title')}</a>
-              <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="transition-colors hover:text-blue-600">{t('services.title')}</a>
-              <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition-colors hover:text-blue-600">{t('portfolio.experience')}</a>
-              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog.title')}</Link>
+              <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="transition-colors hover:text-blue-600">{t('common:portfolio.aboutMe')}</a>
+              <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="transition-colors hover:text-blue-600">{t('common:portfolio.skills')}</a>
+              <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="transition-colors hover:text-blue-600">{t('projects:title')}</a>
+              <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="transition-colors hover:text-blue-600">{t('services:title')}</a>
+              <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition-colors hover:text-blue-600">{t('common:portfolio.experience')}</a>
+              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</Link>
               <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="transition-colors hover:text-blue-600">Contact</a>
             </nav>
           ) : (
             <nav className="hidden md:flex items-center gap-6 text-sm">
-              <Link to="/" className="transition-colors hover:text-blue-600">{t('common.home')}</Link>
-              <Link to="/#projects" className="transition-colors hover:text-blue-600">{t('projects.title')}</Link>
-              <Link to="/skills" className="transition-colors hover:text-blue-600">{t('skills.pageTitle')}</Link>
-              <Link to="/services" className="transition-colors hover:text-blue-600">{t('services.title')}</Link>
-              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog.title')}</Link>
+              <Link to="/" className="transition-colors hover:text-blue-600">{t('common:home')}</Link>
+              <Link to="/#projects" className="transition-colors hover:text-blue-600">{t('projects:title')}</Link>
+              <Link to="/skills" className="transition-colors hover:text-blue-600">{t('skills:pageTitle')}</Link>
+              <Link to="/services" className="transition-colors hover:text-blue-600">{t('services:title')}</Link>
+              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</Link>
             </nav>
           )}
 
@@ -90,21 +90,21 @@ export function Header() {
           <div className="container mx-auto px-4 py-3">
             {isHomePage ? (
               <nav className="flex flex-col space-y-3">
-                <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="py-2 transition-colors hover:text-blue-600">{t('portfolio.aboutMe')}</a>
-                <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="py-2 transition-colors hover:text-blue-600">{t('portfolio.skills')}</a>
-                <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="py-2 transition-colors hover:text-blue-600">{t('projects.title')}</a>
-                <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="py-2 transition-colors hover:text-blue-600">{t('services.title')}</a>
-                <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="py-2 transition-colors hover:text-blue-600">{t('portfolio.experience')}</a>
-                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog.title')}</Link>
+                <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="py-2 transition-colors hover:text-blue-600">{t('common:portfolio.aboutMe')}</a>
+                <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }} className="py-2 transition-colors hover:text-blue-600">{t('common:portfolio.skills')}</a>
+                <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="py-2 transition-colors hover:text-blue-600">{t('projects:title')}</a>
+                <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</a>
+                <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="py-2 transition-colors hover:text-blue-600">{t('common:portfolio.experience')}</a>
+                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</Link>
                 <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="py-2 transition-colors hover:text-blue-600">Contact</a>
               </nav>
             ) : (
               <nav className="flex flex-col space-y-3">
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('common.home')}</Link>
-                <Link to="/#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('projects.title')}</Link>
-                <Link to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills.pageTitle')}</Link>
-                <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services.title')}</Link>
-                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog.title')}</Link>
+                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('common:home')}</Link>
+                <Link to="/#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('projects:title')}</Link>
+                <Link to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills:pageTitle')}</Link>
+                <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</Link>
+                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</Link>
               </nav>
             )}
             <div className="flex items-center gap-2 py-3 border-t border-gray-200 dark:border-gray-800 mt-3">

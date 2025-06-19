@@ -12,8 +12,8 @@ const BlogList: React.FC<BlogListProps> = ({
   posts, 
   emptyMessage
 }) => {
-  const { t } = useTranslation();
-  const defaultEmptyMessage = t('blog.noPostsFound');
+  const { t } = useTranslation('blog');
+  const defaultEmptyMessage = t('noPostsFound');
   
   if (posts.length === 0) {
     return (

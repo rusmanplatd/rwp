@@ -15,7 +15,7 @@ interface ProjectCarouselProps {
 }
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('projects');
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -38,7 +38,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
     return (
       <Card className="overflow-hidden">
         <div className="h-80 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-          <div className="text-gray-500 dark:text-gray-400">{t('projects.noScreenshots')}</div>
+          <div className="text-gray-500 dark:text-gray-400">{t('noScreenshots')}</div>
         </div>
       </Card>
     );
@@ -55,7 +55,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
                   <div className="h-80 bg-gray-100 dark:bg-gray-800 relative">
                     <img
                       src={image}
-                      alt={t('projects.screenshotAlt', { number: index + 1 })}
+                      alt={t('screenshotAlt', { number: index + 1 })}
                       className="w-full h-full object-cover object-center"
                       onError={(e) => {
                         // If image fails to load, show placeholder
@@ -65,7 +65,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
                         target.parentElement!.classList.add('flex', 'items-center', 'justify-center');
                         const placeholder = document.createElement('div');
                         placeholder.className = 'text-gray-500 dark:text-gray-400';
-                        placeholder.textContent = t('projects.imageNotAvailable');
+                        placeholder.textContent = t('imageNotAvailable');
                         target.parentElement!.appendChild(placeholder);
                       }}
                     />
@@ -90,7 +90,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
                 : "bg-gray-300 dark:bg-gray-600"
             }`}
             onClick={() => api?.scrollTo(index)}
-            aria-label={t('projects.goToSlide', { number: index + 1 })}
+            aria-label={t('goToSlide', { number: index + 1 })}
           />
         ))}
       </div>

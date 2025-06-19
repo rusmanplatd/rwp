@@ -100,5 +100,18 @@
     "threeDevs": "3 developers"
   },
   "contactCTA": "Interested in a similar project?",
-  "contactUs": "Contact Us"
+  "contactUs": "Contact Us",
+  "viewAllProjects": "View All Projects",
+  "projectDetails": "Project Details",
+  "viewGithub": "View on GitHub",
+  "projectNotFound": "Project Not Found",
+  "projectNotFoundDescription": "Sorry, the project you're looking for doesn't exist or has been removed.",
+  "ecommerce-platform": {
+    "title": "E-commerce Platform",
+    "description": "A full-featured e-commerce platform with product management, cart functionality, and secure checkout."
+  },
+  "task-management-app": {
+    "title": "Task Management App",
+    "description": "A collaborative task management application with real-time updates and team workflow features."
+  }
 } 

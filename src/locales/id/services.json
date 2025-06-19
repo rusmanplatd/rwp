@@ -3,20 +3,20 @@
   "description": "Saya menawarkan berbagai layanan pengembangan web dan rekayasa perangkat lunak untuk memenuhi kebutuhan Anda.",
   "learnMore": "Pelajari Lebih Lanjut",
   "detailsPageTitle": "Detail Layanan",
-  "detailsDescription": "Informasi detail tentang layanan ini",
+  "detailsDescription": "Informasi terperinci tentang layanan ini",
   "pageTitle": "Layanan Kami",
-  "pageDescription": "Jelajahi berbagai layanan yang saya tawarkan untuk membantu Anda membangun aplikasi web yang modern dan skalabel",
+  "pageDescription": "Jelajahi berbagai layanan yang saya tawarkan untuk membantu Anda membangun aplikasi web modern dan terukur",
   "webDevelopment": {
     "title": "Pengembangan Web",
     "description": "Pengembangan aplikasi web kustom dengan teknologi modern"
   },
   "mobileDevelopment": {
-    "title": "Pengembangan Mobile",
-    "description": "Pengembangan aplikasi mobile native dan cross-platform"
+    "title": "Pengembangan Aplikasi Mobile",
+    "description": "Pengembangan aplikasi seluler native dan cross-platform"
   },
   "uiUxDesign": {
     "title": "Desain UI/UX",
-    "description": "Desain berpusat pada pengguna untuk aplikasi web dan mobile"
+    "description": "Desain berpusat pada pengguna untuk aplikasi web dan seluler"
   },
   "cloudServices": {
     "title": "Layanan Cloud",
@@ -24,6 +24,21 @@
   },
   "databaseDesign": {
     "title": "Desain Database",
-    "description": "Arsitektur dan optimasi database yang skalabel dan efisien"
-  }
+    "description": "Arsitektur dan optimasi database yang terukur dan efisien"
+  },
+  "notFound": "Layanan Tidak Ditemukan",
+  "notFoundDescription": "Maaf, layanan yang Anda cari tidak ada atau telah dihapus.",
+  "backToServices": "Kembali ke Layanan",
+  "process": "Proses Kami",
+  "benefits": "Manfaat",
+  "technologies": "Teknologi yang Kami Gunakan",
+  "pricing": "Harga",
+  "mostPopular": "Paling Populer",
+  "getStarted": "Mulai",
+  "caseStudies": "Studi Kasus",
+  "results": "Hasil",
+  "faq": "Pertanyaan yang Sering Diajukan",
+  "readyToStart": "Siap Memulai Proyek Anda?",
+  "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan kebutuhan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
+  "contactUs": "Hubungi Kami"
 } 

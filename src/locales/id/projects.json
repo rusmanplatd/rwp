@@ -100,5 +100,18 @@
     "threeDevs": "3 pengembang"
   },
   "contactCTA": "Tertarik dengan proyek serupa?",
-  "contactUs": "Hubungi Kami"
+  "contactUs": "Hubungi Kami",
+  "viewAllProjects": "Lihat Semua Proyek",
+  "projectDetails": "Detail Proyek",
+  "viewGithub": "Lihat di GitHub",
+  "projectNotFound": "Proyek Tidak Ditemukan",
+  "projectNotFoundDescription": "Maaf, proyek yang Anda cari tidak ada atau telah dihapus.",
+  "ecommerce-platform": {
+    "title": "Platform E-commerce",
+    "description": "Platform e-commerce lengkap dengan manajemen produk, fungsi keranjang, dan pembayaran yang aman."
+  },
+  "task-management-app": {
+    "title": "Aplikasi Manajemen Tugas",
+    "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time dan fitur alur kerja tim."
+  }
 } 

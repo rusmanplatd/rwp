@@ -16,6 +16,32 @@
   "previousPage": "Go to previous page",
   "nextPage": "Go to next page",
   "portfolio": {
-    "fullstack": "Full Stack Developer Portfolio"
+    "fullstack": "Full Stack",
+    "softwareEngineer": "Software Engineer",
+    "buildingRobust": "Building robust, scalable web applications with modern technologies.",
+    "downloadCV": "Download CV",
+    "avatarFallback": "Profile",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "devOps": "DevOps",
+    "aboutMe": "About Me",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "seniorSoftwareEngineer": "Senior Software Engineer",
+    "techCompanyInc": "Tech Company Inc.",
+    "seniorDescription": "Led development of scalable web applications, mentored junior developers, and implemented best practices for code quality and performance.",
+    "softwareDeveloper": "Software Developer",
+    "softwareCompanyLtd": "Software Company Ltd.",
+    "developerDescription": "Developed and maintained web applications, collaborated with cross-functional teams, and implemented new features.",
+    "masterComputerScience": "Master of Computer Science",
+    "techUniversity": "Tech University",
+    "masterDescription": "Specialized in software engineering with focus on distributed systems and cloud computing.",
+    "bachelorComputerScience": "Bachelor of Computer Science",
+    "computerUniversity": "Computer University",
+    "bachelorDescription": "Studied computer science fundamentals, algorithms, data structures, and software development."
+  },
+  "contact": {
+    "contactMe": "Contact Me"
   }
 } 

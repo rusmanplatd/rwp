@@ -25,5 +25,20 @@
   "databaseDesign": {
     "title": "Database Design",
     "description": "Scalable and efficient database architecture and optimization"
-  }
+  },
+  "notFound": "Service Not Found",
+  "notFoundDescription": "Sorry, the service you're looking for doesn't exist or has been removed.",
+  "backToServices": "Back to Services",
+  "process": "Our Process",
+  "benefits": "Benefits",
+  "technologies": "Technologies We Use",
+  "pricing": "Pricing",
+  "mostPopular": "Most Popular",
+  "getStarted": "Get Started",
+  "caseStudies": "Case Studies",
+  "results": "Results",
+  "faq": "Frequently Asked Questions",
+  "readyToStart": "Ready to Start Your Project?",
+  "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your goals.",
+  "contactUs": "Contact Us"
 } 
