@@ -13,6 +13,311 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "0",
+    slug: "setting-up-laravel-development-environment-ubuntu",
+    title: "Setting Up a Complete Laravel Development Environment on Ubuntu",
+    date: "2023-11-10",
+    author: "Developer Team",
+    excerpt: "A comprehensive guide to setting up multiple PHP versions, Composer, NVM, Git, and Nginx for Laravel development on Ubuntu servers.",
+    content: `
+# Setting Up a Complete Laravel Development Environment on Ubuntu
+
+This guide will walk you through setting up a complete development environment for Laravel projects on an Ubuntu server. We'll cover installing multiple PHP versions, Composer, Node.js via NVM, Git, and Nginx.
+
+## Installing Multiple PHP Versions
+
+Ubuntu's default repositories typically include only one PHP version. To install multiple versions, we'll use a PPA (Personal Package Archive).
+
+### Step 1: Add the PHP Repository
+
+\`\`\`bash
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:ondrej/php
+sudo apt update
+\`\`\`
+
+### Step 2: Install Different PHP Versions
+
+Let's install PHP 7.4, 8.0, and 8.1:
+
+\`\`\`bash
+# Install PHP 7.4
+sudo apt install php7.4 php7.4-cli php7.4-fpm php7.4-common php7.4-mysql php7.4-zip php7.4-gd php7.4-mbstring php7.4-curl php7.4-xml php7.4-bcmath php7.4-json
+
+# Install PHP 8.0
+sudo apt install php8.0 php8.0-cli php8.0-fpm php8.0-common php8.0-mysql php8.0-zip php8.0-gd php8.0-mbstring php8.0-curl php8.0-xml php8.0-bcmath
+
+# Install PHP 8.1
+sudo apt install php8.1 php8.1-cli php8.1-fpm php8.1-common php8.1-mysql php8.1-zip php8.1-gd php8.1-mbstring php8.1-curl php8.1-xml php8.1-bcmath
+\`\`\`
+
+### Step 3: Switch Between PHP Versions
+
+Use the \`update-alternatives\` command to switch between PHP versions:
+
+\`\`\`bash
+# Configure PHP alternatives
+sudo update-alternatives --set php /usr/bin/php8.1
+\`\`\`
+
+To switch to a different version:
+
+\`\`\`bash
+sudo update-alternatives --config php
+\`\`\`
+
+This will show a menu where you can select the PHP version you want to use.
+
+## Installing Composer
+
+Composer is a dependency manager for PHP. Here's how to install it:
+
+\`\`\`bash
+# Download the installer
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+
+# Verify the installer
+php -r "if (hash_file('sha384', 'composer-setup.php') === '55ce33d7678c5a611085589f1f3ddf8b3c52d662cd01d4ba75c0ee0459970c2200a51f492d557530c71c15d8dba01eae') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+
+# Install Composer globally
+sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+
+# Clean up
+php -r "unlink('composer-setup.php');"
+\`\`\`
+
+Verify the installation:
+
+\`\`\`bash
+composer --version
+\`\`\`
+
+## Installing NVM and Node.js
+
+NVM (Node Version Manager) allows you to install and manage multiple versions of Node.js.
+
+### Step 1: Install NVM
+
+\`\`\`bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+\`\`\`
+
+Load NVM:
+
+\`\`\`bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \\. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \\. "$NVM_DIR/bash_completion"
+\`\`\`
+
+### Step 2: Install Node.js
+
+\`\`\`bash
+# Install the latest LTS version
+nvm install --lts
+
+# Install a specific version
+nvm install 16.14.0
+
+# Switch between versions
+nvm use 16.14.0
+\`\`\`
+
+## Installing Git
+
+\`\`\`bash
+sudo apt update
+sudo apt install git
+
+# Configure Git
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+\`\`\`
+
+## Installing and Configuring Nginx
+
+### Step 1: Install Nginx
+
+\`\`\`bash
+sudo apt update
+sudo apt install nginx
+\`\`\`
+
+### Step 2: Configure Nginx for Laravel
+
+Create a new server block configuration:
+
+\`\`\`bash
+sudo nano /etc/nginx/sites-available/laravel
+\`\`\`
+
+Add the following configuration:
+
+\`\`\`nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /var/www/laravel/public;
+
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+
+    index index.php;
+
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    error_page 404 /index.php;
+
+    location ~ \\.php$ {
+        fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\\.(?!well-known).* {
+        deny all;
+    }
+}
+\`\`\`
+
+Enable the site:
+
+\`\`\`bash
+sudo ln -s /etc/nginx/sites-available/laravel /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx
+\`\`\`
+
+## Setting Up SSL with Certbot
+
+Securing your Laravel application with HTTPS is essential for production environments. Let's set up SSL certificates using Certbot, which automates the process of obtaining and renewing certificates from Let's Encrypt.
+
+### Step 1: Install Certbot
+
+\`\`\`bash
+sudo apt update
+sudo apt install certbot python3-certbot-nginx
+\`\`\`
+
+### Step 2: Obtain SSL Certificate
+
+Run Certbot with the Nginx plugin to automatically obtain and configure SSL for your domain:
+
+\`\`\`bash
+sudo certbot --nginx -d your-domain.com
+\`\`\`
+
+Follow the interactive prompts:
+- Enter your email address for renewal notifications
+- Agree to the terms of service
+- Choose whether to redirect HTTP traffic to HTTPS (recommended)
+
+### Step 3: Verify Auto-Renewal
+
+Certbot sets up a timer to automatically renew certificates before they expire. You can verify this with:
+
+\`\`\`bash
+sudo systemctl status certbot.timer
+\`\`\`
+
+To test the renewal process without actually renewing the certificate:
+
+\`\`\`bash
+sudo certbot renew --dry-run
+\`\`\`
+
+### Step 4: Verify SSL Configuration
+
+After Certbot completes, it will modify your Nginx configuration to include SSL settings. The updated configuration should look similar to this:
+
+\`\`\`nginx
+server {
+    server_name your-domain.com;
+    root /var/www/laravel/public;
+    
+    # ... other Laravel configuration ...
+    
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/your-domain.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+    if ($host = your-domain.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+    
+    listen 80;
+    server_name your-domain.com;
+    return 404; # managed by Certbot
+}
+\`\`\`
+
+## Setting Up a New Laravel Project
+
+Now that we have all the necessary tools installed, let's create a new Laravel project:
+
+\`\`\`bash
+# Create a new Laravel project
+composer create-project laravel/laravel example-app
+
+# Navigate to the project directory
+cd example-app
+
+# Install npm dependencies
+npm install
+
+# Start the development server
+php artisan serve
+\`\`\`
+
+## Switching PHP Versions for a Specific Project
+
+If you need to use a specific PHP version for a project:
+
+\`\`\`bash
+# For CLI operations
+sudo update-alternatives --set php /usr/bin/php7.4
+
+# For Nginx (edit the server block)
+sudo nano /etc/nginx/sites-available/laravel
+# Change: fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+# To: fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+
+sudo systemctl restart nginx
+\`\`\`
+
+## Conclusion
+
+You now have a complete Laravel development environment set up on your Ubuntu server with multiple PHP versions, Composer, Node.js, Git, and Nginx with SSL encryption. This setup gives you the flexibility to work with different Laravel projects that might require different PHP versions while ensuring your applications are served securely.
+
+Remember to keep your software updated regularly:
+
+\`\`\`bash
+sudo apt update
+sudo apt upgrade
+composer self-update
+nvm install --lts
+sudo certbot renew
+\`\`\`
+
+Happy coding with Laravel!
+    `,
+    coverImage: "https://images.unsplash.com/photo-1566837945700-30057527ade0?q=80&w=1000&auto=format&fit=crop",
+    tags: ["PHP", "Laravel", "Ubuntu", "DevOps", "Nginx", "Development Environment"],
+    readTime: "10 min"
+  },
+  {
     id: "1",
     slug: "getting-started-with-react-hooks",
     title: "Getting Started with React Hooks",
