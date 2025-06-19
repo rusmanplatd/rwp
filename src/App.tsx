@@ -10,6 +10,8 @@ import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailsPage from "./pages/ServiceDetailsPage";
 import BlogPage from "./pages/blog/BlogPage";
 import BlogPostPage from "./pages/blog/BlogPostPage";
+import SkillDetailsPage from "./pages/SkillDetailsPage";
+import SkillsPage from "./pages/SkillsPage";
 
 function App() {
   return (
@@ -30,6 +32,8 @@ function App() {
                 <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPostPage />} />
+                <Route path="/skills" element={<SkillsPage />} />
+                <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
               </Routes>
             </Layout>
           </Router>

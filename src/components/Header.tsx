@@ -48,6 +48,7 @@ export function Header() {
             <nav className="hidden md:flex items-center gap-6 text-sm">
               <Link to="/" className="transition-colors hover:text-blue-600">{t('common.home')}</Link>
               <Link to="/#projects" className="transition-colors hover:text-blue-600">{t('projects.title')}</Link>
+              <Link to="/skills" className="transition-colors hover:text-blue-600">{t('skills.pageTitle')}</Link>
               <Link to="/services" className="transition-colors hover:text-blue-600">{t('services.title')}</Link>
               <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog.title')}</Link>
             </nav>
@@ -101,6 +102,7 @@ export function Header() {
               <nav className="flex flex-col space-y-3">
                 <Link to="/" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('common.home')}</Link>
                 <Link to="/#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('projects.title')}</Link>
+                <Link to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills.pageTitle')}</Link>
                 <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services.title')}</Link>
                 <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog.title')}</Link>
               </nav>

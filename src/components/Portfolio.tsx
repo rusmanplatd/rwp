@@ -17,7 +17,7 @@ import {
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Badge } from "./ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 
 // Social media links
@@ -66,7 +66,7 @@ const Portfolio = () => {
             <a href={socialLinks.email}>
               <Button>
                 <Mail className="mr-2 h-4 w-4" />
-                {t('contact.contactMe')}
+                {tDynamic('contact.contactMe')}
               </Button>
             </a>
             <Button variant="outline">
@@ -124,14 +124,30 @@ const Portfolio = () => {
             <CardContent className="pt-6">
               <h3 className="font-semibold text-lg mb-4">{t('portfolio.frontend')}</h3>
               <div className="flex flex-wrap gap-2">
-                <Badge>{tDynamic('skills.react')}</Badge>
-                <Badge>{tDynamic('skills.typescript')}</Badge>
-                <Badge>{tDynamic('skills.nextjs')}</Badge>
-                <Badge>{tDynamic('skills.tailwindcss')}</Badge>
-                <Badge>{tDynamic('skills.redux')}</Badge>
-                <Badge>{tDynamic('skills.reactQuery')}</Badge>
-                <Badge>{tDynamic('skills.htmlCss')}</Badge>
-                <Badge>{tDynamic('skills.responsiveDesign')}</Badge>
+                <Link to="/skills/react">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.react')}</Badge>
+                </Link>
+                <Link to="/skills/typescript">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.typescript')}</Badge>
+                </Link>
+                <Link to="/skills/nextjs">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.nextjs')}</Badge>
+                </Link>
+                <Link to="/skills/tailwindcss">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.tailwindcss')}</Badge>
+                </Link>
+                <Link to="/skills/redux">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.redux')}</Badge>
+                </Link>
+                <Link to="/skills/reactQuery">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.reactQuery')}</Badge>
+                </Link>
+                <Link to="/skills/htmlCss">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.htmlCss')}</Badge>
+                </Link>
+                <Link to="/skills/responsiveDesign">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.responsiveDesign')}</Badge>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -139,14 +155,30 @@ const Portfolio = () => {
             <CardContent className="pt-6">
               <h3 className="font-semibold text-lg mb-4">{t('portfolio.backend')}</h3>
               <div className="flex flex-wrap gap-2">
-                <Badge>{tDynamic('skills.nodejs')}</Badge>
-                <Badge>{tDynamic('skills.express')}</Badge>
-                <Badge>{tDynamic('skills.go')}</Badge>
-                <Badge>{tDynamic('skills.postgresql')}</Badge>
-                <Badge>{tDynamic('skills.mongodb')}</Badge>
-                <Badge>{tDynamic('skills.restApi')}</Badge>
-                <Badge>{tDynamic('skills.graphql')}</Badge>
-                <Badge>{tDynamic('skills.docker')}</Badge>
+                <Link to="/skills/nodejs">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.nodejs')}</Badge>
+                </Link>
+                <Link to="/skills/express">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.express')}</Badge>
+                </Link>
+                <Link to="/skills/go">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.go')}</Badge>
+                </Link>
+                <Link to="/skills/postgresql">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.postgresql')}</Badge>
+                </Link>
+                <Link to="/skills/mongodb">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mongodb')}</Badge>
+                </Link>
+                <Link to="/skills/restApi">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.restApi')}</Badge>
+                </Link>
+                <Link to="/skills/graphql">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.graphql')}</Badge>
+                </Link>
+                <Link to="/skills/docker">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.docker')}</Badge>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -154,14 +186,30 @@ const Portfolio = () => {
             <CardContent className="pt-6">
               <h3 className="font-semibold text-lg mb-4">{t('portfolio.toolsPractices')}</h3>
               <div className="flex flex-wrap gap-2">
-                <Badge>{tDynamic('skills.git')}</Badge>
-                <Badge>{tDynamic('skills.cicd')}</Badge>
-                <Badge>{tDynamic('skills.aws')}</Badge>
-                <Badge>{tDynamic('skills.kubernetes')}</Badge>
-                <Badge>{tDynamic('skills.testing')}</Badge>
-                <Badge>{tDynamic('skills.agile')}</Badge>
-                <Badge>{tDynamic('skills.devops')}</Badge>
-                <Badge>{tDynamic('skills.microservices')}</Badge>
+                <Link to="/skills/git">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.git')}</Badge>
+                </Link>
+                <Link to="/skills/cicd">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.cicd')}</Badge>
+                </Link>
+                <Link to="/skills/aws">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.aws')}</Badge>
+                </Link>
+                <Link to="/skills/kubernetes">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.kubernetes')}</Badge>
+                </Link>
+                <Link to="/skills/testing">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.testing')}</Badge>
+                </Link>
+                <Link to="/skills/agile">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.agile')}</Badge>
+                </Link>
+                <Link to="/skills/devops">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.devops')}</Badge>
+                </Link>
+                <Link to="/skills/microservices">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.microservices')}</Badge>
+                </Link>
               </div>
             </CardContent>
           </Card>

@@ -188,7 +188,17 @@
     "testing": "Testing",
     "agile": "Agile",
     "devops": "DevOps",
-    "microservices": "Microservices"
+    "microservices": "Microservices",
+    "notFound": "Skill Not Found",
+    "notFoundDescription": "The skill you're looking for doesn't exist or has been moved.",
+    "backToSkills": "Back to Skills",
+    "about": "About",
+    "experience": "Experience",
+    "useCases": "Use Cases",
+    "relatedSkills": "Related Skills",
+    "featuredProjects": "Featured Projects",
+    "pageTitle": "Skills & Expertise",
+    "pageDescription": "Explore my technical skills and expertise across frontend development, backend technologies, and professional practices."
   },
   "portfolio": {
     "fullstack": "Fullstack",

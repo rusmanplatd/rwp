@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E95420;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#772953;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-gradient)" />
+  
+  <!-- Dark overlay -->
+  <rect x="50" y="50" width="700" height="350" rx="10" ry="10" fill="rgba(0,0,0,0.7)" />
+  
+  <!-- Docker whale logo -->
+  <g transform="translate(250, 120)">
+    <!-- Whale body -->
+    <path d="M0 100 C30 140, 70 160, 100 170 C130 180, 160 170, 190 140 C220 110, 250 110, 300 120 L300 200 L0 200 Z" 
+          fill="#0db7ed" />
+    
+    <!-- Containers -->
+    <rect x="50" y="80" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+    <rect x="100" y="80" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+    <rect x="150" y="80" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+    <rect x="50" y="40" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+    <rect x="100" y="40" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+    <rect x="150" y="40" width="40" height="30" fill="#0db7ed" stroke="white" stroke-width="2" />
+  </g>
+  
+  <!-- Ubuntu logo -->
+  <g transform="translate(700, 80)">
+    <circle cx="0" cy="0" r="30" fill="#E95420" />
+    <circle cx="-5" cy="-15" r="5" fill="white" />
+    <circle cx="-15" cy="10" r="5" fill="white" />
+    <circle cx="15" cy="10" r="5" fill="white" />
+  </g>
+  
+  <!-- Title -->
+  <text x="400" y="300" font-family="Arial" font-size="36" font-weight="bold" fill="white" text-anchor="middle">
+    Docker on Ubuntu Server
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="400" y="340" font-family="Arial" font-size="24" fill="white" text-anchor="middle" opacity="0.8">
+    Installation &amp; Setup Guide
+  </text>
+</svg> 

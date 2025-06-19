@@ -1,0 +1,494 @@
+import { useTranslation } from "react-i18next";
+
+export interface RelatedSkill {
+  id: string;
+  name: string;
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  experience?: string;
+  useCases?: string[];
+  relatedSkills?: RelatedSkill[];
+  projects?: Project[];
+}
+
+// Function to get skill details by ID
+export const getSkillDetails = (skillId: string): Skill | null => {
+  const skill = skillsData.find(skill => skill.id === skillId);
+  return skill || null;
+};
+
+// Function to get all skills
+export const getAllSkills = (): Skill[] => {
+  return skillsData;
+};
+
+// Function to get skills by category
+export const getSkillsByCategory = (category: string): Skill[] => {
+  return skillsData.filter(skill => skill.category === category);
+};
+
+// Skills data
+const skillsData: Skill[] = [
+  {
+    id: "react",
+    name: "React",
+    category: "Frontend",
+    description: "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile apps and allows developers to create reusable UI components.",
+    experience: "I have 5+ years of experience with React, building complex web applications with state management solutions like Redux and React Query. I've worked with both class components and functional components with hooks.",
+    useCases: [
+      "Building interactive user interfaces",
+      "Single-page applications",
+      "Progressive web applications",
+      "Mobile applications with React Native"
+    ],
+    relatedSkills: [
+      { id: "typescript", name: "TypeScript" },
+      { id: "redux", name: "Redux" },
+      { id: "reactQuery", name: "React Query" },
+      { id: "nextjs", name: "Next.js" }
+    ],
+    projects: [
+      {
+        slug: "ecommerce-platform",
+        title: "E-commerce Platform",
+        description: "A full-featured e-commerce platform built with React and Redux"
+      },
+      {
+        slug: "task-management-app",
+        title: "Task Management App",
+        description: "A collaborative task management application with React and WebSockets"
+      }
+    ]
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    category: "Frontend",
+    description: "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping to catch errors early and make code more robust.",
+    experience: "I've been using TypeScript for 4+ years in both frontend and backend projects. I'm proficient with advanced type features, generics, and integrating TypeScript with various frameworks.",
+    useCases: [
+      "Large-scale JavaScript applications",
+      "Ensuring code quality and reducing bugs",
+      "Enhancing developer productivity with better tooling",
+      "Creating more maintainable codebases"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "nodejs", name: "Node.js" },
+      { id: "nextjs", name: "Next.js" }
+    ],
+    projects: [
+      {
+        slug: "task-management-app",
+        title: "Task Management App",
+        description: "A collaborative task management application with TypeScript and React"
+      }
+    ]
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    category: "Frontend",
+    description: "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
+    experience: "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
+    useCases: [
+      "Server-side rendered React applications",
+      "Static site generation for blogs and marketing sites",
+      "Full-stack applications with API routes",
+      "E-commerce websites requiring SEO optimization"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "typescript", name: "TypeScript" },
+      { id: "vercel", name: "Vercel" }
+    ]
+  },
+  {
+    id: "tailwindcss",
+    name: "Tailwind CSS",
+    category: "Frontend",
+    description: "Tailwind CSS is a utility-first CSS framework that allows you to build custom designs without leaving your HTML. It provides low-level utility classes that let you build completely custom designs without ever leaving your HTML.",
+    experience: "I've been using Tailwind CSS for 3+ years across multiple projects. I'm comfortable with customizing the configuration, creating reusable components, and optimizing for production.",
+    useCases: [
+      "Rapidly building custom user interfaces",
+      "Maintaining consistent design systems",
+      "Responsive web design",
+      "Dark mode implementation"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "htmlCss", name: "HTML/CSS" },
+      { id: "responsiveDesign", name: "Responsive Design" }
+    ]
+  },
+  {
+    id: "redux",
+    name: "Redux",
+    category: "Frontend",
+    description: "Redux is a predictable state container for JavaScript apps. It helps you write applications that behave consistently, run in different environments, and are easy to test. It's commonly used with React but can be used with any UI library.",
+    experience: "I have 4+ years of experience with Redux, implementing complex state management solutions in large-scale applications. I'm familiar with Redux Toolkit, middleware like redux-thunk and redux-saga, and integrating with APIs.",
+    useCases: [
+      "Managing global state in large applications",
+      "Complex data flows and state transitions",
+      "Undo/redo functionality",
+      "Persisting and rehydrating state"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "typescript", name: "TypeScript" },
+      { id: "reactQuery", name: "React Query" }
+    ]
+  },
+  {
+    id: "reactQuery",
+    name: "React Query",
+    category: "Frontend",
+    description: "React Query is a data-fetching and state management library for React applications. It makes fetching, caching, synchronizing, and updating server state in your React applications a breeze.",
+    experience: "I've been using React Query for 2+ years to simplify data fetching and caching in React applications. I've implemented complex query invalidation strategies, optimistic updates, and pagination.",
+    useCases: [
+      "Efficient API data fetching and caching",
+      "Real-time data synchronization",
+      "Pagination and infinite scrolling",
+      "Optimistic UI updates"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "redux", name: "Redux" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "htmlCss",
+    name: "HTML/CSS",
+    category: "Frontend",
+    description: "HTML (HyperText Markup Language) and CSS (Cascading Style Sheets) are the core technologies for building web pages. HTML provides the structure of the page, while CSS controls its visual layout.",
+    experience: "I have 7+ years of experience with HTML and CSS, building responsive and accessible web interfaces. I'm proficient with CSS preprocessors like Sass, CSS-in-JS solutions, and modern CSS features like Grid and Flexbox.",
+    useCases: [
+      "Building the structure and styling of web pages",
+      "Creating responsive layouts",
+      "Implementing design systems",
+      "Ensuring web accessibility"
+    ],
+    relatedSkills: [
+      { id: "responsiveDesign", name: "Responsive Design" },
+      { id: "tailwindcss", name: "Tailwind CSS" }
+    ]
+  },
+  {
+    id: "responsiveDesign",
+    name: "Responsive Design",
+    category: "Frontend",
+    description: "Responsive design is an approach to web design that makes web pages render well on a variety of devices and window or screen sizes. It ensures optimal viewing experience across a wide range of devices from desktop computer monitors to mobile phones.",
+    experience: "I have 6+ years of experience creating responsive designs that work seamlessly across devices. I use a mobile-first approach and implement responsive patterns using CSS media queries, Flexbox, and Grid.",
+    useCases: [
+      "Ensuring websites work on all device sizes",
+      "Mobile-first development",
+      "Adaptive layouts and content",
+      "Optimizing images and media for different screen sizes"
+    ],
+    relatedSkills: [
+      { id: "htmlCss", name: "HTML/CSS" },
+      { id: "tailwindcss", name: "Tailwind CSS" }
+    ]
+  },
+  {
+    id: "nodejs",
+    name: "Node.js",
+    category: "Backend",
+    description: "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server-side, enabling the development of scalable network applications.",
+    experience: "I have 5+ years of experience with Node.js, building RESTful APIs, microservices, and real-time applications. I'm familiar with the Node.js ecosystem, including Express, authentication strategies, and database integrations.",
+    useCases: [
+      "Building RESTful APIs",
+      "Real-time applications with WebSockets",
+      "Microservices architecture",
+      "Server-side rendering for JavaScript frameworks"
+    ],
+    relatedSkills: [
+      { id: "express", name: "Express" },
+      { id: "typescript", name: "TypeScript" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "postgresql", name: "PostgreSQL" }
+    ]
+  },
+  {
+    id: "express",
+    name: "Express",
+    category: "Backend",
+    description: "Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. It's the de facto standard server framework for Node.js.",
+    experience: "I have 5+ years of experience with Express, building RESTful APIs, middleware systems, and full-stack applications. I've implemented authentication, validation, error handling, and API documentation.",
+    useCases: [
+      "Building RESTful APIs",
+      "Creating web application backends",
+      "Middleware for authentication and validation",
+      "Server-side rendering"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "go",
+    name: "Go",
+    category: "Backend",
+    description: "Go (Golang) is a statically typed, compiled programming language designed at Google. It's known for its simplicity, efficiency, and strong support for concurrent programming.",
+    experience: "I have 3+ years of experience with Go, building high-performance microservices, CLI tools, and backend applications. I'm familiar with Go's concurrency model, standard library, and common frameworks.",
+    useCases: [
+      "Building high-performance microservices",
+      "Cloud-native applications",
+      "Command-line tools",
+      "System programming"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "microservices", name: "Microservices" }
+    ]
+  },
+  {
+    id: "postgresql",
+    name: "PostgreSQL",
+    category: "Backend",
+    description: "PostgreSQL is a powerful, open-source object-relational database system with over 30 years of active development. It's known for its reliability, feature robustness, and performance.",
+    experience: "I have 5+ years of experience with PostgreSQL, designing database schemas, optimizing queries, and implementing complex data models. I'm familiar with advanced features like JSON support, full-text search, and triggers.",
+    useCases: [
+      "Relational data storage",
+      "Complex data modeling",
+      "Geographic information systems",
+      "Full-text search"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "express", name: "Express" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    category: "Backend",
+    description: "MongoDB is a document-oriented NoSQL database used for high volume data storage. It stores data in flexible, JSON-like documents, meaning fields can vary from document to document and data structure can be changed over time.",
+    experience: "I have 4+ years of experience with MongoDB, designing document schemas, implementing aggregation pipelines, and optimizing performance. I've worked with MongoDB Atlas and integrated MongoDB with various backend frameworks.",
+    useCases: [
+      "Document-oriented data storage",
+      "Content management systems",
+      "Real-time analytics",
+      "Caching and high-throughput operations"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "express", name: "Express" }
+    ]
+  },
+  {
+    id: "restApi",
+    name: "REST API",
+    category: "Backend",
+    description: "REST (Representational State Transfer) is an architectural style for designing networked applications. RESTful APIs use HTTP requests to perform CRUD operations on resources, represented as URLs.",
+    experience: "I have 6+ years of experience designing and implementing RESTful APIs for various applications. I follow best practices for resource naming, HTTP methods, status codes, and documentation.",
+    useCases: [
+      "Web service interfaces",
+      "Mobile app backends",
+      "Microservices communication",
+      "Third-party API integration"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "express", name: "Express" },
+      { id: "graphql", name: "GraphQL" }
+    ]
+  },
+  {
+    id: "graphql",
+    name: "GraphQL",
+    category: "Backend",
+    description: "GraphQL is a query language for APIs and a runtime for executing those queries with your existing data. It provides a complete and understandable description of the data in your API and gives clients the power to ask for exactly what they need.",
+    experience: "I have 3+ years of experience with GraphQL, implementing schemas, resolvers, and integrations with various data sources. I've worked with Apollo Server, type generation, and optimization techniques.",
+    useCases: [
+      "Flexible API design",
+      "Reducing over-fetching and under-fetching",
+      "Aggregating data from multiple sources",
+      "Real-time updates with subscriptions"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "restApi", name: "REST API" },
+      { id: "react", name: "React" }
+    ]
+  },
+  {
+    id: "docker",
+    name: "Docker",
+    category: "Backend",
+    description: "Docker is a platform for developing, shipping, and running applications in containers. Containers allow a developer to package an application with all of the parts it needs, such as libraries and other dependencies, and ship it all out as one package.",
+    experience: "I have 4+ years of experience with Docker, containerizing applications, creating multi-stage builds, and orchestrating containers with Docker Compose. I've implemented CI/CD pipelines with Docker for various projects.",
+    useCases: [
+      "Application containerization",
+      "Consistent development environments",
+      "Microservices deployment",
+      "CI/CD pipelines"
+    ],
+    relatedSkills: [
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "cicd", name: "CI/CD" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "git",
+    name: "Git",
+    category: "Tools & Practices",
+    description: "Git is a distributed version control system designed to handle everything from small to very large projects with speed and efficiency. It allows multiple developers to work together on non-linear development.",
+    experience: "I have 7+ years of experience with Git, managing complex workflows, branching strategies, and collaborative development. I'm proficient with advanced Git features like rebasing, cherry-picking, and hooks.",
+    useCases: [
+      "Version control for code and assets",
+      "Collaborative software development",
+      "Feature branching and release management",
+      "Code review workflows"
+    ],
+    relatedSkills: [
+      { id: "cicd", name: "CI/CD" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "cicd",
+    name: "CI/CD",
+    category: "Tools & Practices",
+    description: "Continuous Integration and Continuous Deployment (CI/CD) is a method to frequently deliver apps to customers by introducing automation into the stages of app development. The main concepts attributed to CI/CD are continuous integration, continuous delivery, and continuous deployment.",
+    experience: "I have 4+ years of experience implementing CI/CD pipelines using GitHub Actions, GitLab CI, and Jenkins. I've automated testing, building, and deployment processes for various applications.",
+    useCases: [
+      "Automated testing and validation",
+      "Continuous integration of code changes",
+      "Automated deployment to staging and production",
+      "Infrastructure as code"
+    ],
+    relatedSkills: [
+      { id: "git", name: "Git" },
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "aws",
+    name: "AWS",
+    category: "Tools & Practices",
+    description: "Amazon Web Services (AWS) is a comprehensive, evolving cloud computing platform provided by Amazon. It includes a mixture of infrastructure as a service (IaaS), platform as a service (PaaS) and packaged software as a service (SaaS) offerings.",
+    experience: "I have 4+ years of experience with AWS, deploying and managing applications using services like EC2, S3, Lambda, RDS, and CloudFront. I've implemented serverless architectures and infrastructure as code with CloudFormation and CDK.",
+    useCases: [
+      "Cloud infrastructure and hosting",
+      "Serverless architectures",
+      "Database management and scaling",
+      "Content delivery and edge computing"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "kubernetes",
+    name: "Kubernetes",
+    category: "Tools & Practices",
+    description: "Kubernetes is an open-source container orchestration platform that automates many of the manual processes involved in deploying, managing, and scaling containerized applications.",
+    experience: "I have 3+ years of experience with Kubernetes, deploying and managing containerized applications at scale. I've worked with Helm charts, custom operators, and implemented CI/CD pipelines for Kubernetes deployments.",
+    useCases: [
+      "Container orchestration",
+      "Microservices deployment",
+      "Auto-scaling and self-healing applications",
+      "Service discovery and load balancing"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "aws", name: "AWS" },
+      { id: "cicd", name: "CI/CD" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "testing",
+    name: "Testing",
+    category: "Tools & Practices",
+    description: "Software testing is the process of evaluating and verifying that a software product or application does what it is supposed to do. It involves executing a program or application with the intent of finding software bugs.",
+    experience: "I have 5+ years of experience with various testing methodologies, including unit testing, integration testing, and end-to-end testing. I'm proficient with testing frameworks like Jest, React Testing Library, and Cypress.",
+    useCases: [
+      "Ensuring code quality and reliability",
+      "Preventing regressions",
+      "Test-driven development",
+      "Automated testing in CI/CD pipelines"
+    ],
+    relatedSkills: [
+      { id: "cicd", name: "CI/CD" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "agile",
+    name: "Agile",
+    category: "Tools & Practices",
+    description: "Agile is an iterative approach to project management and software development that helps teams deliver value to their customers faster and with fewer headaches. Instead of betting everything on a 'big bang' launch, an agile team delivers work in small, but consumable, increments.",
+    experience: "I have 5+ years of experience working in Agile environments, participating in Scrum ceremonies, and collaborating with cross-functional teams. I've used tools like Jira and Trello for sprint planning and backlog management.",
+    useCases: [
+      "Iterative software development",
+      "Adaptive planning and continuous improvement",
+      "Cross-functional team collaboration",
+      "Responding to change over following a plan"
+    ],
+    relatedSkills: [
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "devops",
+    name: "DevOps",
+    category: "Tools & Practices",
+    description: "DevOps is a set of practices that combines software development (Dev) and IT operations (Ops). It aims to shorten the systems development life cycle and provide continuous delivery with high software quality.",
+    experience: "I have 4+ years of experience implementing DevOps practices, automating infrastructure, and streamlining deployment processes. I've worked with tools like Docker, Kubernetes, Terraform, and various CI/CD platforms.",
+    useCases: [
+      "Automating infrastructure and deployments",
+      "Continuous integration and delivery",
+      "Monitoring and observability",
+      "Collaboration between development and operations"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "cicd", name: "CI/CD" },
+      { id: "aws", name: "AWS" }
+    ]
+  },
+  {
+    id: "microservices",
+    name: "Microservices",
+    category: "Tools & Practices",
+    description: "Microservices architecture is an architectural style that structures an application as a collection of services that are highly maintainable and testable, loosely coupled, independently deployable, and organized around business capabilities.",
+    experience: "I have 4+ years of experience designing and implementing microservices architectures. I've worked with service discovery, API gateways, and event-driven communication between services.",
+    useCases: [
+      "Building scalable and maintainable applications",
+      "Independent service deployment",
+      "Technology diversity and polyglot persistence",
+      "Resilient system design"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "devops", name: "DevOps" },
+      { id: "go", name: "Go" }
+    ]
+  }
+]; 
