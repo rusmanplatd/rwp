@@ -1170,6 +1170,1190 @@ const serviceDetails: ServiceDetailsMap = {
         ]
       }
     ]
+  },
+  
+  "11": {
+    id: "11",
+    process: [
+      "Problem Definition & Discovery",
+      "Data Collection & Preparation",
+      "Model Selection & Architecture",
+      "Training & Validation",
+      "Integration & Deployment",
+      "Monitoring & Optimization",
+      "Continuous Learning & Improvement"
+    ],
+    benefits: [
+      "Automate repetitive tasks and processes",
+      "Extract insights from complex or large datasets",
+      "Enhance decision making with predictive capabilities",
+      "Personalize user experiences at scale",
+      "Identify patterns and anomalies humans might miss",
+      "Solve complex problems with adaptive solutions"
+    ],
+    technologies: [
+      "TensorFlow / PyTorch / Keras",
+      "Python / R / Julia",
+      "Computer Vision (OpenCV, YOLO)",
+      "NLP (BERT, GPT, Transformers)",
+      "MLOps (MLflow, Kubeflow)",
+      "Cloud AI Services (AWS, Azure, GCP)",
+      "Big Data (Spark, Hadoop)"
+    ],
+    pricing: [
+      {
+        name: "AI Consulting & POC",
+        price: "$10,000 - $25,000",
+        features: [
+          "AI feasibility assessment",
+          "Problem definition & scoping",
+          "Data requirements analysis",
+          "Algorithm selection",
+          "Proof-of-concept development",
+          "Implementation roadmap",
+          "ROI projection"
+        ]
+      },
+      {
+        name: "Custom AI Solution",
+        price: "$25,000 - $75,000",
+        features: [
+          "End-to-end AI model development",
+          "Data pipeline creation",
+          "Model training & optimization",
+          "Integration with existing systems",
+          "Documentation & knowledge transfer",
+          "Performance testing & validation",
+          "3 months support & refinement"
+        ]
+      },
+      {
+        name: "Enterprise AI Platform",
+        price: "$75,000+",
+        features: [
+          "Multiple AI/ML models & capabilities",
+          "Scalable architecture design",
+          "Advanced MLOps implementation",
+          "Comprehensive monitoring & analytics",
+          "Custom dashboard & visualization",
+          "Team training & enablement",
+          "Ongoing optimization & support",
+          "Model retraining & versioning"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How much data do we need for an AI project?",
+        answer: "The data requirements depend on the complexity of the problem and the type of model. Simple models may work with hundreds of examples, while deep learning often requires thousands or millions. However, techniques like transfer learning and data augmentation can help reduce these requirements. We'll assess your specific needs during the discovery phase and can advise on data collection strategies if needed."
+      },
+      {
+        question: "How long does it take to develop an AI solution?",
+        answer: "Timelines vary based on complexity, data readiness, and integration requirements. A proof-of-concept might take 4-8 weeks, while a production-ready solution typically requires 3-6 months. Enterprise-scale AI platforms may take 6-12 months to fully implement. We work in iterative cycles to deliver value incrementally throughout the project."
+      },
+      {
+        question: "Can you work with our existing data infrastructure?",
+        answer: "Yes, we design AI solutions that integrate with your existing data infrastructure whether it's on-premises, cloud-based, or hybrid. We can work with various databases, data warehouses, and streaming platforms. If necessary, we can also help optimize your data architecture to better support AI workloads."
+      },
+      {
+        question: "How do you ensure AI ethics and fairness?",
+        answer: "We follow responsible AI practices throughout the development lifecycle. This includes careful data selection and preprocessing to minimize bias, transparent model development, thorough testing across diverse scenarios, ongoing monitoring for fairness, and clear documentation of limitations. We also implement appropriate governance frameworks based on your industry and use case."
+      },
+      {
+        question: "What's the difference between AI, machine learning, and deep learning?",
+        answer: "Artificial Intelligence (AI) is the broadest term, referring to machines that can perform tasks that typically require human intelligence. Machine Learning (ML) is a subset of AI where algorithms learn patterns from data without explicit programming. Deep Learning is a specialized subset of ML using neural networks with multiple layers (deep neural networks) to model complex patterns, particularly effective for unstructured data like images, audio, and text."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Predictive Maintenance System for Manufacturing",
+        description: "Developed an AI-powered predictive maintenance system for a manufacturing company, using sensor data to forecast equipment failures before they occur.",
+        results: [
+          "Reduced unplanned downtime by 78%",
+          "Maintenance costs decreased by 42%",
+          "Extended average equipment lifespan by 15%",
+          "ROI achieved within 9 months of implementation"
+        ]
+      },
+      {
+        title: "Customer Service AI Assistant",
+        description: "Created an intelligent virtual assistant for a financial services company to handle customer inquiries and automate routine service requests.",
+        results: [
+          "Automated resolution of 67% of customer inquiries",
+          "Reduced average response time from 24 hours to 2 minutes",
+          "Customer satisfaction scores improved by 22%",
+          "Support team capacity increased by 40% without additional hiring"
+        ]
+      }
+    ]
+  },
+  
+  "12": {
+    id: "12",
+    process: [
+      "Security Assessment & Gap Analysis",
+      "Threat Modeling & Risk Assessment",
+      "Security Architecture Design",
+      "Implementation & Hardening",
+      "Testing & Validation",
+      "Monitoring & Incident Response",
+      "Continuous Security Improvement"
+    ],
+    benefits: [
+      "Protect sensitive data and intellectual property",
+      "Reduce risk of security breaches and data loss",
+      "Meet regulatory compliance requirements",
+      "Build customer trust through robust security",
+      "Minimize financial impact of security incidents",
+      "Enable secure digital transformation initiatives"
+    ],
+    technologies: [
+      "Network Security (Firewalls, IDS/IPS)",
+      "Endpoint Protection & EDR",
+      "Cloud Security (CASB, CSPM)",
+      "Identity & Access Management",
+      "Encryption & Data Protection",
+      "SIEM & Security Analytics",
+      "Penetration Testing Tools"
+    ],
+    pricing: [
+      {
+        name: "Security Assessment",
+        price: "$5,000 - $25,000",
+        features: [
+          "Comprehensive security audit",
+          "Vulnerability assessment",
+          "Policy & procedure review",
+          "Compliance gap analysis",
+          "Risk assessment report",
+          "Prioritized remediation plan",
+          "Executive summary presentation"
+        ]
+      },
+      {
+        name: "Security Implementation",
+        price: "$25,000 - $75,000",
+        features: [
+          "Security architecture design",
+          "Security controls implementation",
+          "Endpoint & network protection",
+          "Identity & access management",
+          "Data protection & encryption",
+          "Security monitoring setup",
+          "Staff security awareness training"
+        ]
+      },
+      {
+        name: "Enterprise Security Program",
+        price: "$75,000+",
+        features: [
+          "Comprehensive security strategy",
+          "Multi-layer defense implementation",
+          "Security operations center (SOC)",
+          "Advanced threat protection",
+          "Incident response planning",
+          "Regulatory compliance management",
+          "Executive security reporting",
+          "Ongoing security management"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How do I know if my organization needs a security assessment?",
+        answer: "Every organization that handles sensitive data, relies on technology for operations, or faces regulatory requirements should conduct regular security assessments. Warning signs that indicate an immediate need include recent security incidents, preparation for compliance audits, significant changes to IT infrastructure, before/after mergers or acquisitions, or if it's been more than a year since your last assessment."
+      },
+      {
+        question: "What's the difference between a vulnerability assessment and penetration testing?",
+        answer: "A vulnerability assessment is a systematic review of security weaknesses in your systems, typically using automated tools to identify known vulnerabilities. Penetration testing goes further by actively exploiting vulnerabilities to demonstrate how an attacker might gain access to your systems or data. While vulnerability assessments are broader and identify potential issues, penetration tests validate which vulnerabilities are actually exploitable in your environment."
+      },
+      {
+        question: "How do you handle sensitive information discovered during security assessments?",
+        answer: "We follow strict confidentiality protocols for all client engagements. All sensitive information is encrypted both in transit and at rest, access is limited to only essential team members, and findings are communicated through secure channels. We can sign custom NDAs, and upon project completion, we can securely destroy or return all client data according to your requirements."
+      },
+      {
+        question: "How do you stay current with evolving security threats?",
+        answer: "Our security professionals maintain industry certifications requiring continuous education, participate in security communities and threat intelligence sharing groups, and regularly attend specialized training and conferences. We subscribe to multiple threat intelligence feeds, conduct internal research, and maintain relationships with security researchers. This multi-faceted approach ensures we're aware of both established and emerging threats."
+      },
+      {
+        question: "What security compliance standards do you support?",
+        answer: "We provide compliance assistance for numerous frameworks including GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001, NIST CSF, CCPA/CPRA, CMMC, and industry-specific regulations. Our team includes certified compliance specialists who can help assess your current compliance status, implement required controls, prepare for audits, and develop ongoing compliance management programs tailored to your specific regulatory requirements."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Healthcare Provider Security Transformation",
+        description: "Implemented a comprehensive security program for a multi-location healthcare provider to protect patient data and achieve HIPAA compliance.",
+        results: [
+          "Achieved full HIPAA compliance with zero audit findings",
+          "Reduced security incidents by 94% year-over-year",
+          "Implemented secure telehealth capabilities",
+          "Established 24/7 security monitoring with automated alerts"
+        ]
+      },
+      {
+        title: "Financial Services Breach Response & Hardening",
+        description: "Responded to a security breach at a financial services firm and implemented comprehensive security improvements to prevent future incidents.",
+        results: [
+          "Contained breach within 4 hours of detection",
+          "Prevented data exfiltration with no customer data compromised",
+          "Implemented advanced threat protection reducing attack surface by 76%",
+          "Achieved PCI DSS compliance within 60 days"
+        ]
+      }
+    ]
+  },
+  
+  "13": {
+    id: "13",
+    process: [
+      "Blockchain Strategy & Use Case Analysis",
+      "Architecture Design & Protocol Selection",
+      "Smart Contract Development",
+      "Frontend & Integration Development",
+      "Security Auditing & Testing",
+      "Deployment & Network Launch",
+      "Maintenance & Upgrades"
+    ],
+    benefits: [
+      "Enhanced security through cryptographic verification",
+      "Increased transparency and auditability",
+      "Reduced intermediaries and associated costs",
+      "Improved trust in multi-party transactions",
+      "Tamper-proof record keeping",
+      "Programmable automation through smart contracts"
+    ],
+    technologies: [
+      "Ethereum / Solidity / EVM",
+      "Polygon / Binance Smart Chain / L2 Solutions",
+      "Hyperledger Fabric / Corda / Enterprise DLTs",
+      "IPFS / Filecoin / Decentralized Storage",
+      "Web3.js / ethers.js / dApp Frameworks",
+      "Hardhat / Truffle / Development Tools",
+      "MetaMask / Wallet Connect / Authentication"
+    ],
+    pricing: [
+      {
+        name: "Blockchain Consultation & POC",
+        price: "$10,000 - $30,000",
+        features: [
+          "Blockchain feasibility assessment",
+          "Use case definition & analysis",
+          "Technology stack recommendation",
+          "Architecture blueprint",
+          "Proof-of-concept development",
+          "Security considerations",
+          "Implementation roadmap"
+        ]
+      },
+      {
+        name: "Smart Contract & dApp Development",
+        price: "$30,000 - $100,000",
+        features: [
+          "Smart contract development",
+          "Frontend dApp interface",
+          "Wallet integration",
+          "Security auditing",
+          "Testing & quality assurance",
+          "Deployment to testnet/mainnet",
+          "Documentation & knowledge transfer"
+        ]
+      },
+      {
+        name: "Enterprise Blockchain Solution",
+        price: "$100,000+",
+        features: [
+          "Custom blockchain/DLT implementation",
+          "Complex smart contract systems",
+          "Integration with existing systems",
+          "Advanced security measures",
+          "Performance optimization",
+          "Governance mechanisms",
+          "Ongoing support & maintenance",
+          "Regulatory compliance features"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Which blockchain platform is right for my project?",
+        answer: "The ideal blockchain platform depends on your specific requirements. Ethereum is excellent for public applications and has the largest developer ecosystem, but has higher transaction costs. Alternatives like Polygon, Solana, or Avalanche offer lower fees and higher throughput. For enterprise applications requiring privacy and permissioned access, Hyperledger Fabric or R3 Corda may be more appropriate. We'll help evaluate factors like security needs, transaction volume, privacy requirements, and ecosystem support to recommend the best fit."
+      },
+      {
+        question: "How secure are blockchain applications and smart contracts?",
+        answer: "Blockchain technology provides inherent security through cryptographic verification and distributed consensus. However, smart contracts can contain vulnerabilities if not properly designed and tested. We implement multiple security measures including formal verification, comprehensive testing, third-party security audits, and following established best practices. We also implement governance mechanisms that allow for upgrades and emergency fixes when necessary."
+      },
+      {
+        question: "How do you handle blockchain scalability challenges?",
+        answer: "We address scalability through several approaches: selecting appropriate blockchain platforms based on expected transaction volume, implementing Layer 2 scaling solutions like rollups or state channels, optimizing smart contract code for gas efficiency, using off-chain storage for large data, and designing appropriate batching mechanisms. For enterprise solutions, we can implement private blockchain networks with higher throughput capabilities."
+      },
+      {
+        question: "Can blockchain solutions integrate with our existing systems?",
+        answer: "Yes, we design blockchain solutions that integrate with your existing IT infrastructure. We develop custom APIs and middleware to connect blockchain networks with traditional databases, ERP systems, CRM platforms, and other enterprise software. We can implement hybrid architectures where only specific functions leverage blockchain while maintaining compatibility with existing systems."
+      },
+      {
+        question: "What about regulatory compliance for blockchain projects?",
+        answer: "Regulatory requirements for blockchain vary by industry and jurisdiction. We stay current with evolving regulations and design solutions with compliance in mind. This may include implementing KYC/AML procedures, privacy features like zero-knowledge proofs, configurable access controls, and comprehensive audit trails. We can also work with your legal team to ensure the solution meets specific regulatory requirements in your industry."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Supply Chain Traceability Platform",
+        description: "Developed a blockchain-based supply chain tracking system for a multinational food producer to ensure product authenticity and streamline recalls.",
+        results: [
+          "Reduced product tracking time from days to seconds",
+          "Decreased fraudulent products by 97% in target markets",
+          "Streamlined recall process, reducing scope by 93%",
+          "Increased consumer trust with transparent origin verification"
+        ]
+      },
+      {
+        title: "Tokenized Real Estate Investment Platform",
+        description: "Created a blockchain platform enabling fractional ownership of real estate properties through tokenization, democratizing access to real estate investments.",
+        results: [
+          "Lowered minimum investment threshold from $25,000 to $500",
+          "Attracted 15,000+ investors in first year",
+          "Reduced settlement time from weeks to minutes",
+          "Decreased transaction costs by 82% compared to traditional methods"
+        ]
+      }
+    ]
+  },
+  
+  "14": {
+    id: "14",
+    process: [
+      "Discovery & Concept Development",
+      "Experience Design & Storyboarding",
+      "3D Modeling & Asset Creation",
+      "Environment & Interaction Design",
+      "Development & Programming",
+      "Testing & Optimization",
+      "Deployment & User Training"
+    ],
+    benefits: [
+      "Create immersive and engaging user experiences",
+      "Visualize products and concepts in interactive 3D",
+      "Reduce training costs with virtual simulations",
+      "Enable remote collaboration in shared virtual spaces",
+      "Enhance marketing and sales with interactive demonstrations",
+      "Improve learning outcomes with experiential education"
+    ],
+    technologies: [
+      "Unity / Unreal Engine",
+      "ARKit / ARCore / Vuforia",
+      "WebXR / A-Frame / Three.js",
+      "Oculus / Meta Quest / SteamVR",
+      "HoloLens / Magic Leap",
+      "Blender / Maya / 3D Modeling",
+      "Motion Capture / Photogrammetry"
+    ],
+    pricing: [
+      {
+        name: "AR/VR Experience",
+        price: "$15,000 - $50,000",
+        features: [
+          "Single platform development",
+          "Interactive 3D environment",
+          "Basic user interactions",
+          "Standard 3D assets",
+          "Performance optimization",
+          "Deployment assistance",
+          "30 days support"
+        ]
+      },
+      {
+        name: "Advanced Immersive Solution",
+        price: "$50,000 - $150,000",
+        features: [
+          "Multi-platform development",
+          "Custom 3D modeling & animation",
+          "Advanced interactions & physics",
+          "User analytics integration",
+          "Backend system integration",
+          "Comprehensive testing",
+          "3 months support & updates"
+        ]
+      },
+      {
+        name: "Enterprise XR Platform",
+        price: "$150,000+",
+        features: [
+          "Custom enterprise solution",
+          "Multi-user capabilities",
+          "Complex simulation systems",
+          "AI integration",
+          "Data visualization features",
+          "Integration with enterprise systems",
+          "Training & documentation",
+          "Ongoing development & support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What's the difference between VR, AR, and MR?",
+        answer: "Virtual Reality (VR) creates a completely immersive experience where users are transported to a fully digital environment, typically using a headset that blocks out the physical world. Augmented Reality (AR) overlays digital content onto the real world through a smartphone, tablet, or AR glasses, enhancing rather than replacing reality. Mixed Reality (MR) blends physical and digital worlds where virtual objects can interact with the real environment in real-time, often using headsets like Microsoft HoloLens. Each technology has different applications depending on your goals."
+      },
+      {
+        question: "Which industries can benefit from AR/VR solutions?",
+        answer: "AR/VR technologies have applications across numerous industries. In healthcare, they're used for surgical training and patient education. Manufacturing benefits from assembly instructions and remote expert assistance. Retail uses virtual try-on and product visualization. Education leverages immersive learning experiences. Real estate offers virtual property tours. Entertainment provides immersive gaming and experiences. Architecture and construction use spatial design visualization. The potential applications continue to expand as the technology matures."
+      },
+      {
+        question: "How long does it take to develop an AR/VR application?",
+        answer: "Development timelines vary based on complexity. A simple AR experience might take 1-2 months, while a comprehensive VR training simulation could require 4-8 months. Enterprise-level platforms with multiple features and integrations typically take 6-12 months. Factors affecting the timeline include complexity of 3D assets, interaction design, number of platforms supported, integration requirements, and testing needs."
+      },
+      {
+        question: "What hardware is required for users to experience AR/VR applications?",
+        answer: "For VR, users typically need a headset like Meta Quest, Valve Index, or HTC Vive, with options ranging from standalone devices to PC-connected systems. AR experiences can run on standard smartphones and tablets, making them more accessible. More advanced AR requires specialized glasses like Microsoft HoloLens or Magic Leap. WebXR applications can run in browsers on compatible devices. We can help determine the most appropriate hardware based on your use case, budget, and audience."
+      },
+      {
+        question: "How do you ensure good performance and prevent motion sickness in VR?",
+        answer: "We follow best practices including maintaining high and consistent frame rates (minimum 72fps), optimizing 3D assets and code, implementing comfortable locomotion methods, avoiding artificial camera movements, providing static reference points, and carefully designing user interfaces for spatial environments. We conduct extensive user testing with diverse participants to identify and address any comfort issues before release. For enterprise applications, we also provide customizable comfort settings for different user preferences."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Virtual Training Simulator for Manufacturing",
+        description: "Developed a VR training system for a manufacturing company to safely train employees on complex equipment operation and maintenance procedures.",
+        results: [
+          "Reduced training time by 67%",
+          "Decreased training-related accidents by 89%",
+          "Cut training costs by $245,000 annually",
+          "Improved knowledge retention by 32% compared to traditional methods"
+        ]
+      },
+      {
+        title: "AR Product Visualization for Retail",
+        description: "Created an AR application allowing customers to visualize furniture and home décor products in their actual living spaces before purchasing.",
+        results: [
+          "Increased conversion rate by 35%",
+          "Reduced product returns by 25%",
+          "Boosted average order value by 18%",
+          "Generated 3.2 million app downloads in first year"
+        ]
+      }
+    ]
+  },
+  
+  "15": {
+    id: "15",
+    process: [
+      "IoT Strategy & Requirements Analysis",
+      "Hardware Selection & Sensor Design",
+      "Connectivity & Communication Protocol Design",
+      "Firmware & Embedded Development",
+      "Cloud Platform & Backend Development",
+      "Data Analytics & Visualization",
+      "Security Implementation & Testing",
+      "Deployment & Maintenance"
+    ],
+    benefits: [
+      "Real-time monitoring and data collection",
+      "Automation of processes and operations",
+      "Predictive maintenance and reduced downtime",
+      "Enhanced operational efficiency",
+      "Data-driven decision making",
+      "Remote management of distributed systems",
+      "Energy and resource optimization"
+    ],
+    technologies: [
+      "Arduino / Raspberry Pi / ESP32",
+      "MQTT / CoAP / AMQP Protocols",
+      "LoRaWAN / Zigbee / BLE / 5G",
+      "AWS IoT / Azure IoT / Google Cloud IoT",
+      "Node-RED / ThingsBoard / Custom Dashboards",
+      "TinyML / Edge Computing",
+      "Industrial IoT Platforms"
+    ],
+    pricing: [
+      {
+        name: "IoT Proof of Concept",
+        price: "$15,000 - $35,000",
+        features: [
+          "IoT strategy consultation",
+          "Use case definition",
+          "Hardware prototype development",
+          "Basic firmware implementation",
+          "Simple cloud connectivity",
+          "Proof of concept demonstration",
+          "Feasibility report & recommendations"
+        ]
+      },
+      {
+        name: "IoT Solution Development",
+        price: "$35,000 - $100,000",
+        features: [
+          "End-to-end IoT system development",
+          "Custom hardware integration",
+          "Secure connectivity implementation",
+          "Cloud platform development",
+          "Mobile/web application",
+          "Data analytics & visualization",
+          "Testing & deployment support"
+        ]
+      },
+      {
+        name: "Enterprise IoT Platform",
+        price: "$100,000+",
+        features: [
+          "Large-scale IoT architecture",
+          "Multi-device fleet management",
+          "Advanced analytics & AI integration",
+          "Enterprise system integration",
+          "Custom dashboards & reporting",
+          "Comprehensive security framework",
+          "Scalable infrastructure design",
+          "Ongoing maintenance & support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How do you ensure security in IoT deployments?",
+        answer: "We implement a multi-layered security approach for IoT systems. This includes secure hardware with trusted execution environments, encrypted communication using TLS/DTLS, secure boot mechanisms, certificate-based device authentication, regular firmware updates, network segmentation, comprehensive access controls, and continuous security monitoring. We also conduct security assessments and penetration testing before deployment and implement a security incident response plan for ongoing protection."
+      },
+      {
+        question: "What connectivity options are available for IoT devices?",
+        answer: "IoT connectivity options include short-range technologies like Wi-Fi, Bluetooth LE, and Zigbee for local communications; cellular options like LTE-M, NB-IoT, and 5G for wide-area coverage; low-power wide-area networks (LPWAN) like LoRaWAN and Sigfox for long-range, low-bandwidth applications; and wired connections like Ethernet or RS-485 for industrial settings. We evaluate factors like power consumption, range requirements, bandwidth needs, and deployment environment to recommend the optimal connectivity solution."
+      },
+      {
+        question: "How do you handle data management in IoT projects?",
+        answer: "Our IoT data management approach includes edge processing to filter and pre-process data before transmission, efficient data transport using optimized protocols like MQTT, scalable cloud storage using time-series databases for IoT data, data processing pipelines for cleaning and normalization, analytics engines for extracting insights, data visualization tools for monitoring, and data retention policies that balance storage costs with analytical needs. We also implement data governance practices to ensure compliance with relevant regulations."
+      },
+      {
+        question: "Can IoT solutions integrate with our existing systems?",
+        answer: "Yes, we design IoT solutions to integrate with your existing infrastructure. This typically involves developing APIs and connectors for your enterprise systems (ERP, CRM, MES, etc.), implementing middleware for data transformation and protocol translation, using message queues for reliable system communication, creating unified data models, and ensuring backward compatibility. We have experience integrating with legacy industrial systems, building management systems, and various enterprise software platforms."
+      },
+      {
+        question: "What's the typical ROI timeframe for an IoT implementation?",
+        answer: "ROI timeframes vary by industry and use case, but most IoT implementations show returns within 12-24 months. Predictive maintenance solutions typically show ROI in 12-18 months through reduced downtime and maintenance costs. Energy management systems often achieve ROI in 18-24 months via reduced consumption. Asset tracking solutions can show returns in 6-12 months by preventing loss and optimizing utilization. We work with you to develop a business case with clear KPIs to track and measure ROI for your specific implementation."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Smart Factory Monitoring System",
+        description: "Implemented an IoT-based monitoring system for a manufacturing facility, connecting production equipment to provide real-time visibility and predictive maintenance capabilities.",
+        results: [
+          "Reduced unplanned downtime by 63%",
+          "Increased overall equipment effectiveness (OEE) by 28%",
+          "Decreased maintenance costs by 42%",
+          "Improved production throughput by 15%"
+        ]
+      },
+      {
+        title: "Smart Building Management Solution",
+        description: "Developed a comprehensive IoT system for commercial building management, integrating HVAC, lighting, security, and occupancy monitoring into a unified platform.",
+        results: [
+          "Reduced energy consumption by 32%",
+          "Lowered operational costs by $175,000 annually",
+          "Improved occupant comfort satisfaction scores by 45%",
+          "Enabled predictive maintenance, extending equipment lifespan by 20%"
+        ]
+      }
+    ]
+  },
+  
+  "16": {
+    id: "16",
+    process: [
+      "Business Requirements Analysis",
+      "Data Source Identification & Integration",
+      "Data Warehouse Design",
+      "ETL Process Development",
+      "Analytics Model Creation",
+      "Dashboard & Visualization Development",
+      "Insights Delivery & Training",
+      "Ongoing Optimization & Support"
+    ],
+    benefits: [
+      "Data-driven decision making across the organization",
+      "Consolidated view of business performance",
+      "Identification of trends and patterns",
+      "Improved operational efficiency",
+      "Enhanced forecasting and planning",
+      "Competitive market insights",
+      "Optimized resource allocation"
+    ],
+    technologies: [
+      "Power BI / Tableau / Looker",
+      "SQL / PostgreSQL / MySQL / SQL Server",
+      "Snowflake / Redshift / BigQuery",
+      "Python / R / Statistical Analysis",
+      "Airflow / dbt / ETL Tools",
+      "Hadoop / Spark / Big Data",
+      "Azure / AWS / GCP Analytics Services"
+    ],
+    pricing: [
+      {
+        name: "Analytics Assessment & Strategy",
+        price: "$10,000 - $25,000",
+        features: [
+          "Data maturity assessment",
+          "Business requirements analysis",
+          "Data source evaluation",
+          "Analytics roadmap development",
+          "Technology stack recommendation",
+          "Implementation plan",
+          "ROI projection"
+        ]
+      },
+      {
+        name: "BI Solution Implementation",
+        price: "$25,000 - $75,000",
+        features: [
+          "Data warehouse implementation",
+          "ETL pipeline development",
+          "Custom dashboard creation",
+          "Report automation",
+          "Self-service analytics setup",
+          "User training & documentation",
+          "3 months support"
+        ]
+      },
+      {
+        name: "Enterprise Analytics Platform",
+        price: "$75,000+",
+        features: [
+          "Enterprise data architecture",
+          "Data warehouse implementation",
+          "Real-time analytics capabilities",
+          "Machine learning integration",
+          "Custom BI platform development",
+          "Advanced security & governance",
+          "Ongoing support & optimization"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How long does it take to implement a business intelligence solution?",
+        answer: "Implementation timelines vary based on complexity and scope. A basic dashboard solution with limited data sources might take 4-8 weeks. A mid-sized business intelligence implementation with multiple data sources typically requires 2-4 months. Enterprise-scale analytics platforms with complex data integration, custom models, and organization-wide deployment usually take 4-8 months. We use an iterative approach to deliver value early and continuously throughout the implementation."
+      },
+      {
+        question: "What data sources can you integrate into a BI solution?",
+        answer: "We can integrate virtually any data source into your BI solution. Common sources include relational databases (SQL Server, MySQL, PostgreSQL), cloud applications (Salesforce, HubSpot, Workday), ERP and CRM systems, flat files (CSV, Excel), web analytics (Google Analytics, Adobe Analytics), social media platforms, IoT device data, and unstructured data sources. We have connectors for hundreds of standard systems and can develop custom connectors for proprietary or legacy systems."
+      },
+      {
+        question: "How do you ensure data quality in analytics solutions?",
+        answer: "Our data quality approach includes implementing data validation rules at the source and during ETL processes, creating data quality dashboards to monitor key metrics, establishing data governance procedures with clear ownership and stewardship, automated anomaly detection to flag potential issues, regular data profiling and cleansing, maintaining comprehensive data dictionaries and metadata, and continuous monitoring and improvement processes. We believe data quality is an ongoing process rather than a one-time effort."
+      },
+      {
+        question: "What's the difference between business intelligence and advanced analytics?",
+        answer: "Business Intelligence (BI) primarily focuses on descriptive analytics—reporting what has happened in the past and what's happening now through dashboards, reports, and visualizations. Advanced Analytics goes beyond description to include predictive analytics (forecasting future trends), prescriptive analytics (recommending actions), and diagnostic analytics (understanding why things happened). While BI helps monitor business performance and identify issues, advanced analytics helps predict outcomes and optimize decision-making using techniques like machine learning, statistical modeling, and simulation."
+      },
+      {
+        question: "How do you handle data security and privacy in analytics projects?",
+        answer: "We implement comprehensive security measures including role-based access controls, data encryption both at rest and in transit, secure authentication mechanisms, data anonymization and masking for sensitive information, detailed audit logging, and compliance with relevant regulations like GDPR, CCPA, or HIPAA. We also establish data governance policies that define data handling procedures, conduct security assessments of the analytics infrastructure, and provide training for users on security best practices. Our approach ensures that analytics capabilities don't compromise data security or privacy."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Retail Analytics Transformation",
+        description: "Developed a comprehensive analytics platform for a multi-location retail chain, integrating POS, inventory, e-commerce, and marketing data into unified dashboards.",
+        results: [
+          "Increased inventory turnover by 27%",
+          "Reduced stockouts by 32% while decreasing overall inventory by 15%",
+          "Improved marketing ROI by 42% through data-driven campaign optimization",
+          "Enabled $1.2M in cost savings through operational efficiency improvements"
+        ]
+      },
+      {
+        title: "Healthcare Provider Performance Analytics",
+        description: "Created a healthcare analytics solution integrating clinical, operational, and financial data to provide comprehensive performance insights across multiple facilities.",
+        results: [
+          "Reduced average patient wait times by 35%",
+          "Improved resource utilization by 28%",
+          "Decreased administrative costs by $870,000 annually",
+          "Enhanced patient satisfaction scores by 22% through data-driven service improvements"
+        ]
+      }
+    ]
+  },
+  
+  "17": {
+    id: "17",
+    process: [
+      "Business Analysis & Requirements Engineering",
+      "System Architecture Design",
+      "Development Planning & Team Assembly",
+      "Agile Development & Iteration",
+      "Quality Assurance & Testing",
+      "Deployment & Integration",
+      "Training & Knowledge Transfer",
+      "Support & Maintenance"
+    ],
+    benefits: [
+      "Streamlined business processes and workflows",
+      "Increased operational efficiency and productivity",
+      "Enhanced data integration across the organization",
+      "Improved decision making with real-time information",
+      "Reduced operational costs through automation",
+      "Scalable solutions that grow with your business",
+      "Competitive advantage through digital transformation"
+    ],
+    technologies: [
+      "Java / Spring / J2EE",
+      ".NET / C# / ASP.NET",
+      "Python / Django / Flask",
+      "Angular / React / Vue.js",
+      "Oracle / SQL Server / PostgreSQL",
+      "Microservices / API-First Architecture",
+      "Docker / Kubernetes / Cloud-Native",
+      "Enterprise Integration Patterns"
+    ],
+    pricing: [
+      {
+        name: "Enterprise Solution Assessment",
+        price: "$20,000 - $50,000",
+        features: [
+          "Business process analysis",
+          "System requirements gathering",
+          "Technical feasibility assessment",
+          "Architecture recommendation",
+          "Technology stack selection",
+          "Implementation roadmap",
+          "Total cost of ownership projection"
+        ]
+      },
+      {
+        name: "Custom Enterprise Application",
+        price: "$75,000 - $250,000",
+        features: [
+          "End-to-end application development",
+          "Custom business logic implementation",
+          "Database design & optimization",
+          "Integration with existing systems",
+          "User experience design",
+          "Comprehensive testing",
+          "Deployment & user training",
+          "3-6 months support"
+        ]
+      },
+      {
+        name: "Enterprise Transformation Program",
+        price: "$250,000+",
+        features: [
+          "Multi-system enterprise solution",
+          "Complex integrations & data migrations",
+          "Advanced security & compliance features",
+          "High availability & disaster recovery",
+          "Performance optimization at scale",
+          "Change management support",
+          "Extended maintenance & support",
+          "Continuous improvement program"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How do you ensure our enterprise software meets our specific business needs?",
+        answer: "We follow a thorough requirements engineering process that includes stakeholder interviews, workflow analysis, process mapping, and documentation of functional and non-functional requirements. We create detailed specifications and user stories that are validated by your team. Throughout development, we maintain regular feedback loops with demonstrations of working software to ensure alignment with business needs. Our iterative approach allows for refinement as the project progresses, ensuring the final solution precisely addresses your unique business requirements."
+      },
+      {
+        question: "How do you handle integration with our existing systems?",
+        answer: "Our integration approach begins with a comprehensive audit of your existing systems to understand their architecture, data models, and interfaces. We design integration patterns appropriate for your environment—whether API-based, message queues, ETL processes, or direct database connections. We implement proper error handling, logging, and monitoring to ensure reliable data exchange. For complex environments, we may recommend an Enterprise Service Bus (ESB) or API management platform to streamline integrations. We also create detailed documentation of all integration points for future maintenance."
+      },
+      {
+        question: "What methodologies do you use for enterprise software development?",
+        answer: "We primarily employ Agile methodologies (Scrum or SAFe for larger enterprises) to deliver value incrementally while maintaining flexibility. For highly regulated industries or when requirements are well-defined upfront, we may incorporate elements of traditional methodologies. Our hybrid approach emphasizes collaboration, transparency, and frequent delivery of working software while maintaining appropriate documentation and governance. We adapt our methodology to your organizational culture and project requirements, ensuring alignment with your existing processes."
+      },
+      {
+        question: "How do you ensure security in enterprise applications?",
+        answer: "Security is integrated throughout our development lifecycle, not added as an afterthought. We implement secure coding practices, conduct regular code reviews, and perform automated security testing. Our enterprise solutions include robust authentication, fine-grained authorization, data encryption, input validation, and protection against common vulnerabilities (OWASP Top 10). We conduct penetration testing and security assessments before deployment. For highly sensitive applications, we can implement additional security measures like multi-factor authentication, advanced threat protection, and comprehensive audit logging."
+      },
+      {
+        question: "What support and maintenance options do you offer after deployment?",
+        answer: "We offer flexible support and maintenance packages tailored to your needs. These typically include technical support via multiple channels, bug fixes, security patches, minor enhancements, performance monitoring, and regular health checks. We provide service level agreements (SLAs) with guaranteed response times based on issue severity. For mission-critical applications, we offer 24/7 support options. We also provide application management services where we take full responsibility for the ongoing operation and evolution of your enterprise software, allowing your team to focus on core business activities."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Manufacturing ERP Modernization",
+        description: "Developed a custom enterprise resource planning system for a manufacturing company, replacing legacy systems with a modern, integrated solution.",
+        results: [
+          "Reduced order processing time by 68%",
+          "Decreased inventory carrying costs by 24%",
+          "Improved production planning accuracy by 37%",
+          "Enabled real-time visibility across operations",
+          "Achieved ROI within 14 months of deployment"
+        ]
+      },
+      {
+        title: "Financial Services Workflow Automation",
+        description: "Created a comprehensive workflow automation platform for a financial services firm, digitizing paper-based processes and integrating disparate systems.",
+        results: [
+          "Reduced loan processing time from 7 days to 4 hours",
+          "Decreased operational costs by $1.8M annually",
+          "Improved compliance reporting accuracy to 99.9%",
+          "Enhanced customer satisfaction scores by 42%",
+          "Enabled 35% staff reallocation to value-added activities"
+        ]
+      }
+    ]
+  },
+  
+  "18": {
+    id: "18",
+    process: [
+      "QA Strategy & Test Planning",
+      "Test Case Development",
+      "Test Environment Setup",
+      "Manual Testing Execution",
+      "Automated Testing Implementation",
+      "Performance & Security Testing",
+      "Defect Reporting & Management",
+      "Continuous Quality Improvement"
+    ],
+    benefits: [
+      "Improved software quality and reliability",
+      "Reduced production defects and post-release issues",
+      "Faster time-to-market through efficient testing",
+      "Enhanced user experience and satisfaction",
+      "Decreased maintenance costs",
+      "Consistent product performance under various conditions",
+      "Compliance with industry standards and regulations"
+    ],
+    technologies: [
+      "Selenium / Playwright / Cypress",
+      "JUnit / TestNG / NUnit",
+      "Postman / REST Assured / SoapUI",
+      "JMeter / Gatling / LoadRunner",
+      "JIRA / TestRail / qTest",
+      "Jenkins / GitLab CI / GitHub Actions",
+      "Appium / XCTest / Espresso",
+      "SonarQube / Checkmarx / OWASP ZAP"
+    ],
+    pricing: [
+      {
+        name: "QA Assessment & Strategy",
+        price: "$5,000 - $15,000",
+        features: [
+          "Current testing process evaluation",
+          "Quality gaps identification",
+          "Test strategy development",
+          "Tool recommendation",
+          "Test automation feasibility analysis",
+          "QA process improvement roadmap",
+          "Testing metrics framework"
+        ]
+      },
+      {
+        name: "Comprehensive QA Implementation",
+        price: "$15,000 - $50,000",
+        features: [
+          "Test plan development",
+          "Test case creation & execution",
+          "Automated test framework setup",
+          "Core test automation implementation",
+          "Defect management process",
+          "Regression testing suite",
+          "Knowledge transfer & documentation"
+        ]
+      },
+      {
+        name: "Enterprise Testing Program",
+        price: "$50,000+",
+        features: [
+          "End-to-end testing strategy",
+          "Comprehensive test automation",
+          "Performance & security testing",
+          "DevOps/CI/CD testing integration",
+          "Test environment management",
+          "Advanced reporting & analytics",
+          "Dedicated QA team",
+          "Continuous quality monitoring"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "When should testing begin in the development lifecycle?",
+        answer: "Testing should begin as early as possible in the development lifecycle, not just at the end. In modern development practices, testing starts during the requirements and design phases with reviews and validations. For agile projects, testing is integrated throughout each sprint. This 'shift-left' approach helps identify defects earlier when they're less expensive to fix. Early testing activities include requirements validation, test planning, test case development, and test automation framework setup, all of which can begin before code is written."
+      },
+      {
+        question: "What types of testing do you provide?",
+        answer: "We offer comprehensive testing services including functional testing (manual and automated), integration testing, API testing, UI/UX testing, performance testing (load, stress, endurance), security testing, compatibility testing across browsers and devices, accessibility testing (WCAG compliance), localization testing, and user acceptance testing. We also provide specialized testing for mobile applications, database testing, and domain-specific testing for industries with unique requirements like healthcare or finance."
+      },
+      {
+        question: "How do you determine what to automate in testing?",
+        answer: "We follow a strategic approach to test automation by evaluating several factors: test frequency (tests run repeatedly are good candidates), stability of features (stable features are better for automation), complexity (medium-complexity tests often provide the best ROI), business criticality (core functions should be prioritized), and execution time (time-consuming tests benefit from automation). We typically recommend automating regression tests, data-driven scenarios, cross-browser/device tests, and performance tests while keeping exploratory testing, usability testing, and rapidly changing features for manual testing."
+      },
+      {
+        question: "How do you handle testing in an agile environment?",
+        answer: "In agile environments, we integrate testing throughout the sprint cycle rather than treating it as a separate phase. Our QA engineers collaborate closely with developers, participating in planning sessions and daily standups. We implement continuous testing practices with automated tests running in CI/CD pipelines. Test cases are developed alongside user stories, and acceptance criteria are defined upfront. We focus on quick feedback loops, maintaining a balance between automated and exploratory testing, and ensuring each feature is thoroughly tested before the sprint ends."
+      },
+      {
+        question: "What metrics do you use to measure testing effectiveness?",
+        answer: "We track multiple metrics to measure testing effectiveness, including defect density (defects per feature/module), defect leakage (defects found in production vs. testing), test coverage (requirements, code, and risk coverage), test execution efficiency (automation rate, execution time), defect resolution time, and customer-reported issues. For test automation, we monitor metrics like script reliability, maintenance effort, and ROI. We customize the metrics dashboard based on your specific quality goals and provide regular reporting to track improvements over time."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "E-commerce Platform Quality Transformation",
+        description: "Implemented a comprehensive quality assurance program for a major e-commerce platform, including automated testing and continuous integration.",
+        results: [
+          "Reduced critical production defects by 87%",
+          "Decreased regression testing time from 5 days to 6 hours",
+          "Improved release frequency from monthly to weekly cycles",
+          "Achieved 92% test automation coverage for core business flows",
+          "Enhanced customer satisfaction score by 28%"
+        ]
+      },
+      {
+        title: "Healthcare Application Compliance Testing",
+        description: "Developed and executed a specialized testing strategy for a healthcare application requiring strict regulatory compliance and data security.",
+        results: [
+          "Achieved full HIPAA and GDPR compliance with zero audit findings",
+          "Identified and remediated 24 potential security vulnerabilities",
+          "Reduced manual testing effort by 65% through strategic automation",
+          "Improved system reliability with 99.98% uptime post-implementation",
+          "Established continuous compliance monitoring framework"
+        ]
+      }
+    ]
+  },
+  
+  "19": {
+    id: "19",
+    process: [
+      "Requirements & Skills Assessment",
+      "Talent Sourcing & Screening",
+      "Technical Evaluation & Interviews",
+      "Team Matching & Selection",
+      "Onboarding & Integration",
+      "Performance Monitoring",
+      "Ongoing Support & Management",
+      "Knowledge Transfer & Transition"
+    ],
+    benefits: [
+      "Rapid access to specialized technical talent",
+      "Flexible scaling of team size based on project needs",
+      "Reduced hiring and onboarding time",
+      "Lower overhead costs compared to full-time hiring",
+      "Access to diverse skill sets and expertise",
+      "Accelerated project delivery timelines",
+      "Knowledge transfer to internal teams"
+    ],
+    technologies: [
+      "Software Development (All Languages)",
+      "DevOps & Cloud Engineering",
+      "Data Science & Analytics",
+      "UX/UI Design & Frontend",
+      "QA & Test Automation",
+      "Project & Product Management",
+      "Security & Compliance",
+      "Database & Infrastructure"
+    ],
+    pricing: [
+      {
+        name: "Individual Specialist",
+        price: "$75 - $150/hour",
+        features: [
+          "Single expert resource",
+          "Flexible engagement terms",
+          "Part-time or full-time availability",
+          "Weekly status reporting",
+          "Direct communication channels",
+          "Performance guarantees",
+          "Replacement option if needed"
+        ]
+      },
+      {
+        name: "Dedicated Team",
+        price: "$10,000 - $50,000/month",
+        features: [
+          "3-10 person specialized team",
+          "Dedicated team lead/manager",
+          "Cross-functional skill coverage",
+          "Agile team processes",
+          "Regular progress reviews",
+          "Collaborative tools integration",
+          "Scalable team composition"
+        ]
+      },
+      {
+        name: "Enterprise Talent Solution",
+        price: "Custom Pricing",
+        features: [
+          "Large-scale team augmentation",
+          "Multiple project support",
+          "Dedicated delivery manager",
+          "Custom SLAs & reporting",
+          "Specialized recruitment pipeline",
+          "Ongoing training & skill development",
+          "Strategic resource planning",
+          "Long-term partnership model"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How quickly can you provide qualified staff for our project?",
+        answer: "Our typical timeframe for providing qualified candidates is 1-3 weeks depending on the specificity and rarity of the required skills. For common roles like full-stack developers, QA engineers, or project managers, we can often present candidates within 5-7 business days. For highly specialized positions or niche technologies, it may take 2-3 weeks to ensure proper vetting. We maintain a large talent network and can expedite the process for urgent needs, sometimes providing pre-vetted candidates within 48-72 hours for critical situations."
+      },
+      {
+        question: "How do you ensure the quality of your technical talent?",
+        answer: "We employ a rigorous multi-stage vetting process that includes technical skill assessment, practical coding tests or portfolio reviews, multiple technical interviews with senior engineers, soft skills evaluation, background and reference checks, and ongoing performance monitoring. Less than 5% of applicants pass our complete vetting process. We also provide regular skill development and training to our talent pool to ensure they stay current with evolving technologies. Additionally, we offer a replacement guarantee if a resource doesn't meet your expectations within the first 30 days."
+      },
+      {
+        question: "What engagement models do you offer for staff augmentation?",
+        answer: "We offer several flexible engagement models: Time & Materials (hourly or daily rates with flexible scaling), Monthly Retainer (dedicated resources for a fixed monthly fee), Project-Based (fixed team for specific deliverables), and BOT (Build-Operate-Transfer for long-term projects with eventual team transition). Each model can be customized with options for full-time or part-time resources, onsite/remote/hybrid work arrangements, and various contract durations from short-term (3 months) to long-term engagements (12+ months)."
+      },
+      {
+        question: "How do you handle the onboarding and integration of augmented staff?",
+        answer: "Our onboarding process begins before the official start date with pre-boarding activities including environment setup, documentation review, and project familiarization. We conduct a structured onboarding program covering your company culture, processes, tools, and project specifics. A dedicated integration manager facilitates the process and ensures smooth communication. We use a buddy system pairing new team members with existing staff and hold regular check-ins during the first few weeks. We also provide cultural training for offshore resources to ensure effective collaboration across different regions."
+      },
+      {
+        question: "What happens if we're not satisfied with a team member's performance?",
+        answer: "If you're not satisfied with a team member's performance, we take immediate action. First, we'll work with you to clearly identify the issues and implement an improvement plan if appropriate. If the concerns cannot be addressed through coaching, we'll replace the team member at no additional cost within our guarantee period (typically 30 days from start). For longer engagements, we maintain backup resources with similar skill sets who are familiar with your project, allowing for quick transitions when needed. Our goal is to minimize any disruption to your project while ensuring you have the right talent for your needs."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Enterprise Digital Transformation Team",
+        description: "Provided a cross-functional team of 15 specialists to accelerate a financial institution's digital transformation initiative when internal hiring couldn't meet the aggressive timeline.",
+        results: [
+          "Reduced time-to-market for new digital platform by 40%",
+          "Saved approximately $1.2M in recruitment and onboarding costs",
+          "Successfully transferred knowledge to internal team over 18 months",
+          "Enabled 24/7 development cycle with distributed team model",
+          "Delivered all project milestones on schedule and within budget"
+        ]
+      },
+      {
+        title: "Specialized Skills Gap Solution",
+        description: "Supplied specialized DevOps and cloud security experts to a healthcare technology company facing critical skills gaps during their cloud migration project.",
+        results: [
+          "Completed AWS migration 2 months ahead of schedule",
+          "Implemented security controls that passed compliance audit with zero findings",
+          "Reduced infrastructure costs by 35% through optimization",
+          "Established automated CI/CD pipelines reducing deployment time by 80%",
+          "Trained internal staff to maintain the new infrastructure independently"
+        ]
+      }
+    ]
+  },
+  
+  "20": {
+    id: "20",
+    process: [
+      "Digital Maturity Assessment",
+      "Vision & Strategy Development",
+      "Roadmap Creation",
+      "Technology Selection & Architecture",
+      "Agile Implementation & Delivery",
+      "Change Management & Adoption",
+      "Capability Building & Training",
+      "Continuous Improvement & Innovation"
+    ],
+    benefits: [
+      "Enhanced customer experience and engagement",
+      "Streamlined operations and increased efficiency",
+      "Data-driven decision making capabilities",
+      "Improved agility and faster time to market",
+      "New revenue streams and business models",
+      "Increased competitive advantage",
+      "Future-proofed organization with digital capabilities"
+    ],
+    technologies: [
+      "Cloud Platforms & Migration",
+      "Digital Experience Platforms",
+      "API & Integration Frameworks",
+      "Data Analytics & AI/ML",
+      "Process Automation & RPA",
+      "Digital Workplace Solutions",
+      "Customer Experience Technologies",
+      "Legacy Modernization Tools"
+    ],
+    pricing: [
+      {
+        name: "Digital Assessment & Strategy",
+        price: "$50,000 - $150,000",
+        features: [
+          "Digital maturity assessment",
+          "Competitive landscape analysis",
+          "Technology stack evaluation",
+          "Digital strategy development",
+          "Business case creation",
+          "Implementation roadmap",
+          "Executive alignment workshop"
+        ]
+      },
+      {
+        name: "Focused Transformation Initiative",
+        price: "$150,000 - $500,000",
+        features: [
+          "Single area transformation (e.g., customer experience)",
+          "Process redesign & optimization",
+          "Technology implementation",
+          "Change management program",
+          "Staff capability building",
+          "Metrics framework & measurement",
+          "6-12 month implementation"
+        ]
+      },
+      {
+        name: "Enterprise Digital Transformation",
+        price: "$500,000+",
+        features: [
+          "Organization-wide transformation",
+          "Multi-workstream implementation",
+          "Technology ecosystem development",
+          "Data & analytics foundation",
+          "Digital operating model design",
+          "Innovation program establishment",
+          "Long-term transformation partnership",
+          "Comprehensive change management"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How long does a digital transformation initiative typically take?",
+        answer: "Digital transformation timelines vary significantly based on scope, organizational size, and complexity. A focused transformation of a specific business function typically takes 6-12 months to show meaningful results. Department-level transformations usually require 12-18 months. Enterprise-wide digital transformations are multi-year journeys, often spanning 2-5 years with multiple phases. We use an iterative approach to deliver value incrementally, with initial results visible within the first 3-6 months, rather than waiting for the entire transformation to complete."
+      },
+      {
+        question: "How do you handle change management during digital transformation?",
+        answer: "Our change management approach is comprehensive and integrated throughout the transformation journey. We begin with stakeholder analysis and impact assessment to understand who will be affected and how. We develop a strategic communication plan with tailored messaging for different audiences. We identify and empower change champions within your organization. We implement training programs to build necessary skills and capabilities. We create feedback mechanisms to address concerns promptly. And we establish metrics to measure adoption and engagement. Throughout the process, we emphasize the 'why' behind changes to build understanding and buy-in at all levels of the organization."
+      },
+      {
+        question: "How do you measure the success of digital transformation?",
+        answer: "We establish a balanced scorecard of metrics aligned with your specific transformation objectives. These typically include business outcomes (revenue growth, cost reduction, market share), operational metrics (efficiency, cycle time, quality), customer metrics (satisfaction, retention, lifetime value), and digital capabilities (adoption rates, digital interactions, data utilization). We establish baselines before transformation begins and track progress regularly. We also measure leading indicators that predict future success, not just lagging indicators of past performance. Our approach ensures that transformation efforts remain focused on delivering tangible business value."
+      },
+      {
+        question: "How do you handle legacy systems during digital transformation?",
+        answer: "We take a pragmatic approach to legacy systems based on their business value, technical condition, and strategic importance. Options include: modernization (updating while preserving core functionality), replacement (phasing out and implementing new solutions), wrapping (building APIs around legacy systems to extend their utility), replatforming (moving to modern infrastructure while preserving functionality), or retirement (for systems no longer providing value). We often implement a bimodal IT approach, allowing for continued operation of legacy systems while gradually transitioning to modern alternatives in a way that minimizes business disruption."
+      },
+      {
+        question: "How do you ensure our organization develops the right digital capabilities?",
+        answer: "We focus on building sustainable digital capabilities through several approaches. We conduct skills assessments to identify gaps and develop targeted training programs. We implement knowledge transfer from our experts to your team throughout the engagement. We establish centers of excellence for critical capabilities like data analytics or customer experience. We help redesign roles and responsibilities to align with digital ways of working. We create internal communities of practice to share knowledge. And we develop ongoing learning programs to keep skills current as technologies evolve. Our goal is to leave your organization self-sufficient with the capabilities needed for continued digital evolution."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Retail Omnichannel Transformation",
+        description: "Led a comprehensive digital transformation for a traditional retailer, creating a seamless omnichannel experience across physical stores, e-commerce, and mobile platforms.",
+        results: [
+          "Increased digital sales by 215% within 18 months",
+          "Improved customer satisfaction scores by 42%",
+          "Reduced operational costs by 28% through process automation",
+          "Decreased time-to-market for new offerings from months to weeks",
+          "Established data-driven decision making across the organization"
+        ]
+      },
+      {
+        title: "Manufacturing Digital Operations Transformation",
+        description: "Transformed operations for a manufacturing company through implementation of IoT, advanced analytics, and intelligent automation across their production facilities.",
+        results: [
+          "Improved overall equipment effectiveness (OEE) by 34%",
+          "Reduced unplanned downtime by 72%",
+          "Decreased quality defects by 45% through predictive analytics",
+          "Lowered maintenance costs by 38% with condition-based monitoring",
+          "Created new service-based revenue streams worth $15M annually"
+        ]
+      }
+    ]
   }
 };
 
