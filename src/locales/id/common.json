@@ -15,6 +15,17 @@
   "next": "Berikutnya",
   "previousPage": "Pergi ke halaman sebelumnya",
   "nextPage": "Pergi ke halaman berikutnya",
+  "services": "Layanan",
+  "skills": "Keahlian",
+  "about": "Tentang",
+  "search": "Cari",
+  "notFound": "Halaman Tidak Ditemukan",
+  "notFoundDescription": "Maaf, halaman yang Anda cari tidak ada atau telah dipindahkan.",
+  "backToHome": "Kembali ke Beranda",
+  "error": "Kesalahan",
+  "errorDescription": "Maaf, terjadi kesalahan.",
+  "refresh": "Segarkan Halaman",
+  "loading": "Memuat...",
   "portfolio": {
     "fullstack": "Full Stack",
     "softwareEngineer": "Software Engineer",
@@ -42,6 +53,15 @@
     "bachelorDescription": "Mempelajari dasar-dasar ilmu komputer, algoritma, struktur data, dan pengembangan perangkat lunak."
   },
   "contact": {
-    "contactMe": "Hubungi Saya"
+    "contactMe": "Hubungi Saya",
+    "getInTouch": "Mari Terhubung",
+    "contactDescription": "Punya proyek dalam pikiran atau ingin mendiskusikan potensi kolaborasi? Jangan ragu untuk menghubungi.",
+    "sendMessage": "Kirim Pesan",
+    "contactInfo": "Informasi Kontak",
+    "email": "Email",
+    "phone": "Telepon",
+    "location": "Lokasi",
+    "followMe": "Ikuti Saya",
+    "socialMedia": "Media Sosial"
   }
 } 

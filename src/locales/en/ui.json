@@ -15,6 +15,51 @@
     "dark": "Dark mode"
   },
   "contact": {
-    "contactMe": "Contact Me"
+    "contactMe": "Contact Me",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Error sending message. Please try again.",
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "messagePlaceholder": "How can I help you?",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "your.email@example.com",
+    "subjectPlaceholder": "What is this regarding?"
+  },
+  "command": {
+    "search": "Search...",
+    "noResults": "No results found",
+    "actions": "Actions",
+    "pages": "Pages",
+    "themes": "Themes",
+    "navigation": "Navigation",
+    "close": "Close",
+    "open": "Open command palette"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}",
+    "of": "of {{total}}",
+    "goTo": "Go to page {{page}}"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "search": "Search"
   }
 } 

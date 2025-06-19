@@ -15,6 +15,17 @@
   "next": "Next",
   "previousPage": "Go to previous page",
   "nextPage": "Go to next page",
+  "services": "Services",
+  "skills": "Skills",
+  "about": "About",
+  "search": "Search",
+  "notFound": "Page Not Found",
+  "notFoundDescription": "Sorry, the page you're looking for doesn't exist or has been moved.",
+  "backToHome": "Back to Home",
+  "error": "Error",
+  "errorDescription": "Sorry, something went wrong.",
+  "refresh": "Refresh Page",
+  "loading": "Loading...",
   "portfolio": {
     "fullstack": "Full Stack",
     "softwareEngineer": "Software Engineer",
@@ -42,6 +53,15 @@
     "bachelorDescription": "Studied computer science fundamentals, algorithms, data structures, and software development."
   },
   "contact": {
-    "contactMe": "Contact Me"
+    "contactMe": "Contact Me",
+    "getInTouch": "Get in Touch",
+    "contactDescription": "Have a project in mind or want to discuss a potential collaboration? Feel free to reach out.",
+    "sendMessage": "Send Message",
+    "contactInfo": "Contact Information",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "followMe": "Follow Me",
+    "socialMedia": "Social Media"
   }
 } 

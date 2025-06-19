@@ -15,6 +15,51 @@
     "dark": "Mode gelap"
   },
   "contact": {
-    "contactMe": "Hubungi Saya"
+    "contactMe": "Hubungi Saya",
+    "name": "Nama",
+    "email": "Email",
+    "subject": "Subjek",
+    "message": "Pesan",
+    "send": "Kirim Pesan",
+    "sending": "Mengirim...",
+    "success": "Pesan berhasil dikirim!",
+    "error": "Gagal mengirim pesan. Silakan coba lagi.",
+    "required": "Bidang ini wajib diisi",
+    "invalidEmail": "Silakan masukkan alamat email yang valid",
+    "messagePlaceholder": "Bagaimana saya bisa membantu Anda?",
+    "namePlaceholder": "Nama Anda",
+    "emailPlaceholder": "email.anda@contoh.com",
+    "subjectPlaceholder": "Mengenai apa ini?"
+  },
+  "command": {
+    "search": "Cari...",
+    "noResults": "Tidak ada hasil ditemukan",
+    "actions": "Tindakan",
+    "pages": "Halaman",
+    "themes": "Tema",
+    "navigation": "Navigasi",
+    "close": "Tutup",
+    "open": "Buka palet perintah"
+  },
+  "pagination": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "page": "Halaman {{page}}",
+    "of": "dari {{total}}",
+    "goTo": "Pergi ke halaman {{page}}"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "retry": "Coba lagi",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "submit": "Kirim",
+    "save": "Simpan",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "view": "Lihat",
+    "search": "Cari"
   }
 } 
