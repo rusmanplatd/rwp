@@ -8,23 +8,284 @@
   "pageDescription": "Explore the range of services I offer to help you build modern, scalable web applications",
   "webDevelopment": {
     "title": "Web Development",
-    "description": "Custom web application development with modern technologies"
+    "description": "Custom web application development with modern technologies",
+    "features": {
+      "custom": "Custom Solutions",
+      "responsive": "Responsive Design",
+      "seo": "SEO Optimization",
+      "performance": "Performance Tuning"
+    },
+    "process": {
+      "discovery": "Requirements Discovery",
+      "design": "UI/UX Design",
+      "frontend": "Frontend Development",
+      "backend": "Backend Development",
+      "testing": "Testing & QA",
+      "deployment": "Deployment",
+      "maintenance": "Maintenance & Support"
+    },
+    "benefits": {
+      "customSolutions": "Tailored solutions for your specific business needs",
+      "responsiveDesign": "Websites that work perfectly on all devices",
+      "scalableArchitecture": "Scalable architecture that grows with your business",
+      "seoFriendly": "SEO-friendly development for better visibility",
+      "performanceOptimization": "Performance optimization for faster loading",
+      "secureDevelopment": "Secure development practices to protect your data"
+    },
+    "technologies": {
+      "react": "React",
+      "angular": "Angular",
+      "node": "Node.js",
+      "django": "Django",
+      "database": "SQL & NoSQL Databases",
+      "cloud": "Cloud Services",
+      "api": "RESTful APIs"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Basic Website",
+        "price": "$2,500+",
+        "features": {
+          "pages": "Up to 5 pages",
+          "responsive": "Responsive design",
+          "seo": "Basic SEO setup",
+          "cms": "Content management system",
+          "contact": "Contact form",
+          "support": "1 month support"
+        }
+      },
+      "advanced": {
+        "name": "Advanced Website",
+        "price": "$5,000+",
+        "features": {
+          "functionality": "Custom functionality",
+          "authentication": "User authentication",
+          "database": "Database integration",
+          "api": "API integration",
+          "dashboard": "Admin dashboard",
+          "analytics": "Analytics setup",
+          "support": "3 months support"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise Solution",
+        "price": "$10,000+",
+        "features": {
+          "logic": "Complex business logic",
+          "api": "Custom API development",
+          "architecture": "Scalable architecture",
+          "security": "Advanced security features",
+          "infrastructure": "Cloud infrastructure setup",
+          "integrations": "Third-party integrations",
+          "support": "6 months support"
+        }
+      }
+    },
+    "faqs": {
+      "timeline": {
+        "question": "How long does it take to develop a website?",
+        "answer": "Development timeline depends on the complexity of the project. A basic website can take 2-4 weeks, while more complex applications may take 2-6 months."
+      },
+      "mobile": {
+        "question": "Will my website work on mobile devices?",
+        "answer": "Yes, all our websites are built with responsive design to ensure they work perfectly on all devices including smartphones, tablets, and desktops."
+      },
+      "maintenance": {
+        "question": "Do you provide ongoing maintenance?",
+        "answer": "Yes, we offer various maintenance packages to keep your website secure, up-to-date, and running smoothly after launch."
+      },
+      "hosting": {
+        "question": "Do you provide hosting services?",
+        "answer": "Yes, we can recommend and set up hosting solutions based on your needs, or work with your existing hosting provider."
+      },
+      "redesign": {
+        "question": "Can you redesign my existing website?",
+        "answer": "Absolutely! We can redesign your existing website to improve its look, functionality, and performance while preserving your content and SEO value."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "E-commerce Platform Redesign",
+        "description": "We redesigned and rebuilt an e-commerce platform for a retail client, focusing on user experience and performance optimization.",
+        "results": {
+          "conversion": "35% increase in conversion rate",
+          "speed": "70% improvement in page load speed",
+          "abandonment": "25% reduction in cart abandonment",
+          "mobile": "50% increase in mobile sales"
+        }
+      },
+      "saas": {
+        "title": "SaaS Application Development",
+        "description": "We built a cloud-based SaaS application for project management with real-time collaboration features.",
+        "results": {
+          "users": "10,000+ active users within 6 months",
+          "uptime": "99.9% uptime since launch",
+          "tasks": "Over 1 million tasks managed",
+          "completion": "28% improvement in project completion time"
+        }
+      }
+    }
   },
   "mobileDevelopment": {
     "title": "Mobile Development",
-    "description": "Native and cross-platform mobile application development"
+    "description": "Native and cross-platform mobile application development",
+    "features": {
+      "native": "Native Apps",
+      "cross": "Cross-Platform",
+      "offline": "Offline Functionality",
+      "push": "Push Notifications"
+    },
+    "process": {
+      "discovery": "Requirements Analysis",
+      "design": "UI/UX Design",
+      "architecture": "App Architecture",
+      "development": "Development",
+      "testing": "Testing on Multiple Devices",
+      "deployment": "App Store Submission",
+      "support": "Ongoing Support"
+    },
+    "benefits": {
+      "reach": "Reach users on their preferred devices",
+      "engagement": "Increase user engagement with mobile-first experiences",
+      "crossPlatform": "Deploy to multiple platforms from a single codebase",
+      "offline": "Provide functionality even when offline",
+      "notifications": "Engage users with push notifications",
+      "hardware": "Access device hardware features"
+    },
+    "technologies": {
+      "ios": "iOS (Swift)",
+      "android": "Android (Kotlin)",
+      "reactNative": "React Native",
+      "flutter": "Flutter",
+      "firebase": "Firebase",
+      "aws": "AWS Mobile Services",
+      "native": "Native SDKs"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Starter App",
+        "price": "$5,000+",
+        "features": {
+          "platform": "Single platform (iOS or Android)",
+          "design": "Basic UI design",
+          "screens": "Up to 5 screens",
+          "functionality": "Basic functionality",
+          "authentication": "User authentication",
+          "support": "1 month support"
+        }
+      },
+      "professional": {
+        "name": "Professional App",
+        "price": "$10,000+",
+        "features": {
+          "platform": "Both iOS and Android",
+          "design": "Custom UI/UX design",
+          "screens": "Up to 10 screens",
+          "functionality": "Advanced functionality",
+          "integrations": "API integrations",
+          "notifications": "Push notifications",
+          "support": "3 months support"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise App",
+        "price": "$20,000+",
+        "features": {
+          "platform": "Both iOS and Android",
+          "design": "Premium UI/UX design",
+          "screens": "Unlimited screens",
+          "functionality": "Complex functionality",
+          "integrations": "Multiple API integrations",
+          "security": "Advanced security features",
+          "analytics": "In-app analytics",
+          "support": "6 months support"
+        }
+      }
+    },
+    "faqs": {
+      "platform": {
+        "question": "Should I develop for iOS or Android?",
+        "answer": "It depends on your target audience. If possible, we recommend developing for both platforms to maximize reach, which can be done cost-effectively using cross-platform technologies."
+      },
+      "native": {
+        "question": "What's the difference between native and cross-platform development?",
+        "answer": "Native apps are built specifically for one platform (iOS or Android) and offer the best performance and access to all device features. Cross-platform apps use a single codebase for both platforms, reducing development time and cost."
+      },
+      "timeline": {
+        "question": "How long does it take to develop a mobile app?",
+        "answer": "Development time varies based on complexity. A simple app might take 2-3 months, while complex apps can take 6+ months to develop and test properly."
+      },
+      "publish": {
+        "question": "How do you handle app store submissions?",
+        "answer": "We manage the entire process of submitting your app to the Apple App Store and Google Play Store, ensuring it meets all requirements and guidelines for approval."
+      },
+      "maintenance": {
+        "question": "What happens after my app is launched?",
+        "answer": "We offer ongoing maintenance and support to keep your app running smoothly, fix any issues, and implement updates as operating systems evolve."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "Retail Mobile App",
+        "description": "We developed a mobile shopping app for a retail chain with in-store features and personalized recommendations.",
+        "results": {
+          "sales": "22% increase in mobile sales",
+          "engagement": "Average session time increased by 3 minutes",
+          "conversion": "15% higher conversion rate compared to mobile web",
+          "retention": "68% user retention after 3 months"
+        }
+      },
+      "healthcare": {
+        "title": "Healthcare Patient App",
+        "description": "We created a patient engagement app for a healthcare provider to streamline appointments and communication.",
+        "results": {
+          "adoption": "75% patient adoption rate",
+          "satisfaction": "92% patient satisfaction score",
+          "efficiency": "30% reduction in missed appointments",
+          "communication": "40% decrease in phone call volume"
+        }
+      }
+    }
   },
   "uiUxDesign": {
     "title": "UI/UX Design",
-    "description": "User-centered design for web and mobile applications"
+    "description": "User-centered design for web and mobile applications",
+    "features": {
+      "userResearch": "User Research",
+      "wireframing": "Wireframing",
+      "prototyping": "Interactive Prototypes",
+      "testing": "Usability Testing"
+    }
   },
   "cloudServices": {
     "title": "Cloud Services",
-    "description": "Cloud infrastructure setup, deployment, and management"
+    "description": "Cloud infrastructure setup, deployment, and management",
+    "features": {
+      "migration": "Cloud Migration",
+      "architecture": "Cloud Architecture",
+      "optimization": "Cost Optimization",
+      "security": "Security Implementation"
+    }
+  },
+  "dataAnalytics": {
+    "title": "Data Analytics",
+    "description": "Transform your data into actionable insights",
+    "features": {
+      "dataVisualization": "Data Visualization",
+      "businessIntelligence": "Business Intelligence",
+      "predictiveAnalytics": "Predictive Analytics",
+      "customDashboards": "Custom Dashboards"
+    }
   },
   "databaseDesign": {
     "title": "Database Design",
-    "description": "Scalable and efficient database architecture and optimization"
+    "description": "Scalable and efficient database architecture and optimization",
+    "features": {
+      "schema": "Schema Design",
+      "optimization": "Performance Optimization",
+      "migration": "Data Migration",
+      "scaling": "Scaling Solutions"
+    }
   },
   "notFound": "Service Not Found",
   "notFoundDescription": "Sorry, the service you're looking for doesn't exist or has been removed.",
