@@ -1,0 +1,18 @@
+{
+  "home": "Beranda",
+  "projects": "Proyek",
+  "blog": "Blog",
+  "contact": "Kontak",
+  "close": "Tutup",
+  "commandPalette": "Palet Perintah",
+  "searchCommand": "Cari perintah untuk dijalankan...",
+  "sidebar": "Sidebar",
+  "sidebarDescription": "Menampilkan sidebar mobile.",
+  "toggleSidebar": "Alihkan Sidebar",
+  "more": "Lainnya",
+  "morePages": "Halaman lainnya",
+  "previous": "Sebelumnya",
+  "next": "Selanjutnya",
+  "previousPage": "Ke halaman sebelumnya",
+  "nextPage": "Ke halaman berikutnya"
+} 

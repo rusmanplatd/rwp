@@ -1,0 +1,95 @@
+{
+  "title": "Proyek",
+  "viewDetails": "Lihat Detail",
+  "featuredProjects": "Proyek Unggulan",
+  "backToProjects": "Kembali ke Proyek",
+  "viewSource": "Lihat Kode Sumber",
+  "liveDemo": "Demo Langsung",
+  "timeline": "Timeline",
+  "techStack": "Tech Stack",
+  "teamSize": "Ukuran Tim",
+  "overview": "Ikhtisar",
+  "features": "Fitur",
+  "challengesSolutions": "Tantangan & Solusi",
+  "frontend": "Frontend",
+  "backend": "Backend",
+  "deployment": "Deployment",
+  "challenges": "Tantangan",
+  "solutions": "Solusi",
+  "interestedWorking": "Tertarik untuk bekerja sama?",
+  "noScreenshots": "Tidak Ada Screenshot",
+  "screenshotAlt": "Screenshot proyek {{number}}",
+  "imageNotAvailable": "Gambar Tidak Tersedia",
+  "goToSlide": "Ke slide {{number}}",
+  "previousSlide": "Slide sebelumnya",
+  "nextSlide": "Slide berikutnya",
+  "tags": {
+    "stripe": "Stripe",
+    "websockets": "WebSockets",
+    "reactquery": "React Query",
+    "socketio": "Socket.io",
+    "vercel": "Vercel",
+    "mongodbatlas": "MongoDB Atlas",
+    "githubactions": "GitHub Actions",
+    "react": "React",
+    "node.js": "Node.js",
+    "postgresql": "PostgreSQL",
+    "typescript": "TypeScript",
+    "next.js": "Next.js",
+    "mongodb": "MongoDB"
+  },
+  "featureItems": {
+    "userAuth": "Autentikasi dan profil pengguna",
+    "productCatalog": "Katalog produk dengan kategori dan pencarian",
+    "shoppingCart": "Keranjang belanja dan proses checkout",
+    "paymentProcessing": "Pemrosesan pembayaran dengan Stripe",
+    "orderTracking": "Pelacakan dan riwayat pesanan",
+    "adminDashboard": "Dashboard admin untuk manajemen inventaris",
+    "salesAnalytics": "Analitik dan pelaporan penjualan",
+    "dragDrop": "Manajemen tugas drag-and-drop",
+    "realTimeCollab": "Kolaborasi real-time",
+    "teamWorkspaces": "Workspace tim dan izin",
+    "taskComments": "Komentar dan lampiran tugas",
+    "customWorkflows": "Alur kerja dan label yang dapat disesuaikan",
+    "calendarViews": "Tampilan kalender dan timeline",
+    "analyticsBoard": "Dashboard analitik kinerja"
+  },
+  "challengeItems": {
+    "realTimeInventory": "Mengimplementasikan pembaruan inventaris real-time di beberapa sesi",
+    "securePayment": "Membangun sistem pemrosesan pembayaran yang aman",
+    "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk besar",
+    "realTimePerformance": "Mengimplementasikan pembaruan real-time tanpa penurunan kinerja",
+    "permissionSystem": "Membangun sistem izin yang fleksibel untuk berbagai peran tim",
+    "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di berbagai perangkat"
+  },
+  "solutionItems": {
+    "websockets": "Menggunakan WebSockets untuk pembaruan real-time antar klien",
+    "stripeIntegration": "Mengintegrasikan API pembayaran aman Stripe dengan alur checkout kustom",
+    "dbIndexing": "Mengimplementasikan strategi pengindeksan database dan caching kueri",
+    "socketio": "Menggunakan Socket.io dengan penanganan event yang dioptimalkan untuk pembaruan real-time",
+    "roleBasedAccess": "Mengembangkan sistem kontrol akses berbasis peran dengan izin terperinci",
+    "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh"
+  },
+  "projectData": {
+    "ecommerce": {
+      "title": "Platform E-commerce",
+      "description": "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, autentikasi pengguna, dan pemrosesan pembayaran.",
+      "longDescription": "Platform e-commerce ini dibangun untuk memberikan pengalaman berbelanja yang mulus bagi pengguna sambil memberikan pemilik toko alat yang ampuh untuk mengelola inventaris, pesanan, dan hubungan pelanggan mereka.\n\nAplikasi ini memiliki desain responsif yang berfungsi di semua perangkat, pembaruan inventaris real-time, pemrosesan pembayaran aman dengan Stripe, dan dashboard admin komprehensif dengan analitik penjualan.\n\nFrontend dibangun dengan React dan TypeScript, memanfaatkan pola React modern seperti hooks dan context untuk manajemen state. Backend menggunakan Node.js dengan Express, terhubung ke database PostgreSQL untuk persistensi data."
+    },
+    "taskManagement": {
+      "title": "Aplikasi Manajemen Tugas",
+      "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time, workspace tim, dan dashboard analitik.",
+      "longDescription": "Aplikasi manajemen tugas ini dirancang untuk membantu tim berkolaborasi secara efektif dan melacak kemajuan proyek secara real-time. Ini menyediakan platform terpusat untuk mengelola tugas, menetapkan tanggung jawab, dan memantau produktivitas tim.\n\nAplikasi ini memiliki antarmuka drag-and-drop untuk organisasi tugas yang mudah, pembaruan real-time menggunakan WebSockets, alur kerja yang dapat disesuaikan, dan analitik terperinci untuk melacak kinerja tim.\n\nFrontend dibangun dengan TypeScript dan Next.js untuk kinerja dan SEO optimal, sementara backend menggunakan MongoDB untuk penyimpanan data yang fleksibel dan kemampuan real-time."
+    }
+  },
+  "timelineValues": {
+    "threeMonths": "3 bulan",
+    "fourMonths": "4 bulan"
+  },
+  "teamValues": {
+    "twoDevs": "2 pengembang",
+    "threeDevs": "3 pengembang"
+  },
+  "contactCTA": "Tertarik dengan proyek serupa?",
+  "contactUs": "Hubungi Kami"
+} 

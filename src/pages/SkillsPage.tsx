@@ -8,7 +8,7 @@ import { getAllSkills } from "@/lib/skills";
 import type { Skill } from "@/lib/skills";
 
 const SkillsPage = () => {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation(['skills', 'common']);
   // Suppress TypeScript errors with dynamic translation keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tDynamic = t as any;
@@ -30,11 +30,11 @@ const SkillsPage = () => {
 
   // Get localized description for a skill
   const getLocalizedDescription = (skill: Skill) => {
-    const translationKey = `skills.descriptions.${skill.id}`;
-    const hasTranslation = i18n.exists(translationKey);
+    const translationKey = `descriptions.${skill.id}`;
+    const hasTranslation = i18n.exists(`skills:${translationKey}`);
     
     if (hasTranslation) {
-      return tDynamic(translationKey);
+      return tDynamic(`skills:${translationKey}`);
     }
     
     return skill.description;

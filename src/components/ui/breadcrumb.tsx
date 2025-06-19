@@ -85,7 +85,7 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   
   return (
     <span
@@ -96,7 +96,7 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontal className="size-4" />
-      <span className="sr-only">{t('common.more')}</span>
+      <span className="sr-only">{t('more')}</span>
     </span>
   )
 }

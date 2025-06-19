@@ -74,17 +74,16 @@ const PaginationPrevious = ({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   
   return (
     <PaginationLink
-      aria-label={t('common.previousPage')}
-      size="default"
+      aria-label={t('previousPage')}
       className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
       {...props}
     >
       <ChevronLeft className="h-4 w-4" />
-      <span className="hidden sm:block">{t('common.previous')}</span>
+      <span className="hidden sm:block">{t('previous')}</span>
     </PaginationLink>
   )
 }
@@ -94,16 +93,15 @@ const PaginationNext = ({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   
   return (
     <PaginationLink
-      aria-label={t('common.nextPage')}
-      size="default"
+      aria-label={t('nextPage')}
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >
-      <span className="hidden sm:block">{t('common.next')}</span>
+      <span className="hidden sm:block">{t('next')}</span>
       <ChevronRight className="h-4 w-4" />
     </PaginationLink>
   )
@@ -114,7 +112,7 @@ const PaginationEllipsis = ({
   className,
   ...props
 }: React.ComponentProps<"span">) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
   
   return (
     <span
@@ -124,7 +122,7 @@ const PaginationEllipsis = ({
       {...props}
     >
       <MoreHorizontal className="h-4 w-4" />
-      <span className="sr-only">{t('common.morePages')}</span>
+      <span className="sr-only">{t('morePages')}</span>
     </span>
   )
 }

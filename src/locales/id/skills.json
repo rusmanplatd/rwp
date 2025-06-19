@@ -1,0 +1,42 @@
+{
+  "react": "React",
+  "typescript": "TypeScript",
+  "nextjs": "Next.js",
+  "tailwindcss": "Tailwind CSS",
+  "redux": "Redux",
+  "reactQuery": "React Query",
+  "htmlCss": "HTML/CSS",
+  "responsiveDesign": "Desain Responsif",
+  "nodejs": "Node.js",
+  "express": "Express",
+  "go": "Go",
+  "postgresql": "PostgreSQL",
+  "mongodb": "MongoDB",
+  "restApi": "REST API",
+  "graphql": "GraphQL",
+  "descriptions": {
+    "react": "React adalah library JavaScript untuk membangun antarmuka pengguna, khususnya aplikasi single-page. Digunakan untuk menangani lapisan tampilan dalam aplikasi web dan mobile serta memungkinkan pengembang membuat komponen UI yang dapat digunakan kembali.",
+    "typescript": "TypeScript adalah bahasa pemrograman yang diketik secara kuat yang dibangun di atas JavaScript, memberikan Anda alat yang lebih baik pada skala apa pun. Ini menambahkan definisi tipe statis ke JavaScript, membantu menangkap kesalahan lebih awal dan membuat kode lebih kuat.",
+    "nextjs": "Next.js adalah framework React yang memungkinkan fungsionalitas seperti rendering sisi server, pembuatan situs statis, dan rute API. Ini memberikan pengalaman pengembang yang bagus dengan fitur seperti penyegaran cepat dan build produksi yang dioptimalkan.",
+    "nodejs": "Node.js adalah runtime JavaScript yang dibangun di atas mesin JavaScript V8 Chrome. Ini memungkinkan pengembang menjalankan JavaScript di sisi server, memungkinkan pengembangan aplikasi jaringan yang dapat diskalakan.",
+    "go": "Go adalah bahasa pemrograman open source yang dikembangkan oleh Google, dirancang untuk membangun perangkat lunak sederhana, andal, dan efisien. Ini menawarkan performa tinggi, konkurensi bawaan, dan kompilasi statis."
+  },
+  "experiences": {
+    "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun segala hal dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
+    "typescript": "Saya telah menggunakan TypeScript dalam produksi selama lebih dari 4 tahun, mengimplementasikan sistem tipe yang kompleks dan mengintegrasikan dengan berbagai library dan framework."
+  },
+  "useCases": {
+    "react": {
+      "0": "Aplikasi web interaktif",
+      "1": "Komponen UI yang dapat digunakan kembali",
+      "2": "Aplikasi single-page",
+      "3": "Pengalaman pengguna yang responsif"
+    },
+    "typescript": {
+      "0": "Aplikasi skala besar",
+      "1": "Kolaborasi tim",
+      "2": "Integrasi API",
+      "3": "Refactoring dan pemeliharaan"
+    }
+  }
+} 

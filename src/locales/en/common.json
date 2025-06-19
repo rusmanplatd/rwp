@@ -1,0 +1,18 @@
+{
+  "home": "Home",
+  "projects": "Projects",
+  "blog": "Blog",
+  "contact": "Contact",
+  "close": "Close",
+  "commandPalette": "Command Palette",
+  "searchCommand": "Search for a command to run...",
+  "sidebar": "Sidebar",
+  "sidebarDescription": "Displays the mobile sidebar.",
+  "toggleSidebar": "Toggle Sidebar",
+  "more": "More",
+  "morePages": "More pages",
+  "previous": "Previous",
+  "next": "Next",
+  "previousPage": "Go to previous page",
+  "nextPage": "Go to next page"
+} 

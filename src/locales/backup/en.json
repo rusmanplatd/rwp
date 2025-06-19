@@ -1,0 +1,2648 @@
+{
+  "common": {
+    "home": "Home",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "close": "Close",
+    "commandPalette": "Command Palette",
+    "searchCommand": "Search for a command to run...",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle Sidebar",
+    "more": "More",
+    "morePages": "More pages",
+    "previous": "Previous",
+    "next": "Next",
+    "previousPage": "Go to previous page",
+    "nextPage": "Go to next page"
+  },
+  "home": {
+    "pageTitle": "Home",
+    "greeting": "Hello, I'm",
+    "title": "Full Stack Developer",
+    "intro": "I build modern web applications with cutting-edge technologies.",
+    "viewProjects": "View Projects",
+    "readBlog": "Read Blog"
+  },
+  "projects": {
+    "title": "Projects",
+    "viewDetails": "View Details",
+    "featuredProjects": "Featured Projects",
+    "backToProjects": "Back to Projects",
+    "viewSource": "View Source Code",
+    "liveDemo": "Live Demo",
+    "timeline": "Timeline",
+    "techStack": "Tech Stack",
+    "teamSize": "Team Size",
+    "overview": "Overview",
+    "features": "Features",
+    "challengesSolutions": "Challenges & Solutions",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "deployment": "Deployment",
+    "challenges": "Challenges",
+    "solutions": "Solutions",
+    "interestedWorking": "Interested in working together?",
+    "noScreenshots": "No Screenshots Available",
+    "screenshotAlt": "Project screenshot {{number}}",
+    "imageNotAvailable": "Image Not Available",
+    "goToSlide": "Go to slide {{number}}",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "tags": {
+      "stripe": "Stripe",
+      "websockets": "WebSockets",
+      "reactquery": "React Query",
+      "socketio": "Socket.io",
+      "vercel": "Vercel",
+      "mongodbatlas": "MongoDB Atlas",
+      "githubactions": "GitHub Actions",
+      "react": "React",
+      "node.js": "Node.js",
+      "postgresql": "PostgreSQL",
+      "typescript": "TypeScript",
+      "next.js": "Next.js",
+      "mongodb": "MongoDB"
+    },
+    "ecommerce-platform": {
+      "title": "E-commerce Platform",
+      "description": "A full-featured e-commerce platform built with React and Redux"
+    },
+    "task-management-app": {
+      "title": "Task Management App",
+      "description": "A collaborative task management application with React and WebSockets"
+    },
+    "featureItems": {
+      "userAuth": "User authentication and profiles",
+      "productCatalog": "Product catalog with categories and search",
+      "shoppingCart": "Shopping cart and checkout process",
+      "paymentProcessing": "Payment processing with Stripe",
+      "orderTracking": "Order tracking and history",
+      "adminDashboard": "Admin dashboard for inventory management",
+      "salesAnalytics": "Sales analytics and reporting",
+      "dragDrop": "Drag-and-drop task management",
+      "realTimeCollab": "Real-time collaboration",
+      "teamWorkspaces": "Team workspaces and permissions",
+      "taskComments": "Task comments and attachments",
+      "customWorkflows": "Customizable workflows and labels",
+      "calendarViews": "Calendar and timeline views",
+      "analyticsBoard": "Performance analytics dashboard"
+    },
+    "challengeItems": {
+      "realTimeInventory": "Implementing real-time inventory updates across multiple sessions",
+      "securePayment": "Building a secure payment processing system",
+      "dbOptimization": "Optimizing database queries for large product catalogs",
+      "realTimePerformance": "Implementing real-time updates without performance degradation",
+      "permissionSystem": "Building a flexible permission system for different team roles",
+      "dragDropInterface": "Creating an intuitive drag-and-drop interface across devices"
+    },
+    "solutionItems": {
+      "websockets": "Used WebSockets for real-time updates between clients",
+      "stripeIntegration": "Integrated Stripe's secure payment API with custom checkout flow",
+      "dbIndexing": "Implemented database indexing and query caching strategies",
+      "socketio": "Used Socket.io with optimized event handling for real-time updates",
+      "roleBasedAccess": "Developed a role-based access control system with granular permissions",
+      "responsiveDragDrop": "Implemented a responsive drag-and-drop system with touch support"
+    },
+    "projectData": {
+      "ecommerce": {
+        "title": "E-commerce Platform",
+        "description": "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
+        "longDescription": "This e-commerce platform was built to provide a seamless shopping experience for users while giving store owners powerful tools to manage their inventory, orders, and customer relationships.\n\nThe application features a responsive design that works across all devices, real-time inventory updates, secure payment processing with Stripe, and comprehensive admin dashboard with sales analytics.\n\nThe frontend is built with React and TypeScript, utilizing modern React patterns like hooks and context for state management. The backend uses Node.js with Express, connected to a PostgreSQL database for data persistence."
+      },
+      "taskManagement": {
+        "title": "Task Management App",
+        "description": "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
+        "longDescription": "This task management application was designed to help teams collaborate effectively and track project progress in real-time. It provides a centralized platform for managing tasks, assigning responsibilities, and monitoring team productivity.\n\nThe app features a drag-and-drop interface for easy task organization, real-time updates using WebSockets, customizable workflows, and detailed analytics to track team performance.\n\nThe frontend is built with TypeScript and Next.js for optimal performance and SEO, while the backend uses MongoDB for flexible data storage and real-time capabilities."
+      }
+    },
+    "timelineValues": {
+      "threeMonths": "3 months",
+      "fourMonths": "4 months"
+    },
+    "teamValues": {
+      "twoDevs": "2 developers",
+      "threeDevs": "3 developers"
+    },
+    "contactCTA": "Interested in a similar project?",
+    "contactUs": "Contact Us"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Read More",
+    "recentPosts": "Recent Blog Posts",
+    "viewAllPosts": "View all posts",
+    "blogSubtitle": "Thoughts, stories and ideas about web development and technology",
+    "searchArticles": "Search articles...",
+    "allTags": "All",
+    "noPostsFound": "No posts found matching your criteria.",
+    "backToAllArticles": "Back to all articles",
+    "writtenBy": "Written by",
+    "publishedOn": "Published on",
+    "readMoreArticles": "Read more articles",
+    "author": "Author",
+    "date": "Date",
+    "readTime": "Read time",
+    "copyCode": "Copy code",
+    "tags": {
+      "PHP": "PHP",
+      "Laravel": "Laravel",
+      "Ubuntu": "Ubuntu",
+      "DevOps": "DevOps",
+      "Nginx": "Nginx",
+      "Development Environment": "Development Environment",
+      "golang": "Golang",
+      "api": "API",
+      "rest": "REST",
+      "database": "Database",
+      "jwt": "JWT",
+      "authentication": "Authentication",
+      "crud": "CRUD",
+      "Docker": "Docker",
+      "Containers": "Containers",
+      "Server": "Server"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} All Rights Reserved",
+    "quickLinks": "Quick Links",
+    "devPortfolio": "Dev<span>Portfolio</span>"
+  },
+  "languageSwitcher": {
+    "language": "Language",
+    "english": "English",
+    "indonesian": "Indonesian"
+  },
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "contact": {
+    "contactMe": "Contact Me"
+  },
+  "skills": {
+    "react": "React",
+    "typescript": "TypeScript",
+    "nextjs": "Next.js",
+    "tailwindcss": "Tailwind CSS",
+    "redux": "Redux",
+    "reactQuery": "React Query",
+    "htmlCss": "HTML/CSS",
+    "responsiveDesign": "Responsive Design",
+    "nodejs": "Node.js",
+    "express": "Express",
+    "go": "Go",
+    "postgresql": "PostgreSQL",
+    "mongodb": "MongoDB",
+    "restApi": "REST API",
+    "graphql": "GraphQL",
+    "docker": "Docker",
+    "git": "Git",
+    "cicd": "CI/CD",
+    "aws": "AWS",
+    "kubernetes": "Kubernetes",
+    "testing": "Testing",
+    "agile": "Agile",
+    "devops": "DevOps",
+    "microservices": "Microservices",
+    "jwt": "JWT",
+    "authentication": "Authentication",
+    "crud": "CRUD",
+    "containers": "Containers",
+    "server": "Server",
+    "azure": "Azure",
+    "firebase": "Firebase",
+    "oauth": "OAuth",
+    "websecurity": "Web Security",
+    "vue": "Vue.js",
+    "svelte": "Svelte",
+    "javascript": "JavaScript",
+    "terraform": "Terraform",
+    "githubactions": "GitHub Actions",
+    "reactnative": "React Native",
+    "flutter": "Flutter",
+    "python": "Python",
+    "datascience": "Data Science",
+    "machinelearning": "Machine Learning",
+    "redis": "Redis",
+    "elasticsearch": "Elasticsearch",
+    "graphdatabases": "Graph Databases",
+    "php": "PHP",
+    "laravel": "Laravel",
+    "nginx": "Nginx",
+    "mysql": "MySQL",
+    "vercel": "Vercel",
+    "notFound": "Skill Not Found",
+    "notFoundDescription": "The skill you're looking for doesn't exist or has been moved.",
+    "backToSkills": "Back to Skills",
+    "about": "About",
+    "experience": "Experience",
+    "relatedSkills": "Related Skills",
+    "featuredProjects": "Featured Projects",
+    "pageTitle": "Skills & Expertise",
+    "pageDescription": "Explore my technical skills and expertise across frontend development, backend technologies, and professional practices.",
+    "useCasesTitle": "Use Cases",
+    "categories": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "DevOps": "DevOps",
+      "Cloud Services": "Cloud Services",
+      "Mobile Development": "Mobile Development",
+      "Security": "Security",
+      "Databases": "Databases",
+      "Data Science": "Data Science"
+    },
+    "useCases": {
+      "react": {
+        "0": "Building interactive user interfaces",
+        "1": "Single-page applications",
+        "2": "Progressive web applications",
+        "3": "Mobile applications with React Native"
+      },
+      "typescript": {
+        "0": "Large-scale application development",
+        "1": "Enhancing code quality and maintainability",
+        "2": "Preventing runtime errors with static typing",
+        "3": "API integration with type safety"
+      },
+      "docker": {
+        "0": "Application containerization",
+        "1": "Consistent development environments",
+        "2": "Microservices deployment",
+        "3": "CI/CD pipelines"
+      },
+      "graphql": {
+        "0": "Flexible API design",
+        "1": "Reducing over-fetching and under-fetching",
+        "2": "Aggregating data from multiple sources",
+        "3": "Real-time updates with subscriptions"
+      },
+      "containers": {
+        "0": "Application isolation",
+        "1": "Consistent development environments",
+        "2": "Microservices architecture",
+        "3": "Scalable deployments"
+      },
+      "nginx": {
+        "0": "Web server for static and dynamic content",
+        "1": "Reverse proxy for application servers",
+        "2": "Load balancing for distributed systems",
+        "3": "SSL/TLS termination and security enhancement"
+      },
+      "mysql": {
+        "0": "Relational data storage",
+        "1": "Web application backends",
+        "2": "Content management systems",
+        "3": "E-commerce platforms"
+      },
+      "nextjs": {
+        "0": "Server-side rendered React applications",
+        "1": "Static site generation for blogs and marketing sites",
+        "2": "Full-stack applications with API routes",
+        "3": "E-commerce websites requiring SEO optimization"
+      },
+      "nodejs": {
+        "0": "Building RESTful APIs and microservices",
+        "1": "Real-time applications with WebSockets",
+        "2": "Server-side rendering for web applications",
+        "3": "Command-line tools and utilities"
+      },
+      "go": {
+        "0": "High-performance web services",
+        "1": "Microservices architecture",
+        "2": "Concurrent processing systems",
+        "3": "Cloud-native applications"
+      }
+    },
+    "descriptions": {
+      "react": "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile apps and allows developers to create reusable UI components.",
+      "typescript": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping to catch errors early and make code more robust.",
+      "nextjs": "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
+      "nodejs": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server side, enabling the development of scalable network applications."
+    },
+    "experiences": {
+      "react": "I have 5+ years of experience with React, building complex web applications with state management solutions like Redux and React Query. I've worked with both class components and functional components with hooks.",
+      "typescript": "I've been using TypeScript for 4+ years in both frontend and backend projects. I'm proficient with advanced type features, generics, and integrating TypeScript with various frameworks.",
+      "nextjs": "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
+      "nodejs": "I've worked with Node.js for over 5 years, building RESTful APIs, microservices, and real-time applications. I'm experienced with Express, Fastify, and various database integrations.",
+      "go": "I have 3 years of experience with Go, developing high-performance backend services, APIs, and microservices. I've used it for building concurrent systems that handle thousands of requests per second."
+    }
+  },
+  "portfolio": {
+    "fullstack": "Fullstack",
+    "softwareEngineer": "Software Engineer",
+    "avatarFallback": "SE",
+    "buildingRobust": "Building robust, scalable, and user-friendly web applications with modern technologies.",
+    "downloadCV": "Download CV",
+    "aboutMe": "About Me",
+    "aboutDescription": "I'm a passionate fullstack software engineer with expertise in building modern web applications. With over 5 years of experience, I specialize in React, TypeScript, Node.js, and cloud technologies. I enjoy solving complex problems and creating elegant, efficient solutions that deliver exceptional user experiences.",
+    "skills": "Skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "toolsPractices": "Tools & Practices",
+    "experience": "Experience",
+    "education": "Education",
+    "work": "Work",
+    "seniorSoftwareEngineer": "Senior Software Engineer",
+    "techCompanyInc": "Tech Company Inc.",
+    "seniorDescription": "Led the development of multiple web applications, mentored junior developers, and implemented CI/CD pipelines.",
+    "softwareDeveloper": "Software Developer",
+    "softwareCompanyLtd": "Software Company Ltd.",
+    "developerDescription": "Developed and maintained web applications using React and Node.js, collaborated with design team on UI/UX improvements.",
+    "masterComputerScience": "Master of Computer Science",
+    "techUniversity": "Tech University",
+    "masterDescription": "Specialized in Software Engineering and Distributed Systems.",
+    "bachelorComputerScience": "Bachelor of Science in Computer Science",
+    "computerUniversity": "Computer University",
+    "bachelorDescription": "Graduated with honors. Focused on web development and algorithms.",
+    "companyInitials": {
+      "techCompany": "TC",
+      "softwareCompany": "SC",
+      "techUniversity": "TU",
+      "computerUniversity": "CU"
+    },
+    "dates": {
+      "present": "2020 - Present",
+      "developer": "2018 - 2020",
+      "master": "2016 - 2018",
+      "bachelor": "2012 - 2016"
+    },
+    "contactEmail": "contact@example.com",
+    "telegramUsername": "@username",
+    "projects": {
+      "ecommerce": {
+        "title": "E-commerce Platform",
+        "description": "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing."
+      },
+      "taskManagement": {
+        "title": "Task Management App",
+        "description": "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard."
+      }
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "description": "We offer a wide range of digital services to help businesses grow and succeed in the digital landscape.",
+    "pageTitle": "Our Services",
+    "detailsPageTitle": "Service Details",
+    "pageDescription": "Explore our comprehensive range of digital services designed to help your business thrive in today's competitive landscape.",
+    "learnMore": "Learn more",
+    "backToServices": "Back to services",
+    "process": "Our Process",
+    "benefits": "Key Benefits",
+    "technologies": "Technologies We Use",
+    "pricing": "Pricing Options",
+    "mostPopular": "Most Popular",
+    "getStarted": "Get Started",
+    "caseStudies": "Case Studies",
+    "results": "Results",
+    "faq": "Frequently Asked Questions",
+    "readyToStart": "Ready to Start Your Project?",
+    "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your business goals.",
+    "contactUs": "Contact Us",
+    "notFound": "Service Not Found",
+    "notFoundDescription": "The service you're looking for doesn't exist or has been moved.",
+    
+    "webDevelopment": {
+      "title": "Web Development",
+      "description": "Custom websites and web applications that deliver exceptional user experiences and drive business growth.",
+      "features": {
+        "responsive": "Responsive Design",
+        "custom": "Custom Web Applications",
+        "ecommerce": "E-commerce Solutions",
+        "cms": "Content Management"
+      },
+      "process": {
+        "discovery": "Discovery & Requirements Gathering",
+        "planning": "Planning & Information Architecture",
+        "design": "UI/UX Design & Prototyping",
+        "development": "Development & Coding",
+        "testing": "Testing & Quality Assurance",
+        "deployment": "Deployment & Launch",
+        "maintenance": "Maintenance & Support"
+      },
+      "benefits": {
+        "presence": "Establish a professional online presence",
+        "experience": "Deliver exceptional user experiences",
+        "responsive": "Reach users on all devices with responsive design",
+        "seo": "Improve search engine visibility and rankings",
+        "conversion": "Increase conversion rates and customer engagement",
+        "scalability": "Build scalable solutions that grow with your business"
+      },
+      "technologies": {
+        "frontend": "Frontend: React, Angular, Vue.js, Next.js",
+        "backend": "Backend: Node.js, Python, PHP, Ruby, Java",
+        "cms": "CMS: WordPress, Drupal, Contentful",
+        "ecommerce": "E-commerce: WooCommerce, Shopify, Magento",
+        "api": "API Development & Integration",
+        "database": "Database: MySQL, PostgreSQL, MongoDB",
+        "cloud": "Cloud: AWS, Azure, Google Cloud"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic Website",
+          "price": "$3,000 - $8,000",
+          "features": {
+            "responsive": "Responsive design",
+            "pages": "Up to 10 pages",
+            "seo": "Basic SEO setup",
+            "contact": "Contact form & Google Maps",
+            "analytics": "Google Analytics integration",
+            "support": "30 days post-launch support"
+          }
+        },
+        "business": {
+          "name": "Business Website",
+          "price": "$8,000 - $20,000",
+          "features": {
+            "custom": "Custom design & functionality",
+            "pages": "Up to 20 pages",
+            "cms": "Content Management System",
+            "seo": "Advanced SEO optimization",
+            "integration": "Social media integration",
+            "analytics": "Advanced analytics & reporting",
+            "support": "3 months support & maintenance"
+          }
+        },
+        "advanced": {
+          "name": "Advanced Web Solution",
+          "price": "$20,000+",
+          "features": {
+            "custom": "Fully custom web application",
+            "pages": "Unlimited pages & content",
+            "cms": "Advanced content management",
+            "ecommerce": "E-commerce functionality",
+            "api": "API development & integration",
+            "seo": "Comprehensive SEO strategy",
+            "integration": "Third-party system integrations",
+            "analytics": "Custom analytics & dashboards",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "timeline": {
+          "question": "How long does it take to develop a website?",
+          "answer": "The timeline for website development varies based on complexity. A basic informational website typically takes 4-6 weeks, a business website with custom functionality 8-12 weeks, and complex web applications or e-commerce sites can take 3-6 months. Our process includes discovery, design, development, testing, and deployment phases, each requiring appropriate time for quality results."
+        },
+        "cost": {
+          "question": "What factors affect the cost of web development?",
+          "answer": "Website costs are determined by several factors: complexity of design, number of pages, custom functionality requirements, e-commerce capabilities, content management needs, third-party integrations, responsive design requirements, and ongoing maintenance needs. We provide detailed proposals based on your specific requirements to ensure transparency in pricing."
+        },
+        "responsive": {
+          "question": "What is responsive web design and why is it important?",
+          "answer": "Responsive web design ensures your website adapts and displays properly on all devices and screen sizes, from desktops to smartphones. It's crucial because over 50% of web traffic comes from mobile devices, Google prioritizes mobile-friendly sites in search rankings, and it provides a better user experience leading to higher engagement and conversion rates. All our websites are built with responsive design as standard."
+        },
+        "seo": {
+          "question": "How do you optimize websites for search engines?",
+          "answer": "Our SEO approach includes technical optimization (fast loading speeds, mobile responsiveness, secure HTTPS), on-page optimization (keyword research, meta tags, structured data), content strategy (quality content creation, internal linking), and measurement (analytics setup, performance tracking). We build SEO best practices into the foundation of every website we develop."
+        },
+        "maintenance": {
+          "question": "What ongoing maintenance does a website require?",
+          "answer": "Websites require regular maintenance including security updates, performance optimization, content updates, backup management, compatibility testing with new browsers and devices, and periodic feature enhancements. Our maintenance packages cover these essential services to ensure your website remains secure, performs optimally, and continues to meet your business needs as they evolve."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Website Redesign",
+          "description": "Completely redesigned and rebuilt an outdated e-commerce website for a specialty retailer, focusing on mobile optimization, streamlined checkout process, and improved product discovery.",
+          "results": {
+            "conversion": "68% increase in conversion rate",
+            "mobile": "125% increase in mobile sales",
+            "speed": "2.5x improvement in page load speed",
+            "revenue": "43% increase in overall revenue"
+          }
+        },
+        "corporate": {
+          "title": "Corporate Website & Portal",
+          "description": "Developed a comprehensive corporate website with an integrated customer portal for a B2B service provider, enabling online service requests, document management, and client communication.",
+          "results": {
+            "traffic": "85% increase in organic traffic",
+            "engagement": "3.2x improvement in average session duration",
+            "leads": "94% increase in qualified leads",
+            "brand": "Significant improvement in brand perception metrics"
+          }
+        }
+      }
+    },
+    "mobileDevelopment": {
+      "title": "Mobile App Development",
+      "description": "Custom mobile applications for iOS and Android platforms that help businesses connect with customers on their preferred devices.",
+      "features": {
+        "ios": "iOS Development",
+        "android": "Android Development",
+        "reactNative": "React Native",
+        "flutter": "Flutter"
+      },
+      "process": {
+        "discovery": "Discovery & Strategy",
+        "design": "UI/UX Design",
+        "architecture": "App Architecture Planning",
+        "development": "Development & Coding",
+        "testing": "Quality Assurance Testing",
+        "deployment": "App Store Submission",
+        "support": "Post-Launch Support"
+      },
+      "benefits": {
+        "reach": "Reach users on their preferred mobile platforms",
+        "engagement": "Create engaging user experiences with native features",
+        "crossPlatform": "Develop once, deploy on multiple platforms (for cross-platform apps)",
+        "offline": "Offline functionality for better user experience",
+        "notifications": "Push notifications to increase user engagement",
+        "hardware": "Integration with device hardware for enhanced functionality"
+      },
+      "technologies": {
+        "ios": "iOS (Swift, SwiftUI)",
+        "android": "Android (Kotlin, Java)",
+        "reactNative": "React Native",
+        "flutter": "Flutter",
+        "firebase": "Firebase",
+        "aws": "AWS Amplify / AppSync",
+        "native": "Native device APIs"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic App",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "platform": "Single platform (iOS or Android)",
+            "design": "Basic UI/UX design",
+            "screens": "3-5 core screens",
+            "functionality": "Basic functionality",
+            "authentication": "Standard authentication",
+            "support": "3 months support"
+          }
+        },
+        "professional": {
+          "name": "Professional App",
+          "price": "$25,000 - $75,000",
+          "features": {
+            "platform": "Multi-platform (iOS and Android)",
+            "design": "Custom UI/UX design",
+            "screens": "5-10 screens",
+            "functionality": "Advanced functionality",
+            "integrations": "Third-party integrations",
+            "notifications": "Push notifications",
+            "support": "6 months support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise App",
+          "price": "$75,000+",
+          "features": {
+            "platform": "Multi-platform with optimized experience",
+            "design": "Premium UI/UX design",
+            "screens": "10+ screens",
+            "functionality": "Complex functionality",
+            "integrations": "Multiple third-party integrations",
+            "security": "Enhanced security features",
+            "analytics": "Advanced analytics",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Should I develop for iOS, Android, or both?",
+          "answer": "It depends on your target audience. If you're targeting both platforms, we recommend a cross-platform approach using React Native or Flutter to save development time and costs. For highly specialized apps requiring platform-specific features, native development might be better."
+        },
+        "native": {
+          "question": "What's the difference between native and cross-platform development?",
+          "answer": "Native apps are built specifically for one platform (iOS or Android) using platform-specific languages and tools. Cross-platform apps are built using frameworks like React Native or Flutter that allow a single codebase to run on multiple platforms. Native apps offer better performance and access to all platform features, while cross-platform apps are more cost-effective and faster to develop."
+        },
+        "timeline": {
+          "question": "How long does it take to develop a mobile app?",
+          "answer": "A basic app typically takes 2-3 months, a mid-complexity app 3-6 months, and a complex enterprise app 6-12 months. The timeline depends on features, complexity, platforms, and design requirements. We'll provide a detailed timeline during the discovery phase."
+        },
+        "publish": {
+          "question": "Can you help publish my app to the app stores?",
+          "answer": "Yes, we handle the entire app store submission process for both Apple App Store and Google Play Store. This includes preparing all necessary assets, writing descriptions, setting up developer accounts if needed, and ensuring your app meets all store guidelines."
+        },
+        "maintenance": {
+          "question": "What kind of support do you provide after the app launch?",
+          "answer": "We offer various post-launch support packages including bug fixes, performance monitoring, OS updates compatibility, feature enhancements, and user feedback implementation. Our goal is to ensure your app remains functional, secure, and up-to-date with the latest platform changes."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Mobile App",
+          "description": "Developed a comprehensive mobile shopping experience for a retail chain, integrating with their existing inventory and payment systems.",
+          "results": {
+            "sales": "32% increase in mobile sales",
+            "engagement": "Average session time increased by 4.5 minutes",
+            "conversion": "28% higher conversion rate compared to mobile web",
+            "retention": "45% increase in customer retention"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider App",
+          "description": "Created a secure patient engagement platform allowing appointment scheduling, medical record access, and telemedicine consultations.",
+          "results": {
+            "adoption": "85% patient adoption rate within 6 months",
+            "satisfaction": "Patient satisfaction scores improved by 42%",
+            "efficiency": "30% reduction in administrative workload",
+            "compliance": "100% HIPAA compliance with zero security incidents"
+          }
+        }
+      }
+    },
+    "uiUxDesign": {
+      "title": "UI/UX Design",
+      "description": "User-centered design services that create intuitive, engaging, and accessible digital experiences for your customers.",
+      "features": {
+        "wireframing": "Wireframing",
+        "prototyping": "Prototyping",
+        "userResearch": "User Research",
+        "visualDesign": "Visual Design"
+      },
+      "process": {
+        "discovery": "Research & Discovery",
+        "userPersonas": "User Personas & Journey Mapping",
+        "wireframing": "Information Architecture & Wireframing",
+        "prototyping": "Interactive Prototyping",
+        "usability": "Usability Testing",
+        "visualDesign": "Visual Design & Branding",
+        "handoff": "Developer Handoff & Support"
+      },
+      "benefits": {
+        "userCentric": "User-centric approach that prioritizes customer needs",
+        "increased": "Increased user engagement and satisfaction",
+        "reduced": "Reduced development costs by identifying issues early",
+        "consistent": "Consistent and cohesive user experience across platforms",
+        "accessibility": "Accessibility-focused design for all users",
+        "conversion": "Higher conversion rates through optimized user flows"
+      },
+      "technologies": {
+        "figma": "Figma / Adobe XD",
+        "sketch": "Sketch / InVision",
+        "principle": "Principle / Framer",
+        "adobe": "Adobe Creative Suite",
+        "zeplin": "Zeplin / Abstract",
+        "maze": "Maze / UserTesting",
+        "axure": "Axure RP / Balsamiq"
+      },
+      "pricing": {
+        "basic": {
+          "name": "UI Design Package",
+          "price": "$2,500 - $7,500",
+          "features": {
+            "screens": "5-10 screen designs",
+            "responsive": "Responsive design for web or mobile",
+            "components": "UI component library",
+            "style": "Style guide",
+            "handoff": "Developer handoff assets",
+            "revisions": "2 rounds of revisions"
+          }
+        },
+        "standard": {
+          "name": "UX/UI Package",
+          "price": "$7,500 - $15,000",
+          "features": {
+            "research": "User research & personas",
+            "flows": "User flows & journey maps",
+            "wireframes": "Wireframes & information architecture",
+            "screens": "10-20 screen designs",
+            "prototype": "Interactive prototype",
+            "handoff": "Complete developer handoff",
+            "revisions": "3 rounds of revisions"
+          }
+        },
+        "premium": {
+          "name": "Enterprise UX/UI Solution",
+          "price": "$15,000+",
+          "features": {
+            "research": "Comprehensive user research",
+            "testing": "Usability testing with real users",
+            "system": "Complete design system",
+            "screens": "20+ screen designs",
+            "prototype": "High-fidelity interactive prototype",
+            "accessibility": "Accessibility compliance",
+            "support": "3 months design support"
+          }
+        }
+      },
+      "faqs": {
+        "process": {
+          "question": "What is your UI/UX design process?",
+          "answer": "Our process begins with research and discovery to understand your users and business goals. We then create user personas, journey maps, and information architecture. Next, we develop wireframes and interactive prototypes for testing. Finally, we create high-fidelity visual designs and prepare assets for development handoff."
+        },
+        "difference": {
+          "question": "What's the difference between UI and UX design?",
+          "answer": "UX (User Experience) design focuses on the overall feel of the product and how users interact with it, including research, wireframing, and testing. UI (User Interface) design focuses on the visual elements users interact with, including colors, typography, buttons, and layout. Both are crucial for creating successful digital products."
+        },
+        "timeline": {
+          "question": "How long does the design process take?",
+          "answer": "A basic UI design project typically takes 2-4 weeks, while a comprehensive UX/UI project may take 4-12 weeks depending on complexity, number of screens, and research requirements. We'll provide a detailed timeline during our initial consultation."
+        },
+        "revisions": {
+          "question": "How many revisions are included?",
+          "answer": "Our packages include 2-3 rounds of revisions depending on the service level. Additional revision rounds can be arranged if needed. We work collaboratively to ensure you're satisfied with the final design."
+        },
+        "handoff": {
+          "question": "What do you provide to developers at the end of the project?",
+          "answer": "We provide a complete developer handoff package including design specifications, assets, interactive prototypes, style guides, and component libraries. We use tools like Zeplin or Figma that make it easy for developers to access measurements, colors, and assets."
+        }
+      },
+      "caseStudies": {
+        "finance": {
+          "title": "Financial App Redesign",
+          "description": "Redesigned a complex financial management application to improve usability and user satisfaction while maintaining robust functionality.",
+          "results": {
+            "satisfaction": "User satisfaction increased by 48%",
+            "completion": "Task completion rates improved by 35%",
+            "support": "Customer support requests decreased by 27%",
+            "engagement": "Daily active users increased by 41%"
+          }
+        },
+        "ecommerce": {
+          "title": "E-commerce UX Optimization",
+          "description": "Optimized the user experience for an e-commerce platform by streamlining the checkout process and improving product discovery.",
+          "results": {
+            "conversion": "Conversion rate increased by 24%",
+            "abandonment": "Cart abandonment reduced by 31%",
+            "discovery": "Product discovery improved by 53%",
+            "retention": "Customer retention increased by 18%"
+          }
+        }
+      }
+    },
+    "cloudServices": {
+      "title": "Cloud Services",
+      "description": "Scalable, secure, and cost-effective cloud solutions to help businesses leverage the full potential of cloud computing.",
+      "features": {
+        "aws": "AWS",
+        "azure": "Microsoft Azure",
+        "gcp": "Google Cloud",
+        "serverless": "Serverless Architecture"
+      },
+      "process": {
+        "assessment": "Cloud Readiness Assessment",
+        "strategy": "Cloud Strategy Development",
+        "planning": "Migration Planning",
+        "execution": "Migration Execution",
+        "optimization": "Cloud Optimization",
+        "management": "Ongoing Management",
+        "security": "Security & Compliance"
+      },
+      "benefits": {
+        "scalability": "Scalable infrastructure that grows with your business",
+        "costEffective": "Cost-effective pay-as-you-go pricing models",
+        "reliability": "Improved reliability and uptime",
+        "security": "Enhanced security and compliance capabilities",
+        "performance": "Global reach and improved performance",
+        "innovation": "Faster innovation and deployment cycles"
+      },
+      "technologies": {
+        "aws": "Amazon Web Services (AWS)",
+        "azure": "Microsoft Azure",
+        "gcp": "Google Cloud Platform",
+        "kubernetes": "Kubernetes / Docker",
+        "terraform": "Terraform / CloudFormation",
+        "serverless": "Serverless (Lambda, Functions)",
+        "monitoring": "Cloud Monitoring Tools"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Cloud Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Cloud readiness assessment",
+            "strategy": "Cloud strategy recommendations",
+            "architecture": "High-level architecture design",
+            "roadmap": "Migration roadmap",
+            "cost": "Cost optimization analysis",
+            "report": "Comprehensive report & presentation"
+          }
+        },
+        "standard": {
+          "name": "Cloud Migration",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "planning": "Detailed migration planning",
+            "architecture": "Cloud architecture design",
+            "migration": "Application migration",
+            "testing": "Testing & validation",
+            "training": "Knowledge transfer & training",
+            "support": "30 days post-migration support"
+          }
+        },
+        "premium": {
+          "name": "Enterprise Cloud Solution",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise cloud strategy",
+            "architecture": "Custom cloud architecture",
+            "migration": "Full infrastructure migration",
+            "integration": "Systems integration",
+            "security": "Security & compliance setup",
+            "automation": "CI/CD pipeline implementation",
+            "support": "Ongoing managed services"
+          }
+        }
+      },
+      "faqs": {
+        "migrate": {
+          "question": "How do I know if my business should migrate to the cloud?",
+          "answer": "Cloud migration can benefit businesses seeking scalability, cost efficiency, and improved performance. Our cloud readiness assessment evaluates your current infrastructure, applications, security requirements, and business goals to determine if and how cloud migration would benefit your organization."
+        },
+        "provider": {
+          "question": "Which cloud provider is best for my business?",
+          "answer": "The best provider depends on your specific needs. AWS offers the broadest service range, Azure integrates well with Microsoft products, and Google Cloud excels in data analytics and machine learning. We'll help you evaluate options based on your requirements, existing technology stack, budget, and long-term goals."
+        },
+        "security": {
+          "question": "Is the cloud secure for my business data?",
+          "answer": "Major cloud providers offer robust security features that often exceed what most organizations can implement on-premises. We implement industry best practices for cloud security including encryption, access controls, network security, and compliance frameworks. We'll work with you to develop a comprehensive security strategy tailored to your specific requirements."
+        },
+        "cost": {
+          "question": "How can I control cloud costs?",
+          "answer": "We implement cost optimization strategies including right-sizing resources, leveraging reserved instances, utilizing auto-scaling, implementing lifecycle policies, and using cost management tools. We provide regular cost analysis and optimization recommendations to ensure you're getting maximum value from your cloud investment."
+        },
+        "timeline": {
+          "question": "How long does cloud migration take?",
+          "answer": "Migration timelines vary based on complexity. Small migrations may take 1-2 months, while enterprise-level migrations can take 6-12 months or more. We develop a phased approach that minimizes disruption while ensuring thorough testing and validation at each stage."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Cloud Migration",
+          "description": "Migrated a retail chain's on-premises infrastructure to AWS, implementing a scalable architecture to handle seasonal traffic spikes and support their e-commerce platform.",
+          "results": {
+            "cost": "Reduced infrastructure costs by 42%",
+            "performance": "99.99% uptime during peak shopping seasons",
+            "scalability": "Handled 300% traffic increase during sales events",
+            "deployment": "Reduced deployment time from days to hours"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider's Secure Cloud Solution",
+          "description": "Designed and implemented a HIPAA-compliant cloud environment on Azure for a healthcare provider, enabling secure patient data management and telemedicine services.",
+          "results": {
+            "compliance": "Achieved 100% HIPAA compliance",
+            "security": "Enhanced data security with zero breaches",
+            "efficiency": "Improved operational efficiency by 35%",
+            "scalability": "Seamlessly scaled to support 200% patient growth"
+          }
+        }
+      }
+    },
+    "devOps": {
+      "title": "DevOps",
+      "description": "Streamline your development and operations with our DevOps services that automate workflows, improve collaboration, and accelerate delivery.",
+      "features": {
+        "cicd": "CI/CD",
+        "containerization": "Containerization",
+        "infrastructure": "Infrastructure as Code",
+        "monitoring": "Monitoring & Logging"
+      },
+      "process": {
+        "assessment": "DevOps Assessment",
+        "strategy": "DevOps Strategy Development",
+        "tools": "Tool Selection & Implementation",
+        "automation": "Pipeline Automation",
+        "infrastructure": "Infrastructure as Code Setup",
+        "monitoring": "Monitoring & Observability",
+        "training": "Team Training & Enablement"
+      },
+      "benefits": {
+        "delivery": "Faster software delivery cycles",
+        "quality": "Improved code quality and reliability",
+        "collaboration": "Enhanced team collaboration",
+        "automation": "Increased automation reducing manual errors",
+        "scalability": "Scalable and repeatable deployment processes",
+        "visibility": "Greater visibility into development and operations"
+      },
+      "technologies": {
+        "git": "Git / GitHub / GitLab",
+        "jenkins": "Jenkins / CircleCI / GitHub Actions",
+        "docker": "Docker / Kubernetes",
+        "terraform": "Terraform / CloudFormation / Pulumi",
+        "ansible": "Ansible / Chef / Puppet",
+        "prometheus": "Prometheus / Grafana",
+        "elk": "ELK Stack / Datadog"
+      },
+      "pricing": {
+        "basic": {
+          "name": "DevOps Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Current state assessment",
+            "roadmap": "DevOps roadmap development",
+            "tools": "Tool recommendations",
+            "practices": "Best practices guidance",
+            "training": "Initial team training",
+            "documentation": "Documentation & recommendations"
+          }
+        },
+        "standard": {
+          "name": "DevOps Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "cicd": "CI/CD pipeline setup",
+            "infrastructure": "Infrastructure as Code implementation",
+            "containerization": "Containerization setup",
+            "automation": "Deployment automation",
+            "monitoring": "Basic monitoring configuration",
+            "training": "Comprehensive team training"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise DevOps Transformation",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise-wide DevOps strategy",
+            "implementation": "Full DevOps implementation",
+            "integration": "Legacy systems integration",
+            "security": "DevSecOps implementation",
+            "optimization": "Performance optimization",
+            "governance": "Governance & compliance framework",
+            "support": "Ongoing support & optimization"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "How do we get started with DevOps?",
+          "answer": "We begin with an assessment of your current development and operations processes, identifying bottlenecks and opportunities for improvement. We then develop a tailored roadmap that outlines the tools, practices, and cultural changes needed for successful DevOps adoption, followed by phased implementation and team training."
+        },
+        "tools": {
+          "question": "What DevOps tools do you recommend?",
+          "answer": "Tool recommendations depend on your specific needs, existing technology stack, and team capabilities. Common tools we implement include Git for version control, Jenkins/GitHub Actions for CI/CD, Docker and Kubernetes for containerization, Terraform for infrastructure as code, and Prometheus/Grafana for monitoring. We'll help you select the right tools for your environment."
+        },
+        "time": {
+          "question": "How long does it take to implement DevOps?",
+          "answer": "Implementation timelines vary based on organizational size, complexity, and readiness. Basic CI/CD pipeline setup can be completed in 4-6 weeks, while a comprehensive DevOps transformation typically takes 3-12 months. We use a phased approach to deliver incremental value throughout the process."
+        },
+        "culture": {
+          "question": "Is DevOps just about tools?",
+          "answer": "No, DevOps is equally about culture, processes, and tools. While we implement technical solutions, we also focus on fostering collaboration between development and operations teams, establishing effective workflows, and creating a culture of continuous improvement and shared responsibility."
+        },
+        "benefits": {
+          "question": "What benefits can we expect from DevOps?",
+          "answer": "Organizations implementing DevOps typically see 200-300% increases in deployment frequency, 70% reductions in change failure rates, 90% reductions in deployment time, and significant improvements in mean time to recovery. These improvements lead to faster time-to-market, higher quality products, and more efficient resource utilization."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Platform DevOps Transformation",
+          "description": "Implemented a comprehensive DevOps pipeline for a major e-commerce platform, enabling continuous delivery and improving their ability to respond to market changes.",
+          "results": {
+            "deployment": "Deployment frequency increased from monthly to daily",
+            "time": "Deployment time reduced from days to minutes",
+            "quality": "Production defects decreased by 65%",
+            "recovery": "Mean time to recovery reduced by 80%"
+          }
+        },
+        "fintech": {
+          "title": "FinTech Compliance-Focused DevOps",
+          "description": "Designed and implemented a compliance-focused DevOps framework for a financial services company, balancing rapid delivery with strict regulatory requirements.",
+          "results": {
+            "compliance": "Maintained 100% regulatory compliance",
+            "automation": "Achieved 90% test automation coverage",
+            "delivery": "Reduced release cycle from 6 weeks to 1 week",
+            "audit": "Automated compliance reporting reduced audit preparation by 75%"
+          }
+        }
+      }
+    },
+    "dataAnalytics": {
+      "title": "Data Analytics",
+      "description": "Transform your raw data into actionable insights with our comprehensive data analytics services that drive strategic decision-making.",
+      "features": {
+        "dataVisualization": "Data Visualization",
+        "reporting": "Business Intelligence",
+        "bigData": "Big Data Processing",
+        "machineLeaning": "Machine Learning"
+      },
+      "process": {
+        "discovery": "Data Discovery & Requirements",
+        "collection": "Data Collection & Integration",
+        "cleaning": "Data Cleaning & Preparation",
+        "modeling": "Data Modeling & Analysis",
+        "visualization": "Data Visualization & Dashboard Creation",
+        "insights": "Insights & Recommendations",
+        "implementation": "Implementation & Automation"
+      },
+      "benefits": {
+        "decisions": "Data-driven decision making",
+        "insights": "Deeper insights into customer behavior",
+        "efficiency": "Improved operational efficiency",
+        "forecasting": "Accurate forecasting and trend analysis",
+        "competitive": "Competitive advantage through data intelligence",
+        "automation": "Automated reporting and analytics"
+      },
+      "technologies": {
+        "python": "Python (Pandas, NumPy, SciPy)",
+        "r": "R Programming",
+        "spark": "Apache Spark / Hadoop",
+        "tableau": "Tableau / Power BI",
+        "sql": "SQL / NoSQL Databases",
+        "aws": "AWS / Azure Analytics",
+        "ml": "TensorFlow / PyTorch / scikit-learn"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Analytics Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Data readiness assessment",
+            "strategy": "Analytics strategy development",
+            "requirements": "Requirements gathering",
+            "architecture": "High-level architecture design",
+            "roadmap": "Implementation roadmap",
+            "recommendations": "Tool recommendations"
+          }
+        },
+        "standard": {
+          "name": "Analytics Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "integration": "Data integration & ETL",
+            "warehouse": "Data warehouse setup",
+            "dashboards": "Custom dashboards (3-5)",
+            "reports": "Automated reporting",
+            "training": "User training",
+            "support": "3 months support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise Analytics Solution",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise analytics strategy",
+            "architecture": "Complete data architecture",
+            "integration": "Full data integration",
+            "warehouse": "Enterprise data warehouse",
+            "visualization": "Advanced visualization suite",
+            "ml": "Machine learning implementation",
+            "governance": "Data governance framework"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "How do we get started with data analytics?",
+          "answer": "We begin with a data assessment to understand your current data landscape, business objectives, and analytics needs. We then develop a roadmap that outlines the data sources, tools, and analytics approaches needed to achieve your goals. This is followed by a phased implementation plan that delivers value at each stage."
+        },
+        "data": {
+          "question": "What if our data is disorganized or in different systems?",
+          "answer": "This is a common challenge. We specialize in data integration and ETL (Extract, Transform, Load) processes that bring together data from disparate sources. We'll clean, normalize, and structure your data to create a unified view, making it ready for analysis regardless of where it originates."
+        },
+        "tools": {
+          "question": "What analytics tools do you recommend?",
+          "answer": "Our recommendations depend on your specific needs, technical capabilities, and budget. We commonly work with Tableau, Power BI, and Looker for visualization; Python, R, and SQL for analysis; and cloud platforms like AWS or Azure for data processing. We'll help you select the right tools for your organization."
+        },
+        "time": {
+          "question": "How long does it take to implement a data analytics solution?",
+          "answer": "Implementation timelines vary based on scope and complexity. A basic dashboard solution might take 4-8 weeks, while a comprehensive enterprise analytics platform could take 3-6 months or more. We use an iterative approach to deliver value incrementally, with initial insights often available within weeks."
+        },
+        "team": {
+          "question": "Do we need a data team to maintain the analytics solution?",
+          "answer": "While having data-skilled team members is beneficial, we design solutions with usability in mind. We provide comprehensive training and documentation, and can also offer ongoing support services. For more complex implementations, we can help you build internal capabilities or provide managed services."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Analytics Transformation",
+          "description": "Developed a comprehensive analytics platform for a retail chain, integrating data from stores, e-commerce, inventory, and marketing to create actionable insights.",
+          "results": {
+            "revenue": "12% increase in revenue through targeted promotions",
+            "inventory": "30% reduction in inventory costs",
+            "customer": "22% improvement in customer retention",
+            "marketing": "45% increase in marketing ROI"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider Operational Analytics",
+          "description": "Created an operational analytics solution for a healthcare network, enabling data-driven decisions across patient care, resource allocation, and financial management.",
+          "results": {
+            "efficiency": "Improved operational efficiency by 25%",
+            "costs": "Reduced administrative costs by 18%",
+            "satisfaction": "Increased patient satisfaction scores by 30%",
+            "utilization": "Optimized resource utilization by 22%"
+          }
+        }
+      }
+    },
+    "ecommerce": {
+      "title": "E-commerce Solutions",
+      "description": "End-to-end e-commerce platforms with payment integration, inventory management, and more.",
+      "features": {
+        "onlineStore": "Online Store Development",
+        "paymentGateway": "Payment Gateway Integration",
+        "inventory": "Inventory Management",
+        "mobileCommerce": "Mobile Commerce"
+      },
+      "process": {
+        "discovery": "Requirements & Market Analysis",
+        "design": "UX/UI Design & Wireframing",
+        "development": "Platform Development & Integration",
+        "testing": "Quality Assurance & Testing",
+        "launch": "Deployment & Launch",
+        "marketing": "Marketing & SEO Setup",
+        "support": "Maintenance & Support"
+      },
+      "benefits": {
+        "reach": "Expanded market reach and global customer base",
+        "sales": "24/7 sales capability without geographical limitations",
+        "operations": "Streamlined operations and automated processes",
+        "insights": "Valuable customer insights through data analytics",
+        "scalability": "Easily scalable as your business grows",
+        "competitive": "Competitive advantage in the digital marketplace"
+      },
+      "technologies": {
+        "shopify": "Shopify / Shopify Plus",
+        "woocommerce": "WooCommerce / WordPress",
+        "magento": "Magento / Adobe Commerce",
+        "custom": "Custom Solutions / Headless Commerce",
+        "payment": "Payment Gateways (Stripe, PayPal, etc.)",
+        "shipping": "Shipping & Fulfillment Integration",
+        "analytics": "E-commerce Analytics & Reporting"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Basic Store",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "products": "Up to 500 products",
+            "design": "Responsive design with template customization",
+            "payment": "Standard payment gateway integration",
+            "mobile": "Mobile-friendly shopping experience",
+            "seo": "Basic SEO setup",
+            "support": "3 months support"
+          }
+        },
+        "standard": {
+          "name": "Standard Store",
+          "price": "$15,000 - $40,000",
+          "features": {
+            "products": "Up to 5,000 products",
+            "design": "Custom design with user experience focus",
+            "payment": "Multiple payment gateway options",
+            "inventory": "Inventory management system",
+            "shipping": "Advanced shipping options & calculations",
+            "marketing": "Marketing tools integration",
+            "support": "6 months support"
+          }
+        },
+        "premium": {
+          "name": "Enterprise E-commerce",
+          "price": "$40,000+",
+          "features": {
+            "products": "Unlimited products",
+            "custom": "Fully custom design & functionality",
+            "payment": "Complete payment ecosystem",
+            "erp": "ERP & CRM integration",
+            "analytics": "Advanced analytics & reporting",
+            "international": "Multi-currency & multi-language support",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Which e-commerce platform is best for my business?",
+          "answer": "The best platform depends on your specific needs, budget, and growth plans. Shopify is excellent for beginners with limited technical knowledge. WooCommerce offers more flexibility if you're already using WordPress. Magento provides robust features for larger enterprises. We'll help you evaluate options based on your requirements and recommend the most suitable platform."
+        },
+        "time": {
+          "question": "How long does it take to build an e-commerce store?",
+          "answer": "A basic store can be launched in 4-6 weeks, while more complex implementations with custom features and integrations may take 3-6 months. The timeline depends on factors like the number of products, custom design requirements, third-party integrations, and content preparation."
+        },
+        "payment": {
+          "question": "What payment options can you integrate?",
+          "answer": "We can integrate virtually any payment gateway including Stripe, PayPal, Square, Authorize.net, Braintree, and region-specific options. We also support alternative payment methods like Apple Pay, Google Pay, Buy Now Pay Later services, and cryptocurrency payments if required."
+        },
+        "seo": {
+          "question": "How do you optimize e-commerce sites for search engines?",
+          "answer": "Our SEO approach for e-commerce includes proper site architecture, optimized product descriptions and metadata, schema markup for rich snippets, mobile optimization, site speed improvements, and setting up analytics. We also implement URL structures, breadcrumbs, and internal linking strategies specifically designed for e-commerce success."
+        },
+        "security": {
+          "question": "How do you ensure the security of an e-commerce store?",
+          "answer": "We implement multiple security measures including SSL certificates, PCI DSS compliance for payment processing, secure authentication systems, regular security updates, malware scanning, and backup solutions. For enterprise clients, we also offer advanced security features like two-factor authentication, IP restrictions, and custom security audits."
+        }
+      },
+      "caseStudies": {
+        "fashion": {
+          "title": "Fashion Retailer Online Expansion",
+          "description": "Developed a comprehensive e-commerce solution for a fashion retailer transitioning from brick-and-mortar to online sales, featuring product visualization, size guides, and seamless checkout.",
+          "results": {
+            "sales": "250% increase in sales within the first year",
+            "conversion": "3.8% conversion rate (industry average is 2.5%)",
+            "traffic": "65% increase in organic traffic through SEO",
+            "retention": "42% customer return rate for repeat purchases"
+          }
+        },
+        "grocery": {
+          "title": "Grocery Delivery Platform",
+          "description": "Built a custom grocery e-commerce platform with real-time inventory, delivery scheduling, and temperature-sensitive product handling for a regional supermarket chain.",
+          "results": {
+            "orders": "Processing 1,200+ daily orders within 3 months",
+            "efficiency": "Reduced order fulfillment time by 35%",
+            "satisfaction": "Customer satisfaction score of 4.8/5",
+            "repeat": "78% of customers placing weekly recurring orders"
+          }
+        }
+      }
+    },
+    "seoMarketing": {
+      "title": "SEO & Digital Marketing",
+      "description": "Improve your online visibility and reach with comprehensive SEO and digital marketing strategies.",
+      "features": {
+        "searchOptimization": "Search Engine Optimization",
+        "contentStrategy": "Content Strategy",
+        "analytics": "Marketing Analytics",
+        "socialMedia": "Social Media Marketing"
+      },
+      "process": {
+        "audit": "Website & SEO Audit",
+        "strategy": "Strategy Development",
+        "onpage": "On-Page SEO Optimization",
+        "content": "Content Creation & Optimization",
+        "offpage": "Off-Page SEO & Link Building",
+        "analytics": "Analytics & Tracking Setup",
+        "reporting": "Monitoring & Reporting"
+      },
+      "benefits": {
+        "visibility": "Increased online visibility and brand awareness",
+        "traffic": "Higher quality website traffic and leads",
+        "credibility": "Enhanced brand credibility and authority",
+        "targeting": "Better targeting of your ideal customers",
+        "roi": "Measurable ROI and performance tracking",
+        "competitive": "Competitive advantage in your industry"
+      },
+      "technologies": {
+        "analytics": "Google Analytics / Data Studio",
+        "search": "Google Search Console / Bing Webmaster",
+        "keyword": "SEMrush / Ahrefs / Moz",
+        "automation": "Marketing Automation Tools",
+        "social": "Social Media Management Platforms",
+        "advertising": "Google Ads / Meta Ads / LinkedIn Ads",
+        "crm": "CRM & Email Marketing Platforms"
+      },
+      "pricing": {
+        "basic": {
+          "name": "SEO Essentials",
+          "price": "$1,000 - $2,500/month",
+          "features": {
+            "audit": "Initial SEO audit & analysis",
+            "keywords": "Keyword research & strategy",
+            "onpage": "On-page SEO optimization",
+            "content": "Basic content optimization",
+            "reporting": "Monthly performance reporting",
+            "support": "Email support"
+          }
+        },
+        "standard": {
+          "name": "SEO & Content Marketing",
+          "price": "$2,500 - $5,000/month",
+          "features": {
+            "audit": "Comprehensive SEO audit",
+            "keywords": "Advanced keyword research",
+            "onpage": "Complete on-page optimization",
+            "content": "Content creation & marketing",
+            "offpage": "Link building & off-page SEO",
+            "local": "Local SEO optimization",
+            "reporting": "Detailed analytics & reporting"
+          }
+        },
+        "premium": {
+          "name": "Full Digital Marketing",
+          "price": "$5,000+/month",
+          "features": {
+            "strategy": "Custom marketing strategy",
+            "comprehensive": "Comprehensive SEO services",
+            "content": "Premium content creation",
+            "authority": "Authority building & PR",
+            "social": "Social media management",
+            "advertising": "Paid advertising campaigns",
+            "consulting": "Strategic consulting & support"
+          }
+        }
+      },
+      "faqs": {
+        "results": {
+          "question": "How long does it take to see results from SEO?",
+          "answer": "SEO is a long-term strategy. Initial improvements can often be seen within 3-6 months, but significant results typically take 6-12 months. The timeline depends on factors like your website's current state, competition level, content quality, and industry. We focus on sustainable growth rather than quick fixes that might harm your site in the long run."
+        },
+        "local": {
+          "question": "How can I improve my local search rankings?",
+          "answer": "Local SEO success requires optimizing your Google Business Profile, ensuring NAP (Name, Address, Phone) consistency across all directories, gathering positive reviews, creating local content, building local citations, and implementing local schema markup. Our local SEO strategies are tailored to your specific market and business type."
+        },
+        "social": {
+          "question": "Which social media platforms should my business use?",
+          "answer": "The best platforms depend on your target audience, industry, and marketing goals. B2B companies often benefit from LinkedIn and Twitter, while B2C businesses might focus on Instagram, Facebook, or TikTok. Rather than trying to be everywhere, we help you identify where your audience is most active and develop a focused strategy for those platforms."
+        },
+        "content": {
+          "question": "How important is content for SEO?",
+          "answer": "Content is fundamental to SEO success. High-quality, relevant content helps search engines understand your website's purpose and expertise while providing value to users. Our content strategy includes keyword research, competitor analysis, content planning, creation of optimized content, and regular updates to existing pages to maintain relevance and authority."
+        },
+        "budget": {
+          "question": "What's a realistic marketing budget for a small business?",
+          "answer": "Small businesses typically allocate 7-12% of their revenue to marketing. For digital marketing specifically, we recommend starting with a budget that allows for consistent effort across at least 3-6 months, as digital marketing requires time to show results. We work with clients to develop strategies that maximize ROI regardless of budget size."
+        }
+      },
+      "caseStudies": {
+        "local": {
+          "title": "Local Service Business SEO Campaign",
+          "description": "Implemented a comprehensive local SEO strategy for a home services company, focusing on Google Business Profile optimization, local content creation, and review management.",
+          "results": {
+            "rankings": "Achieved top 3 rankings for 85% of target keywords",
+            "traffic": "Increased organic traffic by 175% year-over-year",
+            "leads": "Generated 120+ additional monthly leads",
+            "revenue": "Contributed to 45% revenue growth"
+          }
+        },
+        "ecommerce": {
+          "title": "E-commerce SEO & Content Marketing",
+          "description": "Developed and executed an integrated SEO and content strategy for an e-commerce retailer, including technical SEO improvements, product page optimization, and blog content development.",
+          "results": {
+            "visibility": "Improved search visibility by 210%",
+            "traffic": "Increased organic traffic by 165%",
+            "conversion": "Achieved 3.2% conversion rate from organic traffic",
+            "revenue": "Generated $450,000 in additional annual revenue"
+          }
+        }
+      }
+    },
+    "cms": {
+      "title": "Content Management Systems",
+      "description": "Custom CMS solutions that make content creation and management easy and efficient.",
+      "features": {
+        "wordpress": "WordPress Development",
+        "customCms": "Custom CMS Solutions",
+        "ecommerce": "E-commerce Integration",
+        "maintenance": "Maintenance & Support"
+      },
+      "process": {
+        "discovery": "Requirements Analysis & Discovery",
+        "planning": "Information Architecture Planning",
+        "design": "UI/UX Design & Wireframing",
+        "development": "CMS Development & Customization",
+        "content": "Content Migration & Setup",
+        "testing": "Quality Assurance & Testing",
+        "training": "User Training & Documentation"
+      },
+      "benefits": {
+        "management": "Easy content management without technical skills",
+        "workflow": "Streamlined content workflow and approval processes",
+        "seo": "Built-in SEO features and optimization capabilities",
+        "scalability": "Scalable architecture to grow with your business",
+        "security": "Regular security updates and protection",
+        "integration": "Integration with other business systems"
+      },
+      "technologies": {
+        "wordpress": "WordPress / WP VIP",
+        "drupal": "Drupal / Acquia",
+        "joomla": "Joomla / Typo3",
+        "custom": "Custom-built CMS Solutions",
+        "headless": "Headless CMS (Contentful, Strapi)",
+        "ecommerce": "E-commerce CMS (Magento, WooCommerce)",
+        "plugins": "Custom Plugins & Extensions"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Standard CMS Setup",
+          "price": "$3,000 - $10,000",
+          "features": {
+            "installation": "CMS installation & configuration",
+            "theme": "Premium theme customization",
+            "pages": "Up to 10 content pages",
+            "plugins": "Essential plugins & features",
+            "seo": "Basic SEO setup",
+            "support": "30 days post-launch support"
+          }
+        },
+        "standard": {
+          "name": "Advanced CMS Solution",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "custom": "Custom design & development",
+            "pages": "Up to 25 content pages",
+            "plugins": "Advanced plugins & features",
+            "ecommerce": "E-commerce functionality",
+            "migration": "Content migration from existing site",
+            "seo": "Comprehensive SEO setup",
+            "support": "3 months support & maintenance"
+          }
+        },
+        "premium": {
+          "name": "Enterprise CMS Platform",
+          "price": "$25,000+",
+          "features": {
+            "custom": "Fully custom CMS development",
+            "architecture": "Enterprise-grade architecture",
+            "integration": "Third-party system integrations",
+            "advanced": "Advanced workflows & user permissions",
+            "multilingual": "Multi-language & multi-site support",
+            "security": "Enhanced security & compliance features",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "best": {
+          "question": "Which CMS is best for my business?",
+          "answer": "The best CMS depends on your specific needs, content types, and business goals. WordPress is excellent for most small to medium businesses due to its flexibility and ease of use. Drupal offers more robust features for complex, enterprise-level sites. Custom CMS solutions are ideal when you have unique requirements that off-the-shelf platforms can't meet. We'll help you evaluate options based on your specific situation."
+        },
+        "custom": {
+          "question": "When should I consider a custom CMS versus an existing platform?",
+          "answer": "Consider a custom CMS when you have unique workflow requirements, need specialized content types or relationships, require seamless integration with proprietary systems, or have specific security or compliance needs. While platforms like WordPress can be customized extensively, a custom-built solution may be more efficient and maintainable long-term for highly specialized requirements."
+        },
+        "migration": {
+          "question": "How do you handle content migration from our existing website?",
+          "answer": "Our content migration process includes content inventory and audit, mapping content to the new structure, automated migration using specialized tools, manual refinement for complex content, quality assurance, URL redirection setup, and final verification. We ensure that content, meta data, user accounts, and media assets are transferred accurately to maintain SEO value and user experience."
+        },
+        "security": {
+          "question": "How do you ensure CMS security?",
+          "answer": "We implement multiple security measures including regular core and plugin updates, secure hosting environments, strong password policies, two-factor authentication, limited login attempts, regular backups, malware scanning, and security audits. For WordPress specifically, we use security plugins, implement proper file permissions, and follow WordPress security best practices."
+        },
+        "maintenance": {
+          "question": "What ongoing maintenance does a CMS require?",
+          "answer": "Ongoing CMS maintenance includes regular software updates, security patches, performance optimization, backup management, uptime monitoring, content updates, and periodic functionality reviews. Our maintenance packages cover these essential services to ensure your CMS remains secure, performs optimally, and continues to meet your business needs as they evolve."
+        }
+      },
+      "caseStudies": {
+        "publisher": {
+          "title": "Digital Publisher Platform",
+          "description": "Developed a custom WordPress-based publishing platform for a media company with complex editorial workflows, subscription management, and content monetization features.",
+          "results": {
+            "workflow": "Reduced content publishing time by 65%",
+            "traffic": "Increased organic traffic by 120% within 6 months",
+            "engagement": "Improved average session duration by 3.5 minutes",
+            "revenue": "Enabled new revenue streams through premium content"
+          }
+        },
+        "enterprise": {
+          "title": "Enterprise Multi-site CMS",
+          "description": "Created a centralized multi-site CMS solution for a global enterprise, allowing them to manage dozens of regional websites while maintaining brand consistency and content governance.",
+          "results": {
+            "efficiency": "Reduced website update time by 75%",
+            "consistency": "Achieved 100% brand consistency across all properties",
+            "governance": "Implemented robust content governance framework",
+            "integration": "Seamlessly integrated with CRM and marketing automation"
+          }
+        }
+      }
+    },
+    "itConsulting": {
+      "title": "IT Consulting",
+      "description": "Strategic technology consulting to help you make informed decisions and optimize your IT investments.",
+      "features": {
+        "strategy": "IT Strategy Development",
+        "systemAnalysis": "System Analysis",
+        "projectManagement": "Project Management",
+        "training": "Team Training"
+      },
+      "process": {
+        "discovery": "Discovery & Requirements Gathering",
+        "assessment": "Current State Assessment",
+        "strategy": "Strategy Development",
+        "roadmap": "Technology Roadmap Creation",
+        "implementation": "Implementation Planning",
+        "optimization": "Process Optimization",
+        "governance": "IT Governance Framework"
+      },
+      "benefits": {
+        "alignment": "Alignment of IT with business goals",
+        "efficiency": "Improved operational efficiency",
+        "risk": "Reduced technology risks",
+        "innovation": "Accelerated innovation and digital transformation",
+        "cost": "Optimized IT spending and resource allocation",
+        "expertise": "Access to specialized expertise and best practices"
+      },
+      "technologies": {
+        "enterprise": "Enterprise Architecture",
+        "cloud": "Cloud Strategy & Migration",
+        "data": "Data Management & Analytics",
+        "security": "Cybersecurity & Compliance",
+        "integration": "Systems Integration",
+        "automation": "Process Automation",
+        "emerging": "Emerging Technologies (AI, IoT, Blockchain)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "IT Assessment",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "discovery": "Discovery workshops",
+            "analysis": "Current state analysis",
+            "gap": "Gap analysis",
+            "recommendations": "Recommendations & prioritization",
+            "presentation": "Executive presentation",
+            "report": "Comprehensive assessment report"
+          }
+        },
+        "strategy": {
+          "name": "IT Strategy Development",
+          "price": "$30,000 - $75,000",
+          "features": {
+            "assessment": "Comprehensive IT assessment",
+            "vision": "IT vision & strategy development",
+            "roadmap": "Technology roadmap",
+            "architecture": "Enterprise architecture planning",
+            "governance": "IT governance framework",
+            "workshops": "Stakeholder workshops",
+            "documentation": "Strategy documentation"
+          }
+        },
+        "implementation": {
+          "name": "Implementation Support",
+          "price": "$75,000+",
+          "features": {
+            "strategy": "Strategy execution planning",
+            "management": "Program & project management",
+            "vendor": "Vendor selection & management",
+            "change": "Change management",
+            "quality": "Quality assurance",
+            "training": "Training & knowledge transfer",
+            "support": "Post-implementation support"
+          }
+        }
+      },
+      "faqs": {
+        "need": {
+          "question": "How do I know if my organization needs IT consulting?",
+          "answer": "Consider IT consulting if you're experiencing challenges like misalignment between IT and business goals, outdated technology infrastructure, security concerns, inefficient processes, escalating IT costs, or if you're planning digital transformation initiatives. IT consulting can also be valuable when you need specialized expertise for specific projects or technologies that your internal team lacks."
+        },
+        "timeline": {
+          "question": "How long does a typical IT consulting engagement last?",
+          "answer": "The timeline varies based on the scope and complexity of your needs. An IT assessment typically takes 4-6 weeks, strategy development 8-12 weeks, and implementation support can range from several months to over a year for complex transformations. We structure our engagements to deliver value at key milestones throughout the process."
+        },
+        "roi": {
+          "question": "What ROI can we expect from IT consulting services?",
+          "answer": "ROI from IT consulting typically comes from cost savings through optimized IT spending, increased operational efficiency, reduced downtime, improved security posture, and enhanced business capabilities. Our clients typically see ROI ranging from 3:1 to 10:1 depending on their starting point and the scope of changes implemented. We establish clear metrics at the start of each engagement to track and measure value."
+        },
+        "team": {
+          "question": "How do you work with our internal IT team?",
+          "answer": "We view our role as partners to your internal IT team, not replacements. We collaborate closely with your staff, involving them throughout the process to ensure knowledge transfer. This approach ensures that your team can maintain and build upon our recommendations after the engagement ends. We can adjust our involvement based on your team's capabilities and availability."
+        },
+        "technologies": {
+          "question": "Are you vendor-neutral in your technology recommendations?",
+          "answer": "Yes, we maintain vendor neutrality in our recommendations. Our focus is on identifying the best solutions for your specific business needs, constraints, and long-term goals. While we have experience with many leading platforms and technologies, we don't have financial relationships that influence our recommendations. We evaluate options based on objective criteria aligned with your requirements."
+        }
+      },
+      "caseStudies": {
+        "digital": {
+          "title": "Digital Transformation Strategy",
+          "description": "Developed a comprehensive digital transformation strategy for a mid-sized manufacturing company, focusing on modernizing legacy systems, implementing data analytics, and improving customer experience through digital channels.",
+          "results": {
+            "efficiency": "30% increase in operational efficiency",
+            "customer": "42% improvement in customer satisfaction scores",
+            "cost": "25% reduction in IT operational costs",
+            "agility": "Reduced time-to-market for new initiatives by 60%"
+          }
+        },
+        "infrastructure": {
+          "title": "IT Infrastructure Modernization",
+          "description": "Guided a financial services firm through a complete infrastructure modernization, including cloud migration, security enhancement, and implementation of a hybrid cloud model with robust disaster recovery capabilities.",
+          "results": {
+            "cost": "40% reduction in infrastructure costs",
+            "performance": "99.99% system availability achieved",
+            "security": "Eliminated critical security vulnerabilities",
+            "scalability": "Implemented elastic scaling to handle 300% growth"
+          }
+        }
+      }
+    },
+    "aiMl": {
+      "title": "AI & Machine Learning",
+      "description": "Harness the power of artificial intelligence and machine learning to automate processes and gain insights.",
+      "features": {
+        "machineLearning": "Machine Learning Models",
+        "nlp": "Natural Language Processing",
+        "computerVision": "Computer Vision",
+        "dataScience": "Data Science & Analytics"
+      }
+    },
+    "cybersecurity": {
+      "title": "Cybersecurity",
+      "description": "Protect your organization with comprehensive cybersecurity services that safeguard your data, systems, and reputation against evolving threats.",
+      "features": {
+        "assessment": "Security Assessment",
+        "protection": "Threat Protection",
+        "monitoring": "Security Monitoring",
+        "compliance": "Compliance Management"
+      },
+      "process": {
+        "assessment": "Security Assessment & Risk Analysis",
+        "planning": "Security Strategy & Planning",
+        "implementation": "Security Controls Implementation",
+        "testing": "Security Testing & Validation",
+        "monitoring": "Continuous Monitoring & Detection",
+        "training": "Security Awareness Training",
+        "response": "Incident Response Planning"
+      },
+      "benefits": {
+        "protection": "Enhanced protection against cyber threats",
+        "compliance": "Regulatory compliance assurance",
+        "detection": "Early threat detection capabilities",
+        "response": "Improved incident response readiness",
+        "trust": "Increased customer and partner trust",
+        "continuity": "Business continuity protection"
+      },
+      "technologies": {
+        "endpoint": "Endpoint Protection",
+        "network": "Network Security",
+        "identity": "Identity & Access Management",
+        "siem": "SIEM Solutions",
+        "encryption": "Data Encryption",
+        "cloud": "Cloud Security",
+        "threat": "Threat Intelligence"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Security Assessment",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "audit": "Comprehensive security audit",
+            "vulnerability": "Vulnerability assessment",
+            "compliance": "Compliance gap analysis",
+            "risk": "Risk assessment",
+            "recommendations": "Security recommendations",
+            "report": "Executive summary report"
+          }
+        },
+        "implementation": {
+          "name": "Security Implementation",
+          "price": "$30,000 - $150,000",
+          "features": {
+            "strategy": "Security strategy development",
+            "architecture": "Security architecture design",
+            "deployment": "Security controls deployment",
+            "configuration": "System hardening & configuration",
+            "testing": "Security testing & validation",
+            "documentation": "Security documentation",
+            "training": "Staff security training"
+          }
+        },
+        "managed": {
+          "name": "Managed Security Services",
+          "price": "$5,000 - $25,000/month",
+          "features": {
+            "monitoring": "24/7 security monitoring",
+            "detection": "Threat detection & analysis",
+            "response": "Incident response",
+            "updates": "Security updates & patches",
+            "compliance": "Compliance management",
+            "reporting": "Security reporting",
+            "support": "Security advisory support"
+          }
+        }
+      },
+      "faqs": {
+        "threats": {
+          "question": "What are the most significant cybersecurity threats we should be concerned about?",
+          "answer": "The cybersecurity threat landscape is constantly evolving, but several persistent threats remain significant concerns for organizations: Ransomware attacks continue to grow in sophistication, targeting critical systems and demanding increasingly higher payments. Phishing attacks remain highly effective, with attackers creating convincing impersonations to steal credentials or deploy malware. Supply chain attacks target trusted vendors and software to compromise multiple organizations simultaneously. Cloud security misconfigurations expose sensitive data as organizations rapidly adopt cloud services. Insider threats from employees or contractors with legitimate access pose significant risks. Zero-day vulnerabilities provide attackers with opportunities before patches are available. IoT device vulnerabilities create new attack vectors as more devices connect to corporate networks. The specific threats most relevant to your organization depend on your industry, size, data assets, and existing security posture. We conduct thorough threat assessments to identify which threats pose the greatest risk to your specific environment and develop targeted strategies to address them."
+        },
+        "compliance": {
+          "question": "How do you help with regulatory compliance requirements?",
+          "answer": "Our approach to regulatory compliance combines technical expertise with deep knowledge of industry-specific requirements. We begin with a comprehensive compliance assessment to identify which regulations apply to your organization (such as GDPR, HIPAA, PCI DSS, SOX, CCPA, etc.) and evaluate your current compliance status. We then develop a detailed compliance roadmap that outlines the specific controls, policies, and procedures needed to achieve and maintain compliance. Our implementation services include deploying technical controls, developing required documentation, establishing governance frameworks, and implementing monitoring systems to track compliance status. We provide regular compliance audits and assessments to verify adherence to requirements and identify any gaps that need addressing. Our team stays current with evolving regulatory requirements and can help you adapt your compliance program as regulations change. We also offer compliance training for staff and can assist with preparing for formal compliance audits or certifications. Throughout the process, we focus on integrating compliance requirements into your security program efficiently, avoiding redundant efforts while ensuring all regulatory obligations are met."
+        },
+        "breach": {
+          "question": "What is your approach to incident response if we experience a security breach?",
+          "answer": "Our incident response approach follows a structured methodology designed to minimize damage and reduce recovery time. We begin by helping you develop a comprehensive incident response plan tailored to your organization, defining roles, communication protocols, and response procedures before an incident occurs. When a security breach is detected, our team immediately engages in containment activities to limit the scope and impact of the breach, isolating affected systems while preserving evidence. We conduct thorough forensic investigation to determine the breach's cause, extent, and affected data or systems. Throughout the incident, we manage communication with stakeholders, including executives, employees, customers, and when necessary, regulatory authorities or law enforcement. After containing the breach, we assist with eradication of the threat and recovery of systems to normal operation. Following resolution, we conduct a post-incident analysis to identify lessons learned and implement improvements to prevent similar incidents. Our approach emphasizes both rapid tactical response and strategic improvements to your security posture based on real-world incidents affecting your environment."
+        },
+        "remote": {
+          "question": "How can we secure our remote workforce?",
+          "answer": "Securing a remote workforce requires a comprehensive approach that balances security with productivity. We recommend implementing a robust identity and access management solution with multi-factor authentication for all remote access to company resources. Secure remote access technologies such as VPN or zero-trust network access should be deployed to create encrypted connections for remote workers. Endpoint security solutions should be installed on all devices accessing corporate resources, with capabilities for remote monitoring, management, and enforcement of security policies. Data protection measures including encryption, data loss prevention, and controlled access to sensitive information are essential for preventing data leakage. Cloud security controls should be implemented to protect cloud-based applications and services commonly used by remote workers. Regular security awareness training specific to remote work scenarios helps employees recognize and avoid threats like phishing attempts targeting remote workers. Continuous monitoring and logging of remote access activities enables detection of suspicious behavior. We also recommend establishing clear security policies for remote work, covering acceptable use, personal device policies, and incident reporting procedures. Our approach is tailored to your specific environment, workforce needs, and risk profile."
+        },
+        "budget": {
+          "question": "How should we allocate our cybersecurity budget for maximum protection?",
+          "answer": "Effective cybersecurity budget allocation should be risk-based rather than simply following industry benchmarks. We recommend beginning with a comprehensive risk assessment to identify your most critical assets and significant threats, which allows for prioritized investment in the areas that matter most to your organization. Establish a baseline security program that addresses fundamental controls across people, processes, and technology, including security awareness training, vulnerability management, access controls, and basic monitoring capabilities. Allocate resources to address compliance requirements relevant to your industry, as non-compliance can result in significant financial penalties. Consider your organization's specific threat landscape and allocate additional resources to areas of elevated risk. Balance investment between prevention, detection, and response capabilities, as a comprehensive security program needs all three elements. Consider operational models that maximize efficiency, such as managed security services for 24/7 coverage or cloud-based security solutions that reduce infrastructure costs. Reserve budget for incident response readiness and potential incident handling. We help organizations develop multi-year security investment roadmaps that build capabilities over time while addressing the most critical risks first, ensuring that security investments align with business objectives and provide measurable risk reduction."
+        }
+      },
+      "caseStudies": {
+        "financial": {
+          "title": "Financial Services Security Transformation",
+          "description": "Implemented comprehensive security controls and monitoring for a mid-sized financial services firm, protecting sensitive customer data and ensuring regulatory compliance.",
+          "results": {
+            "protection": "Zero successful breaches since implementation",
+            "compliance": "Achieved 100% compliance with financial regulations",
+            "detection": "Reduced threat detection time from days to minutes",
+            "confidence": "Increased customer confidence in data protection"
+          }
+        },
+        "healthcare": {
+          "title": "Healthcare Provider Security Program",
+          "description": "Developed and implemented a complete security program for a healthcare organization, protecting patient data while enabling secure digital transformation initiatives.",
+          "results": {
+            "protection": "Protected over 1 million patient records",
+            "compliance": "Maintained continuous HIPAA compliance",
+            "incidents": "Reduced security incidents by 75%",
+            "efficiency": "Improved operational efficiency while enhancing security"
+          }
+        }
+      }
+    },
+    "blockchain": {
+      "title": "Blockchain Development",
+      "description": "Build decentralized applications and smart contracts using blockchain technology.",
+      "features": {
+        "smartContracts": "Smart Contract Development",
+        "dapps": "dApp Development",
+        "tokenization": "Asset Tokenization",
+        "web3Integration": "Web3 Integration"
+      }
+    },
+    "arVr": {
+      "title": "AR/VR Development",
+      "description": "Create immersive augmented and virtual reality experiences for various applications.",
+      "features": {
+        "augmentedReality": "Augmented Reality Apps",
+        "virtualReality": "Virtual Reality Experiences",
+        "interactiveExperiences": "Interactive 3D Experiences",
+        "3dModeling": "3D Modeling & Animation"
+      }
+    },
+    "iot": {
+      "title": "IoT Solutions",
+      "description": "Connect devices and gather data with custom Internet of Things solutions.",
+      "features": {
+        "deviceManagement": "Device Management",
+        "sensorIntegration": "Sensor Integration",
+        "dataCollection": "Data Collection & Analysis",
+        "remoteMonitoring": "Remote Monitoring Systems"
+      }
+    },
+    "businessIntelligence": {
+      "title": "Business Intelligence",
+      "description": "Transform your data into actionable insights with comprehensive BI solutions.",
+      "features": {
+        "dataWarehouse": "Data Warehouse Design",
+        "dashboards": "Interactive Dashboards",
+        "reporting": "Automated Reporting",
+        "dataVisualization": "Advanced Data Visualization"
+      }
+    },
+    "enterpriseSoftware": {
+      "title": "Enterprise Software",
+      "description": "Custom enterprise software solutions to streamline operations and improve efficiency.",
+      "features": {
+        "customSolutions": "Custom Software Solutions",
+        "systemIntegration": "Enterprise System Integration",
+        "workflowAutomation": "Workflow Automation",
+        "legacyModernization": "Legacy System Modernization"
+      }
+    },
+    "qualityAssurance": {
+      "title": "Quality Assurance",
+      "description": "Comprehensive testing and quality assurance services to ensure your software performs flawlessly.",
+      "features": {
+        "manualTesting": "Manual Testing",
+        "automatedTesting": "Automated Testing",
+        "performanceTesting": "Performance Testing",
+        "securityTesting": "Security Testing"
+      }
+    },
+    "staffAugmentation": {
+      "title": "IT Staff Augmentation",
+      "description": "Extend your team with skilled professionals to meet project demands and deadlines.",
+      "features": {
+        "dedicatedTeams": "Dedicated Development Teams",
+        "skillGapFilling": "Skill Gap Filling",
+        "projectScaling": "Project Scaling",
+        "expertConsulting": "Expert Consulting"
+      }
+    },
+    "digitalTransformation": {
+      "title": "Digital Transformation",
+      "description": "Comprehensive digital transformation solutions to help your organization leverage technology for improved efficiency, innovation, and competitive advantage.",
+      "features": {
+        "strategyDevelopment": "Digital Strategy Development",
+        "processReengineering": "Process Reengineering",
+        "technologyModernization": "Technology Modernization",
+        "changeManagement": "Change Management"
+      },
+      "process": {
+        "assessment": "Digital Maturity Assessment",
+        "strategy": "Digital Strategy Development",
+        "roadmap": "Transformation Roadmap Creation",
+        "implementation": "Technology Implementation",
+        "change": "Change Management & Adoption",
+        "adoption": "Digital Skills Development",
+        "optimization": "Continuous Improvement & Optimization"
+      },
+      "benefits": {
+        "agility": "Increased business agility and responsiveness",
+        "efficiency": "Improved operational efficiency and productivity",
+        "experience": "Enhanced customer and employee experiences",
+        "innovation": "Accelerated innovation and new business models",
+        "data": "Data-driven decision making capabilities",
+        "resilience": "Greater organizational resilience and adaptability"
+      },
+      "technologies": {
+        "cloud": "Cloud Computing & Infrastructure",
+        "data": "Data Analytics & Business Intelligence",
+        "automation": "Process Automation & Workflow Management",
+        "ai": "Artificial Intelligence & Machine Learning",
+        "experience": "Digital Experience Platforms",
+        "integration": "API & System Integration",
+        "security": "Digital Security & Governance"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Digital Readiness Assessment",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "maturity": "Digital maturity evaluation",
+            "analysis": "Current state analysis",
+            "opportunities": "Digital opportunity identification",
+            "benchmarking": "Industry benchmarking",
+            "recommendations": "Strategic recommendations",
+            "presentation": "Executive presentation and report"
+          }
+        },
+        "strategy": {
+          "name": "Digital Strategy & Roadmap",
+          "price": "$30,000 - $75,000",
+          "features": {
+            "vision": "Digital vision and strategy development",
+            "roadmap": "Multi-year transformation roadmap",
+            "architecture": "Target architecture design",
+            "governance": "Digital governance framework",
+            "prioritization": "Initiative prioritization framework",
+            "planning": "Implementation planning and budgeting"
+          }
+        },
+        "implementation": {
+          "name": "Transformation Implementation",
+          "price": "$75,000 - $250,000+",
+          "features": {
+            "execution": "Program execution management",
+            "solutions": "Technology solution implementation",
+            "integration": "Systems integration and data migration",
+            "change": "Change management and communication",
+            "training": "Digital skills training and enablement",
+            "measurement": "Performance measurement framework",
+            "support": "Post-implementation support"
+          }
+        }
+      },
+      "faqs": {
+        "meaning": {
+          "question": "What exactly is digital transformation?",
+          "answer": "Digital transformation is the strategic adoption of digital technologies to fundamentally change how an organization operates and delivers value to its customers. It goes beyond simply digitizing existing processes and involves reimagining business models, customer experiences, operational processes, and organizational culture. The goal is to leverage technology to become more agile, data-driven, customer-centric, and competitive in an increasingly digital marketplace."
+        },
+        "approach": {
+          "question": "What approach do you take to digital transformation?",
+          "answer": "Our approach to digital transformation is holistic and business-outcome focused. We begin with understanding your organization's strategic objectives and challenges, assess your current digital maturity, identify high-impact opportunities, develop a comprehensive strategy and roadmap, implement solutions incrementally to deliver quick wins while building toward long-term goals, and establish metrics to measure success. Throughout the process, we emphasize change management, skills development, and creating a culture of continuous innovation."
+        },
+        "challenges": {
+          "question": "What are the biggest challenges in digital transformation?",
+          "answer": "The most significant challenges in digital transformation include resistance to change, legacy systems and technical debt, lack of digital skills and talent, siloed organizational structures, unclear vision and strategy, data quality and integration issues, security and compliance concerns, and maintaining momentum throughout multi-year initiatives. Our approach addresses these challenges through comprehensive change management, phased implementation, skills development, and governance frameworks that ensure sustained progress."
+        },
+        "metrics": {
+          "question": "How do you measure the success of digital transformation?",
+          "answer": "We measure digital transformation success through both business outcomes and digital capabilities. Key metrics typically include operational efficiency improvements (cost reduction, productivity gains, process cycle times), customer impact (satisfaction scores, retention rates, digital engagement), financial performance (revenue growth, profit margins, new digital revenue streams), and organizational capabilities (digital adoption rates, employee satisfaction, innovation metrics). We establish baseline measurements and track progress throughout the transformation journey."
+        },
+        "timeline": {
+          "question": "How long does digital transformation typically take?",
+          "answer": "Digital transformation is a continuous journey rather than a one-time project. While initial phases focusing on specific processes or functions can show results within 3-6 months, comprehensive enterprise-wide transformation typically spans 2-5 years. We structure our approach to deliver incremental value through quick wins while building toward longer-term strategic goals. The timeline depends on your organization's size, complexity, starting point, ambition level, and capacity for change."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Chain Digital Transformation",
+          "description": "A national retail chain with 200+ locations needed to transform their operations and customer experience to compete with digital-first competitors and changing consumer expectations.",
+          "results": {
+            "revenue": "30% increase in digital revenue within 18 months",
+            "experience": "Customer satisfaction scores improved by 42 points",
+            "efficiency": "Operational costs reduced by 18% through automation",
+            "agility": "New feature deployment time reduced from months to weeks"
+          }
+        },
+        "manufacturing": {
+          "title": "Manufacturing Company Modernization",
+          "description": "A traditional manufacturing company sought to modernize operations through digital technologies to improve efficiency, quality, and competitiveness in an increasingly challenging market.",
+          "results": {
+            "productivity": "Manufacturing productivity increased by 27%",
+            "quality": "Product defect rates reduced by 32%",
+            "costs": "Maintenance costs reduced by 24% through predictive analytics",
+            "innovation": "New product development cycle shortened by 40%"
+          }
+        }
+      }
+    },
+    "ai": {
+      "title": "AI & Machine Learning",
+      "description": "Harness the power of artificial intelligence and machine learning to transform your business with data-driven insights and intelligent automation.",
+      "features": {
+        "predictive": "Predictive Analytics",
+        "nlp": "Natural Language Processing",
+        "vision": "Computer Vision",
+        "automation": "Intelligent Automation"
+      },
+      "process": {
+        "discovery": "Business Discovery & Use Case Identification",
+        "assessment": "Data Assessment & Readiness",
+        "strategy": "AI Strategy Development",
+        "data": "Data Preparation & Engineering",
+        "development": "Model Development & Training",
+        "deployment": "Deployment & Integration",
+        "monitoring": "Monitoring & Optimization"
+      },
+      "benefits": {
+        "insights": "Extract actionable insights from your data",
+        "efficiency": "Improve operational efficiency and productivity",
+        "automation": "Automate complex processes and workflows",
+        "decisions": "Enable data-driven decision making",
+        "personalization": "Deliver personalized customer experiences",
+        "innovation": "Drive innovation and competitive advantage"
+      },
+      "technologies": {
+        "ml": "Machine Learning (Supervised, Unsupervised, Reinforcement)",
+        "deeplearning": "Deep Learning & Neural Networks",
+        "nlp": "Natural Language Processing & Generation",
+        "vision": "Computer Vision & Image Recognition",
+        "predictive": "Predictive Analytics & Forecasting",
+        "platforms": "AI/ML Platforms (AWS, Azure, GCP, TensorFlow, PyTorch)",
+        "data": "Big Data & Analytics Technologies"
+      },
+      "pricing": {
+        "poc": {
+          "name": "Proof of Concept",
+          "price": "$20,000 - $50,000",
+          "features": {
+            "assessment": "AI readiness assessment",
+            "usecase": "Use case definition & scoping",
+            "prototype": "Prototype development",
+            "data": "Initial data analysis & preparation",
+            "evaluation": "Model evaluation & validation",
+            "recommendations": "Implementation recommendations"
+          }
+        },
+        "solution": {
+          "name": "Custom AI Solution",
+          "price": "$50,000 - $200,000",
+          "features": {
+            "strategy": "AI strategy development",
+            "development": "Custom model development",
+            "integration": "System integration",
+            "testing": "Testing & validation",
+            "deployment": "Deployment to production",
+            "training": "Knowledge transfer & training",
+            "support": "3 months post-deployment support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise AI Program",
+          "price": "$200,000+",
+          "features": {
+            "transformation": "AI-driven digital transformation",
+            "platform": "Enterprise AI platform implementation",
+            "solutions": "Multiple AI solutions development",
+            "governance": "AI governance & ethics framework",
+            "integration": "Enterprise-wide integration",
+            "support": "Ongoing support & maintenance",
+            "optimization": "Continuous optimization & enhancement"
+          }
+        }
+      },
+      "faqs": {
+        "business": {
+          "question": "How can AI benefit my specific business?",
+          "answer": "AI can benefit your business in multiple ways depending on your industry and specific challenges. Common applications include optimizing operations through predictive maintenance and process automation, enhancing customer experiences through personalization and intelligent assistants, improving decision-making with predictive analytics and data insights, developing innovative products and services, and identifying new revenue opportunities. We start by understanding your business goals and challenges to identify the most valuable AI applications for your specific situation."
+        },
+        "data": {
+          "question": "What kind of data do we need for AI implementation?",
+          "answer": "Successful AI implementation typically requires sufficient quantity and quality of relevant data. This may include historical business data, customer interaction data, operational data, external data sources, or real-time data streams. The specific requirements depend on your use case. We conduct a thorough data assessment to evaluate your current data assets, identify gaps, and recommend data collection or enrichment strategies if needed. Even with limited initial data, we can often start with smaller projects that generate value while building your data assets."
+        },
+        "implementation": {
+          "question": "How long does it take to implement an AI solution?",
+          "answer": "Implementation timelines vary based on the complexity of the solution, data readiness, and integration requirements. A proof of concept typically takes 4-8 weeks, while a full production solution may take 3-6 months. Enterprise-wide AI programs are often phased over 1-2 years. We follow an agile methodology to deliver incremental value throughout the implementation process, with clear milestones and regular reviews to ensure alignment with your business objectives."
+        },
+        "roi": {
+          "question": "What ROI can we expect from AI investments?",
+          "answer": "ROI from AI investments varies widely depending on the use case, implementation quality, and organizational readiness. Common sources of ROI include cost reduction through automation and efficiency gains (typically 15-40%), revenue growth through improved customer experiences and new offerings (10-30% in targeted areas), and strategic value through better decision-making and competitive advantage. We work with you to define clear success metrics at the outset and track them throughout implementation to ensure your AI investments deliver measurable business value."
+        },
+        "ethics": {
+          "question": "How do you address ethical concerns and bias in AI?",
+          "answer": "We take AI ethics seriously and incorporate ethical considerations throughout our development process. This includes careful data selection and preprocessing to minimize bias, transparent model development with explainable AI techniques where appropriate, rigorous testing for fairness across different user groups, and ongoing monitoring for unexpected behaviors or outcomes. We also help clients develop AI governance frameworks that establish clear policies for responsible AI use, including privacy protection, security measures, and human oversight of AI systems."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Demand Forecasting & Personalization",
+          "description": "Developed an AI-powered demand forecasting and personalization platform for a multi-channel retailer, enabling precise inventory management and tailored customer experiences.",
+          "results": {
+            "revenue": "12% increase in online conversion rates",
+            "inventory": "28% reduction in excess inventory costs",
+            "customer": "35% improvement in customer engagement metrics",
+            "efficiency": "22% increase in supply chain efficiency"
+          }
+        },
+        "manufacturing": {
+          "title": "Predictive Maintenance for Manufacturing",
+          "description": "Implemented a predictive maintenance solution for a manufacturing company, using machine learning to analyze equipment sensor data and predict failures before they occur.",
+          "results": {
+            "quality": "43% reduction in quality defects",
+            "maintenance": "37% decrease in unplanned downtime",
+            "efficiency": "18% improvement in overall equipment effectiveness",
+            "cost": "25% reduction in maintenance costs"
+          }
+        }
+      }
+    },
+    "bi": {
+      "title": "Business Intelligence",
+      "description": "Transform your data into actionable insights with custom dashboards, reports, and analytics solutions.",
+      "features": {
+        "dashboards": "Interactive Dashboards",
+        "reporting": "Custom Reporting",
+        "analytics": "Advanced Analytics",
+        "dataIntegration": "Data Integration"
+      },
+      "process": {
+        "discovery": "Business Requirements Discovery",
+        "assessment": "Data Assessment & Analysis",
+        "strategy": "BI Strategy Development",
+        "architecture": "Data Architecture Design",
+        "development": "Dashboard & Report Development",
+        "deployment": "Implementation & Deployment",
+        "training": "User Training & Adoption"
+      },
+      "benefits": {
+        "decisions": "Faster, data-driven decision making",
+        "insights": "Actionable insights from your business data",
+        "efficiency": "Improved operational efficiency",
+        "visibility": "Real-time visibility into key metrics",
+        "competitive": "Enhanced competitive advantage",
+        "collaboration": "Better cross-departmental collaboration"
+      },
+      "technologies": {
+        "platforms": "BI Platforms (Power BI, Tableau, Looker)",
+        "visualization": "Data Visualization Tools",
+        "etl": "ETL/ELT Tools & Processes",
+        "warehouse": "Data Warehouse Solutions",
+        "reporting": "Reporting Frameworks",
+        "analytics": "Advanced Analytics Tools",
+        "cloud": "Cloud Data Services (AWS, Azure, GCP)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "BI Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "discovery": "Business requirements discovery",
+            "data": "Data source assessment",
+            "requirements": "Reporting requirements analysis",
+            "roadmap": "BI implementation roadmap",
+            "recommendations": "Technology recommendations",
+            "presentation": "Executive presentation"
+          }
+        },
+        "implementation": {
+          "name": "BI Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "architecture": "Data architecture setup",
+            "dashboards": "Custom dashboard development",
+            "etl": "ETL/ELT process implementation",
+            "reports": "Report development",
+            "testing": "Testing & validation",
+            "training": "User training",
+            "support": "3 months post-implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise BI Program",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise BI strategy",
+            "platform": "Enterprise-wide BI platform",
+            "integration": "Multiple data source integration",
+            "advanced": "Advanced analytics capabilities",
+            "governance": "Data governance framework",
+            "change": "Change management & adoption",
+            "support": "Ongoing support & enhancement"
+          }
+        }
+      },
+      "faqs": {
+        "solution": {
+          "question": "What BI solution is right for my business?",
+          "answer": "The right BI solution depends on your specific business needs, existing technology stack, user technical proficiency, scalability requirements, and budget. Popular options include Power BI, Tableau, Looker, and Qlik, each with different strengths. We assess your specific requirements and recommend the best fit based on factors like data complexity, visualization needs, integration requirements, and total cost of ownership. We're platform-agnostic and focus on finding the solution that will deliver the most value for your organization."
+        },
+        "data": {
+          "question": "How do you handle data from multiple sources?",
+          "answer": "We implement a robust data integration strategy that brings together data from various sources into a unified view. This typically involves creating a data warehouse or data lake as a central repository, designing ETL/ELT processes to extract, transform, and load data from source systems, implementing data quality checks to ensure accuracy, and establishing automated refresh schedules. We have experience integrating data from CRM systems, ERP platforms, marketing tools, financial software, operational databases, and custom applications."
+        },
+        "implementation": {
+          "question": "How long does a typical BI implementation take?",
+          "answer": "Implementation timelines vary based on scope and complexity. A basic implementation with a few data sources and dashboards typically takes 4-8 weeks. More complex enterprise implementations involving multiple data sources, custom ETL processes, and extensive dashboards can take 3-6 months. We follow an agile approach, delivering value incrementally with initial dashboards often available within the first few weeks, allowing you to start benefiting from the solution while we continue to enhance and expand it."
+        },
+        "roi": {
+          "question": "What ROI can we expect from a BI investment?",
+          "answer": "ROI from BI investments typically comes from improved decision-making speed and accuracy, operational efficiency gains, and new revenue opportunities identified through data insights. Our clients typically see ROI in areas like reduced reporting time (often 70-90% reduction), faster decision-making (30-50% improvement), operational cost savings through process optimization (10-30%), and revenue growth through better customer insights (5-15% in targeted areas). We work with you to establish clear KPIs at the project outset to measure and track these benefits."
+        },
+        "adoption": {
+          "question": "How do you ensure user adoption of BI tools?",
+          "answer": "User adoption is critical to BI success. Our approach includes involving end users early in the design process to ensure dashboards meet their needs, creating intuitive, role-specific dashboards that answer key business questions, providing comprehensive training tailored to different user groups, developing documentation and self-service resources, establishing BI champions within your organization, and offering ongoing support to address questions and enhance capabilities. We focus on making data accessible and valuable to users at all levels of technical proficiency."
+        }
+      },
+      "caseStudies": {
+        "retail": {
+          "title": "Retail Analytics Platform",
+          "description": "Developed a comprehensive retail analytics platform for a multi-location retailer, integrating POS, inventory, e-commerce, and marketing data into actionable dashboards.",
+          "results": {
+            "insights": "Unified view of customer behavior across channels",
+            "efficiency": "75% reduction in reporting time",
+            "revenue": "12% increase in average transaction value",
+            "adoption": "90% user adoption across all departments"
+          }
+        },
+        "finance": {
+          "title": "Financial Performance Dashboard",
+          "description": "Created an executive financial performance dashboard for a financial services firm, providing real-time visibility into key performance indicators and financial metrics.",
+          "results": {
+            "visibility": "Real-time visibility into financial performance",
+            "decisions": "40% faster decision-making process",
+            "efficiency": "65% reduction in manual reporting effort",
+            "compliance": "Streamlined regulatory reporting compliance"
+          }
+        }
+      }
+    },
+    "erp": {
+      "title": "Enterprise Resource Planning",
+      "description": "Streamline your business operations with integrated ERP solutions that connect all aspects of your organization.",
+      "features": {
+        "finance": "Financial Management",
+        "inventory": "Inventory Management",
+        "hr": "Human Resources",
+        "manufacturing": "Manufacturing"
+      },
+      "process": {
+        "assessment": "Business Process Assessment",
+        "planning": "Implementation Planning",
+        "design": "System Design & Configuration",
+        "development": "Customization & Development",
+        "testing": "Testing & Quality Assurance",
+        "deployment": "Deployment & Go-Live",
+        "support": "Post-Implementation Support"
+      },
+      "benefits": {
+        "integration": "Seamless integration across departments",
+        "efficiency": "Improved operational efficiency",
+        "visibility": "Enhanced visibility into business operations",
+        "decisions": "Better decision-making with real-time data",
+        "scalability": "Scalability to support business growth",
+        "compliance": "Improved regulatory compliance"
+      },
+      "technologies": {
+        "sap": "SAP Business One & S/4HANA",
+        "oracle": "Oracle NetSuite & JD Edwards",
+        "microsoft": "Microsoft Dynamics 365",
+        "netsuite": "Oracle NetSuite",
+        "odoo": "Odoo",
+        "sage": "Sage Intacct & X3",
+        "infor": "Infor CloudSuite"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "ERP Assessment & Selection",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "requirements": "Business requirements gathering",
+            "process": "Process analysis & mapping",
+            "selection": "Vendor evaluation & selection",
+            "roadmap": "Implementation roadmap",
+            "cost": "Total cost of ownership analysis",
+            "presentation": "Executive presentation & recommendations"
+          }
+        },
+        "implementation": {
+          "name": "ERP Implementation",
+          "price": "$50,000 - $250,000",
+          "features": {
+            "configuration": "System configuration",
+            "customization": "Customization & development",
+            "integration": "Integration with other systems",
+            "migration": "Data migration",
+            "testing": "Testing & validation",
+            "training": "User training",
+            "support": "Go-live support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise ERP Transformation",
+          "price": "$250,000+",
+          "features": {
+            "transformation": "Business process transformation",
+            "integration": "Enterprise-wide integration",
+            "customization": "Advanced customization",
+            "change": "Change management",
+            "governance": "Data governance",
+            "optimization": "Continuous optimization",
+            "support": "Ongoing support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "system": {
+          "question": "Which ERP system is right for my business?",
+          "answer": "The right ERP system depends on your business size, industry, specific requirements, budget, and growth plans. For small to mid-sized businesses, solutions like NetSuite, Dynamics 365 Business Central, or Odoo often provide a good balance of functionality and cost. Larger enterprises typically benefit from systems like SAP S/4HANA, Oracle ERP Cloud, or Dynamics 365 Finance & Operations. Industry-specific needs also influence the choice—manufacturing companies might prefer systems with strong production planning capabilities, while service organizations might prioritize project management and resource allocation features. We conduct a thorough requirements analysis and vendor evaluation to recommend the best fit for your specific situation."
+        },
+        "implementation": {
+          "question": "How long does an ERP implementation take?",
+          "answer": "ERP implementation timelines vary based on the size of your organization, complexity of business processes, scope of the implementation, and level of customization required. Small to mid-sized implementations typically take 3-6 months, while enterprise-level implementations can take 9-18 months or longer. We follow a phased approach, often starting with core financials and then expanding to other modules, which allows you to realize value earlier in the process. Key factors that influence timeline include data migration complexity, integration requirements, customization needs, and organizational readiness for change. Our implementation methodology emphasizes proper planning, clear milestones, and regular progress reviews to keep projects on track."
+        },
+        "migration": {
+          "question": "How do you handle data migration to a new ERP system?",
+          "answer": "Data migration is a critical component of ERP implementation. Our approach includes data assessment (identifying what data needs to be migrated), data cleansing (removing duplicates and correcting errors), mapping (defining how data will translate to the new system), extraction and transformation, validation testing, and final migration. We typically perform multiple test migrations before the final cutover to ensure accuracy. We also help establish data governance procedures to maintain data quality in the new system. For complex migrations, we may recommend a phased approach or use specialized migration tools to streamline the process. Our goal is to ensure your historical data is accurately preserved while taking advantage of the new system's capabilities."
+        },
+        "customization": {
+          "question": "Should we customize our ERP system or adapt our processes?",
+          "answer": "This is an important strategic decision in any ERP implementation. We generally recommend adopting standard ERP functionality and best practices where possible, as excessive customization can increase costs, complexity, and maintenance requirements, while potentially complicating future upgrades. However, we recognize that certain business processes may provide competitive advantage or be required for regulatory compliance, warranting customization. Our approach is to carefully evaluate each process, identifying where standard functionality meets your needs and where customization truly adds value. We help you strike the right balance between system configuration, process adaptation, and necessary customization to maximize ROI while maintaining the flexibility to support your unique business requirements."
+        },
+        "roi": {
+          "question": "What ROI can we expect from an ERP implementation?",
+          "answer": "ROI from ERP implementations typically comes from operational efficiency gains, improved decision-making, reduced manual effort, and better business insights. Common areas of return include inventory optimization (typically 20-30% reduction in carrying costs), productivity improvements (10-20% in administrative functions), financial close cycle reduction (40-70% time savings), improved order fulfillment (80-90% on-time delivery), and better cash management. The timeline for achieving ROI varies, with some benefits realized immediately after go-live and others accruing over 1-3 years as processes mature. We work with you to establish clear KPIs and measurement frameworks to track and quantify these benefits throughout the implementation and beyond."
+        }
+      },
+      "caseStudies": {
+        "manufacturing": {
+          "title": "Manufacturing ERP Implementation",
+          "description": "Implemented an integrated ERP solution for a mid-sized manufacturer, connecting production, inventory, sales, and financial operations into a unified system.",
+          "results": {
+            "efficiency": "32% improvement in production efficiency",
+            "visibility": "Real-time visibility into production status and costs",
+            "inventory": "24% reduction in inventory carrying costs",
+            "costs": "18% decrease in overall operational costs"
+          }
+        },
+        "distribution": {
+          "title": "Distribution Company Digital Transformation",
+          "description": "Transformed a growing distribution company's operations with a cloud-based ERP system, enabling seamless order processing, inventory management, and financial reporting.",
+          "results": {
+            "operations": "65% faster order-to-cash cycle",
+            "fulfillment": "99.8% order fulfillment accuracy",
+            "accuracy": "Near-perfect inventory accuracy",
+            "scalability": "Scalable platform supporting 300% business growth"
+          }
+        }
+      }
+    },
+    "crm": {
+      "title": "Customer Relationship Management",
+      "description": "Transform your customer relationships with powerful CRM solutions that drive sales, improve service, and enhance customer loyalty.",
+      "features": {
+        "sales": "Sales Automation",
+        "marketing": "Marketing Automation",
+        "service": "Customer Service",
+        "analytics": "Customer Analytics"
+      },
+      "process": {
+        "assessment": "CRM Needs Assessment",
+        "strategy": "CRM Strategy Development",
+        "selection": "Platform Selection",
+        "implementation": "Implementation & Configuration",
+        "integration": "Data Integration",
+        "training": "User Training & Adoption",
+        "optimization": "Ongoing Optimization"
+      },
+      "benefits": {
+        "relationships": "Stronger customer relationships",
+        "sales": "Increased sales effectiveness",
+        "service": "Improved customer service",
+        "insights": "Better customer insights",
+        "efficiency": "Streamlined sales and service processes",
+        "collaboration": "Enhanced team collaboration"
+      },
+      "technologies": {
+        "salesforce": "Salesforce",
+        "dynamics": "Microsoft Dynamics 365",
+        "hubspot": "HubSpot",
+        "zoho": "Zoho CRM",
+        "pipedrive": "Pipedrive",
+        "sugarcrm": "SugarCRM",
+        "freshsales": "Freshsales"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "CRM QuickStart",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "setup": "Basic CRM setup",
+            "migration": "Data migration",
+            "configuration": "Standard configuration",
+            "training": "Basic user training",
+            "templates": "Standard templates & reports",
+            "support": "30 days post-implementation support"
+          }
+        },
+        "professional": {
+          "name": "Professional CRM Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "strategy": "CRM strategy development",
+            "implementation": "Full CRM implementation",
+            "customization": "Custom configurations",
+            "integration": "Integration with key systems",
+            "automation": "Sales & marketing automation",
+            "training": "Comprehensive training program",
+            "support": "3 months post-implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise CRM Transformation",
+          "price": "$50,000+",
+          "features": {
+            "transformation": "Customer experience transformation",
+            "implementation": "Enterprise-wide CRM implementation",
+            "integration": "Complete systems integration",
+            "customization": "Advanced customization",
+            "analytics": "Advanced analytics & reporting",
+            "change": "Change management & adoption",
+            "support": "Ongoing support & optimization"
+          }
+        }
+      },
+      "faqs": {
+        "platform": {
+          "question": "Which CRM platform is right for my business?",
+          "answer": "The right CRM platform depends on your specific business needs, size, industry, budget, and existing technology stack. For small businesses with basic needs, platforms like HubSpot, Zoho CRM, or Pipedrive often provide a good balance of functionality and affordability. Mid-size businesses might benefit from more robust solutions like Salesforce Essentials or Microsoft Dynamics 365. Enterprise organizations typically require the full capabilities of Salesforce, Dynamics 365, or similar enterprise platforms. We evaluate factors such as your sales process complexity, integration requirements, customization needs, mobile accessibility requirements, and budget to recommend the best fit for your specific situation."
+        },
+        "implementation": {
+          "question": "How long does a CRM implementation take?",
+          "answer": "CRM implementation timelines vary based on the complexity of your requirements, the size of your organization, and the extent of customization and integration needed. A basic implementation for a small business can be completed in 2-4 weeks. A mid-size business with moderate complexity typically requires 1-3 months. Enterprise implementations with extensive customization, integration with multiple systems, and organization-wide rollout can take 3-6 months or longer. We follow an agile implementation approach, often deploying core functionality first to provide immediate value, then adding additional capabilities in phases. This approach allows your team to adapt to the new system gradually while seeing benefits quickly."
+        },
+        "migration": {
+          "question": "How do you handle data migration to a new CRM?",
+          "answer": "Data migration is a critical component of CRM implementation. Our approach includes data assessment (identifying what data to migrate), data cleansing (removing duplicates and correcting errors), mapping (defining how data will translate to the new system), testing (performing trial migrations), validation, and final migration. We typically recommend a phased approach, starting with essential customer and sales data, then expanding to historical activities, opportunities, and other data sets. We use specialized migration tools and have developed best practices to ensure data integrity throughout the process. We also help establish data governance procedures to maintain data quality in the new system."
+        },
+        "adoption": {
+          "question": "How do you ensure user adoption of a new CRM?",
+          "answer": "User adoption is often the biggest challenge in CRM implementations. Our approach includes involving end users early in the design process, configuring the system to match your sales and service processes, making the interface intuitive and user-friendly, providing comprehensive training tailored to different user roles, creating quick reference guides and documentation, identifying and empowering CRM champions within your organization, establishing clear metrics and accountability for CRM usage, and providing ongoing support and coaching. We focus on demonstrating the 'what's in it for me' for each user group to ensure they understand how the CRM will make their jobs easier and more productive."
+        },
+        "roi": {
+          "question": "What ROI can we expect from a CRM implementation?",
+          "answer": "ROI from CRM implementations typically comes from increased sales productivity, improved lead conversion rates, enhanced customer retention, and operational efficiencies. Our clients typically see improvements like 20-30% increase in sales productivity, 15-25% higher conversion rates, 25-35% reduction in sales cycle length, 10-20% improvement in customer retention rates, and 15-30% reduction in customer service costs. The timeline for achieving ROI varies, with some benefits realized within the first few months and others accruing over 1-2 years as processes mature and adoption increases. We work with you to establish clear KPIs and measurement frameworks to track and quantify these benefits throughout the implementation and beyond."
+        }
+      },
+      "caseStudies": {
+        "sales": {
+          "title": "Sales Process Transformation",
+          "description": "Implemented a comprehensive CRM solution for a B2B technology company, streamlining their sales process and providing visibility into the entire customer journey.",
+          "results": {
+            "pipeline": "Complete pipeline visibility across all sales stages",
+            "conversion": "28% increase in lead-to-opportunity conversion",
+            "cycle": "35% reduction in sales cycle length",
+            "revenue": "22% increase in average deal size"
+          }
+        },
+        "service": {
+          "title": "Customer Service Excellence",
+          "description": "Transformed the customer service operations for a retail company with an integrated CRM solution, enabling personalized customer interactions across all touchpoints.",
+          "results": {
+            "resolution": "45% faster case resolution time",
+            "satisfaction": "32% improvement in customer satisfaction scores",
+            "retention": "18% increase in customer retention rates",
+            "efficiency": "27% reduction in service operational costs"
+          }
+        }
+      }
+    },
+    "pm": {
+      "title": "Project Management",
+      "description": "Optimize your project delivery with professional project management services and tools that ensure on-time, on-budget results.",
+      "features": {
+        "agile": "Agile Project Management",
+        "waterfall": "Traditional Waterfall",
+        "hybrid": "Hybrid Methodologies",
+        "pmo": "PMO Setup & Optimization"
+      },
+      "process": {
+        "assessment": "Project Management Assessment",
+        "planning": "Methodology & Process Planning",
+        "setup": "Tool Selection & Setup",
+        "implementation": "Process Implementation",
+        "training": "Team Training",
+        "transition": "Transition & Change Management",
+        "support": "Ongoing Support & Optimization"
+      },
+      "benefits": {
+        "delivery": "Improved project delivery rates",
+        "visibility": "Enhanced project visibility",
+        "efficiency": "Increased team efficiency",
+        "collaboration": "Better team collaboration",
+        "quality": "Higher quality deliverables",
+        "decisions": "Data-driven decision making"
+      },
+      "technologies": {
+        "jira": "Jira & Atlassian Suite",
+        "asana": "Asana",
+        "monday": "Monday.com",
+        "clickup": "ClickUp",
+        "smartsheet": "Smartsheet",
+        "microsoft": "Microsoft Project & Planner",
+        "trello": "Trello"
+      },
+      "pricing": {
+        "quickstart": {
+          "name": "PM Tool QuickStart",
+          "price": "$3,000 - $10,000",
+          "features": {
+            "setup": "Tool setup & configuration",
+            "templates": "Project templates",
+            "workflows": "Basic workflow setup",
+            "training": "Basic team training",
+            "documentation": "Process documentation",
+            "support": "30 days post-implementation support"
+          }
+        },
+        "professional": {
+          "name": "Professional PM Implementation",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "assessment": "Comprehensive PM assessment",
+            "implementation": "Full methodology implementation",
+            "customization": "Custom workflows & processes",
+            "integration": "Tool integration",
+            "automation": "Process automation",
+            "training": "Comprehensive training program",
+            "support": "3 months implementation support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise PM Transformation",
+          "price": "$30,000+",
+          "features": {
+            "transformation": "Enterprise-wide PM transformation",
+            "methodology": "Custom methodology development",
+            "integration": "Full systems integration",
+            "governance": "Project governance framework",
+            "change": "Change management & adoption",
+            "coaching": "Leadership coaching",
+            "support": "Ongoing optimization & support"
+          }
+        }
+      },
+      "faqs": {
+        "tool": {
+          "question": "Which project management tool is right for my team?",
+          "answer": "The right project management tool depends on your team's size, project complexity, existing technology stack, and specific workflow needs. For agile software teams, Jira is often preferred due to its robust feature set for agile methodologies. Creative and marketing teams often benefit from visual tools like Asana or Trello. Cross-functional teams with diverse project types might prefer flexible platforms like Monday.com or ClickUp. Enterprise organizations with complex portfolio management needs might consider Microsoft Project or Smartsheet. We assess factors such as your team's technical proficiency, collaboration needs, reporting requirements, integration capabilities, and budget to recommend the optimal solution for your specific situation."
+        },
+        "methodology": {
+          "question": "Should we use Agile, Waterfall, or another methodology?",
+          "answer": "The best methodology depends on your project types, industry, team structure, and organizational culture. Agile methodologies (Scrum, Kanban) excel in environments with evolving requirements, frequent stakeholder feedback, and iterative delivery—making them ideal for software development and creative work. Traditional Waterfall approaches work well for projects with well-defined requirements, sequential phases, and regulatory constraints, such as construction or manufacturing projects. Many organizations benefit from a hybrid approach, using elements of both methodologies based on project characteristics. We help you assess your specific needs and develop a tailored approach that optimizes delivery while aligning with your organizational constraints and objectives."
+        },
+        "implementation": {
+          "question": "How long does it take to implement a project management system?",
+          "answer": "Implementation timelines vary based on organizational size, complexity, and scope. A basic tool implementation for a small team can be completed in 2-4 weeks. A comprehensive methodology and tool implementation for a mid-sized organization typically takes 1-3 months. Enterprise-wide transformations involving multiple departments, complex integrations, and significant change management can take 3-6 months or longer. We follow a phased approach, often starting with a pilot team to demonstrate value and refine processes before broader rollout. This approach allows you to see benefits quickly while ensuring the solution is optimized for your specific needs before scaling."
+        },
+        "adoption": {
+          "question": "How do you ensure team adoption of new project management processes?",
+          "answer": "Successful adoption requires a comprehensive change management approach. Our strategy includes involving team members early in the process design to ensure buy-in, configuring tools to match existing workflows where possible, providing role-specific training that emphasizes benefits for each user group, creating clear documentation and quick-reference guides, identifying and empowering internal champions, establishing leadership support and accountability, demonstrating early wins to build momentum, and providing ongoing support during the transition period. We focus on making the new processes intuitive and demonstrating how they solve existing pain points rather than creating additional work."
+        },
+        "roi": {
+          "question": "What ROI can we expect from improving our project management?",
+          "answer": "ROI from project management improvements typically comes from increased delivery success rates, resource optimization, and reduced administrative overhead. Our clients typically see improvements like 20-35% reduction in project delays, 15-25% improvement in budget adherence, 30-50% reduction in time spent on administrative tasks, 20-40% increase in resource utilization, and 25-45% improvement in stakeholder satisfaction. Additional benefits include better strategic alignment, improved risk management, enhanced collaboration, and data-driven decision making. The timeline for achieving ROI varies, with efficiency gains often realized within the first few months and more strategic benefits accruing over 6-12 months as processes mature and adoption increases."
+        }
+      },
+      "caseStudies": {
+        "agile": {
+          "title": "Agile Transformation",
+          "description": "Implemented a comprehensive Agile transformation for a software development organization, transitioning from traditional waterfall to Scrum and Kanban methodologies.",
+          "results": {
+            "delivery": "35% faster time-to-market for new features",
+            "quality": "42% reduction in post-release defects",
+            "visibility": "Real-time visibility into project status and impediments",
+            "satisfaction": "28% increase in team engagement scores"
+          }
+        },
+        "pmo": {
+          "title": "PMO Establishment",
+          "description": "Established a Project Management Office (PMO) for a growing organization, implementing standardized processes, governance frameworks, and reporting mechanisms.",
+          "results": {
+            "governance": "Standardized governance across 40+ projects",
+            "success": "32% improvement in on-time, on-budget delivery",
+            "resources": "25% increase in resource utilization",
+            "alignment": "Improved strategic alignment of project portfolio"
+          }
+        }
+      }
+    },
+    "infrastructure": {
+      "title": "IT Infrastructure",
+      "description": "Build a robust, scalable IT foundation with our infrastructure services that optimize performance, security, and reliability.",
+      "features": {
+        "cloud": "Cloud Infrastructure",
+        "network": "Network Architecture",
+        "servers": "Server Solutions",
+        "storage": "Storage Systems"
+      },
+      "process": {
+        "assessment": "Infrastructure Assessment",
+        "planning": "Strategic Planning",
+        "design": "Architecture Design",
+        "implementation": "Implementation",
+        "migration": "Migration Services",
+        "testing": "Testing & Validation",
+        "support": "Ongoing Support & Maintenance"
+      },
+      "benefits": {
+        "reliability": "Improved system reliability",
+        "performance": "Enhanced performance",
+        "scalability": "Flexible scalability",
+        "security": "Strengthened security posture",
+        "costs": "Reduced operational costs",
+        "agility": "Increased business agility"
+      },
+      "technologies": {
+        "cloud": "Cloud Platforms (AWS, Azure, GCP)",
+        "virtualization": "Virtualization Technologies",
+        "networking": "Enterprise Networking",
+        "storage": "Storage Solutions",
+        "servers": "Server Infrastructure",
+        "security": "Security Systems",
+        "automation": "Infrastructure Automation"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Infrastructure Assessment",
+          "price": "$5,000 - $20,000",
+          "features": {
+            "audit": "Comprehensive infrastructure audit",
+            "analysis": "Performance & capacity analysis",
+            "gaps": "Gap identification",
+            "recommendations": "Detailed recommendations",
+            "roadmap": "Implementation roadmap",
+            "presentation": "Executive presentation"
+          }
+        },
+        "implementation": {
+          "name": "Infrastructure Implementation",
+          "price": "$20,000 - $100,000",
+          "features": {
+            "design": "Architecture design",
+            "deployment": "Infrastructure deployment",
+            "migration": "Data & system migration",
+            "configuration": "System configuration",
+            "testing": "Testing & validation",
+            "documentation": "Complete documentation",
+            "support": "Post-implementation support"
+          }
+        },
+        "managed": {
+          "name": "Managed Infrastructure Services",
+          "price": "$3,000 - $15,000/month",
+          "features": {
+            "monitoring": "24/7 monitoring",
+            "management": "Proactive management",
+            "maintenance": "Regular maintenance",
+            "security": "Security management",
+            "support": "Technical support",
+            "reporting": "Performance reporting",
+            "optimization": "Continuous optimization"
+          }
+        }
+      },
+      "faqs": {
+        "cloud": {
+          "question": "Should we migrate to the cloud or maintain on-premises infrastructure?",
+          "answer": "This decision depends on your specific business needs, applications, data requirements, budget, and long-term strategy. Cloud infrastructure offers advantages like scalability, reduced capital expenditure, built-in redundancy, and rapid deployment capabilities. On-premises solutions provide maximum control, potentially lower long-term costs for stable workloads, and may be necessary for certain compliance requirements or specialized applications. Many organizations benefit from a hybrid approach, keeping some systems on-premises while leveraging cloud for others. We conduct a thorough assessment of your current environment, workloads, security requirements, and business objectives to recommend the optimal infrastructure strategy that balances performance, security, compliance, and cost considerations."
+        },
+        "hybrid": {
+          "question": "How do you implement and manage hybrid cloud environments?",
+          "answer": "Our approach to hybrid cloud implementation begins with workload assessment to determine which applications and data should reside where based on performance, security, compliance, and cost factors. We then design a unified architecture that enables seamless operation across environments, implement secure connectivity between on-premises and cloud resources, establish identity and access management that works consistently across all environments, and deploy management tools that provide visibility across the entire infrastructure. For ongoing management, we implement consistent governance policies, automated deployment processes, unified monitoring and alerting, and regular optimization reviews. Our goal is to create a hybrid environment that leverages the strengths of each platform while appearing as a cohesive system to users and administrators."
+        },
+        "security": {
+          "question": "How do you ensure infrastructure security?",
+          "answer": "We implement a defense-in-depth approach to infrastructure security that addresses multiple layers of protection. This includes network security (firewalls, segmentation, intrusion detection/prevention), identity and access management (least privilege principles, multi-factor authentication, role-based access control), data protection (encryption at rest and in transit, backup and recovery), endpoint security, and continuous monitoring and threat detection. We follow security best practices for each platform and technology, implement automated compliance checks, conduct regular vulnerability assessments and penetration testing, and establish incident response procedures. Our security approach is both proactive in preventing breaches and prepared to detect and respond to potential incidents quickly. We also ensure security measures are documented and regularly reviewed to adapt to evolving threats."
+        },
+        "migration": {
+          "question": "What is your approach to infrastructure migration?",
+          "answer": "Our infrastructure migration methodology follows a structured approach to minimize risk and business disruption. We begin with a comprehensive discovery and assessment phase to understand your current environment, dependencies, and performance requirements. Next, we develop a detailed migration strategy and plan, including prioritization of workloads, migration methods for each system, and rollback procedures. We establish the target environment and test migration procedures with non-critical systems first. During execution, we use appropriate migration techniques (rehost, replatform, refactor) based on each workload's requirements, perform thorough testing before cutover, and follow established communication and approval processes. Post-migration, we verify functionality, optimize performance, and provide knowledge transfer to your team. Throughout the process, we maintain clear communication and adapt the plan as needed."
+        },
+        "costs": {
+          "question": "How can we optimize our infrastructure costs?",
+          "answer": "Infrastructure cost optimization requires a multi-faceted approach. We begin by analyzing your current environment to identify underutilized resources, inefficient configurations, and opportunities for consolidation or modernization. For cloud environments, we implement right-sizing of resources, use of reserved instances or savings plans, auto-scaling to match demand, and scheduled shutdowns of non-production environments. For on-premises infrastructure, we focus on virtualization efficiency, storage tiering, and lifecycle management. Across all environments, we implement monitoring and governance to prevent resource sprawl, analyze usage patterns to forecast needs accurately, and regularly review configurations against best practices. We also evaluate whether certain workloads should be migrated between on-premises and cloud to optimize costs. Our goal is to align your infrastructure spending with actual business value while maintaining required performance and reliability."
+        }
+      },
+      "caseStudies": {
+        "cloud": {
+          "title": "Cloud Migration & Optimization",
+          "description": "Migrated a mid-sized financial services company from legacy on-premises infrastructure to a secure, scalable cloud environment, optimizing costs and improving performance.",
+          "results": {
+            "performance": "40% improvement in application performance",
+            "costs": "35% reduction in total infrastructure costs",
+            "scalability": "Ability to scale resources on-demand during peak periods",
+            "agility": "Reduced new environment provisioning from weeks to hours"
+          }
+        },
+        "network": {
+          "title": "Network Infrastructure Modernization",
+          "description": "Redesigned and implemented a modern network architecture for a growing healthcare organization, improving reliability, performance, and security across multiple locations.",
+          "results": {
+            "reliability": "99.99% network uptime, up from 98.5%",
+            "performance": "65% increase in network throughput",
+            "security": "Enhanced security with segmentation and advanced threat protection",
+            "management": "Centralized management and monitoring across all locations"
+          }
+        }
+      }
+    }
+  }
+} 

@@ -1,0 +1,20 @@
+{
+  "footer": {
+    "copyright": "© {{year}} Hak Cipta Dilindungi",
+    "quickLinks": "Tautan Cepat",
+    "devPortfolio": "Dev<span>Portfolio</span>"
+  },
+  "languageSwitcher": {
+    "language": "Bahasa",
+    "english": "Inggris",
+    "indonesian": "Indonesia"
+  },
+  "theme": {
+    "toggleTheme": "Alihkan tema",
+    "light": "Mode terang",
+    "dark": "Mode gelap"
+  },
+  "contact": {
+    "contactMe": "Hubungi Saya"
+  }
+} 

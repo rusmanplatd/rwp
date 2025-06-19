@@ -1,20 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
-
-// Import translation files
-import enTranslation from '../locales/en.json';
-import idTranslation from '../locales/id.json';
-
-// Define resources
-const resources = {
-  en: {
-    translation: enTranslation
-  },
-  id: {
-    translation: idTranslation
-  }
-} as const;
+import { translations } from '../locales';
 
 i18n
   // detect user language
@@ -23,8 +10,10 @@ i18n
   .use(initReactI18next)
   // init i18next
   .init({
-    resources,
+    resources: translations,
     fallbackLng: 'en',
+    defaultNS: 'common',
+    ns: ['common', 'home', 'projects', 'blog', 'ui', 'skills'],
     debug: import.meta.env.DEV,
     
     interpolation: {

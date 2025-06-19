@@ -1,0 +1,20 @@
+{
+  "footer": {
+    "copyright": "© {{year}} All Rights Reserved",
+    "quickLinks": "Quick Links",
+    "devPortfolio": "Dev<span>Portfolio</span>"
+  },
+  "languageSwitcher": {
+    "language": "Language",
+    "english": "English",
+    "indonesian": "Indonesian"
+  },
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "contact": {
+    "contactMe": "Contact Me"
+  }
+} 

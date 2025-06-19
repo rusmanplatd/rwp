@@ -1,0 +1,42 @@
+{
+  "react": "React",
+  "typescript": "TypeScript",
+  "nextjs": "Next.js",
+  "tailwindcss": "Tailwind CSS",
+  "redux": "Redux",
+  "reactQuery": "React Query",
+  "htmlCss": "HTML/CSS",
+  "responsiveDesign": "Responsive Design",
+  "nodejs": "Node.js",
+  "express": "Express",
+  "go": "Go",
+  "postgresql": "PostgreSQL",
+  "mongodb": "MongoDB",
+  "restApi": "REST API",
+  "graphql": "GraphQL",
+  "descriptions": {
+    "react": "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile applications and allows developers to create reusable UI components.",
+    "typescript": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping catch errors early and make code more robust.",
+    "nextjs": "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
+    "nodejs": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server side, enabling the development of scalable network applications.",
+    "go": "Go is an open source programming language developed by Google, designed to build simple, reliable, and efficient software. It offers high performance, built-in concurrency, and static compilation."
+  },
+  "experiences": {
+    "react": "I've been using React for over 5 years, building everything from small components to large-scale applications. I'm experienced with hooks, context, and modern React patterns.",
+    "typescript": "I've used TypeScript in production for 4+ years, implementing complex type systems and integrating with various libraries and frameworks."
+  },
+  "useCases": {
+    "react": {
+      "0": "Interactive web applications",
+      "1": "Reusable UI components",
+      "2": "Single-page applications",
+      "3": "Responsive user experiences"
+    },
+    "typescript": {
+      "0": "Large-scale applications",
+      "1": "Team collaboration",
+      "2": "API integration",
+      "3": "Refactoring and maintenance"
+    }
+  }
+} 

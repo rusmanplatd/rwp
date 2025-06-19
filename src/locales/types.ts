@@ -1,15 +1,30 @@
 import 'i18next';
-import enTranslation from './en.json';
+import enCommon from './en/common.json';
+import enHome from './en/home.json';
+import enProjects from './en/projects.json';
+import enBlog from './en/blog.json';
+import enUI from './en/ui.json';
+import enSkills from './en/skills.json';
 
 // Define the shape of our translation resources
 declare module 'i18next' {
   interface CustomTypeOptions {
-    defaultNS: 'translation';
+    defaultNS: 'common';
     resources: {
-      translation: typeof enTranslation;
+      common: typeof enCommon;
+      home: typeof enHome;
+      projects: typeof enProjects;
+      blog: typeof enBlog;
+      ui: typeof enUI;
+      skills: typeof enSkills;
     };
   }
 }
 
-// Export the translation type for use in other components
-export type TranslationType = typeof enTranslation; 
+// Export the translation types for use in other components
+export type CommonTranslationType = typeof enCommon;
+export type HomeTranslationType = typeof enHome;
+export type ProjectsTranslationType = typeof enProjects;
+export type BlogTranslationType = typeof enBlog;
+export type UITranslationType = typeof enUI;
+export type SkillsTranslationType = typeof enSkills; 
