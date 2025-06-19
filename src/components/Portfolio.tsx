@@ -1,15 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+// Import only the needed icons to reduce bundle size
 import { 
   Github, 
   Linkedin, 
   Mail, 
   ExternalLink, 
   ChevronDown, 
-  Image, 
-  Youtube, 
   Twitter, 
+  Youtube,
   Instagram, 
   Send,
   AtSign

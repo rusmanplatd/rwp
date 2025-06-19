@@ -1,17 +1,27 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
 import { FluidBackground } from "./components/ui/FluidBackground";
-import HomePage from "./pages/HomePage";
-import ProjectDetailsPage from "./pages/ProjectDetailsPage";
-import ServicesPage from "./pages/ServicesPage";
-import ServiceDetailsPage from "./pages/ServiceDetailsPage";
-import BlogPage from "./pages/blog/BlogPage";
-import BlogPostPage from "./pages/blog/BlogPostPage";
-import SkillDetailsPage from "./pages/SkillDetailsPage";
-import SkillsPage from "./pages/SkillsPage";
+import PreloadChunks from "./components/PreloadChunks";
+
+// Lazy-loaded components
+const HomePage = React.lazy(() => import("./pages/HomePage"));
+const ProjectDetailsPage = React.lazy(() => import("./pages/ProjectDetailsPage"));
+const ServicesPage = React.lazy(() => import("./pages/ServicesPage"));
+const ServiceDetailsPage = React.lazy(() => import("./pages/ServiceDetailsPage"));
+const BlogPage = React.lazy(() => import("./pages/blog/BlogPage"));
+const BlogPostPage = React.lazy(() => import("./pages/blog/BlogPostPage"));
+const SkillDetailsPage = React.lazy(() => import("./pages/SkillDetailsPage"));
+const SkillsPage = React.lazy(() => import("./pages/SkillsPage"));
+
+// Loading fallback
+const LoadingFallback = () => (
+  <div className="flex items-center justify-center min-h-[50vh]">
+    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+  </div>
+);
 
 function App() {
   return (
@@ -23,18 +33,21 @@ function App() {
             speed={0.3} 
             amplitude={1.2}
           />
+          <PreloadChunks />
           <Router>
             <Layout>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/project/:projectSlug" element={<ProjectDetailsPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
-                <Route path="/blog" element={<BlogPage />} />
-                <Route path="/blog/:slug" element={<BlogPostPage />} />
-                <Route path="/skills" element={<SkillsPage />} />
-                <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
-              </Routes>
+              <Suspense fallback={<LoadingFallback />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/project/:projectSlug" element={<ProjectDetailsPage />} />
+                  <Route path="/services" element={<ServicesPage />} />
+                  <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
+                  <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/blog/:slug" element={<BlogPostPage />} />
+                  <Route path="/skills" element={<SkillsPage />} />
+                  <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
+                </Routes>
+              </Suspense>
             </Layout>
           </Router>
         </div>

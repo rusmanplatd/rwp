@@ -4,6 +4,48 @@ import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./ui/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
+// Prefetch routes on hover
+const usePrefetchOnHover = () => {
+  const prefetchRoute = (path: string) => {
+    switch (path) {
+      case '/blog':
+        import('../pages/blog/BlogPage').catch(() => {});
+        break;
+      case '/services':
+        import('../pages/ServicesPage').catch(() => {});
+        break;
+      case '/skills':
+        import('../pages/SkillsPage').catch(() => {});
+        break;
+      default:
+        // Do nothing for other routes
+        break;
+    }
+  };
+
+  return prefetchRoute;
+};
+
+// Enhanced Link component with prefetching
+const PrefetchLink = ({ to, children, onClick, className }: { to: string; children: React.ReactNode; onClick?: () => void; className?: string }) => {
+  const prefetchRoute = usePrefetchOnHover();
+  
+  const handleMouseEnter = () => {
+    prefetchRoute(to);
+  };
+  
+  return (
+    <Link 
+      to={to} 
+      className={className}
+      onClick={onClick}
+      onMouseEnter={handleMouseEnter}
+    >
+      {children}
+    </Link>
+  );
+};
+
 export function Header() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -41,16 +83,16 @@ export function Header() {
               <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="transition-colors hover:text-blue-600">{t('projects:title')}</a>
               <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="transition-colors hover:text-blue-600">{t('services:title')}</a>
               <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition-colors hover:text-blue-600">{t('common:portfolio.experience')}</a>
-              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</Link>
+              <PrefetchLink to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
               <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="transition-colors hover:text-blue-600">Contact</a>
             </nav>
           ) : (
             <nav className="hidden md:flex items-center gap-6 text-sm">
-              <Link to="/" className="transition-colors hover:text-blue-600">{t('common:home')}</Link>
-              <Link to="/#projects" className="transition-colors hover:text-blue-600">{t('projects:title')}</Link>
-              <Link to="/skills" className="transition-colors hover:text-blue-600">{t('skills:pageTitle')}</Link>
-              <Link to="/services" className="transition-colors hover:text-blue-600">{t('services:title')}</Link>
-              <Link to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</Link>
+              <PrefetchLink to="/" className="transition-colors hover:text-blue-600">{t('common:home')}</PrefetchLink>
+              <PrefetchLink to="/#projects" className="transition-colors hover:text-blue-600">{t('projects:title')}</PrefetchLink>
+              <PrefetchLink to="/skills" className="transition-colors hover:text-blue-600">{t('skills:pageTitle')}</PrefetchLink>
+              <PrefetchLink to="/services" className="transition-colors hover:text-blue-600">{t('services:title')}</PrefetchLink>
+              <PrefetchLink to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
             </nav>
           )}
 
@@ -95,16 +137,16 @@ export function Header() {
                 <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} className="py-2 transition-colors hover:text-blue-600">{t('projects:title')}</a>
                 <a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</a>
                 <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="py-2 transition-colors hover:text-blue-600">{t('common:portfolio.experience')}</a>
-                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</Link>
+                <PrefetchLink to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
                 <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className="py-2 transition-colors hover:text-blue-600">Contact</a>
               </nav>
             ) : (
               <nav className="flex flex-col space-y-3">
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('common:home')}</Link>
-                <Link to="/#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('projects:title')}</Link>
-                <Link to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills:pageTitle')}</Link>
-                <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</Link>
-                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</Link>
+                <PrefetchLink to="/" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('common:home')}</PrefetchLink>
+                <PrefetchLink to="/#projects" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('projects:title')}</PrefetchLink>
+                <PrefetchLink to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills:pageTitle')}</PrefetchLink>
+                <PrefetchLink to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</PrefetchLink>
+                <PrefetchLink to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
               </nav>
             )}
             <div className="flex items-center gap-2 py-3 border-t border-gray-200 dark:border-gray-800 mt-3">

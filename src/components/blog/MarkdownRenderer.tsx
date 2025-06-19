@@ -1,8 +1,15 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
-import CodeBlock from "./CodeBlock";
+
+// Lazy load CodeBlock only
+const CodeBlock = lazy(() => import("./CodeBlock"));
+
+// Loading fallback for code blocks
+const CodeBlockFallback = () => (
+  <div className="bg-gray-100 dark:bg-gray-800 rounded p-4 animate-pulse h-24"></div>
+);
 
 interface MarkdownRendererProps {
   content: string;
@@ -65,11 +72,13 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
             const language = match ? match[1] : '';
             
             return (
-              <CodeBlock 
-                language={language || 'text'} 
-                value={String(children).replace(/\n$/, '')} 
-                showLineNumbers={true}
-              />
+              <Suspense fallback={<CodeBlockFallback />}>
+                <CodeBlock 
+                  language={language || 'text'} 
+                  value={String(children).replace(/\n$/, '')} 
+                  showLineNumbers={true}
+                />
+              </Suspense>
             );
           },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
