@@ -39,13 +39,13 @@ const projects = {
       live: "https://ecommerce-platform-demo.com"
     },
     features: [
-      "projects.features.userAuth",
-      "projects.features.productCatalog",
-      "projects.features.shoppingCart",
-      "projects.features.paymentProcessing",
-      "projects.features.orderTracking",
-      "projects.features.adminDashboard",
-      "projects.features.salesAnalytics"
+      "projects.featureItems.userAuth",
+      "projects.featureItems.productCatalog",
+      "projects.featureItems.shoppingCart",
+      "projects.featureItems.paymentProcessing",
+      "projects.featureItems.orderTracking",
+      "projects.featureItems.adminDashboard",
+      "projects.featureItems.salesAnalytics"
     ],
     techStack: {
       frontend: ["skills.react", "skills.typescript", "skills.redux", "skills.tailwindcss"],
@@ -55,14 +55,14 @@ const projects = {
     timeline: "3 months",
     team: "3 developers",
     challenges: [
-      "projects.challenges.realTimeInventory",
-      "projects.challenges.securePayment",
-      "projects.challenges.dbOptimization"
+      "projects.challengeItems.realTimeInventory",
+      "projects.challengeItems.securePayment",
+      "projects.challengeItems.dbOptimization"
     ],
     solutions: [
-      "projects.solutions.websockets",
-      "projects.solutions.stripeIntegration",
-      "projects.solutions.dbIndexing"
+      "projects.solutionItems.websockets",
+      "projects.solutionItems.stripeIntegration",
+      "projects.solutionItems.dbIndexing"
     ]
   },
   "2": {
@@ -89,13 +89,13 @@ const projects = {
       live: "https://task-management-demo.com"
     },
     features: [
-      "projects.features.dragDrop",
-      "projects.features.realTimeCollab",
-      "projects.features.teamWorkspaces",
-      "projects.features.taskComments",
-      "projects.features.customWorkflows",
-      "projects.features.calendarViews",
-      "projects.features.analyticsBoard"
+      "projects.featureItems.dragDrop",
+      "projects.featureItems.realTimeCollab",
+      "projects.featureItems.teamWorkspaces",
+      "projects.featureItems.taskComments",
+      "projects.featureItems.customWorkflows",
+      "projects.featureItems.calendarViews",
+      "projects.featureItems.analyticsBoard"
     ],
     techStack: {
       frontend: ["skills.typescript", "skills.nextjs", "projects.tags.reactQuery", "skills.tailwindcss"],
@@ -105,14 +105,14 @@ const projects = {
     timeline: "4 months",
     team: "2 developers",
     challenges: [
-      "projects.challenges.realTimePerformance",
-      "projects.challenges.permissionSystem",
-      "projects.challenges.dragDropInterface"
+      "projects.challengeItems.realTimePerformance",
+      "projects.challengeItems.permissionSystem",
+      "projects.challengeItems.dragDropInterface"
     ],
     solutions: [
-      "projects.solutions.socketio",
-      "projects.solutions.roleBasedAccess",
-      "projects.solutions.responsiveDragDrop"
+      "projects.solutionItems.socketio",
+      "projects.solutionItems.roleBasedAccess",
+      "projects.solutionItems.responsiveDragDrop"
     ]
   }
 };

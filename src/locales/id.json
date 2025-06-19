@@ -58,7 +58,7 @@
       "mongodbAtlas": "MongoDB Atlas",
       "githubActions": "GitHub Actions"
     },
-    "features": {
+    "featureItems": {
       "userAuth": "Autentikasi dan profil pengguna",
       "productCatalog": "Katalog produk dengan kategori dan pencarian",
       "shoppingCart": "Keranjang belanja dan proses checkout",
@@ -74,7 +74,7 @@
       "calendarViews": "Tampilan kalender dan timeline",
       "analyticsBoard": "Dashboard analitik kinerja"
     },
-    "challenges": {
+    "challengeItems": {
       "realTimeInventory": "Mengimplementasikan pembaruan inventaris real-time di beberapa sesi",
       "securePayment": "Membangun sistem pemrosesan pembayaran yang aman",
       "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk yang besar",
@@ -82,7 +82,7 @@
       "permissionSystem": "Membangun sistem izin yang fleksibel untuk berbagai peran tim",
       "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di semua perangkat"
     },
-    "solutions": {
+    "solutionItems": {
       "websockets": "Menggunakan WebSockets untuk pembaruan real-time antar klien",
       "stripeIntegration": "Mengintegrasikan API pembayaran aman Stripe dengan alur checkout khusus",
       "dbIndexing": "Mengimplementasikan strategi pengindeksan database dan caching kueri",

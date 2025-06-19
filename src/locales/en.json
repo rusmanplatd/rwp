@@ -58,7 +58,7 @@
       "mongodbAtlas": "MongoDB Atlas",
       "githubActions": "GitHub Actions"
     },
-    "features": {
+    "featureItems": {
       "userAuth": "User authentication and profiles",
       "productCatalog": "Product catalog with categories and search",
       "shoppingCart": "Shopping cart and checkout process",
@@ -74,7 +74,7 @@
       "calendarViews": "Calendar and timeline views",
       "analyticsBoard": "Performance analytics dashboard"
     },
-    "challenges": {
+    "challengeItems": {
       "realTimeInventory": "Implementing real-time inventory updates across multiple sessions",
       "securePayment": "Building a secure payment processing system",
       "dbOptimization": "Optimizing database queries for large product catalogs",
@@ -82,7 +82,7 @@
       "permissionSystem": "Building a flexible permission system for different team roles",
       "dragDropInterface": "Creating an intuitive drag-and-drop interface across devices"
     },
-    "solutions": {
+    "solutionItems": {
       "websockets": "Used WebSockets for real-time updates between clients",
       "stripeIntegration": "Integrated Stripe's secure payment API with custom checkout flow",
       "dbIndexing": "Implemented database indexing and query caching strategies",
