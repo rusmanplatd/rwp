@@ -135,6 +135,8 @@
     "backToServices": "Back to Services",
     "notFound": "Service Not Found",
     "notFoundDescription": "The service you are looking for does not exist or has been removed.",
+    "detailsNotFound": "Service Details Not Found",
+    "detailsNotFoundDescription": "The details for this service are not available at the moment.",
     "process": "Our Process",
     "benefits": "Key Benefits",
     "technologies": "Technologies We Use",
@@ -203,16 +205,16 @@
       "description": "Transform raw data into actionable insights with advanced analytics and visualization.",
       "features": {
         "dataVisualization": "Data Visualization",
-        "reporting": "Custom Reporting",
+        "reporting": "Reporting & Dashboards",
         "bigData": "Big Data Processing",
-        "machineLeaning": "Machine Learning"
+        "machineLeaning": "Machine Learning Integration"
       }
     },
     "ecommerce": {
       "title": "E-commerce Solutions",
-      "description": "Custom online store development with secure payment processing and inventory management.",
+      "description": "End-to-end e-commerce platforms with payment integration, inventory management, and more.",
       "features": {
-        "onlineStore": "Online Store",
+        "onlineStore": "Online Store Development",
         "paymentGateway": "Payment Gateway Integration",
         "inventory": "Inventory Management",
         "mobileCommerce": "Mobile Commerce"
@@ -220,17 +222,17 @@
     },
     "seoMarketing": {
       "title": "SEO & Digital Marketing",
-      "description": "Improve your online visibility and drive more traffic to your website with effective SEO strategies.",
+      "description": "Improve your online visibility and reach with comprehensive SEO and digital marketing strategies.",
       "features": {
         "searchOptimization": "Search Engine Optimization",
         "contentStrategy": "Content Strategy",
-        "analytics": "Performance Analytics",
+        "analytics": "Marketing Analytics",
         "socialMedia": "Social Media Marketing"
       }
     },
     "cms": {
       "title": "Content Management Systems",
-      "description": "Custom CMS development or implementation of popular platforms like WordPress.",
+      "description": "Custom CMS solutions that make content creation and management easy and efficient.",
       "features": {
         "wordpress": "WordPress Development",
         "customCms": "Custom CMS Solutions",
@@ -240,9 +242,9 @@
     },
     "itConsulting": {
       "title": "IT Consulting",
-      "description": "Expert advice on technology strategy, system architecture, and digital transformation.",
+      "description": "Strategic technology consulting to help you make informed decisions and optimize your IT investments.",
       "features": {
-        "strategy": "Technology Strategy",
+        "strategy": "IT Strategy Development",
         "systemAnalysis": "System Analysis",
         "projectManagement": "Project Management",
         "training": "Team Training"
@@ -250,62 +252,102 @@
     },
     "aiMl": {
       "title": "AI & Machine Learning",
-      "description": "Cutting-edge artificial intelligence and machine learning solutions to automate processes and gain insights.",
+      "description": "Harness the power of artificial intelligence and machine learning to automate processes and gain insights.",
       "features": {
         "machineLearning": "Machine Learning Models",
         "nlp": "Natural Language Processing",
         "computerVision": "Computer Vision",
-        "dataScience": "Data Science"
+        "dataScience": "Data Science & Analytics"
       }
     },
     "cybersecurity": {
-      "title": "Cybersecurity Services",
-      "description": "Protect your digital assets with comprehensive security solutions and risk management.",
+      "title": "Cybersecurity",
+      "description": "Protect your digital assets with comprehensive security assessments, implementation, and monitoring.",
       "features": {
-        "securityAudit": "Security Audits",
+        "securityAudit": "Security Audits & Assessments",
         "penetrationTesting": "Penetration Testing",
         "complianceConsulting": "Compliance Consulting",
-        "securityTraining": "Security Training"
+        "securityTraining": "Security Awareness Training"
       }
     },
     "blockchain": {
       "title": "Blockchain Development",
-      "description": "Innovative blockchain solutions for secure, transparent, and decentralized applications.",
+      "description": "Build decentralized applications and smart contracts using blockchain technology.",
       "features": {
-        "smartContracts": "Smart Contracts",
-        "dapps": "Decentralized Applications",
+        "smartContracts": "Smart Contract Development",
+        "dapps": "dApp Development",
         "tokenization": "Asset Tokenization",
         "web3Integration": "Web3 Integration"
       }
     },
     "arVr": {
       "title": "AR/VR Development",
-      "description": "Immersive augmented reality and virtual reality experiences for various platforms.",
+      "description": "Create immersive augmented and virtual reality experiences for various applications.",
       "features": {
-        "augmentedReality": "Augmented Reality",
-        "virtualReality": "Virtual Reality",
-        "interactiveExperiences": "Interactive Experiences",
+        "augmentedReality": "Augmented Reality Apps",
+        "virtualReality": "Virtual Reality Experiences",
+        "interactiveExperiences": "Interactive 3D Experiences",
         "3dModeling": "3D Modeling & Animation"
       }
     },
     "iot": {
       "title": "IoT Solutions",
-      "description": "Internet of Things solutions connecting devices and systems for smart automation and data collection.",
+      "description": "Connect devices and gather data with custom Internet of Things solutions.",
       "features": {
         "deviceManagement": "Device Management",
         "sensorIntegration": "Sensor Integration",
         "dataCollection": "Data Collection & Analysis",
-        "remoteMonitoring": "Remote Monitoring"
+        "remoteMonitoring": "Remote Monitoring Systems"
       }
     },
-    "customSoftware": {
-      "title": "Custom Software Development",
-      "description": "Tailored software solutions designed to address specific business needs and challenges.",
+    "businessIntelligence": {
+      "title": "Business Intelligence",
+      "description": "Transform your data into actionable insights with comprehensive BI solutions.",
       "features": {
-        "businessSolutions": "Business Solutions",
-        "desktopApplications": "Desktop Applications",
-        "systemIntegration": "System Integration",
+        "dataWarehouse": "Data Warehouse Design",
+        "dashboards": "Interactive Dashboards",
+        "reporting": "Automated Reporting",
+        "dataVisualization": "Advanced Data Visualization"
+      }
+    },
+    "enterpriseSoftware": {
+      "title": "Enterprise Software",
+      "description": "Custom enterprise software solutions to streamline operations and improve efficiency.",
+      "features": {
+        "customSolutions": "Custom Software Solutions",
+        "systemIntegration": "Enterprise System Integration",
+        "workflowAutomation": "Workflow Automation",
         "legacyModernization": "Legacy System Modernization"
+      }
+    },
+    "qualityAssurance": {
+      "title": "Quality Assurance",
+      "description": "Comprehensive testing and quality assurance services to ensure your software performs flawlessly.",
+      "features": {
+        "manualTesting": "Manual Testing",
+        "automatedTesting": "Automated Testing",
+        "performanceTesting": "Performance Testing",
+        "securityTesting": "Security Testing"
+      }
+    },
+    "staffAugmentation": {
+      "title": "IT Staff Augmentation",
+      "description": "Extend your team with skilled professionals to meet project demands and deadlines.",
+      "features": {
+        "dedicatedTeams": "Dedicated Development Teams",
+        "skillGapFilling": "Skill Gap Filling",
+        "projectScaling": "Project Scaling",
+        "expertConsulting": "Expert Consulting"
+      }
+    },
+    "digitalTransformation": {
+      "title": "Digital Transformation",
+      "description": "Transform your business with comprehensive digital strategies and implementation.",
+      "features": {
+        "strategyDevelopment": "Digital Strategy Development",
+        "processReengineering": "Process Reengineering",
+        "technologyModernization": "Technology Modernization",
+        "changeManagement": "Change Management"
       }
     }
   }

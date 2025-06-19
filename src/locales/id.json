@@ -135,6 +135,8 @@
     "backToServices": "Kembali ke Layanan",
     "notFound": "Layanan Tidak Ditemukan",
     "notFoundDescription": "Layanan yang Anda cari tidak ada atau telah dihapus.",
+    "detailsNotFound": "Detail Layanan Tidak Ditemukan",
+    "detailsNotFoundDescription": "Detail untuk layanan ini tidak tersedia saat ini.",
     "process": "Proses Kami",
     "benefits": "Manfaat Utama",
     "technologies": "Teknologi yang Kami Gunakan",
@@ -250,62 +252,102 @@
     },
     "aiMl": {
       "title": "AI & Machine Learning",
-      "description": "Solusi kecerdasan buatan dan pembelajaran mesin mutakhir untuk mengotomatisasi proses dan mendapatkan wawasan.",
+      "description": "Manfaatkan kekuatan kecerdasan buatan dan pembelajaran mesin untuk mengotomatisasi proses dan mendapatkan wawasan.",
       "features": {
         "machineLearning": "Model Machine Learning",
         "nlp": "Pemrosesan Bahasa Alami",
         "computerVision": "Computer Vision",
-        "dataScience": "Data Science"
+        "dataScience": "Data Science & Analitik"
       }
     },
     "cybersecurity": {
-      "title": "Layanan Keamanan Siber",
-      "description": "Lindungi aset digital Anda dengan solusi keamanan komprehensif dan manajemen risiko.",
+      "title": "Keamanan Siber",
+      "description": "Lindungi aset digital Anda dengan penilaian keamanan, implementasi, dan pemantauan yang komprehensif.",
       "features": {
-        "securityAudit": "Audit Keamanan",
+        "securityAudit": "Audit & Penilaian Keamanan",
         "penetrationTesting": "Pengujian Penetrasi",
         "complianceConsulting": "Konsultasi Kepatuhan",
-        "securityTraining": "Pelatihan Keamanan"
+        "securityTraining": "Pelatihan Kesadaran Keamanan"
       }
     },
     "blockchain": {
       "title": "Pengembangan Blockchain",
-      "description": "Solusi blockchain inovatif untuk aplikasi yang aman, transparan, dan terdesentralisasi.",
+      "description": "Bangun aplikasi terdesentralisasi dan kontrak pintar menggunakan teknologi blockchain.",
       "features": {
-        "smartContracts": "Smart Contracts",
-        "dapps": "Aplikasi Terdesentralisasi",
+        "smartContracts": "Pengembangan Smart Contract",
+        "dapps": "Pengembangan dApp",
         "tokenization": "Tokenisasi Aset",
         "web3Integration": "Integrasi Web3"
       }
     },
     "arVr": {
       "title": "Pengembangan AR/VR",
-      "description": "Pengalaman augmented reality dan virtual reality yang imersif untuk berbagai platform.",
+      "description": "Ciptakan pengalaman augmented dan virtual reality yang imersif untuk berbagai aplikasi.",
       "features": {
-        "augmentedReality": "Augmented Reality",
-        "virtualReality": "Virtual Reality",
-        "interactiveExperiences": "Pengalaman Interaktif",
+        "augmentedReality": "Aplikasi Augmented Reality",
+        "virtualReality": "Pengalaman Virtual Reality",
+        "interactiveExperiences": "Pengalaman 3D Interaktif",
         "3dModeling": "Pemodelan & Animasi 3D"
       }
     },
     "iot": {
       "title": "Solusi IoT",
-      "description": "Solusi Internet of Things yang menghubungkan perangkat dan sistem untuk otomatisasi pintar dan pengumpulan data.",
+      "description": "Hubungkan perangkat dan kumpulkan data dengan solusi Internet of Things khusus.",
       "features": {
         "deviceManagement": "Manajemen Perangkat",
         "sensorIntegration": "Integrasi Sensor",
         "dataCollection": "Pengumpulan & Analisis Data",
-        "remoteMonitoring": "Pemantauan Jarak Jauh"
+        "remoteMonitoring": "Sistem Pemantauan Jarak Jauh"
       }
     },
-    "customSoftware": {
-      "title": "Pengembangan Perangkat Lunak Kustom",
-      "description": "Solusi perangkat lunak yang disesuaikan dirancang untuk mengatasi kebutuhan dan tantangan bisnis tertentu.",
+    "businessIntelligence": {
+      "title": "Kecerdasan Bisnis",
+      "description": "Ubah data Anda menjadi wawasan yang dapat ditindaklanjuti dengan solusi BI komprehensif.",
       "features": {
-        "businessSolutions": "Solusi Bisnis",
-        "desktopApplications": "Aplikasi Desktop",
-        "systemIntegration": "Integrasi Sistem",
+        "dataWarehouse": "Desain Data Warehouse",
+        "dashboards": "Dashboard Interaktif",
+        "reporting": "Pelaporan Otomatis",
+        "dataVisualization": "Visualisasi Data Lanjutan"
+      }
+    },
+    "enterpriseSoftware": {
+      "title": "Perangkat Lunak Perusahaan",
+      "description": "Solusi perangkat lunak perusahaan khusus untuk merampingkan operasi dan meningkatkan efisiensi.",
+      "features": {
+        "customSolutions": "Solusi Perangkat Lunak Khusus",
+        "systemIntegration": "Integrasi Sistem Perusahaan",
+        "workflowAutomation": "Otomatisasi Alur Kerja",
         "legacyModernization": "Modernisasi Sistem Lama"
+      }
+    },
+    "qualityAssurance": {
+      "title": "Jaminan Kualitas",
+      "description": "Layanan pengujian dan jaminan kualitas komprehensif untuk memastikan perangkat lunak Anda berfungsi dengan sempurna.",
+      "features": {
+        "manualTesting": "Pengujian Manual",
+        "automatedTesting": "Pengujian Otomatis",
+        "performanceTesting": "Pengujian Kinerja",
+        "securityTesting": "Pengujian Keamanan"
+      }
+    },
+    "staffAugmentation": {
+      "title": "Augmentasi Staf IT",
+      "description": "Perluas tim Anda dengan profesional terampil untuk memenuhi tuntutan dan tenggat waktu proyek.",
+      "features": {
+        "dedicatedTeams": "Tim Pengembangan Khusus",
+        "skillGapFilling": "Pengisian Kesenjangan Keterampilan",
+        "projectScaling": "Penskalaan Proyek",
+        "expertConsulting": "Konsultasi Ahli"
+      }
+    },
+    "digitalTransformation": {
+      "title": "Transformasi Digital",
+      "description": "Transformasikan bisnis Anda dengan strategi digital komprehensif dan implementasi.",
+      "features": {
+        "strategyDevelopment": "Pengembangan Strategi Digital",
+        "processReengineering": "Rekayasa Ulang Proses",
+        "technologyModernization": "Modernisasi Teknologi",
+        "changeManagement": "Manajemen Perubahan"
       }
     }
   }

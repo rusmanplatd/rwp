@@ -214,15 +214,67 @@ export const services: ServiceItem[] = [
   },
   {
     id: "16",
-    slug: "custom-software-development",
-    titleKey: "services.customSoftware.title",
-    descriptionKey: "services.customSoftware.description",
-    icon: "🧩",
+    slug: "business-intelligence",
+    titleKey: "services.businessIntelligence.title",
+    descriptionKey: "services.businessIntelligence.description",
+    icon: "📊",
     featuresKeys: [
-      "services.customSoftware.features.businessSolutions",
-      "services.customSoftware.features.desktopApplications",
-      "services.customSoftware.features.systemIntegration",
-      "services.customSoftware.features.legacyModernization"
+      "services.businessIntelligence.features.dataWarehouse",
+      "services.businessIntelligence.features.dashboards",
+      "services.businessIntelligence.features.reporting",
+      "services.businessIntelligence.features.dataVisualization"
+    ]
+  },
+  {
+    id: "17",
+    slug: "enterprise-software",
+    titleKey: "services.enterpriseSoftware.title",
+    descriptionKey: "services.enterpriseSoftware.description",
+    icon: "🏢",
+    featuresKeys: [
+      "services.enterpriseSoftware.features.customSolutions",
+      "services.enterpriseSoftware.features.systemIntegration",
+      "services.enterpriseSoftware.features.workflowAutomation",
+      "services.enterpriseSoftware.features.legacyModernization"
+    ]
+  },
+  {
+    id: "18",
+    slug: "quality-assurance",
+    titleKey: "services.qualityAssurance.title",
+    descriptionKey: "services.qualityAssurance.description",
+    icon: "✅",
+    featuresKeys: [
+      "services.qualityAssurance.features.manualTesting",
+      "services.qualityAssurance.features.automatedTesting",
+      "services.qualityAssurance.features.performanceTesting",
+      "services.qualityAssurance.features.securityTesting"
+    ]
+  },
+  {
+    id: "19",
+    slug: "staff-augmentation",
+    titleKey: "services.staffAugmentation.title",
+    descriptionKey: "services.staffAugmentation.description",
+    icon: "👥",
+    featuresKeys: [
+      "services.staffAugmentation.features.dedicatedTeams",
+      "services.staffAugmentation.features.skillGapFilling",
+      "services.staffAugmentation.features.projectScaling",
+      "services.staffAugmentation.features.expertConsulting"
+    ]
+  },
+  {
+    id: "20",
+    slug: "digital-transformation",
+    titleKey: "services.digitalTransformation.title",
+    descriptionKey: "services.digitalTransformation.description",
+    icon: "🔄",
+    featuresKeys: [
+      "services.digitalTransformation.features.strategyDevelopment",
+      "services.digitalTransformation.features.processReengineering",
+      "services.digitalTransformation.features.technologyModernization",
+      "services.digitalTransformation.features.changeManagement"
     ]
   }
 ];

@@ -32,6 +32,23 @@ const ServiceDetails = () => {
     );
   }
   
+  if (!details) {
+    return (
+      <div className="container mx-auto px-4 py-16 text-center">
+        <h2 className="text-2xl font-bold mb-4">{t("services.notFound")}</h2>
+        <p className="mb-8 text-gray-600 dark:text-gray-300">
+          {t("services.notFoundDescription")}
+        </p>
+        <Link to="/services">
+          <Button>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            {t("services.backToServices")}
+          </Button>
+        </Link>
+      </div>
+    );
+  }
+  
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <Link to="/services" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-6">
@@ -56,7 +73,7 @@ const ServiceDetails = () => {
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.process")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {details?.process.map((step, index) => (
+          {details.process.map((step, index) => (
             <Card key={index}>
               <CardContent className="pt-6">
                 <div className="flex items-center mb-2">
@@ -72,7 +89,7 @@ const ServiceDetails = () => {
       </section>
       
       {/* Benefits Section */}
-      {details?.benefits && (
+      {details.benefits && (
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6">{t("services.benefits")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -87,7 +104,7 @@ const ServiceDetails = () => {
       )}
       
       {/* Technologies Section */}
-      {details?.technologies && (
+      {details.technologies && (
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6">{t("services.technologies")}</h2>
           <div className="flex flex-wrap gap-2">
@@ -102,7 +119,7 @@ const ServiceDetails = () => {
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.pricing")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {details?.pricing.map((plan, index) => (
+          {details.pricing.map((plan, index) => (
             <Card key={index} className={index === 1 ? "border-blue-500 dark:border-blue-400 border-2" : ""}>
               {index === 1 && (
                 <div className="bg-blue-500 text-white text-center py-1 text-sm font-medium">
@@ -130,7 +147,7 @@ const ServiceDetails = () => {
       </section>
       
       {/* Case Studies Section */}
-      {details?.caseStudies && (
+      {details.caseStudies && (
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6">{t("services.caseStudies")}</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -162,7 +179,7 @@ const ServiceDetails = () => {
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6">{t("services.faq")}</h2>
         <div className="space-y-4">
-          {details?.faqs.map((faq, index) => (
+          {details.faqs.map((faq, index) => (
             <Card key={index}>
               <CardContent className="pt-6">
                 <h3 className="font-semibold text-lg mb-2">{faq.question}</h3>
