@@ -114,7 +114,15 @@
       "threeDevs": "3 developers"
     },
     "contactCTA": "Interested in a similar project?",
-    "contactUs": "Contact Us"
+    "contactUs": "Contact Us",
+    "ecommerce-platform": {
+      "title": "E-commerce Platform",
+      "description": "A full-featured e-commerce platform built with React and Redux"
+    },
+    "task-management-app": {
+      "title": "Task Management App",
+      "description": "A collaborative task management application with React and WebSockets"
+    }
   },
   "blog": {
     "title": "Blog",
@@ -237,6 +245,52 @@
       "Security": "Security",
       "Databases": "Databases",
       "Data Science": "Data Science"
+    },
+    "descriptions": {
+      "react": "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile apps and allows developers to create reusable UI components.",
+      "typescript": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping to catch errors early and make code more robust.",
+      "nextjs": "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
+      "nodejs": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server side, enabling the development of scalable network applications.",
+      "go": "Go (Golang) is a statically typed, compiled programming language designed at Google. It's known for its simplicity, efficiency, and excellent support for concurrency, making it ideal for building fast and reliable server applications."
+    },
+    "experiences": {
+      "react": "I have 5+ years of experience with React, building complex web applications with state management solutions like Redux and React Query. I've worked with both class components and functional components with hooks.",
+      "typescript": "I've been using TypeScript for 4+ years in both frontend and backend projects. I'm proficient with advanced type features, generics, and integrating TypeScript with various frameworks.",
+      "nextjs": "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
+      "nodejs": "I've worked with Node.js for over 5 years, building RESTful APIs, microservices, and real-time applications. I'm experienced with Express, Fastify, and various database integrations.",
+      "go": "I have 3 years of experience with Go, developing high-performance backend services, APIs, and microservices. I've used it for building concurrent systems that handle thousands of requests per second."
+    },
+    "useCases": {
+      "react": {
+        "0": "Building interactive user interfaces",
+        "1": "Single-page applications",
+        "2": "Progressive web applications",
+        "3": "Mobile applications with React Native"
+      },
+      "typescript": {
+        "0": "Large-scale JavaScript applications",
+        "1": "Ensuring code quality and reducing bugs",
+        "2": "Enhancing developer productivity with better tooling",
+        "3": "Creating more maintainable codebases"
+      },
+      "nextjs": {
+        "0": "Server-side rendered React applications",
+        "1": "Static site generation for blogs and marketing sites",
+        "2": "Full-stack applications with API routes",
+        "3": "E-commerce websites requiring SEO optimization"
+      },
+      "nodejs": {
+        "0": "Building RESTful APIs and microservices",
+        "1": "Real-time applications with WebSockets",
+        "2": "Server-side rendering for web applications",
+        "3": "Command-line tools and utilities"
+      },
+      "go": {
+        "0": "High-performance web services",
+        "1": "Microservices architecture",
+        "2": "Concurrent processing systems",
+        "3": "Cloud-native applications"
+      }
     }
   },
   "portfolio": {

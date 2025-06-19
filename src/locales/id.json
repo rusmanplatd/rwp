@@ -114,7 +114,15 @@
       "threeDevs": "3 pengembang"
     },
     "contactCTA": "Tertarik dengan proyek serupa?",
-    "contactUs": "Hubungi Kami"
+    "contactUs": "Hubungi Kami",
+    "ecommerce-platform": {
+      "title": "Platform E-commerce",
+      "description": "Platform e-commerce lengkap dengan React dan Redux"
+    },
+    "task-management-app": {
+      "title": "Aplikasi Manajemen Tugas",
+      "description": "Aplikasi manajemen tugas kolaboratif dengan React dan WebSockets"
+    }
   },
   "blog": {
     "title": "Blog",
@@ -237,6 +245,52 @@
       "Security": "Keamanan",
       "Databases": "Database",
       "Data Science": "Data Science"
+    },
+    "descriptions": {
+      "react": "React adalah library JavaScript untuk membangun antarmuka pengguna, khususnya aplikasi single-page. Digunakan untuk menangani lapisan tampilan dalam aplikasi web dan mobile serta memungkinkan pengembang membuat komponen UI yang dapat digunakan kembali.",
+      "typescript": "TypeScript adalah bahasa pemrograman yang diketik secara kuat yang dibangun di atas JavaScript, memberikan Anda alat yang lebih baik pada skala apa pun. Ini menambahkan definisi tipe statis ke JavaScript, membantu menangkap kesalahan lebih awal dan membuat kode lebih kuat.",
+      "nextjs": "Next.js adalah framework React yang memungkinkan fungsionalitas seperti rendering sisi server, pembuatan situs statis, dan rute API. Ini memberikan pengalaman pengembang yang bagus dengan fitur seperti penyegaran cepat dan build produksi yang dioptimalkan.",
+      "nodejs": "Node.js adalah runtime JavaScript yang dibangun di atas mesin JavaScript V8 Chrome. Ini memungkinkan pengembang menjalankan JavaScript di sisi server, memungkinkan pengembangan aplikasi jaringan yang dapat diskalakan.",
+      "go": "Go (Golang) adalah bahasa pemrograman yang dikompilasi dan diketik secara statis yang dirancang di Google. Dikenal karena kesederhanaan, efisiensi, dan dukungan yang sangat baik untuk konkurensi, menjadikannya ideal untuk membangun aplikasi server yang cepat dan andal."
+    },
+    "experiences": {
+      "react": "Saya memiliki pengalaman 5+ tahun dengan React, membangun aplikasi web kompleks dengan solusi manajemen state seperti Redux dan React Query. Saya telah bekerja dengan komponen class dan komponen fungsional dengan hooks.",
+      "typescript": "Saya telah menggunakan TypeScript selama 4+ tahun dalam proyek frontend dan backend. Saya mahir dengan fitur tipe lanjutan, generik, dan mengintegrasikan TypeScript dengan berbagai framework.",
+      "nextjs": "Saya memiliki pengalaman 3+ tahun dengan Next.js, membangun aplikasi web ramah SEO dengan rendering sisi server dan pembuatan situs statis. Saya telah mengimplementasikan routing kompleks, rute API, dan optimasi gambar.",
+      "nodejs": "Saya telah bekerja dengan Node.js selama lebih dari 5 tahun, membangun API RESTful, microservices, dan aplikasi real-time. Saya berpengalaman dengan Express, Fastify, dan berbagai integrasi database.",
+      "go": "Saya memiliki pengalaman 3 tahun dengan Go, mengembangkan layanan backend berkinerja tinggi, API, dan microservices. Saya telah menggunakannya untuk membangun sistem konkuren yang menangani ribuan permintaan per detik."
+    },
+    "useCases": {
+      "react": {
+        "0": "Membangun antarmuka pengguna interaktif",
+        "1": "Aplikasi single-page",
+        "2": "Aplikasi web progresif",
+        "3": "Aplikasi mobile dengan React Native"
+      },
+      "typescript": {
+        "0": "Aplikasi JavaScript skala besar",
+        "1": "Memastikan kualitas kode dan mengurangi bug",
+        "2": "Meningkatkan produktivitas pengembang dengan alat yang lebih baik",
+        "3": "Membuat basis kode yang lebih mudah dirawat"
+      },
+      "nextjs": {
+        "0": "Aplikasi React dengan rendering sisi server",
+        "1": "Pembuatan situs statis untuk blog dan situs pemasaran",
+        "2": "Aplikasi full-stack dengan rute API",
+        "3": "Situs e-commerce yang memerlukan optimasi SEO"
+      },
+      "nodejs": {
+        "0": "Membangun API RESTful dan microservices",
+        "1": "Aplikasi real-time dengan WebSockets",
+        "2": "Rendering sisi server untuk aplikasi web",
+        "3": "Alat dan utilitas command-line"
+      },
+      "go": {
+        "0": "Layanan web berkinerja tinggi",
+        "1": "Arsitektur microservices",
+        "2": "Sistem pemrosesan konkuren",
+        "3": "Aplikasi cloud-native"
+      }
     }
   },
   "portfolio": {

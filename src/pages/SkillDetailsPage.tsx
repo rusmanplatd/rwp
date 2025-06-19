@@ -10,7 +10,7 @@ import { getSkillDetails } from "@/lib/skills";
 
 const SkillDetailsPage = () => {
   const { skillId } = useParams<{ skillId: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   
   // Suppress TypeScript errors with dynamic translation keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -43,11 +43,64 @@ const SkillDetailsPage = () => {
   // Get translated category name
   const categoryName = tDynamic(`skills.categories.${skill.category}`);
 
+  // Get translated skill description
+  const getLocalizedDescription = () => {
+    // Try to get a translation key for this skill's description
+    const translationKey = `skills.descriptions.${skill.id}`;
+    const hasTranslation = i18n.exists(translationKey);
+    
+    if (hasTranslation) {
+      return tDynamic(translationKey);
+    }
+    
+    // Fallback to the hardcoded description
+    return skill.description;
+  };
+  
+  // Get translated skill experience
+  const getLocalizedExperience = () => {
+    if (!skill.experience) return null;
+    
+    // Try to get a translation key for this skill's experience
+    const translationKey = `skills.experiences.${skill.id}`;
+    const hasTranslation = i18n.exists(translationKey);
+    
+    if (hasTranslation) {
+      return tDynamic(translationKey);
+    }
+    
+    // Fallback to the hardcoded experience
+    return skill.experience;
+  };
+  
+  // Get translated use cases
+  const getLocalizedUseCases = () => {
+    if (!skill.useCases || skill.useCases.length === 0) return [];
+    
+    // Check if we have translations for use cases
+    const translationKeyPrefix = `skills.useCases.${skill.id}`;
+    
+    return skill.useCases.map((useCase, index) => {
+      const translationKey = `${translationKeyPrefix}.${index}`;
+      const hasTranslation = i18n.exists(translationKey);
+      
+      if (hasTranslation) {
+        return tDynamic(translationKey);
+      }
+      
+      return useCase;
+    });
+  };
+
+  const description = getLocalizedDescription();
+  const experience = getLocalizedExperience();
+  const useCases = getLocalizedUseCases();
+
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
       <Helmet>
         <title>{skillName} | {t("portfolio.fullstack")}</title>
-        <meta name="description" content={skill.description} />
+        <meta name="description" content={description} />
       </Helmet>
       
       <div className="mb-8">
@@ -64,20 +117,20 @@ const SkillDetailsPage = () => {
           <Card>
             <CardContent className="pt-6">
               <h2 className="text-2xl font-semibold mb-4">{tDynamic('skills.about')}</h2>
-              <p className="text-gray-700 dark:text-gray-300 mb-6">{skill.description}</p>
+              <p className="text-gray-700 dark:text-gray-300 mb-6">{description}</p>
               
-              {skill.experience && (
+              {experience && (
                 <>
                   <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.experience')}</h3>
-                  <p className="text-gray-700 dark:text-gray-300 mb-6">{skill.experience}</p>
+                  <p className="text-gray-700 dark:text-gray-300 mb-6">{experience}</p>
                 </>
               )}
               
-              {skill.useCases && skill.useCases.length > 0 && (
+              {useCases.length > 0 && (
                 <>
                   <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.useCases')}</h3>
                   <ul className="list-disc pl-5 mb-6 space-y-2">
-                    {skill.useCases.map((useCase, index) => (
+                    {useCases.map((useCase, index) => (
                       <li key={index} className="text-gray-700 dark:text-gray-300">{useCase}</li>
                     ))}
                   </ul>
@@ -105,14 +158,28 @@ const SkillDetailsPage = () => {
                 <>
                   <h2 className="text-xl font-semibold mb-4">{tDynamic('skills.featuredProjects')}</h2>
                   <div className="space-y-3">
-                    {skill.projects.map((project, index) => (
-                      <Link to={`/project/${project.slug}`} key={index} className="block">
-                        <div className="p-3 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                          <h3 className="font-medium">{project.title}</h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">{project.description}</p>
-                        </div>
-                      </Link>
-                    ))}
+                    {skill.projects.map((project, index) => {
+                      // Try to get translated project title and description
+                      const projectTitleKey = `projects.${project.slug}.title`;
+                      const projectDescKey = `projects.${project.slug}.description`;
+                      
+                      const projectTitle = i18n.exists(projectTitleKey) 
+                        ? tDynamic(projectTitleKey) 
+                        : project.title;
+                        
+                      const projectDesc = i18n.exists(projectDescKey)
+                        ? tDynamic(projectDescKey)
+                        : project.description;
+                      
+                      return (
+                        <Link to={`/project/${project.slug}`} key={index} className="block">
+                          <div className="p-3 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                            <h3 className="font-medium">{projectTitle}</h3>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{projectDesc}</p>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </>
               )}

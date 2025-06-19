@@ -8,7 +8,7 @@ import { getAllSkills } from "@/lib/skills";
 import type { Skill } from "@/lib/skills";
 
 const SkillsPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Suppress TypeScript errors with dynamic translation keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tDynamic = t as any;
@@ -27,6 +27,18 @@ const SkillsPage = () => {
   };
   
   const categories = Object.keys(skillsByCategory);
+
+  // Get localized description for a skill
+  const getLocalizedDescription = (skill: Skill) => {
+    const translationKey = `skills.descriptions.${skill.id}`;
+    const hasTranslation = i18n.exists(translationKey);
+    
+    if (hasTranslation) {
+      return tDynamic(translationKey);
+    }
+    
+    return skill.description;
+  };
   
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
@@ -53,7 +65,7 @@ const SkillsPage = () => {
                       <Badge variant="outline">{tDynamic(`skills.categories.${category}`)}</Badge>
                     </div>
                     <p className="text-gray-600 dark:text-gray-400">
-                      {skill.description}
+                      {getLocalizedDescription(skill)}
                     </p>
                   </CardContent>
                 </Card>
