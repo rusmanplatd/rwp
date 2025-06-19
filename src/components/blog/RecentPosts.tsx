@@ -5,23 +5,35 @@ import { getRecentI18nPosts } from "../../data/blog/i18n-posts";
 import { ArrowRight } from "lucide-react";
 import BlogCard from "./BlogCard";
 
-const RecentPosts: React.FC = () => {
+interface RecentPostsProps {
+  count?: number;
+  title?: string;
+  viewAllLabel?: string;
+  className?: string;
+}
+
+const RecentPosts: React.FC<RecentPostsProps> = ({
+  count = 3,
+  title,
+  viewAllLabel,
+  className = "py-16 bg-gray-50 dark:bg-gray-900"
+}) => {
   const { t, i18n } = useTranslation();
   const currentLanguage = i18n.language;
   
   // Try to use i18n posts first, fallback to regular posts if needed
-  const recentPosts = getRecentI18nPosts(3, currentLanguage);
+  const recentPosts = getRecentI18nPosts(count, currentLanguage);
 
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-900">
+    <section className={className}>
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-bold">{t('blog.recentPosts')}</h2>
+          <h2 className="text-3xl font-bold">{title || t('blog.recentPosts')}</h2>
           <Link 
             to="/blog" 
             className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center"
           >
-            {t('blog.viewAllPosts')}
+            {viewAllLabel || t('blog.viewAllPosts')}
             <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
