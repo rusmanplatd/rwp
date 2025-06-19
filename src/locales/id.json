@@ -89,7 +89,29 @@
       "socketio": "Menggunakan Socket.io dengan penanganan peristiwa yang dioptimalkan untuk pembaruan real-time",
       "roleBasedAccess": "Mengembangkan sistem kontrol akses berbasis peran dengan izin terperinci",
       "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh"
-    }
+    },
+    "projectData": {
+      "ecommerce": {
+        "title": "Platform E-commerce",
+        "description": "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, autentikasi pengguna, dan pemrosesan pembayaran.",
+        "longDescription": "Platform e-commerce ini dibangun untuk memberikan pengalaman berbelanja yang mulus bagi pengguna sambil memberikan alat yang kuat kepada pemilik toko untuk mengelola inventaris, pesanan, dan hubungan pelanggan mereka.\n\nAplikasi ini memiliki desain responsif yang berfungsi di semua perangkat, pembaruan inventaris real-time, pemrosesan pembayaran yang aman dengan Stripe, dan dasbor admin yang komprehensif dengan analitik penjualan.\n\nFrontend dibangun dengan React dan TypeScript, memanfaatkan pola React modern seperti hooks dan context untuk manajemen state. Backend menggunakan Node.js dengan Express, terhubung ke database PostgreSQL untuk persistensi data."
+      },
+      "taskManagement": {
+        "title": "Aplikasi Manajemen Tugas",
+        "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time, ruang kerja tim, dan dasbor analitik.",
+        "longDescription": "Aplikasi manajemen tugas ini dirancang untuk membantu tim berkolaborasi secara efektif dan melacak kemajuan proyek secara real-time. Ini menyediakan platform terpusat untuk mengelola tugas, menetapkan tanggung jawab, dan memantau produktivitas tim.\n\nAplikasi ini memiliki antarmuka drag-and-drop untuk organisasi tugas yang mudah, pembaruan real-time menggunakan WebSockets, alur kerja yang dapat disesuaikan, dan analitik detail untuk melacak kinerja tim.\n\nFrontend dibangun dengan TypeScript dan Next.js untuk kinerja dan SEO yang optimal, sementara backend menggunakan MongoDB untuk penyimpanan data yang fleksibel dan kemampuan real-time."
+      }
+    },
+    "timelineValues": {
+      "threeMonths": "3 bulan",
+      "fourMonths": "4 bulan"
+    },
+    "teamValues": {
+      "twoDevs": "2 pengembang",
+      "threeDevs": "3 pengembang"
+    },
+    "contactCTA": "Tertarik dengan proyek serupa?",
+    "contactUs": "Hubungi Kami"
   },
   "blog": {
     "title": "Blog",

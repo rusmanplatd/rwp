@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, Github, ExternalLink, Calendar, Code, Users, Tag, Mail } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Calendar, Code, Users, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
@@ -19,15 +19,9 @@ const projects = {
   "1": {
     id: "1",
     slug: "ecommerce-platform",
-    title: "E-commerce Platform",
-    description: "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
-    longDescription: `
-      This e-commerce platform was built to provide a seamless shopping experience for users while giving store owners powerful tools to manage their inventory, orders, and customer relationships.
-      
-      The application features a responsive design that works across all devices, real-time inventory updates, secure payment processing with Stripe, and comprehensive admin dashboard with sales analytics.
-      
-      The frontend is built with React and TypeScript, utilizing modern React patterns like hooks and context for state management. The backend uses Node.js with Express, connected to a PostgreSQL database for data persistence.
-    `,
+    titleKey: "projects.projectData.ecommerce.title",
+    descriptionKey: "projects.projectData.ecommerce.description",
+    longDescriptionKey: "projects.projectData.ecommerce.longDescription",
     screenshots: [
       "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1600267204091-5c1ab8b10c02?q=80&w=1000&auto=format&fit=crop",
@@ -52,8 +46,8 @@ const projects = {
       backend: ["skills.nodejs", "skills.express", "skills.postgresql"],
       deployment: ["skills.docker", "skills.aws", "skills.cicd"]
     },
-    timeline: "3 months",
-    team: "3 developers",
+    timelineKey: "projects.timelineValues.threeMonths",
+    teamKey: "projects.teamValues.threeDevs",
     challenges: [
       "projects.challengeItems.realTimeInventory",
       "projects.challengeItems.securePayment",
@@ -68,15 +62,9 @@ const projects = {
   "2": {
     id: "2",
     slug: "task-management-app",
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
-    longDescription: `
-      This task management application was designed to help teams collaborate effectively and track project progress in real-time. It provides a centralized platform for managing tasks, assigning responsibilities, and monitoring team productivity.
-      
-      The app features a drag-and-drop interface for easy task organization, real-time updates using WebSockets, customizable workflows, and detailed analytics to track team performance.
-      
-      The frontend is built with TypeScript and Next.js for optimal performance and SEO, while the backend uses MongoDB for flexible data storage and real-time capabilities.
-    `,
+    titleKey: "projects.projectData.taskManagement.title",
+    descriptionKey: "projects.projectData.taskManagement.description",
+    longDescriptionKey: "projects.projectData.taskManagement.longDescription",
     screenshots: [
       "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?q=80&w=1000&auto=format&fit=crop",
@@ -102,8 +90,8 @@ const projects = {
       backend: ["skills.nodejs", "skills.express", "skills.mongodb", "projects.tags.socketio"],
       deployment: ["projects.tags.vercel", "projects.tags.mongodbAtlas", "projects.tags.githubActions"]
     },
-    timeline: "4 months",
-    team: "2 developers",
+    timelineKey: "projects.timelineValues.fourMonths",
+    teamKey: "projects.teamValues.twoDevs",
     challenges: [
       "projects.challengeItems.realTimePerformance",
       "projects.challengeItems.permissionSystem",
@@ -142,8 +130,8 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
       <div className="grid grid-cols-1 gap-8">
         {/* Project Header */}
         <div>
-          <h1 className="text-3xl font-bold mb-2">{project.title}</h1>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
+          <h1 className="text-3xl font-bold mb-2">{tDynamic(project.titleKey)}</h1>
+          <p className="text-gray-600 dark:text-gray-300 mb-4">{tDynamic(project.descriptionKey)}</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((tag, index) => (
               <Badge key={index} variant="secondary">{tDynamic(tag)}</Badge>
@@ -176,7 +164,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
                 <Calendar className="h-5 w-5 text-gray-500" />
                 <h3 className="font-medium">{t('projects.timeline')}</h3>
               </div>
-              <p>{project.timeline}</p>
+              <p>{tDynamic(project.timelineKey)}</p>
             </CardContent>
           </Card>
           <Card>
@@ -198,79 +186,78 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
                 <Users className="h-5 w-5 text-gray-500" />
                 <h3 className="font-medium">{t('projects.teamSize')}</h3>
               </div>
-              <p>{project.team}</p>
+              <p>{tDynamic(project.teamKey)}</p>
             </CardContent>
           </Card>
         </div>
         
-        {/* Project Details Tabs */}
-        <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="grid grid-cols-3 mb-8">
-            <TabsTrigger value="overview">{t('projects.overview')}</TabsTrigger>
-            <TabsTrigger value="features">{t('projects.features')}</TabsTrigger>
-            <TabsTrigger value="challenges">{t('projects.challengesSolutions')}</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="overview">
-            <Card>
-              <CardContent className="pt-6">
-                <p className="whitespace-pre-line text-gray-700 dark:text-gray-300">
-                  {project.longDescription}
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-          
-          <TabsContent value="features">
-            <Card>
-              <CardContent className="pt-6">
-                <ul className="space-y-2">
-                  {project.features.map((feature, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <Tag className="h-4 w-4 text-blue-500" />
-                      <span>{tDynamic(feature)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </TabsContent>
-          
-          <TabsContent value="challenges">
-            <Card>
-              <CardContent className="pt-6">
-                <h3 className="font-medium mb-4">{t('projects.challenges')}</h3>
-                <ul className="space-y-2 mb-6">
-                  {project.challenges.map((challenge, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-red-500" />
-                      <span>{tDynamic(challenge)}</span>
-                    </li>
-                  ))}
-                </ul>
-                
-                <Separator className="my-6" />
-                
-                <h3 className="font-medium mb-4">{t('projects.solutions')}</h3>
-                <ul className="space-y-2">
-                  {project.solutions.map((solution, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-green-500" />
-                      <span>{tDynamic(solution)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+        {/* Project Details */}
+        <div>
+          <Tabs defaultValue="overview">
+            <TabsList className="mb-4">
+              <TabsTrigger value="overview">{t('projects.overview')}</TabsTrigger>
+              <TabsTrigger value="features">{t('projects.features')}</TabsTrigger>
+              <TabsTrigger value="challenges">{t('projects.challengesSolutions')}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview">
+              <Card>
+                <CardContent className="pt-6 whitespace-pre-line">
+                  {tDynamic(project.longDescriptionKey)}
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="features">
+              <Card>
+                <CardContent className="pt-6">
+                  <ul className="space-y-2">
+                    {project.features.map((feature, index) => (
+                      <li key={index} className="flex items-start">
+                        <span className="mr-2 mt-1 text-green-500">✓</span>
+                        {tDynamic(feature)}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="challenges">
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="font-semibold text-lg mb-4">{t('projects.challenges')}</h3>
+                  <ul className="space-y-2 mb-6">
+                    {project.challenges.map((challenge, index) => (
+                      <li key={index} className="flex items-start">
+                        <span className="mr-2 mt-1 text-red-500">●</span>
+                        {tDynamic(challenge)}
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <Separator className="my-4" />
+                  
+                  <h3 className="font-semibold text-lg mb-4">{t('projects.solutions')}</h3>
+                  <ul className="space-y-2">
+                    {project.solutions.map((solution, index) => (
+                      <li key={index} className="flex items-start">
+                        <span className="mr-2 mt-1 text-blue-500">●</span>
+                        {tDynamic(solution)}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
         
-        <div className="text-center py-8">
-          <h3 className="text-xl font-semibold mb-4">{t('projects.interestedWorking')}</h3>
+        {/* Contact CTA */}
+        <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg text-center">
+          <h3 className="text-xl font-semibold mb-2">{t('projects.contactCTA')}</h3>
+          <p className="mb-4">{t('projects.interestedWorking')}</p>
           <a href={socialLinks.email}>
             <Button>
               <Mail className="mr-2 h-4 w-4" />
-              {t('contact.contactMe')}
+              {t('projects.contactUs')}
             </Button>
           </a>
         </div>

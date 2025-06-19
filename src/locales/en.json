@@ -89,7 +89,29 @@
       "socketio": "Used Socket.io with optimized event handling for real-time updates",
       "roleBasedAccess": "Developed a role-based access control system with granular permissions",
       "responsiveDragDrop": "Implemented a responsive drag-and-drop system with touch support"
-    }
+    },
+    "projectData": {
+      "ecommerce": {
+        "title": "E-commerce Platform",
+        "description": "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
+        "longDescription": "This e-commerce platform was built to provide a seamless shopping experience for users while giving store owners powerful tools to manage their inventory, orders, and customer relationships.\n\nThe application features a responsive design that works across all devices, real-time inventory updates, secure payment processing with Stripe, and comprehensive admin dashboard with sales analytics.\n\nThe frontend is built with React and TypeScript, utilizing modern React patterns like hooks and context for state management. The backend uses Node.js with Express, connected to a PostgreSQL database for data persistence."
+      },
+      "taskManagement": {
+        "title": "Task Management App",
+        "description": "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
+        "longDescription": "This task management application was designed to help teams collaborate effectively and track project progress in real-time. It provides a centralized platform for managing tasks, assigning responsibilities, and monitoring team productivity.\n\nThe app features a drag-and-drop interface for easy task organization, real-time updates using WebSockets, customizable workflows, and detailed analytics to track team performance.\n\nThe frontend is built with TypeScript and Next.js for optimal performance and SEO, while the backend uses MongoDB for flexible data storage and real-time capabilities."
+      }
+    },
+    "timelineValues": {
+      "threeMonths": "3 months",
+      "fourMonths": "4 months"
+    },
+    "teamValues": {
+      "twoDevs": "2 developers",
+      "threeDevs": "3 developers"
+    },
+    "contactCTA": "Interested in a similar project?",
+    "contactUs": "Contact Us"
   },
   "blog": {
     "title": "Blog",
