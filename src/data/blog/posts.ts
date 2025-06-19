@@ -99,6 +99,51 @@ The signature is used to verify that the sender of the JWT is who it says it is 
 7. Server verifies the JWT signature and retrieves user information from it
 8. Server responds with protected resources if the JWT is valid
 
+Here's a visual representation of the JWT authentication flow:
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    participant Database
+    
+    Note over Client,Server: Authentication Flow
+    Client->>Server: Login Request (username/password)
+    Server->>Database: Validate Credentials
+    Database-->>Server: User Data
+    
+    alt Invalid Credentials
+        Server-->>Client: 401 Unauthorized
+    else Valid Credentials
+        Note over Server: Generate JWT
+        Server->>Server: Create JWT with payload & sign with secret
+        Server-->>Client: Return JWT
+        Client->>Client: Store JWT (localStorage/cookies)
+        
+        Note over Client,Server: Subsequent Requests
+        Client->>Server: Request + Authorization: Bearer [JWT]
+        Server->>Server: Verify JWT signature
+        
+        alt Invalid/Expired JWT
+            Server-->>Client: 401/403 Error
+        else Valid JWT
+            Server->>Server: Extract user info from JWT
+            Server-->>Client: Protected Resource/Data
+        end
+    end
+    
+    Note over Client,Server: Token Refresh Flow
+    Client->>Server: Request with Refresh Token
+    Server->>Server: Verify Refresh Token
+    
+    alt Invalid Refresh Token
+        Server-->>Client: 401 Unauthorized
+    else Valid Refresh Token
+        Server->>Server: Generate new Access Token
+        Server-->>Client: New Access Token
+    end
+\`\`\`
+
 ## Implementing JWT Authentication
 
 Let's look at how to implement JWT authentication in different environments:

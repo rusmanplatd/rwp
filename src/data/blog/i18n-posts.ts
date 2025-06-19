@@ -403,6 +403,353 @@ app.post('/refresh-token', async (req, res) => {
 JWT authentication provides a modern, stateless approach to user authentication in web applications. By understanding the structure of JWTs and following best practices for implementation and security, you can create secure, scalable authentication systems for your applications.
 
 Remember that while JWTs offer many advantages, they're not a silver bullet for all authentication scenarios. Consider your specific requirements and constraints when choosing an authentication strategy.
+
+## Bagaimana Autentikasi JWT Bekerja
+
+1. Pengguna masuk dengan kredensial (nama pengguna/kata sandi)
+2. Server memvalidasi kredensial
+3. Server membuat JWT dengan rahasia
+4. Server mengirimkan JWT ke klien
+5. Klien menyimpan JWT (biasanya di local storage atau cookies)
+6. Klien menyertakan JWT di header Authorization untuk permintaan berikutnya
+7. Server memverifikasi tanda tangan JWT dan mengambil informasi pengguna darinya
+8. Server merespons dengan sumber daya yang dilindungi jika JWT valid
+
+Berikut adalah representasi visual dari alur autentikasi JWT:
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    participant Database
+    
+    Note over Client,Server: Alur Autentikasi
+    Client->>Server: Permintaan Login (username/password)
+    Server->>Database: Validasi Kredensial
+    Database-->>Server: Data Pengguna
+    
+    alt Kredensial Tidak Valid
+        Server-->>Client: 401 Tidak Diizinkan
+    else Kredensial Valid
+        Note over Server: Generate JWT
+        Server->>Server: Buat JWT dengan payload & tanda tangan dengan rahasia
+        Server-->>Client: Mengembalikan JWT
+        Client->>Client: Menyimpan JWT (localStorage/cookies)
+        
+        Note over Client,Server: Permintaan Berikutnya
+        Client->>Server: Permintaan + Authorization: Bearer [JWT]
+        Server->>Server: Verifikasi tanda tangan JWT
+        
+        alt JWT Tidak Valid/Kedaluwarsa
+            Server-->>Client: Error 401/403
+        else JWT Valid
+            Server->>Server: Ekstrak info pengguna dari JWT
+            Server-->>Client: Sumber Daya/Data Terproteksi
+        end
+    end
+    
+    Note over Client,Server: Alur Refresh Token
+    Client->>Server: Permintaan dengan Refresh Token
+    Server->>Server: Verifikasi Refresh Token
+    
+    alt Refresh Token Tidak Valid
+        Server-->>Client: 401 Tidak Diizinkan
+    else Refresh Token Valid
+        Server->>Server: Generate Token Akses baru
+        Server-->>Client: Token Akses Baru
+    end
+\`\`\`
+
+## Mengimplementasikan Autentikasi JWT
+
+Let's look at how to implement JWT authentication in different environments:
+
+### Backend Implementation (Node.js with Express)
+
+First, install the required packages:
+
+\`\`\`bash
+npm install express jsonwebtoken bcrypt
+\`\`\`
+
+Create a simple authentication system:
+
+\`\`\`javascript
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const app = express();
+app.use(express.json());
+
+// In a real app, you'd use a database
+const users = [];
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+
+// Register endpoint
+app.post('/register', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Check if user exists
+    const userExists = users.find(u => u.username === username);
+    if (userExists) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+    
+    // Hash password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+    
+    // Create user
+    const user = {
+      id: users.length + 1,
+      username,
+      password: hashedPassword
+    };
+    
+    users.push(user);
+    
+    // Create token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.status(201).json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Login endpoint
+app.post('/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    
+    // Find user
+    const user = users.find(u => u.username === username);
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+    
+    // Compare password
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+    
+    // Create token
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    
+    res.json({ token });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Middleware to verify JWT
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+  
+  if (!token) {
+    return res.status(401).json({ message: 'Access denied' });
+  }
+  
+  try {
+    const verified = jwt.verify(token, JWT_SECRET);
+    req.user = verified;
+    next();
+  } catch (error) {
+    res.status(403).json({ message: 'Invalid token' });
+  }
+};
+
+// Protected route
+app.get('/protected', authenticateToken, (req, res) => {
+  res.json({ 
+    message: 'Protected data', 
+    user: req.user 
+  });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+\`\`\`
+
+### Frontend Implementation (React)
+
+\`\`\`jsx
+import React, { useState, useContext, createContext } from 'react';
+import axios from 'axios';
+
+// Create auth context
+const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  
+  // Check if there's a token on app load
+  React.useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      // You might want to validate the token here
+    }
+  }, []);
+  
+  const login = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/login', { username, password });
+      const { token } = response.data;
+      
+      // Store token and set default headers
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token to get user info (in a real app, you might want to use a library like jwt-decode)
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'An error occurred');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  const logout = () => {
+    localStorage.removeItem('token');
+    delete axios.defaults.headers.common['Authorization'];
+    setUser(null);
+  };
+  
+  const register = async (username, password) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await axios.post('/register', { username, password });
+      const { token } = response.data;
+      
+      // Store token and set default headers
+      localStorage.setItem('token', token);
+      axios.defaults.headers.common['Authorization'] = \`Bearer \${token}\`;
+      
+      // Decode token to get user info
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(window.atob(base64));
+      
+      setUser(payload);
+      setLoading(false);
+      
+      return payload;
+    } catch (err) {
+      setError(err.response?.data?.message || 'An error occurred');
+      setLoading(false);
+      throw err;
+    }
+  };
+  
+  return (
+    <AuthContext.Provider value={{ user, loading, error, login, logout, register }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Custom hook to use auth context
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};
+\`\`\`
+
+## Security Considerations
+
+When implementing JWT authentication, keep these security considerations in mind:
+
+1. **Store sensitive data securely**: Never store sensitive information in the JWT payload as it can be decoded.
+2. **Use HTTPS**: Always use HTTPS to prevent man-in-the-middle attacks.
+3. **Set appropriate expiration**: Short-lived tokens reduce the risk of token theft.
+4. **Implement token refresh**: Use refresh tokens to get new access tokens without requiring re-authentication.
+5. **Validate all inputs**: Always validate user inputs to prevent injection attacks.
+6. **Protect against XSS**: Store tokens in HttpOnly cookies to protect against XSS attacks.
+7. **Implement CSRF protection**: Use CSRF tokens to prevent cross-site request forgery.
+8. **Use strong secrets**: Use strong, unique secrets for signing JWTs.
+
+## Handling Token Expiration and Refresh
+
+A common pattern is to use refresh tokens:
+
+1. When a user logs in, the server provides an access token and a refresh token
+2. The access token is short-lived (e.g., 15 minutes)
+3. The refresh token is long-lived (e.g., 7 days)
+4. When the access token expires, the client uses the refresh token to get a new access token
+5. If the refresh token is expired, the user needs to log in again
+
+Here's a simple implementation:
+
+\`\`\`javascript
+// Server-side refresh token endpoint
+app.post('/refresh-token', async (req, res) => {
+  const { refreshToken } = req.body;
+  
+  if (!refreshToken) {
+    return res.status(401).json({ message: 'Refresh token required' });
+  }
+  
+  try {
+    // Verify refresh token
+    const decoded = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
+    
+    // Find user (in a real app, you'd check if the refresh token is in the database and not revoked)
+    const user = users.find(u => u.id === decoded.id);
+    
+    if (!user) {
+      return res.status(403).json({ message: 'Invalid refresh token' });
+    }
+    
+    // Generate new access token
+    const accessToken = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+    
+    res.json({ accessToken });
+  } catch (error) {
+    res.status(403).json({ message: 'Invalid refresh token' });
+  }
+});
+\`\`\`
+
+## Conclusion
+
+JWT authentication provides a modern, stateless approach to user authentication in web applications. By understanding the structure of JWTs and following best practices for implementation and security, you can create secure, scalable authentication systems for your applications.
+
+Remember that while JWTs offer many advantages, they're not a silver bullet for all authentication scenarios. Consider your specific requirements and constraints when choosing an authentication strategy.
         `
       },
       id: {
@@ -488,7 +835,72 @@ Tanda tangan digunakan untuk memverifikasi bahwa pengirim JWT adalah siapa yang 
 7. Server memverifikasi tanda tangan JWT dan mengambil informasi pengguna darinya
 8. Server merespons dengan sumber daya yang dilindungi jika JWT valid
 
+Berikut adalah representasi visual dari alur autentikasi JWT:
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    participant Database
+    
+    Note over Client,Server: Alur Autentikasi
+    Client->>Server: Permintaan Login (username/password)
+    Server->>Database: Validasi Kredensial
+    Database-->>Server: Data Pengguna
+    
+    alt Kredensial Tidak Valid
+        Server-->>Client: 401 Tidak Diizinkan
+    else Kredensial Valid
+        Note over Server: Generate JWT
+        Server->>Server: Buat JWT dengan payload & tanda tangan dengan rahasia
+        Server-->>Client: Mengembalikan JWT
+        Client->>Client: Menyimpan JWT (localStorage/cookies)
+        
+        Note over Client,Server: Permintaan Berikutnya
+        Client->>Server: Permintaan + Authorization: Bearer [JWT]
+        Server->>Server: Verifikasi tanda tangan JWT
+        
+        alt JWT Tidak Valid/Kedaluwarsa
+            Server-->>Client: Error 401/403
+        else JWT Valid
+            Server->>Server: Ekstrak info pengguna dari JWT
+            Server-->>Client: Sumber Daya/Data Terproteksi
+        end
+    end
+    
+    Note over Client,Server: Alur Refresh Token
+    Client->>Server: Permintaan dengan Refresh Token
+    Server->>Server: Verifikasi Refresh Token
+    
+    alt Refresh Token Tidak Valid
+        Server-->>Client: 401 Tidak Diizinkan
+    else Refresh Token Valid
+        Server->>Server: Generate Token Akses baru
+        Server-->>Client: Token Akses Baru
+    end
+\`\`\`
+
 ## Mengimplementasikan Autentikasi JWT
+
+Let's look at how to implement JWT authentication in different environments:
+
+### Backend Implementation (Node.js with Express)
+
+First, install the required packages:
+
+\`\`\`bash
+npm install express jsonwebtoken bcrypt
+\`\`\`
+
+Create a simple authentication system:
+
+\`\`\`javascript
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const app = express();
+app.use(express.json());
 
 Mari kita lihat bagaimana mengimplementasikan autentikasi JWT di berbagai lingkungan:
 
@@ -778,8 +1190,8 @@ app.post('/refresh-token', async (req, res) => {
 Autentikasi JWT menyediakan pendekatan modern dan stateless untuk autentikasi pengguna dalam aplikasi web. Dengan memahami struktur JWT dan mengikuti praktik terbaik untuk implementasi dan keamanan, Anda dapat membuat sistem autentikasi yang aman dan skalabel untuk aplikasi Anda.
 
 Ingat bahwa meskipun JWT menawarkan banyak keuntungan, itu bukan solusi universal untuk semua skenario autentikasi. Pertimbangkan persyaratan dan batasan spesifik Anda saat memilih strategi autentikasi.
-        `
-      }
+		`
+    }
     },
     author: "Developer Team",
     date: "2023-08-15",
@@ -2874,7 +3286,7 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 		return
 	}
 	
-	// Periksa apakah user ada
+	// Check if user exists
 	user, err := h.userService.GetUser(uint(id))
 	if err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
