@@ -4,60 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-
-// Temporary skill data until we create the skills.ts file
-interface Skill {
-  id: string;
-  name: string;
-  category: string;
-  description: string;
-}
-
-const skillsData: Skill[] = [
-  // Frontend
-  { id: "react", name: "React", category: "Frontend", description: "A JavaScript library for building user interfaces" },
-  { id: "typescript", name: "TypeScript", category: "Frontend", description: "A strongly typed programming language that builds on JavaScript" },
-  { id: "nextjs", name: "Next.js", category: "Frontend", description: "A React framework with hybrid static & server rendering" },
-  { id: "tailwindcss", name: "Tailwind CSS", category: "Frontend", description: "A utility-first CSS framework" },
-  { id: "redux", name: "Redux", category: "Frontend", description: "A predictable state container for JavaScript apps" },
-  { id: "reactQuery", name: "React Query", category: "Frontend", description: "A data-fetching and state management library for React" },
-  { id: "htmlCss", name: "HTML/CSS", category: "Frontend", description: "Core technologies for building web pages" },
-  { id: "responsiveDesign", name: "Responsive Design", category: "Frontend", description: "Design approach for optimal viewing across devices" },
-  
-  // Backend
-  { id: "nodejs", name: "Node.js", category: "Backend", description: "A JavaScript runtime for server-side development" },
-  { id: "express", name: "Express", category: "Backend", description: "A minimal web application framework for Node.js" },
-  { id: "go", name: "Go", category: "Backend", description: "A statically typed, compiled programming language" },
-  { id: "postgresql", name: "PostgreSQL", category: "Backend", description: "A powerful, open-source object-relational database system" },
-  { id: "mongodb", name: "MongoDB", category: "Backend", description: "A document-oriented NoSQL database" },
-  { id: "restApi", name: "REST API", category: "Backend", description: "An architectural style for designing networked applications" },
-  { id: "graphql", name: "GraphQL", category: "Backend", description: "A query language for APIs and runtime for executing queries" },
-  { id: "docker", name: "Docker", category: "Backend", description: "A platform for developing and running applications in containers" },
-  
-  // Tools & Practices
-  { id: "git", name: "Git", category: "Tools & Practices", description: "A distributed version control system" },
-  { id: "cicd", name: "CI/CD", category: "Tools & Practices", description: "Continuous integration and continuous deployment" },
-  { id: "aws", name: "AWS", category: "Tools & Practices", description: "Amazon Web Services cloud platform" },
-  { id: "kubernetes", name: "Kubernetes", category: "Tools & Practices", description: "An open-source container orchestration platform" },
-  { id: "testing", name: "Testing", category: "Tools & Practices", description: "Process of evaluating software quality" },
-  { id: "agile", name: "Agile", category: "Tools & Practices", description: "Iterative approach to project management and software development" },
-  { id: "devops", name: "DevOps", category: "Tools & Practices", description: "Set of practices combining software development and IT operations" },
-  { id: "microservices", name: "Microservices", category: "Tools & Practices", description: "Architectural style structuring applications as collections of services" }
-];
-
-// Group skills by category
-const getSkillsByCategory = () => {
-  const skillsByCategory: Record<string, Skill[]> = {};
-  
-  skillsData.forEach(skill => {
-    if (!skillsByCategory[skill.category]) {
-      skillsByCategory[skill.category] = [];
-    }
-    skillsByCategory[skill.category].push(skill);
-  });
-  
-  return skillsByCategory;
-};
+import { getAllSkills } from "@/lib/skills";
+import type { Skill } from "@/lib/skills";
 
 const SkillsPage = () => {
   const { t } = useTranslation();
@@ -65,7 +13,19 @@ const SkillsPage = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tDynamic = t as any;
   
-  const skillsByCategory = getSkillsByCategory();
+  const skills = getAllSkills();
+  
+  const skillsByCategory: Record<string, Skill[]> = {
+    Frontend: skills.filter(skill => skill.category === 'Frontend'),
+    Backend: skills.filter(skill => skill.category === 'Backend'),
+    DevOps: skills.filter(skill => skill.category === 'DevOps'),
+    'Cloud Services': skills.filter(skill => skill.category === 'Cloud Services'),
+    'Mobile Development': skills.filter(skill => skill.category === 'Mobile Development'),
+    'Security': skills.filter(skill => skill.category === 'Security'),
+    'Databases': skills.filter(skill => skill.category === 'Databases'),
+    'Data Science': skills.filter(skill => skill.category === 'Data Science'),
+  };
+  
   const categories = Object.keys(skillsByCategory);
   
   return (

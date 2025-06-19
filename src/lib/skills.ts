@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 export interface RelatedSkill {
   id: string;
   name: string;
@@ -489,6 +487,412 @@ const skillsData: Skill[] = [
       { id: "kubernetes", name: "Kubernetes" },
       { id: "devops", name: "DevOps" },
       { id: "go", name: "Go" }
+    ]
+  },
+  {
+    id: "jwt",
+    name: "JWT",
+    category: "Backend",
+    description: "JSON Web Tokens (JWT) is an open standard for securely transmitting information between parties as a JSON object. It's commonly used for authentication and information exchange.",
+    experience: "I have 4+ years of experience implementing JWT-based authentication and authorization systems in web applications. I've worked with various JWT libraries and implemented token refresh strategies, role-based access control, and secure token storage.",
+    useCases: [
+      "Secure authentication and authorization",
+      "Stateless API security",
+      "Single sign-on (SSO) implementations",
+      "Cross-domain identity verification"
+    ],
+    relatedSkills: [
+      { id: "authentication", name: "Authentication" },
+      { id: "nodejs", name: "Node.js" },
+      { id: "express", name: "Express" }
+    ]
+  },
+  {
+    id: "authentication",
+    name: "Authentication",
+    category: "Backend",
+    description: "Authentication is the process of verifying the identity of a user or system. It ensures that users are who they claim to be before granting access to protected resources.",
+    experience: "I have 5+ years of experience implementing various authentication systems, including JWT, OAuth 2.0, OpenID Connect, and traditional session-based authentication. I've built secure login flows, multi-factor authentication, and social login integrations.",
+    useCases: [
+      "User identity verification",
+      "Secure access control",
+      "Single sign-on (SSO) systems",
+      "API security"
+    ],
+    relatedSkills: [
+      { id: "jwt", name: "JWT" },
+      { id: "nodejs", name: "Node.js" },
+      { id: "express", name: "Express" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "crud",
+    name: "CRUD",
+    category: "Backend",
+    description: "CRUD stands for Create, Read, Update, and Delete - the four basic operations of persistent storage. It's a fundamental concept in web development and database management.",
+    experience: "I have 6+ years of experience designing and implementing CRUD operations in various applications. I've built RESTful APIs, GraphQL resolvers, and database access layers that efficiently handle these operations with proper validation and error handling.",
+    useCases: [
+      "Database operations",
+      "RESTful API design",
+      "Content management systems",
+      "User data management"
+    ],
+    relatedSkills: [
+      { id: "restApi", name: "REST API" },
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "nodejs", name: "Node.js" }
+    ]
+  },
+  {
+    id: "containers",
+    name: "Containers",
+    category: "DevOps",
+    description: "Containers are lightweight, standalone, executable packages that include everything needed to run a piece of software, including the code, runtime, system tools, libraries, and settings.",
+    experience: "I have 4+ years of experience working with container technologies, primarily Docker and container orchestration platforms like Kubernetes. I've containerized various applications, optimized container images, and implemented CI/CD pipelines for containerized deployments.",
+    useCases: [
+      "Application isolation",
+      "Consistent development environments",
+      "Microservices architecture",
+      "Scalable deployments"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "kubernetes", name: "Kubernetes" },
+      { id: "devops", name: "DevOps" },
+      { id: "microservices", name: "Microservices" }
+    ]
+  },
+  {
+    id: "server",
+    name: "Server",
+    category: "Backend",
+    description: "A server is a computer program or device that provides functionality or services to other programs or devices, known as clients, over a network.",
+    experience: "I have 6+ years of experience configuring and managing various types of servers, including web servers (Nginx, Apache), application servers, and database servers. I'm proficient with server configuration, performance tuning, and security hardening.",
+    useCases: [
+      "Web application hosting",
+      "API services",
+      "Database management",
+      "File storage and distribution"
+    ],
+    relatedSkills: [
+      { id: "nodejs", name: "Node.js" },
+      { id: "docker", name: "Docker" },
+      { id: "aws", name: "AWS" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "azure",
+    name: "Azure",
+    category: "Cloud Services",
+    description: "Microsoft Azure is a cloud computing platform that offers a wide range of services including computing, analytics, storage, and networking.",
+    experience: "I have 3+ years of experience with Azure, deploying and managing applications using services like Azure App Service, Azure Functions, Azure SQL Database, and Azure Storage. I've implemented CI/CD pipelines with Azure DevOps and managed infrastructure with Azure Resource Manager.",
+    useCases: [
+      "Cloud-native application hosting",
+      "Serverless architectures with Azure Functions",
+      "Database management with Azure SQL",
+      "CI/CD pipelines with Azure DevOps"
+    ],
+    relatedSkills: [
+      { id: "aws", name: "AWS" },
+      { id: "devops", name: "DevOps" },
+      { id: "cicd", name: "CI/CD" }
+    ]
+  },
+  {
+    id: "firebase",
+    name: "Firebase",
+    category: "Cloud Services",
+    description: "Firebase is Google's mobile and web application development platform that provides tools and infrastructure to help developers build high-quality apps.",
+    experience: "I have 3+ years of experience with Firebase, building real-time applications with Firestore, implementing authentication, and utilizing Cloud Functions. I've also worked with Firebase Hosting, Storage, and Analytics.",
+    useCases: [
+      "Real-time database applications",
+      "User authentication and authorization",
+      "Serverless backend with Cloud Functions",
+      "Static website hosting"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "authentication", name: "Authentication" },
+      { id: "nodejs", name: "Node.js" }
+    ]
+  },
+  {
+    id: "oauth",
+    name: "OAuth",
+    category: "Security",
+    description: "OAuth is an open standard for access delegation, commonly used as a way for users to grant websites or applications access to their information without giving them passwords.",
+    experience: "I have 4+ years of experience implementing OAuth 2.0 authentication flows in web and mobile applications. I've worked with various OAuth providers including Google, Facebook, GitHub, and custom OAuth servers.",
+    useCases: [
+      "Social login integration",
+      "API authorization",
+      "Single sign-on (SSO) systems",
+      "Delegated access to resources"
+    ],
+    relatedSkills: [
+      { id: "authentication", name: "Authentication" },
+      { id: "jwt", name: "JWT" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "websecurity",
+    name: "Web Security",
+    category: "Security",
+    description: "Web Security encompasses practices and technologies for protecting web applications from various threats and vulnerabilities, ensuring data confidentiality, integrity, and availability.",
+    experience: "I have 5+ years of experience implementing security best practices in web applications, including protection against XSS, CSRF, SQL injection, and other OWASP Top 10 vulnerabilities. I've conducted security audits and implemented secure coding practices.",
+    useCases: [
+      "Secure authentication systems",
+      "Data encryption and protection",
+      "Input validation and sanitization",
+      "Security headers and CSP implementation"
+    ],
+    relatedSkills: [
+      { id: "authentication", name: "Authentication" },
+      { id: "jwt", name: "JWT" },
+      { id: "oauth", name: "OAuth" }
+    ]
+  },
+  {
+    id: "vue",
+    name: "Vue.js",
+    category: "Frontend",
+    description: "Vue.js is a progressive JavaScript framework for building user interfaces. It's designed to be incrementally adoptable and can be integrated into projects that use other JavaScript libraries.",
+    experience: "I have 2+ years of experience with Vue.js, building single-page applications and interactive components. I'm familiar with Vue's reactivity system, component architecture, Vuex for state management, and Vue Router.",
+    useCases: [
+      "Single-page applications",
+      "Progressive enhancement of existing pages",
+      "Interactive dashboards and interfaces",
+      "Prototyping and rapid development"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "javascript", name: "JavaScript" },
+      { id: "typescript", name: "TypeScript" }
+    ]
+  },
+  {
+    id: "svelte",
+    name: "Svelte",
+    category: "Frontend",
+    description: "Svelte is a radical new approach to building user interfaces. Whereas traditional frameworks like React and Vue do the bulk of their work in the browser, Svelte shifts that work into a compile step that happens when you build your app.",
+    experience: "I have 1+ year of experience with Svelte, building web applications and components. I appreciate Svelte's simplicity, reactivity model, and how it eliminates the virtual DOM overhead.",
+    useCases: [
+      "High-performance web applications",
+      "Interactive UI components",
+      "Animations and transitions",
+      "Small to medium-sized projects"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "vue", name: "Vue.js" },
+      { id: "javascript", name: "JavaScript" }
+    ]
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    category: "Frontend",
+    description: "JavaScript is a high-level, interpreted programming language that conforms to the ECMAScript specification. It's a core technology of the World Wide Web and enables interactive web pages.",
+    experience: "I have 7+ years of experience with JavaScript, building web applications, manipulating the DOM, working with APIs, and implementing complex business logic. I'm proficient with modern JavaScript features, asynchronous programming, and functional programming concepts.",
+    useCases: [
+      "Client-side web development",
+      "Server-side development with Node.js",
+      "Single-page applications",
+      "Interactive UI components"
+    ],
+    relatedSkills: [
+      { id: "typescript", name: "TypeScript" },
+      { id: "react", name: "React" },
+      { id: "nodejs", name: "Node.js" }
+    ],
+    projects: [
+      {
+        slug: "ecommerce-platform",
+        title: "E-commerce Platform",
+        description: "A full-featured e-commerce platform built with JavaScript and modern frameworks"
+      }
+    ]
+  },
+  {
+    id: "terraform",
+    name: "Terraform",
+    category: "DevOps",
+    description: "Terraform is an open-source infrastructure as code software tool that enables you to safely and predictably create, change, and improve infrastructure.",
+    experience: "I have 2+ years of experience with Terraform, managing cloud infrastructure across AWS, Azure, and GCP. I've implemented infrastructure as code practices, created reusable modules, and automated infrastructure deployments.",
+    useCases: [
+      "Infrastructure as code",
+      "Multi-cloud deployments",
+      "Environment consistency",
+      "Automated infrastructure provisioning"
+    ],
+    relatedSkills: [
+      { id: "aws", name: "AWS" },
+      { id: "azure", name: "Azure" },
+      { id: "devops", name: "DevOps" },
+      { id: "cicd", name: "CI/CD" }
+    ]
+  },
+  {
+    id: "githubactions",
+    name: "GitHub Actions",
+    category: "DevOps",
+    description: "GitHub Actions is a CI/CD platform that allows you to automate your build, test, and deployment pipeline directly from your GitHub repository.",
+    experience: "I have 3+ years of experience with GitHub Actions, automating workflows for testing, building, and deploying applications. I've created custom actions, implemented matrix builds, and optimized CI/CD pipelines for various project types.",
+    useCases: [
+      "Continuous integration and testing",
+      "Automated deployments",
+      "Code quality checks",
+      "Release management"
+    ],
+    relatedSkills: [
+      { id: "git", name: "Git" },
+      { id: "cicd", name: "CI/CD" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "reactnative",
+    name: "React Native",
+    category: "Mobile Development",
+    description: "React Native is a framework for building native mobile applications using React and JavaScript. It allows developers to use a single codebase for iOS and Android apps.",
+    experience: "I have 2+ years of experience with React Native, building cross-platform mobile applications with native-like performance. I've worked with navigation, state management, native modules, and app deployment to app stores.",
+    useCases: [
+      "Cross-platform mobile applications",
+      "Native-like user experiences",
+      "Code sharing between web and mobile",
+      "Rapid mobile app development"
+    ],
+    relatedSkills: [
+      { id: "react", name: "React" },
+      { id: "javascript", name: "JavaScript" },
+      { id: "typescript", name: "TypeScript" }
+    ]
+  },
+  {
+    id: "flutter",
+    name: "Flutter",
+    category: "Mobile Development",
+    description: "Flutter is Google's UI toolkit for building beautiful, natively compiled applications for mobile, web, and desktop from a single codebase using the Dart programming language.",
+    experience: "I have 1+ year of experience with Flutter, developing cross-platform applications with a focus on beautiful UIs and smooth animations. I've worked with state management solutions, navigation, and platform-specific integrations.",
+    useCases: [
+      "Cross-platform mobile applications",
+      "Highly customized UIs",
+      "Animations and transitions",
+      "MVP and prototype development"
+    ],
+    relatedSkills: [
+      { id: "reactnative", name: "React Native" },
+      { id: "typescript", name: "TypeScript" }
+    ]
+  },
+  {
+    id: "python",
+    name: "Python",
+    category: "Data Science",
+    description: "Python is a high-level, interpreted programming language known for its readability and versatility, particularly popular in data science, machine learning, and backend development.",
+    experience: "I have 5+ years of experience with Python, developing data analysis pipelines, machine learning models, and backend services. I'm proficient with libraries like NumPy, Pandas, scikit-learn, TensorFlow, and Flask.",
+    useCases: [
+      "Data analysis and visualization",
+      "Machine learning model development",
+      "Backend web development",
+      "Process automation and scripting"
+    ],
+    relatedSkills: [
+      { id: "datascience", name: "Data Science" },
+      { id: "machinelearning", name: "Machine Learning" },
+      { id: "nodejs", name: "Node.js" }
+    ]
+  },
+  {
+    id: "datascience",
+    name: "Data Science",
+    category: "Data Science",
+    description: "Data Science is an interdisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data.",
+    experience: "I have 3+ years of experience in data science, working on projects involving data analysis, visualization, statistical modeling, and machine learning. I've used tools like Python, R, SQL, and various visualization libraries.",
+    useCases: [
+      "Exploratory data analysis",
+      "Predictive modeling",
+      "Data visualization and reporting",
+      "Business intelligence"
+    ],
+    relatedSkills: [
+      { id: "python", name: "Python" },
+      { id: "machinelearning", name: "Machine Learning" },
+      { id: "postgresql", name: "PostgreSQL" }
+    ]
+  },
+  {
+    id: "machinelearning",
+    name: "Machine Learning",
+    category: "Data Science",
+    description: "Machine Learning is a subset of artificial intelligence that focuses on building systems that learn from data, identify patterns, and make decisions with minimal human intervention.",
+    experience: "I have 2+ years of experience implementing machine learning models for classification, regression, clustering, and recommendation systems. I've worked with libraries like scikit-learn, TensorFlow, and PyTorch.",
+    useCases: [
+      "Predictive analytics",
+      "Image and speech recognition",
+      "Natural language processing",
+      "Recommendation systems"
+    ],
+    relatedSkills: [
+      { id: "python", name: "Python" },
+      { id: "datascience", name: "Data Science" }
+    ]
+  },
+  {
+    id: "redis",
+    name: "Redis",
+    category: "Databases",
+    description: "Redis is an open-source, in-memory data structure store used as a database, cache, message broker, and streaming engine.",
+    experience: "I have 3+ years of experience using Redis for caching, session storage, pub/sub messaging, and as a primary database for specific use cases. I've implemented Redis in high-traffic applications to improve performance and reduce database load.",
+    useCases: [
+      "Caching and performance optimization",
+      "Session storage",
+      "Real-time analytics",
+      "Message queuing and pub/sub"
+    ],
+    relatedSkills: [
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "nodejs", name: "Node.js" }
+    ]
+  },
+  {
+    id: "elasticsearch",
+    name: "Elasticsearch",
+    category: "Databases",
+    description: "Elasticsearch is a distributed, RESTful search and analytics engine capable of addressing a growing number of use cases.",
+    experience: "I have 2+ years of experience implementing Elasticsearch for full-text search, log analysis, and real-time analytics. I've worked with the ELK stack (Elasticsearch, Logstash, Kibana) for log management and monitoring.",
+    useCases: [
+      "Full-text search functionality",
+      "Log and event data analysis",
+      "Application performance monitoring",
+      "Real-time analytics dashboards"
+    ],
+    relatedSkills: [
+      { id: "mongodb", name: "MongoDB" },
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "datascience", name: "Data Science" }
+    ]
+  },
+  {
+    id: "graphdatabases",
+    name: "Graph Databases",
+    category: "Databases",
+    description: "Graph databases are designed to store and navigate relationships between data, making them ideal for connected data and complex queries.",
+    experience: "I have 1+ year of experience working with graph databases like Neo4j, implementing solutions for social networks, recommendation engines, and knowledge graphs. I'm proficient with Cypher query language and graph data modeling.",
+    useCases: [
+      "Social network analysis",
+      "Recommendation engines",
+      "Fraud detection",
+      "Knowledge graphs and semantic web"
+    ],
+    relatedSkills: [
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "datascience", name: "Data Science" }
     ]
   }
 ]; 

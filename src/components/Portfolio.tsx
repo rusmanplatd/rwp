@@ -130,8 +130,17 @@ const Portfolio = () => {
                 <Link to="/skills/typescript">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.typescript')}</Badge>
                 </Link>
+                <Link to="/skills/javascript">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.javascript')}</Badge>
+                </Link>
                 <Link to="/skills/nextjs">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.nextjs')}</Badge>
+                </Link>
+                <Link to="/skills/vue">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.vue')}</Badge>
+                </Link>
+                <Link to="/skills/svelte">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.svelte')}</Badge>
                 </Link>
                 <Link to="/skills/tailwindcss">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.tailwindcss')}</Badge>
@@ -179,6 +188,18 @@ const Portfolio = () => {
                 <Link to="/skills/docker">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.docker')}</Badge>
                 </Link>
+                <Link to="/skills/jwt">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.jwt')}</Badge>
+                </Link>
+                <Link to="/skills/authentication">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.authentication')}</Badge>
+                </Link>
+                <Link to="/skills/crud">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.crud')}</Badge>
+                </Link>
+                <Link to="/skills/server">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.server')}</Badge>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -192,11 +213,23 @@ const Portfolio = () => {
                 <Link to="/skills/cicd">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.cicd')}</Badge>
                 </Link>
+                <Link to="/skills/githubactions">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.githubactions')}</Badge>
+                </Link>
                 <Link to="/skills/aws">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.aws')}</Badge>
                 </Link>
+                <Link to="/skills/azure">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.azure')}</Badge>
+                </Link>
+                <Link to="/skills/firebase">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.firebase')}</Badge>
+                </Link>
                 <Link to="/skills/kubernetes">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.kubernetes')}</Badge>
+                </Link>
+                <Link to="/skills/terraform">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.terraform')}</Badge>
                 </Link>
                 <Link to="/skills/testing">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.testing')}</Badge>
@@ -209,6 +242,79 @@ const Portfolio = () => {
                 </Link>
                 <Link to="/skills/microservices">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.microservices')}</Badge>
+                </Link>
+                <Link to="/skills/containers">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.containers')}</Badge>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="font-semibold text-lg mb-4">Mobile Development</h3>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/skills/reactnative">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.reactnative')}</Badge>
+                </Link>
+                <Link to="/skills/flutter">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.flutter')}</Badge>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="font-semibold text-lg mb-4">Security</h3>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/skills/websecurity">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.websecurity')}</Badge>
+                </Link>
+                <Link to="/skills/oauth">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.oauth')}</Badge>
+                </Link>
+                <Link to="/skills/authentication">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.authentication')}</Badge>
+                </Link>
+                <Link to="/skills/jwt">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.jwt')}</Badge>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="font-semibold text-lg mb-4">Data Science</h3>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/skills/python">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.python')}</Badge>
+                </Link>
+                <Link to="/skills/datascience">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.datascience')}</Badge>
+                </Link>
+                <Link to="/skills/machinelearning">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.machinelearning')}</Badge>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <h3 className="font-semibold text-lg mb-4">Databases</h3>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/skills/postgresql">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.postgresql')}</Badge>
+                </Link>
+                <Link to="/skills/mongodb">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mongodb')}</Badge>
+                </Link>
+                <Link to="/skills/redis">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.redis')}</Badge>
+                </Link>
+                <Link to="/skills/elasticsearch">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.elasticsearch')}</Badge>
+                </Link>
+                <Link to="/skills/graphdatabases">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.graphdatabases')}</Badge>
                 </Link>
               </div>
             </CardContent>
