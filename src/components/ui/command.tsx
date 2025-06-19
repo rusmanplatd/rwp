@@ -37,7 +37,7 @@ function CommandDialog({
 }: React.ComponentProps<typeof Dialog> & {
   className?: string
 }) {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common']);
   
   return (
     <Dialog {...props}>

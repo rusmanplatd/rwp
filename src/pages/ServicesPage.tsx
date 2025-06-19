@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { SEO } from "../components/SEO";
 
 export function ServicesPage() {
-  const { t } = useTranslation('services');
+  const { t } = useTranslation(['services']);
   
   return (
     <>

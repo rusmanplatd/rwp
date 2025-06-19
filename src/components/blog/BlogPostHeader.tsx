@@ -22,7 +22,7 @@ const BlogPostHeader: React.FC<BlogPostHeaderProps> = ({
   excerpt,
   coverImage
 }) => {
-  const { t } = useTranslation('blog');
+  const { t } = useTranslation(['blog']);
   
   return (
     <div className="mb-8">

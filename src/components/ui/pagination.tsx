@@ -74,7 +74,7 @@ const PaginationPrevious = ({
   size = "default",
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common']);
   
   return (
     <PaginationLink
@@ -95,7 +95,7 @@ const PaginationNext = ({
   size = "default",
   ...props
 }: React.ComponentProps<typeof PaginationLink>) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common']);
   
   return (
     <PaginationLink
@@ -115,7 +115,7 @@ const PaginationEllipsis = ({
   className,
   ...props
 }: React.ComponentProps<"span">) => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common']);
   
   return (
     <span

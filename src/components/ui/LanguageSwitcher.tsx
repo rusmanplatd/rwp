@@ -11,7 +11,7 @@ import { Globe } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export function LanguageSwitcher() {
-  const { t } = useTranslation('ui');
+  const { t } = useTranslation(['ui']);
   const { currentLanguage, changeLanguage } = useLanguage();
 
   return (

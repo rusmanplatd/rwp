@@ -13,7 +13,9 @@
       "custom": "Custom Solutions",
       "responsive": "Responsive Design",
       "seo": "SEO Optimization",
-      "performance": "Performance Tuning"
+      "performance": "Performance Tuning",
+      "ecommerce": "E-commerce Integration",
+      "cms": "Content Management Systems"
     },
     "process": {
       "discovery": "Requirements Discovery",
@@ -49,9 +51,14 @@
           "pages": "Up to 5 pages",
           "responsive": "Responsive design",
           "seo": "Basic SEO setup",
-          "cms": "Content management system",
+          "cms": "Content Management System",
           "contact": "Contact form",
           "support": "1 month support"
+        }
+      },
+      "business": {
+        "features": {
+          "cms": "Advanced CMS Features"
         }
       },
       "advanced": {
@@ -64,7 +71,9 @@
           "api": "API integration",
           "dashboard": "Admin dashboard",
           "analytics": "Analytics setup",
-          "support": "3 months support"
+          "support": "3 months support",
+          "cms": "Enterprise CMS Solutions",
+          "ecommerce": "E-commerce Platform"
         }
       },
       "enterprise": {
@@ -133,7 +142,11 @@
       "native": "Native Apps",
       "cross": "Cross-Platform",
       "offline": "Offline Functionality",
-      "push": "Push Notifications"
+      "push": "Push Notifications",
+      "ios": "iOS Development",
+      "android": "Android Development",
+      "reactNative": "React Native",
+      "flutter": "Flutter"
     },
     "process": {
       "discovery": "Requirements Analysis",
@@ -254,7 +267,8 @@
       "userResearch": "User Research",
       "wireframing": "Wireframing",
       "prototyping": "Interactive Prototypes",
-      "testing": "Usability Testing"
+      "testing": "Usability Testing",
+      "visualDesign": "Visual Design"
     }
   },
   "cloudServices": {
@@ -264,7 +278,21 @@
       "migration": "Cloud Migration",
       "architecture": "Cloud Architecture",
       "optimization": "Cost Optimization",
-      "security": "Security Implementation"
+      "security": "Security Implementation",
+      "aws": "AWS",
+      "azure": "Azure",
+      "gcp": "Google Cloud Platform",
+      "serverless": "Serverless Architecture"
+    }
+  },
+  "devOps": {
+    "title": "DevOps",
+    "description": "Streamline development and operations with automated processes",
+    "features": {
+      "cicd": "CI/CD Pipelines",
+      "containerization": "Docker & Kubernetes",
+      "infrastructure": "Infrastructure as Code",
+      "monitoring": "Monitoring & Logging"
     }
   },
   "dataAnalytics": {
@@ -274,17 +302,157 @@
       "dataVisualization": "Data Visualization",
       "businessIntelligence": "Business Intelligence",
       "predictiveAnalytics": "Predictive Analytics",
-      "customDashboards": "Custom Dashboards"
+      "customDashboards": "Custom Dashboards",
+      "reporting": "Advanced Reporting",
+      "bigData": "Big Data Processing",
+      "machineLeaning": "Machine Learning Integration"
     }
   },
-  "databaseDesign": {
-    "title": "Database Design",
-    "description": "Scalable and efficient database architecture and optimization",
+  "ecommerce": {
+    "title": "E-commerce Solutions",
+    "description": "Build and optimize online stores to maximize sales",
     "features": {
-      "schema": "Schema Design",
-      "optimization": "Performance Optimization",
-      "migration": "Data Migration",
-      "scaling": "Scaling Solutions"
+      "onlineStore": "Online Store Development",
+      "paymentGateway": "Payment Gateway Integration",
+      "inventory": "Inventory Management",
+      "mobileCommerce": "Mobile Commerce"
+    }
+  },
+  "seoMarketing": {
+    "title": "SEO & Digital Marketing",
+    "description": "Increase visibility and drive traffic to your website",
+    "features": {
+      "searchOptimization": "Search Engine Optimization",
+      "contentStrategy": "Content Strategy",
+      "analytics": "Marketing Analytics",
+      "socialMedia": "Social Media Marketing"
+    }
+  },
+  "cms": {
+    "title": "Content Management Systems",
+    "description": "Easy-to-use systems for managing your website content",
+    "features": {
+      "wordpress": "WordPress Development",
+      "customCms": "Custom CMS Solutions",
+      "ecommerce": "E-commerce CMS",
+      "maintenance": "CMS Maintenance & Support"
+    },
+    "pricing": {
+      "standard": {
+        "features": {
+          "ecommerce": "E-commerce Integration"
+        }
+      }
+    }
+  },
+  "itConsulting": {
+    "title": "IT Consulting",
+    "description": "Expert advice on technology strategy and implementation",
+    "features": {
+      "strategy": "IT Strategy Development",
+      "systemAnalysis": "System Analysis",
+      "projectManagement": "Project Management",
+      "training": "Team Training"
+    }
+  },
+  "aiMl": {
+    "title": "AI & Machine Learning",
+    "description": "Intelligent solutions powered by artificial intelligence",
+    "features": {
+      "machineLearning": "Machine Learning Models",
+      "nlp": "Natural Language Processing",
+      "computerVision": "Computer Vision",
+      "dataScience": "Data Science Solutions"
+    }
+  },
+  "cybersecurity": {
+    "title": "Cybersecurity",
+    "description": "Protect your systems and data from threats",
+    "features": {
+      "assessment": "Security Assessment",
+      "protection": "Threat Protection",
+      "monitoring": "Security Monitoring",
+      "compliance": "Compliance Solutions"
+    }
+  },
+  "blockchain": {
+    "title": "Blockchain Development",
+    "description": "Decentralized applications and smart contracts",
+    "features": {
+      "smartContracts": "Smart Contracts",
+      "dapps": "Decentralized Applications",
+      "tokenization": "Asset Tokenization",
+      "web3Integration": "Web3 Integration"
+    }
+  },
+  "arVr": {
+    "title": "AR/VR Development",
+    "description": "Immersive experiences for various applications",
+    "features": {
+      "augmentedReality": "Augmented Reality",
+      "virtualReality": "Virtual Reality",
+      "interactiveExperiences": "Interactive Experiences",
+      "3dModeling": "3D Modeling & Animation"
+    }
+  },
+  "iot": {
+    "title": "IoT Solutions",
+    "description": "Connect and manage smart devices and sensors",
+    "features": {
+      "deviceManagement": "Device Management",
+      "sensorIntegration": "Sensor Integration",
+      "dataCollection": "Data Collection & Analysis",
+      "remoteMonitoring": "Remote Monitoring"
+    }
+  },
+  "businessIntelligence": {
+    "title": "Business Intelligence",
+    "description": "Data-driven insights for better decision making",
+    "features": {
+      "dataWarehouse": "Data Warehousing",
+      "dashboards": "Interactive Dashboards",
+      "reporting": "Automated Reporting",
+      "dataVisualization": "Data Visualization"
+    }
+  },
+  "enterpriseSoftware": {
+    "title": "Enterprise Software",
+    "description": "Custom software solutions for large organizations",
+    "features": {
+      "customSolutions": "Custom Enterprise Solutions",
+      "systemIntegration": "System Integration",
+      "workflowAutomation": "Workflow Automation",
+      "legacyModernization": "Legacy System Modernization"
+    }
+  },
+  "qualityAssurance": {
+    "title": "Quality Assurance",
+    "description": "Comprehensive testing to ensure software quality",
+    "features": {
+      "manualTesting": "Manual Testing",
+      "automatedTesting": "Automated Testing",
+      "performanceTesting": "Performance Testing",
+      "securityTesting": "Security Testing"
+    }
+  },
+  "staffAugmentation": {
+    "title": "Staff Augmentation",
+    "description": "Skilled professionals to supplement your team",
+    "features": {
+      "dedicatedTeams": "Dedicated Development Teams",
+      "skillGapFilling": "Skill Gap Filling",
+      "projectScaling": "Project Scaling",
+      "expertConsulting": "Expert Consulting"
+    }
+  },
+  "digitalTransformation": {
+    "title": "Digital Transformation",
+    "description": "Modernize your business with digital technologies",
+    "features": {
+      "strategyDevelopment": "Digital Strategy Development",
+      "processReengineering": "Process Reengineering",
+      "technologyModernization": "Technology Modernization",
+      "changeManagement": "Change Management"
     }
   },
   "notFound": "Service Not Found",

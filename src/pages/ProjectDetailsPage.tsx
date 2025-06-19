@@ -7,7 +7,7 @@ import { SEO } from "../components/SEO";
 export function ProjectDetailsPage() {
   const { projectSlug } = useParams<{ projectSlug: string }>();
   const navigate = useNavigate();
-  const { t } = useTranslation('projects');
+  const { t } = useTranslation(['projects']);
   
   const handleBack = () => {
     navigate("/");

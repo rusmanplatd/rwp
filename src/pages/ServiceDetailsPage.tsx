@@ -5,7 +5,7 @@ import { useParams } from "react-router-dom";
 import { SEO } from "../components/SEO";
 
 export function ServiceDetailsPage() {
-  const { t } = useTranslation('services');
+  const { t } = useTranslation(['services']);
   const { serviceSlug } = useParams<{ serviceSlug: string }>();
   
   return (

@@ -10,7 +10,7 @@ import { Badge } from "./ui/badge";
 
 const ServiceDetails = () => {
   const { serviceSlug } = useParams<{ serviceSlug: string }>();
-  const { t } = useTranslation('services');
+  const { t } = useTranslation(['services']);
   
   const service = services.find(s => s.slug === serviceSlug);
   const details = service ? serviceDetails[service.id] : undefined;

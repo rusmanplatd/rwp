@@ -8,7 +8,7 @@ import { Search } from "lucide-react";
 import { SEO } from "../../components/SEO";
 
 const BlogPage: React.FC = () => {
-  const { t, i18n } = useTranslation('blog');
+  const { t, i18n } = useTranslation(['blog']);
   const currentLanguage = i18n.language;
   
   // Use i18n posts if available, otherwise fallback to regular posts

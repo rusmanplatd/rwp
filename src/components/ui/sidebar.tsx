@@ -164,7 +164,7 @@ function Sidebar({
   variant?: "sidebar" | "floating" | "inset"
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common']);
   const { state, open, setOpen, openMobile, setOpenMobile, isMobile } =
     useSidebar()
 

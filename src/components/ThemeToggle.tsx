@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 import { useTheme } from "./ThemeProvider";
 
 export function ThemeToggle() {
-  const { t } = useTranslation('ui');
+  const { t } = useTranslation(['ui']);
   const { theme, setTheme } = useTheme();
 
   return (

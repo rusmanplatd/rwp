@@ -15,7 +15,7 @@ interface ProjectCarouselProps {
 }
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
-  const { t } = useTranslation('projects');
+  const { t } = useTranslation(['projects']);
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);

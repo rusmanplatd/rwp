@@ -18,7 +18,7 @@ const RecentPosts: React.FC<RecentPostsProps> = ({
   viewAllLabel,
   className = "py-16 bg-gray-50 dark:bg-gray-900"
 }) => {
-  const { t, i18n } = useTranslation('blog');
+  const { t, i18n } = useTranslation(['blog']);
   const currentLanguage = i18n.language;
   
   // Try to use i18n posts first, fallback to regular posts if needed

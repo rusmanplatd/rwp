@@ -85,7 +85,7 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common']);
   
   return (
     <span

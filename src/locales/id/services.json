@@ -13,7 +13,9 @@
       "custom": "Solusi Kustom",
       "responsive": "Desain Responsif",
       "seo": "Optimasi SEO",
-      "performance": "Peningkatan Kinerja"
+      "performance": "Peningkatan Kinerja",
+      "ecommerce": "Integrasi E-commerce",
+      "cms": "Sistem Manajemen Konten"
     },
     "process": {
       "discovery": "Penemuan Kebutuhan",
@@ -64,7 +66,9 @@
           "api": "Integrasi API",
           "dashboard": "Dashboard admin",
           "analytics": "Pengaturan analitik",
-          "support": "Dukungan 3 bulan"
+          "support": "Dukungan 3 bulan",
+          "cms": "Solusi CMS Enterprise",
+          "ecommerce": "Platform E-commerce"
         }
       },
       "enterprise": {
@@ -133,7 +137,11 @@
       "native": "Aplikasi Native",
       "cross": "Cross-Platform",
       "offline": "Fungsionalitas Offline",
-      "push": "Notifikasi Push"
+      "push": "Notifikasi Push",
+      "ios": "Pengembangan iOS",
+      "android": "Pengembangan Android",
+      "reactNative": "React Native",
+      "flutter": "Flutter"
     },
     "process": {
       "discovery": "Analisis Kebutuhan",
@@ -254,7 +262,8 @@
       "userResearch": "Riset Pengguna",
       "wireframing": "Wireframing",
       "prototyping": "Prototipe Interaktif",
-      "testing": "Pengujian Kegunaan"
+      "testing": "Pengujian Kegunaan",
+      "visualDesign": "Desain Visual"
     }
   },
   "cloudServices": {
@@ -264,7 +273,21 @@
       "migration": "Migrasi Cloud",
       "architecture": "Arsitektur Cloud",
       "optimization": "Optimasi Biaya",
-      "security": "Implementasi Keamanan"
+      "security": "Implementasi Keamanan",
+      "aws": "AWS",
+      "azure": "Azure",
+      "gcp": "Google Cloud Platform",
+      "serverless": "Arsitektur Serverless"
+    }
+  },
+  "devOps": {
+    "title": "DevOps",
+    "description": "Merampingkan pengembangan dan operasi dengan proses otomatis",
+    "features": {
+      "cicd": "Pipeline CI/CD",
+      "containerization": "Docker & Kubernetes",
+      "infrastructure": "Infrastructure as Code",
+      "monitoring": "Monitoring & Logging"
     }
   },
   "dataAnalytics": {
@@ -274,7 +297,10 @@
       "dataVisualization": "Visualisasi Data",
       "businessIntelligence": "Kecerdasan Bisnis",
       "predictiveAnalytics": "Analitik Prediktif",
-      "customDashboards": "Dashboard Kustom"
+      "customDashboards": "Dashboard Kustom",
+      "reporting": "Pelaporan Lanjutan",
+      "bigData": "Pemrosesan Big Data",
+      "machineLeaning": "Integrasi Machine Learning"
     }
   },
   "databaseDesign": {
@@ -285,6 +311,153 @@
       "optimization": "Optimasi Kinerja",
       "migration": "Migrasi Data",
       "scaling": "Solusi Penskalaan"
+    }
+  },
+  "ecommerce": {
+    "title": "Solusi E-commerce",
+    "description": "Membangun dan mengoptimalkan toko online untuk memaksimalkan penjualan",
+    "features": {
+      "onlineStore": "Pengembangan Toko Online",
+      "paymentGateway": "Integrasi Payment Gateway",
+      "inventory": "Manajemen Inventaris",
+      "mobileCommerce": "Mobile Commerce"
+    }
+  },
+  "seoMarketing": {
+    "title": "SEO & Pemasaran Digital",
+    "description": "Meningkatkan visibilitas dan mendorong trafik ke website Anda",
+    "features": {
+      "searchOptimization": "Optimasi Mesin Pencari",
+      "contentStrategy": "Strategi Konten",
+      "analytics": "Analitik Pemasaran",
+      "socialMedia": "Pemasaran Media Sosial"
+    }
+  },
+  "cms": {
+    "title": "Sistem Manajemen Konten",
+    "description": "Sistem yang mudah digunakan untuk mengelola konten website Anda",
+    "features": {
+      "wordpress": "Pengembangan WordPress",
+      "customCms": "Solusi CMS Kustom",
+      "ecommerce": "CMS E-commerce",
+      "maintenance": "Pemeliharaan & Dukungan CMS"
+    },
+    "pricing": {
+      "standard": {
+        "features": {
+          "ecommerce": "Integrasi E-commerce"
+        }
+      }
+    }
+  },
+  "itConsulting": {
+    "title": "Konsultasi IT",
+    "description": "Saran ahli tentang strategi dan implementasi teknologi",
+    "features": {
+      "strategy": "Pengembangan Strategi IT",
+      "systemAnalysis": "Analisis Sistem",
+      "projectManagement": "Manajemen Proyek",
+      "training": "Pelatihan Tim"
+    }
+  },
+  "aiMl": {
+    "title": "AI & Machine Learning",
+    "description": "Solusi cerdas yang didukung oleh kecerdasan buatan",
+    "features": {
+      "machineLearning": "Model Machine Learning",
+      "nlp": "Pemrosesan Bahasa Alami",
+      "computerVision": "Computer Vision",
+      "dataScience": "Solusi Data Science"
+    }
+  },
+  "cybersecurity": {
+    "title": "Keamanan Siber",
+    "description": "Melindungi sistem dan data Anda dari ancaman",
+    "features": {
+      "assessment": "Penilaian Keamanan",
+      "protection": "Perlindungan Ancaman",
+      "monitoring": "Pemantauan Keamanan",
+      "compliance": "Solusi Kepatuhan"
+    }
+  },
+  "blockchain": {
+    "title": "Pengembangan Blockchain",
+    "description": "Aplikasi terdesentralisasi dan kontrak pintar",
+    "features": {
+      "smartContracts": "Smart Contracts",
+      "dapps": "Aplikasi Terdesentralisasi",
+      "tokenization": "Tokenisasi Aset",
+      "web3Integration": "Integrasi Web3"
+    }
+  },
+  "arVr": {
+    "title": "Pengembangan AR/VR",
+    "description": "Pengalaman imersif untuk berbagai aplikasi",
+    "features": {
+      "augmentedReality": "Augmented Reality",
+      "virtualReality": "Virtual Reality",
+      "interactiveExperiences": "Pengalaman Interaktif",
+      "3dModeling": "Pemodelan & Animasi 3D"
+    }
+  },
+  "iot": {
+    "title": "Solusi IoT",
+    "description": "Menghubungkan dan mengelola perangkat dan sensor pintar",
+    "features": {
+      "deviceManagement": "Manajemen Perangkat",
+      "sensorIntegration": "Integrasi Sensor",
+      "dataCollection": "Pengumpulan & Analisis Data",
+      "remoteMonitoring": "Pemantauan Jarak Jauh"
+    }
+  },
+  "businessIntelligence": {
+    "title": "Business Intelligence",
+    "description": "Wawasan berbasis data untuk pengambilan keputusan yang lebih baik",
+    "features": {
+      "dataWarehouse": "Data Warehousing",
+      "dashboards": "Dashboard Interaktif",
+      "reporting": "Pelaporan Otomatis",
+      "dataVisualization": "Visualisasi Data"
+    }
+  },
+  "enterpriseSoftware": {
+    "title": "Perangkat Lunak Enterprise",
+    "description": "Solusi perangkat lunak kustom untuk organisasi besar",
+    "features": {
+      "customSolutions": "Solusi Enterprise Kustom",
+      "systemIntegration": "Integrasi Sistem",
+      "workflowAutomation": "Otomatisasi Alur Kerja",
+      "legacyModernization": "Modernisasi Sistem Lama"
+    }
+  },
+  "qualityAssurance": {
+    "title": "Quality Assurance",
+    "description": "Pengujian komprehensif untuk memastikan kualitas perangkat lunak",
+    "features": {
+      "manualTesting": "Pengujian Manual",
+      "automatedTesting": "Pengujian Otomatis",
+      "performanceTesting": "Pengujian Performa",
+      "securityTesting": "Pengujian Keamanan"
+    }
+  },
+  "staffAugmentation": {
+    "title": "Staff Augmentation",
+    "description": "Profesional terampil untuk melengkapi tim Anda",
+    "features": {
+      "dedicatedTeams": "Tim Pengembangan Terdedikasi",
+      "skillGapFilling": "Mengisi Kesenjangan Keterampilan",
+      "projectScaling": "Penskalaan Proyek",
+      "expertConsulting": "Konsultasi Ahli"
+    }
+  },
+  "digitalTransformation": {
+    "title": "Transformasi Digital",
+    "description": "Modernisasi bisnis Anda dengan teknologi digital",
+    "features": {
+      "strategyDevelopment": "Pengembangan Strategi Digital",
+      "processReengineering": "Rekayasa Ulang Proses",
+      "technologyModernization": "Modernisasi Teknologi",
+      "changeManagement": "Manajemen Perubahan"
     }
   },
   "notFound": "Layanan Tidak Ditemukan",

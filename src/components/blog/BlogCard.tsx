@@ -11,7 +11,7 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
-  const { t } = useTranslation('blog');
+  const { t } = useTranslation(['blog']);
   
   return (
     <Card className="overflow-hidden h-full flex flex-col">

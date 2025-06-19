@@ -20,7 +20,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   value,
   showLineNumbers = true,
 }) => {
-  const { t } = useTranslation('blog');
+  const { t } = useTranslation(['blog']);
   const [copied, setCopied] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);

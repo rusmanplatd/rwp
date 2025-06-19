@@ -280,7 +280,7 @@ export const services: ServiceItem[] = [
 ];
 
 const Services = () => {
-  const { t } = useTranslation('services');
+  const { t } = useTranslation(['services']);
   
   // Use dynamic translation to handle dynamic keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

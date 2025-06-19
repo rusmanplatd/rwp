@@ -10,7 +10,7 @@ import { ArrowLeft } from "lucide-react";
 import { SEO } from "../../components/SEO";
 
 const BlogPostPage: React.FC = () => {
-  const { t, i18n } = useTranslation('blog');
+  const { t, i18n } = useTranslation(['blog']);
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const currentLanguage = i18n.language;
