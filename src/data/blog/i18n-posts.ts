@@ -1,4 +1,15 @@
-import type { BlogPost } from './posts';
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  date: string;
+  author: string;
+  excerpt: string;
+  content: string;
+  coverImage: string;
+  tags: string[];
+  readTime: string;
+}
 
 export interface I18nBlogPost {
   id: string;

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Calendar, Clock } from "lucide-react";
-import type { BlogPost } from "../../data/blog/posts";
+import type { BlogPost } from "../../data/blog/i18n-posts";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -23,8 +23,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
         />
       </div>
       <CardContent className="pt-6 flex flex-col flex-grow">
-        <div className="flex flex-wrap gap-2 mb-3">
-          {post.tags.slice(0, 2).map((tag, index) => (
+        <div className="flex flex-wrap gap-1 mb-3">
+          {post.tags.slice(0, 2).map((tag: string, index: number) => (
             <Badge key={index} variant="secondary" className="text-xs">
               {t(`tags.${tag}`, tag)}
             </Badge>

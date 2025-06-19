@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import BlogCard from "./BlogCard";
-import type { BlogPost } from "../../data/blog/posts";
+import type { BlogPost } from "../../data/blog/i18n-posts";
 
 interface BlogListProps {
   posts: BlogPost[];
