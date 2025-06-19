@@ -16,9 +16,9 @@ const SkillsPage = () => {
   const skills = getAllSkills();
   
   const skillsByCategory: Record<string, Skill[]> = {
-    Frontend: skills.filter(skill => skill.category === 'Frontend'),
-    Backend: skills.filter(skill => skill.category === 'Backend'),
-    DevOps: skills.filter(skill => skill.category === 'DevOps'),
+    'Frontend': skills.filter(skill => skill.category === 'Frontend'),
+    'Backend': skills.filter(skill => skill.category === 'Backend'),
+    'DevOps': skills.filter(skill => skill.category === 'DevOps'),
     'Cloud Services': skills.filter(skill => skill.category === 'Cloud Services'),
     'Mobile Development': skills.filter(skill => skill.category === 'Mobile Development'),
     'Security': skills.filter(skill => skill.category === 'Security'),

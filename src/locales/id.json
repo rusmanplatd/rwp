@@ -244,10 +244,6 @@
     "pageTitle": "Keterampilan & Keahlian",
     "pageDescription": "Jelajahi keterampilan dan keahlian teknis saya di bidang pengembangan frontend, teknologi backend, dan praktik profesional.",
     "useCasesTitle": "Kasus Penggunaan",
-    "mobileDevelopment": "Pengembangan Mobile",
-    "security": "Keamanan",
-    "dataScience": "Data Science",
-    "databases": "Database",
     "categories": {
       "Frontend": "Frontend",
       "Backend": "Backend",
@@ -505,18 +501,6 @@
         "2": "Komunikasi asinkron",
         "3": "Validasi formulir dan interaksi pengguna"
       },
-      "terraform": {
-        "0": "Infrastruktur sebagai kode",
-        "1": "Otomatisasi penyediaan cloud",
-        "2": "Manajemen konfigurasi multi-cloud",
-        "3": "Penerapan infrastruktur yang dapat direproduksi"
-      },
-      "githubactions": {
-        "0": "Otomatisasi CI/CD",
-        "1": "Pengujian otomatis",
-        "2": "Deployment otomatis",
-        "3": "Integrasi dengan GitHub"
-      },
       "reactnative": {
         "0": "Aplikasi mobile cross-platform",
         "1": "Pengalaman pengguna native",
@@ -552,18 +536,6 @@
         "1": "Penyimpanan sesi",
         "2": "Analitik real-time",
         "3": "Antrian pesan dan pub/sub"
-      },
-      "elasticsearch": {
-        "0": "Pencarian teks lengkap",
-        "1": "Analisis log dan data kejadian",
-        "2": "Pemantauan performa aplikasi",
-        "3": "Dasbor analitik real-time"
-      },
-      "graphdatabases": {
-        "0": "Analisis jaringan sosial",
-        "1": "Mesin rekomendasi",
-        "2": "Deteksi penipuan",
-        "3": "Grafik pengetahuan dan web semantik"
       },
       "php": {
         "0": "Pengembangan web sisi server",

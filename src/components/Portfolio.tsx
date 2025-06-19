@@ -263,7 +263,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.mobileDevelopment')}</h3>
+              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.categories.Mobile Development')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Link to="/skills/reactnative">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.reactnative')}</Badge>
@@ -276,7 +276,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.security')}</h3>
+              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.categories.Security')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Link to="/skills/websecurity">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.websecurity')}</Badge>
@@ -295,7 +295,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.dataScience')}</h3>
+              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.categories.Data Science')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Link to="/skills/python">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.python')}</Badge>
@@ -311,7 +311,7 @@ const Portfolio = () => {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.databases')}</h3>
+              <h3 className="font-semibold text-lg mb-4">{tDynamic('skills.categories.Databases')}</h3>
               <div className="flex flex-wrap gap-2">
                 <Link to="/skills/postgresql">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.postgresql')}</Badge>
