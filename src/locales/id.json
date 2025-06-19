@@ -630,12 +630,121 @@
     },
     "devOps": {
       "title": "DevOps",
-      "description": "Merampingkan pengembangan dan operasi dengan otomatisasi, CI/CD, dan infrastruktur sebagai kode.",
+      "description": "Efisienkan pengembangan dan operasi Anda dengan layanan DevOps kami yang mengotomatisasi alur kerja, meningkatkan kolaborasi, dan mempercepat pengiriman.",
       "features": {
-        "cicd": "Pipeline CI/CD",
-        "containerization": "Docker & Kubernetes",
-        "infrastructure": "Infrastruktur sebagai Kode",
+        "cicd": "CI/CD",
+        "containerization": "Kontainerisasi",
+        "infrastructure": "Infrastructure as Code",
         "monitoring": "Monitoring & Logging"
+      },
+      "process": {
+        "assessment": "Penilaian DevOps",
+        "strategy": "Pengembangan Strategi DevOps",
+        "tools": "Pemilihan & Implementasi Alat",
+        "automation": "Otomatisasi Pipeline",
+        "infrastructure": "Pengaturan Infrastructure as Code",
+        "monitoring": "Monitoring & Observability",
+        "training": "Pelatihan & Pemberdayaan Tim"
+      },
+      "benefits": {
+        "delivery": "Siklus pengiriman perangkat lunak lebih cepat",
+        "quality": "Peningkatan kualitas dan keandalan kode",
+        "collaboration": "Kolaborasi tim yang lebih baik",
+        "automation": "Peningkatan otomatisasi mengurangi kesalahan manual",
+        "scalability": "Proses deployment yang dapat diskalakan dan diulang",
+        "visibility": "Visibilitas lebih besar ke dalam pengembangan dan operasi"
+      },
+      "technologies": {
+        "git": "Git / GitHub / GitLab",
+        "jenkins": "Jenkins / CircleCI / GitHub Actions",
+        "docker": "Docker / Kubernetes",
+        "terraform": "Terraform / CloudFormation / Pulumi",
+        "ansible": "Ansible / Chef / Puppet",
+        "prometheus": "Prometheus / Grafana",
+        "elk": "ELK Stack / Datadog"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Penilaian DevOps",
+          "price": "Rp 75 - 225 juta",
+          "features": {
+            "assessment": "Penilaian keadaan saat ini",
+            "roadmap": "Pengembangan roadmap DevOps",
+            "tools": "Rekomendasi alat",
+            "practices": "Panduan praktik terbaik",
+            "training": "Pelatihan awal tim",
+            "documentation": "Dokumentasi & rekomendasi"
+          }
+        },
+        "standard": {
+          "name": "Implementasi DevOps",
+          "price": "Rp 225 - 750 juta",
+          "features": {
+            "cicd": "Pengaturan pipeline CI/CD",
+            "infrastructure": "Implementasi Infrastructure as Code",
+            "containerization": "Pengaturan kontainerisasi",
+            "automation": "Otomatisasi deployment",
+            "monitoring": "Konfigurasi monitoring dasar",
+            "training": "Pelatihan tim komprehensif"
+          }
+        },
+        "enterprise": {
+          "name": "Transformasi DevOps Enterprise",
+          "price": "Rp 750 juta+",
+          "features": {
+            "strategy": "Strategi DevOps seluruh perusahaan",
+            "implementation": "Implementasi DevOps lengkap",
+            "integration": "Integrasi sistem lama",
+            "security": "Implementasi DevSecOps",
+            "optimization": "Optimasi kinerja",
+            "governance": "Kerangka tata kelola & kepatuhan",
+            "support": "Dukungan & optimasi berkelanjutan"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "Bagaimana cara memulai dengan DevOps?",
+          "answer": "Kami memulai dengan penilaian proses pengembangan dan operasi Anda saat ini, mengidentifikasi hambatan dan peluang untuk perbaikan. Kami kemudian mengembangkan roadmap yang disesuaikan yang menguraikan alat, praktik, dan perubahan budaya yang diperlukan untuk adopsi DevOps yang sukses, diikuti dengan implementasi bertahap dan pelatihan tim."
+        },
+        "tools": {
+          "question": "Alat DevOps apa yang Anda rekomendasikan?",
+          "answer": "Rekomendasi alat tergantung pada kebutuhan spesifik Anda, teknologi yang ada, dan kemampuan tim. Alat umum yang kami implementasikan termasuk Git untuk kontrol versi, Jenkins/GitHub Actions untuk CI/CD, Docker dan Kubernetes untuk kontainerisasi, Terraform untuk infrastructure as code, dan Prometheus/Grafana untuk monitoring. Kami akan membantu Anda memilih alat yang tepat untuk lingkungan Anda."
+        },
+        "time": {
+          "question": "Berapa lama waktu yang dibutuhkan untuk mengimplementasikan DevOps?",
+          "answer": "Jadwal implementasi bervariasi berdasarkan ukuran organisasi, kompleksitas, dan kesiapan. Pengaturan pipeline CI/CD dasar dapat diselesaikan dalam 4-6 minggu, sementara transformasi DevOps komprehensif biasanya membutuhkan waktu 3-12 bulan. Kami menggunakan pendekatan bertahap untuk memberikan nilai tambah secara bertahap sepanjang proses."
+        },
+        "culture": {
+          "question": "Apakah DevOps hanya tentang alat?",
+          "answer": "Tidak, DevOps sama-sama tentang budaya, proses, dan alat. Sementara kami mengimplementasikan solusi teknis, kami juga fokus pada memupuk kolaborasi antara tim pengembangan dan operasi, membangun alur kerja yang efektif, dan menciptakan budaya perbaikan berkelanjutan dan tanggung jawab bersama."
+        },
+        "benefits": {
+          "question": "Manfaat apa yang bisa kami harapkan dari DevOps?",
+          "answer": "Organisasi yang mengimplementasikan DevOps biasanya melihat peningkatan 200-300% dalam frekuensi deployment, pengurangan 70% dalam tingkat kegagalan perubahan, pengurangan 90% dalam waktu deployment, dan peningkatan signifikan dalam waktu pemulihan rata-rata. Perbaikan ini mengarah pada waktu ke pasar yang lebih cepat, produk berkualitas lebih tinggi, dan pemanfaatan sumber daya yang lebih efisien."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "Transformasi DevOps Platform E-commerce",
+          "description": "Mengimplementasikan pipeline DevOps komprehensif untuk platform e-commerce besar, memungkinkan pengiriman berkelanjutan dan meningkatkan kemampuan mereka untuk merespons perubahan pasar.",
+          "results": {
+            "deployment": "Frekuensi deployment meningkat dari bulanan menjadi harian",
+            "time": "Waktu deployment berkurang dari hari menjadi menit",
+            "quality": "Cacat produksi menurun sebesar 65%",
+            "recovery": "Waktu pemulihan rata-rata berkurang sebesar 80%"
+          }
+        },
+        "fintech": {
+          "title": "DevOps Fokus Kepatuhan FinTech",
+          "description": "Merancang dan mengimplementasikan kerangka DevOps yang berfokus pada kepatuhan untuk perusahaan jasa keuangan, menyeimbangkan pengiriman cepat dengan persyaratan peraturan yang ketat.",
+          "results": {
+            "compliance": "Mempertahankan kepatuhan regulasi 100%",
+            "automation": "Mencapai cakupan otomatisasi pengujian 90%",
+            "delivery": "Mengurangi siklus rilis dari 6 minggu menjadi 1 minggu",
+            "audit": "Pelaporan kepatuhan otomatis mengurangi persiapan audit sebesar 75%"
+          }
+        }
       }
     },
     "dataAnalytics": {

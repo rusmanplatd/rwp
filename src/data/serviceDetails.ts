@@ -481,6 +481,119 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "5": {
+    id: "5",
+    processKeys: [
+      "services.devOps.process.assessment",
+      "services.devOps.process.strategy",
+      "services.devOps.process.tools",
+      "services.devOps.process.automation",
+      "services.devOps.process.infrastructure",
+      "services.devOps.process.monitoring",
+      "services.devOps.process.training"
+    ],
+    benefitsKeys: [
+      "services.devOps.benefits.delivery",
+      "services.devOps.benefits.quality",
+      "services.devOps.benefits.collaboration",
+      "services.devOps.benefits.automation",
+      "services.devOps.benefits.scalability",
+      "services.devOps.benefits.visibility"
+    ],
+    technologiesKeys: [
+      "services.devOps.technologies.git",
+      "services.devOps.technologies.jenkins",
+      "services.devOps.technologies.docker",
+      "services.devOps.technologies.terraform",
+      "services.devOps.technologies.ansible",
+      "services.devOps.technologies.prometheus",
+      "services.devOps.technologies.elk"
+    ],
+    pricing: [
+      {
+        nameKey: "services.devOps.pricing.basic.name",
+        priceKey: "services.devOps.pricing.basic.price",
+        featureKeys: [
+          "services.devOps.pricing.basic.features.assessment",
+          "services.devOps.pricing.basic.features.roadmap",
+          "services.devOps.pricing.basic.features.tools",
+          "services.devOps.pricing.basic.features.practices",
+          "services.devOps.pricing.basic.features.training",
+          "services.devOps.pricing.basic.features.documentation"
+        ]
+      },
+      {
+        nameKey: "services.devOps.pricing.standard.name",
+        priceKey: "services.devOps.pricing.standard.price",
+        featureKeys: [
+          "services.devOps.pricing.standard.features.cicd",
+          "services.devOps.pricing.standard.features.infrastructure",
+          "services.devOps.pricing.standard.features.containerization",
+          "services.devOps.pricing.standard.features.automation",
+          "services.devOps.pricing.standard.features.monitoring",
+          "services.devOps.pricing.standard.features.training"
+        ]
+      },
+      {
+        nameKey: "services.devOps.pricing.enterprise.name",
+        priceKey: "services.devOps.pricing.enterprise.price",
+        featureKeys: [
+          "services.devOps.pricing.enterprise.features.strategy",
+          "services.devOps.pricing.enterprise.features.implementation",
+          "services.devOps.pricing.enterprise.features.integration",
+          "services.devOps.pricing.enterprise.features.security",
+          "services.devOps.pricing.enterprise.features.optimization",
+          "services.devOps.pricing.enterprise.features.governance",
+          "services.devOps.pricing.enterprise.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.devOps.faqs.start.question",
+        answerKey: "services.devOps.faqs.start.answer"
+      },
+      {
+        questionKey: "services.devOps.faqs.tools.question",
+        answerKey: "services.devOps.faqs.tools.answer"
+      },
+      {
+        questionKey: "services.devOps.faqs.time.question",
+        answerKey: "services.devOps.faqs.time.answer"
+      },
+      {
+        questionKey: "services.devOps.faqs.culture.question",
+        answerKey: "services.devOps.faqs.culture.answer"
+      },
+      {
+        questionKey: "services.devOps.faqs.benefits.question",
+        answerKey: "services.devOps.faqs.benefits.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.devOps.caseStudies.ecommerce.title",
+        descriptionKey: "services.devOps.caseStudies.ecommerce.description",
+        resultKeys: [
+          "services.devOps.caseStudies.ecommerce.results.deployment",
+          "services.devOps.caseStudies.ecommerce.results.time",
+          "services.devOps.caseStudies.ecommerce.results.quality",
+          "services.devOps.caseStudies.ecommerce.results.recovery"
+        ]
+      },
+      {
+        titleKey: "services.devOps.caseStudies.fintech.title",
+        descriptionKey: "services.devOps.caseStudies.fintech.description",
+        resultKeys: [
+          "services.devOps.caseStudies.fintech.results.compliance",
+          "services.devOps.caseStudies.fintech.results.automation",
+          "services.devOps.caseStudies.fintech.results.delivery",
+          "services.devOps.caseStudies.fintech.results.audit"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

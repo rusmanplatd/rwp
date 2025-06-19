@@ -630,12 +630,121 @@
     },
     "devOps": {
       "title": "DevOps",
-      "description": "Streamline development and operations with automation, CI/CD, and infrastructure as code.",
+      "description": "Streamline your development and operations with our DevOps services that automate workflows, improve collaboration, and accelerate delivery.",
       "features": {
-        "cicd": "CI/CD Pipelines",
-        "containerization": "Docker & Kubernetes",
+        "cicd": "CI/CD",
+        "containerization": "Containerization",
         "infrastructure": "Infrastructure as Code",
         "monitoring": "Monitoring & Logging"
+      },
+      "process": {
+        "assessment": "DevOps Assessment",
+        "strategy": "DevOps Strategy Development",
+        "tools": "Tool Selection & Implementation",
+        "automation": "Pipeline Automation",
+        "infrastructure": "Infrastructure as Code Setup",
+        "monitoring": "Monitoring & Observability",
+        "training": "Team Training & Enablement"
+      },
+      "benefits": {
+        "delivery": "Faster software delivery cycles",
+        "quality": "Improved code quality and reliability",
+        "collaboration": "Enhanced team collaboration",
+        "automation": "Increased automation reducing manual errors",
+        "scalability": "Scalable and repeatable deployment processes",
+        "visibility": "Greater visibility into development and operations"
+      },
+      "technologies": {
+        "git": "Git / GitHub / GitLab",
+        "jenkins": "Jenkins / CircleCI / GitHub Actions",
+        "docker": "Docker / Kubernetes",
+        "terraform": "Terraform / CloudFormation / Pulumi",
+        "ansible": "Ansible / Chef / Puppet",
+        "prometheus": "Prometheus / Grafana",
+        "elk": "ELK Stack / Datadog"
+      },
+      "pricing": {
+        "basic": {
+          "name": "DevOps Assessment",
+          "price": "$5,000 - $15,000",
+          "features": {
+            "assessment": "Current state assessment",
+            "roadmap": "DevOps roadmap development",
+            "tools": "Tool recommendations",
+            "practices": "Best practices guidance",
+            "training": "Initial team training",
+            "documentation": "Documentation & recommendations"
+          }
+        },
+        "standard": {
+          "name": "DevOps Implementation",
+          "price": "$15,000 - $50,000",
+          "features": {
+            "cicd": "CI/CD pipeline setup",
+            "infrastructure": "Infrastructure as Code implementation",
+            "containerization": "Containerization setup",
+            "automation": "Deployment automation",
+            "monitoring": "Basic monitoring configuration",
+            "training": "Comprehensive team training"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise DevOps Transformation",
+          "price": "$50,000+",
+          "features": {
+            "strategy": "Enterprise-wide DevOps strategy",
+            "implementation": "Full DevOps implementation",
+            "integration": "Legacy systems integration",
+            "security": "DevSecOps implementation",
+            "optimization": "Performance optimization",
+            "governance": "Governance & compliance framework",
+            "support": "Ongoing support & optimization"
+          }
+        }
+      },
+      "faqs": {
+        "start": {
+          "question": "How do we get started with DevOps?",
+          "answer": "We begin with an assessment of your current development and operations processes, identifying bottlenecks and opportunities for improvement. We then develop a tailored roadmap that outlines the tools, practices, and cultural changes needed for successful DevOps adoption, followed by phased implementation and team training."
+        },
+        "tools": {
+          "question": "What DevOps tools do you recommend?",
+          "answer": "Tool recommendations depend on your specific needs, existing technology stack, and team capabilities. Common tools we implement include Git for version control, Jenkins/GitHub Actions for CI/CD, Docker and Kubernetes for containerization, Terraform for infrastructure as code, and Prometheus/Grafana for monitoring. We'll help you select the right tools for your environment."
+        },
+        "time": {
+          "question": "How long does it take to implement DevOps?",
+          "answer": "Implementation timelines vary based on organizational size, complexity, and readiness. Basic CI/CD pipeline setup can be completed in 4-6 weeks, while a comprehensive DevOps transformation typically takes 3-12 months. We use a phased approach to deliver incremental value throughout the process."
+        },
+        "culture": {
+          "question": "Is DevOps just about tools?",
+          "answer": "No, DevOps is equally about culture, processes, and tools. While we implement technical solutions, we also focus on fostering collaboration between development and operations teams, establishing effective workflows, and creating a culture of continuous improvement and shared responsibility."
+        },
+        "benefits": {
+          "question": "What benefits can we expect from DevOps?",
+          "answer": "Organizations implementing DevOps typically see 200-300% increases in deployment frequency, 70% reductions in change failure rates, 90% reductions in deployment time, and significant improvements in mean time to recovery. These improvements lead to faster time-to-market, higher quality products, and more efficient resource utilization."
+        }
+      },
+      "caseStudies": {
+        "ecommerce": {
+          "title": "E-commerce Platform DevOps Transformation",
+          "description": "Implemented a comprehensive DevOps pipeline for a major e-commerce platform, enabling continuous delivery and improving their ability to respond to market changes.",
+          "results": {
+            "deployment": "Deployment frequency increased from monthly to daily",
+            "time": "Deployment time reduced from days to minutes",
+            "quality": "Production defects decreased by 65%",
+            "recovery": "Mean time to recovery reduced by 80%"
+          }
+        },
+        "fintech": {
+          "title": "FinTech Compliance-Focused DevOps",
+          "description": "Designed and implemented a compliance-focused DevOps framework for a financial services company, balancing rapid delivery with strict regulatory requirements.",
+          "results": {
+            "compliance": "Maintained 100% regulatory compliance",
+            "automation": "Achieved 90% test automation coverage",
+            "delivery": "Reduced release cycle from 6 weeks to 1 week",
+            "audit": "Automated compliance reporting reduced audit preparation by 75%"
+          }
+        }
       }
     },
     "dataAnalytics": {
