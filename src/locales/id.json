@@ -1613,8 +1613,8 @@
       "description": "Solusi keamanan komprehensif untuk melindungi aset digital, data, dan infrastruktur Anda dari ancaman yang terus berkembang.",
       "features": {
         "assessment": "Penilaian Keamanan",
-        "monitoring": "Pemantauan Keamanan 24/7",
-        "incident": "Respons Insiden",
+        "protection": "Perlindungan Ancaman",
+        "monitoring": "Pemantauan Keamanan",
         "compliance": "Manajemen Kepatuhan"
       },
       "process": {

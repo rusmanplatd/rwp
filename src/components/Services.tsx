@@ -25,9 +25,9 @@ export const services: ServiceItem[] = [
     icon: "💻",
     featuresKeys: [
       "services.webDevelopment.features.responsive",
-      "services.webDevelopment.features.frontend",
-      "services.webDevelopment.features.backend",
-      "services.webDevelopment.features.api"
+      "services.webDevelopment.features.custom",
+      "services.webDevelopment.features.ecommerce",
+      "services.webDevelopment.features.cms"
     ]
   },
   {
@@ -167,10 +167,10 @@ export const services: ServiceItem[] = [
     descriptionKey: "services.cybersecurity.description",
     icon: "🔒",
     featuresKeys: [
-      "services.cybersecurity.features.securityAudit",
-      "services.cybersecurity.features.penetrationTesting",
-      "services.cybersecurity.features.complianceConsulting",
-      "services.cybersecurity.features.securityTraining"
+      "services.cybersecurity.features.assessment",
+      "services.cybersecurity.features.protection",
+      "services.cybersecurity.features.monitoring",
+      "services.cybersecurity.features.compliance"
     ]
   },
   {
@@ -282,6 +282,10 @@ export const services: ServiceItem[] = [
 const Services = () => {
   const { t } = useTranslation();
   
+  // Use dynamic translation to handle dynamic keys
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const tDynamic = t as any;
+  
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       {/* Services Section */}
@@ -296,11 +300,11 @@ const Services = () => {
             <Card key={service.id} className="overflow-hidden hover:shadow-lg transition-shadow">
               <CardContent className="pt-6">
                 <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="font-semibold text-lg mb-2">{t(service.titleKey as any)}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{t(service.descriptionKey as any)}</p>
+                <h3 className="font-semibold text-lg mb-2">{tDynamic(service.titleKey)}</h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{tDynamic(service.descriptionKey)}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {service.featuresKeys.map((featureKey, index) => (
-                    <Badge key={index} variant="outline">{t(featureKey as any)}</Badge>
+                    <Badge key={index} variant="outline">{tDynamic(featureKey)}</Badge>
                   ))}
                 </div>
                 <Link 
