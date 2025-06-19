@@ -136,7 +136,14 @@
       "Ubuntu": "Ubuntu",
       "DevOps": "DevOps",
       "Nginx": "Nginx",
-      "Development Environment": "Development Environment"
+      "Development Environment": "Development Environment",
+      "golang": "Golang",
+      "api": "API",
+      "rest": "REST",
+      "database": "Database",
+      "jwt": "JWT",
+      "authentication": "Authentication",
+      "crud": "CRUD"
     }
   },
   "contact": {
