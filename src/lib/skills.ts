@@ -894,5 +894,77 @@ const skillsData: Skill[] = [
       { id: "mongodb", name: "MongoDB" },
       { id: "datascience", name: "Data Science" }
     ]
+  },
+  {
+    id: "php",
+    name: "PHP",
+    category: "Backend",
+    description: "PHP is a popular general-purpose scripting language especially suited for web development. It's fast, flexible, and pragmatic, powering everything from blogs to the most popular websites in the world.",
+    experience: "I have 4+ years of experience with PHP, developing web applications, content management systems, and APIs. I'm proficient with modern PHP practices, object-oriented programming, and frameworks like Laravel and Symfony.",
+    useCases: [
+      "Server-side web development",
+      "Content management systems",
+      "API development",
+      "E-commerce platforms"
+    ],
+    relatedSkills: [
+      { id: "laravel", name: "Laravel" },
+      { id: "mysql", name: "MySQL" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "laravel",
+    name: "Laravel",
+    category: "Backend",
+    description: "Laravel is a PHP web application framework with expressive, elegant syntax. It provides tools needed for large, robust applications, including simple routing, powerful ORM, and comprehensive authentication.",
+    experience: "I have 3+ years of experience with Laravel, building full-stack web applications, RESTful APIs, and content management systems. I've implemented complex features like authentication, real-time notifications, and job queuing.",
+    useCases: [
+      "Full-stack web applications",
+      "RESTful API development",
+      "Content management systems",
+      "E-commerce platforms"
+    ],
+    relatedSkills: [
+      { id: "php", name: "PHP" },
+      { id: "mysql", name: "MySQL" },
+      { id: "restApi", name: "REST API" }
+    ]
+  },
+  {
+    id: "nginx",
+    name: "Nginx",
+    category: "DevOps",
+    description: "Nginx is a high-performance web server, reverse proxy, and load balancer known for its high concurrency, stability, rich feature set, and low resource consumption.",
+    experience: "I have 4+ years of experience configuring and managing Nginx for various web applications. I've implemented load balancing, reverse proxy configurations, SSL/TLS setup, and performance optimization for high-traffic websites.",
+    useCases: [
+      "Web server for static and dynamic content",
+      "Reverse proxy for application servers",
+      "Load balancing for distributed systems",
+      "SSL/TLS termination and security enhancement"
+    ],
+    relatedSkills: [
+      { id: "docker", name: "Docker" },
+      { id: "server", name: "Server" },
+      { id: "devops", name: "DevOps" }
+    ]
+  },
+  {
+    id: "mysql",
+    name: "MySQL",
+    category: "Databases",
+    description: "MySQL is one of the world's most popular open-source relational database management systems, known for its reliability, performance, and ease of use.",
+    experience: "I have 5+ years of experience with MySQL, designing database schemas, optimizing queries, and implementing data models. I've worked with replication, clustering, and performance tuning for high-traffic applications.",
+    useCases: [
+      "Relational data storage",
+      "Web application backends",
+      "Content management systems",
+      "E-commerce platforms"
+    ],
+    relatedSkills: [
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "php", name: "PHP" },
+      { id: "laravel", name: "Laravel" }
+    ]
   }
 ]; 

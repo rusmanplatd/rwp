@@ -173,8 +173,17 @@ const Portfolio = () => {
                 <Link to="/skills/go">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.go')}</Badge>
                 </Link>
+                <Link to="/skills/php">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.php')}</Badge>
+                </Link>
+                <Link to="/skills/laravel">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.laravel')}</Badge>
+                </Link>
                 <Link to="/skills/postgresql">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.postgresql')}</Badge>
+                </Link>
+                <Link to="/skills/mysql">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mysql')}</Badge>
                 </Link>
                 <Link to="/skills/mongodb">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mongodb')}</Badge>
@@ -230,6 +239,9 @@ const Portfolio = () => {
                 </Link>
                 <Link to="/skills/terraform">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.terraform')}</Badge>
+                </Link>
+                <Link to="/skills/nginx">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.nginx')}</Badge>
                 </Link>
                 <Link to="/skills/testing">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.testing')}</Badge>
@@ -306,6 +318,9 @@ const Portfolio = () => {
                 </Link>
                 <Link to="/skills/mongodb">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mongodb')}</Badge>
+                </Link>
+                <Link to="/skills/mysql">
+                  <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.mysql')}</Badge>
                 </Link>
                 <Link to="/skills/redis">
                   <Badge className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800">{tDynamic('skills.redis')}</Badge>
