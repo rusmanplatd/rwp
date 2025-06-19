@@ -233,6 +233,7 @@
     "featuredProjects": "Featured Projects",
     "pageTitle": "Skills & Expertise",
     "pageDescription": "Explore my technical skills and expertise across frontend development, backend technologies, and professional practices.",
+    "useCasesTitle": "Use Cases",
     "categories": {
       "Frontend": "Frontend",
       "Backend": "Backend",
@@ -243,20 +244,6 @@
       "Databases": "Databases",
       "Data Science": "Data Science"
     },
-    "descriptions": {
-      "react": "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile apps and allows developers to create reusable UI components.",
-      "typescript": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping to catch errors early and make code more robust.",
-      "nextjs": "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
-      "nodejs": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server side, enabling the development of scalable network applications.",
-      "go": "Go (Golang) is a statically typed, compiled programming language designed at Google. It's known for its simplicity, efficiency, and excellent support for concurrency, making it ideal for building fast and reliable server applications."
-    },
-    "experiences": {
-      "react": "I have 5+ years of experience with React, building complex web applications with state management solutions like Redux and React Query. I've worked with both class components and functional components with hooks.",
-      "typescript": "I've been using TypeScript for 4+ years in both frontend and backend projects. I'm proficient with advanced type features, generics, and integrating TypeScript with various frameworks.",
-      "nextjs": "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
-      "nodejs": "I've worked with Node.js for over 5 years, building RESTful APIs, microservices, and real-time applications. I'm experienced with Express, Fastify, and various database integrations.",
-      "go": "I have 3 years of experience with Go, developing high-performance backend services, APIs, and microservices. I've used it for building concurrent systems that handle thousands of requests per second."
-    },
     "useCases": {
       "react": {
         "0": "Building interactive user interfaces",
@@ -265,10 +252,40 @@
         "3": "Mobile applications with React Native"
       },
       "typescript": {
-        "0": "Large-scale JavaScript applications",
-        "1": "Ensuring code quality and reducing bugs",
-        "2": "Enhancing developer productivity with better tooling",
-        "3": "Creating more maintainable codebases"
+        "0": "Large-scale application development",
+        "1": "Enhancing code quality and maintainability",
+        "2": "Preventing runtime errors with static typing",
+        "3": "API integration with type safety"
+      },
+      "docker": {
+        "0": "Application containerization",
+        "1": "Consistent development environments",
+        "2": "Microservices deployment",
+        "3": "CI/CD pipelines"
+      },
+      "graphql": {
+        "0": "Flexible API design",
+        "1": "Reducing over-fetching and under-fetching",
+        "2": "Aggregating data from multiple sources",
+        "3": "Real-time updates with subscriptions"
+      },
+      "containers": {
+        "0": "Application isolation",
+        "1": "Consistent development environments",
+        "2": "Microservices architecture",
+        "3": "Scalable deployments"
+      },
+      "nginx": {
+        "0": "Web server for static and dynamic content",
+        "1": "Reverse proxy for application servers",
+        "2": "Load balancing for distributed systems",
+        "3": "SSL/TLS termination and security enhancement"
+      },
+      "mysql": {
+        "0": "Relational data storage",
+        "1": "Web application backends",
+        "2": "Content management systems",
+        "3": "E-commerce platforms"
       },
       "nextjs": {
         "0": "Server-side rendered React applications",
@@ -288,8 +305,20 @@
         "2": "Concurrent processing systems",
         "3": "Cloud-native applications"
       }
-    }
-  },
+    },
+    "descriptions": {
+      "react": "React is a JavaScript library for building user interfaces, particularly single-page applications. It's used for handling the view layer in web and mobile apps and allows developers to create reusable UI components.",
+      "typescript": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale. It adds static type definitions to JavaScript, helping to catch errors early and make code more robust.",
+      "nextjs": "Next.js is a React framework that enables functionality such as server-side rendering, static site generation, and API routes. It provides a great developer experience with features like fast refresh and optimized production builds.",
+      "nodejs": "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It allows developers to run JavaScript on the server side, enabling the development of scalable network applications."
+    },
+    "experiences": {
+      "react": "I have 5+ years of experience with React, building complex web applications with state management solutions like Redux and React Query. I've worked with both class components and functional components with hooks.",
+      "typescript": "I've been using TypeScript for 4+ years in both frontend and backend projects. I'm proficient with advanced type features, generics, and integrating TypeScript with various frameworks.",
+      "nextjs": "I have 3+ years of experience with Next.js, building SEO-friendly web applications with server-side rendering and static site generation. I've implemented complex routing, API routes, and image optimization.",
+      "nodejs": "I've worked with Node.js for over 5 years, building RESTful APIs, microservices, and real-time applications. I'm experienced with Express, Fastify, and various database integrations.",
+      "go": "I have 3 years of experience with Go, developing high-performance backend services, APIs, and microservices. I've used it for building concurrent systems that handle thousands of requests per second."
+    },
   "portfolio": {
     "fullstack": "Fullstack",
     "softwareEngineer": "Software Engineer",

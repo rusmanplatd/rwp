@@ -128,7 +128,7 @@ const SkillDetailsPage = () => {
               
               {useCases.length > 0 && (
                 <>
-                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.useCases')}</h3>
+                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.useCasesTitle')}</h3>
                   <ul className="list-disc pl-5 mb-6 space-y-2">
                     {useCases.map((useCase, index) => (
                       <li key={index} className="text-gray-700 dark:text-gray-300">{useCase}</li>
