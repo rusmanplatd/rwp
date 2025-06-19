@@ -7,7 +7,7 @@ import { SEO } from "../components/SEO";
 export function ProjectDetailsPage() {
   const { projectSlug } = useParams<{ projectSlug: string }>();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('projects');
   
   const handleBack = () => {
     navigate("/");
@@ -16,8 +16,8 @@ export function ProjectDetailsPage() {
   return (
     <>
       <SEO 
-        title={`${t('projects.title')} | ${projectSlug}`}
-        description={t('projects.detailsDescription', 'Detailed information about this project')}
+        title={`${t('title')} | ${projectSlug}`}
+        description={t('detailsDescription', 'Detailed information about this project')}
         canonical={`/project/${projectSlug}`}
         image={`/images/projects/${projectSlug}.jpg`}
         keywords={['project', projectSlug || '', 'portfolio']}

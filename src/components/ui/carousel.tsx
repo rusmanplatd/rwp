@@ -178,7 +178,7 @@ function CarouselPrevious({
   size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('projects');
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -198,7 +198,7 @@ function CarouselPrevious({
       {...props}
     >
       <ArrowLeft />
-      <span className="sr-only">{t('projects.previousSlide')}</span>
+      <span className="sr-only">{t('previousSlide')}</span>
     </Button>
   )
 }
@@ -209,7 +209,7 @@ function CarouselNext({
   size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('projects');
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -229,7 +229,7 @@ function CarouselNext({
       {...props}
     >
       <ArrowRight />
-      <span className="sr-only">{t('projects.nextSlide')}</span>
+      <span className="sr-only">{t('nextSlide')}</span>
     </Button>
   )
 }

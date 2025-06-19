@@ -1,8 +1,15 @@
 {
-  "pageTitle": "Beranda",
-  "greeting": "Halo, Saya",
-  "title": "Full Stack Developer",
-  "intro": "Saya membangun aplikasi web modern dengan teknologi terkini.",
+  "title": "Beranda",
+  "intro": "Selamat datang di website portofolio saya yang menampilkan proyek dan layanan saya",
+  "heroTitle": "Full Stack Developer & Software Engineer",
+  "heroSubtitle": "Membangun aplikasi web modern dengan teknologi terkini",
+  "heroDescription": "Saya mengkhususkan diri dalam membuat aplikasi web yang responsif dan ramah pengguna menggunakan React, TypeScript, dan teknologi backend modern.",
+  "contactMe": "Hubungi Saya",
   "viewProjects": "Lihat Proyek",
-  "readBlog": "Baca Blog"
+  "aboutMe": "Tentang Saya",
+  "aboutDescription": "Saya adalah seorang software engineer yang bersemangat dengan pengalaman dalam membangun aplikasi web full-stack. Saya suka memecahkan masalah kompleks dan menciptakan pengalaman pengguna yang intuitif.",
+  "skills": "Keahlian",
+  "experience": "Pengalaman",
+  "education": "Pendidikan",
+  "featuredProjects": "Proyek Unggulan"
 } 

@@ -4,6 +4,8 @@
   "learnMore": "Learn More",
   "detailsPageTitle": "Service Details",
   "detailsDescription": "Detailed information about this service",
+  "pageTitle": "Our Services",
+  "pageDescription": "Explore the range of services I offer to help you build modern, scalable web applications",
   "webDevelopment": {
     "title": "Web Development",
     "description": "Custom web application development with modern technologies"

@@ -1,8 +1,15 @@
 {
-  "pageTitle": "Home",
-  "greeting": "Hello, I'm",
-  "title": "Full Stack Developer",
-  "intro": "I build modern web applications with cutting-edge technologies.",
+  "title": "Home",
+  "intro": "Welcome to my portfolio website showcasing my projects and services",
+  "heroTitle": "Full Stack Developer & Software Engineer",
+  "heroSubtitle": "Building modern web applications with cutting-edge technologies",
+  "heroDescription": "I specialize in creating responsive, user-friendly web applications using React, TypeScript, and modern backend technologies.",
+  "contactMe": "Contact Me",
   "viewProjects": "View Projects",
-  "readBlog": "Read Blog"
+  "aboutMe": "About Me",
+  "aboutDescription": "I'm a passionate software engineer with experience in building full-stack web applications. I love solving complex problems and creating intuitive user experiences.",
+  "skills": "Skills",
+  "experience": "Experience",
+  "education": "Education",
+  "featuredProjects": "Featured Projects"
 } 

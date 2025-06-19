@@ -1,104 +1,84 @@
-# Translations (i18n)
+# Internationalization (i18n) Structure
 
-This directory contains all the translation files for the application. The translations are split into multiple files by category to make them easier to maintain.
+This directory contains all translation files for the application. The translations are organized by language and namespace to make them more maintainable.
 
 ## Directory Structure
 
 ```
 locales/
-├── en/                   # English translations
-│   ├── common.json       # Common UI elements and shared translations
-│   ├── home.json         # Home page translations
-│   ├── projects.json     # Projects page translations
-│   ├── blog.json         # Blog page translations
-│   ├── ui.json           # UI component translations
-│   └── skills.json       # Skills page translations
-├── id/                   # Indonesian translations
-│   ├── common.json       # Common UI elements and shared translations
-│   ├── home.json         # Home page translations
-│   ├── projects.json     # Projects page translations
-│   ├── blog.json         # Blog page translations
-│   ├── ui.json           # UI component translations
-│   └── skills.json       # Skills page translations
-├── index.ts              # Exports all translations
-├── index.d.ts            # Type definitions for JSON imports
-└── types.ts              # TypeScript types for translations
+├── en/                 # English translations
+│   ├── blog.json       # Blog-related translations
+│   ├── common.json     # Common UI elements and shared translations
+│   ├── home.json       # Home page translations
+│   ├── projects.json   # Project-related translations
+│   ├── services.json   # Service-related translations
+│   ├── skills.json     # Skills-related translations
+│   └── ui.json         # UI component translations
+├── id/                 # Indonesian translations (same structure as 'en')
+│   ├── ...
+├── index.ts            # Exports all translations
+└── types.ts            # TypeScript types for translations
 ```
 
 ## Usage
 
-### In Components
+### Loading Translations
 
-To use translations in your components, import the `useTranslation` hook from `react-i18next` and specify the namespace(s) you want to use:
+Translations are loaded in `src/lib/i18n.ts` using the i18next library. The `index.ts` file in the locales directory exports all translations organized by language and namespace.
+
+### Using Translations in Components
+
+To use translations in a component, import the `useTranslation` hook from `react-i18next`:
 
 ```tsx
 import { useTranslation } from 'react-i18next';
 
-const MyComponent = () => {
-  // For a single namespace
-  const { t } = useTranslation('common');
-  
-  // For multiple namespaces
+function MyComponent() {
+  // Load translations from specific namespaces
   const { t } = useTranslation(['common', 'home']);
   
   return (
     <div>
-      <h1>{t('title')}</h1>
-      <p>{t('description')}</p>
+      <h1>{t('common:title')}</h1>
+      <p>{t('home:intro')}</p>
     </div>
   );
-};
+}
 ```
 
-### Accessing Translations from Different Namespaces
+### Namespaces
 
-When using multiple namespaces, you can access translations from a specific namespace using the `namespace:key` syntax:
+Translations are organized into the following namespaces:
 
-```tsx
-const { t } = useTranslation(['common', 'home']);
+- **common**: Shared translations used across multiple pages (buttons, navigation, etc.)
+- **home**: Home page specific translations
+- **blog**: Blog-related translations
+- **projects**: Project-related translations
+- **services**: Service-related translations
+- **skills**: Skills-related translations
+- **ui**: UI component translations
 
-// Access translation from the 'common' namespace (default)
-const commonTitle = t('title');
+### Adding New Translations
 
-// Access translation from the 'home' namespace
-const homeTitle = t('home:title');
-```
+1. Add the translation key and value to the appropriate namespace file
+2. If adding a new namespace:
+   - Create the JSON file in both language directories
+   - Add the namespace to the resources in `src/lib/i18n.ts`
+   - Update the types in `src/locales/types.ts`
 
 ### Dynamic Translation Keys
 
-For dynamic translation keys, you may need to suppress TypeScript errors:
+For dynamic translation keys (where the key is constructed at runtime), use the following pattern:
 
 ```tsx
-const { t, i18n } = useTranslation('skills');
-
 // Suppress TypeScript errors with dynamic translation keys
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const tDynamic = t as any;
 
-// Check if a translation exists
-const translationKey = `descriptions.${skillId}`;
-const hasTranslation = i18n.exists(`skills:${translationKey}`);
-
-if (hasTranslation) {
-  return tDynamic(`skills:${translationKey}`);
-}
+// Use the dynamic translation function
+const translatedValue = tDynamic(`namespace:${dynamicKey}`);
 ```
 
-## Adding New Translations
+## Fallback Behavior
 
-1. Add your new translation key-value pairs to the appropriate JSON file in each language directory
-2. If you need to add a new language:
-   - Create a new directory with the language code (e.g., `fr/` for French)
-   - Copy all JSON files from an existing language directory
-   - Translate all values in the JSON files
-   - Update `src/locales/index.ts` to include the new language
-   - Update the language switcher component to include the new language
-
-## Adding a New Namespace
-
-If you need to add a new namespace (category):
-
-1. Create a new JSON file in each language directory (e.g., `en/newNamespace.json` and `id/newNamespace.json`)
-2. Update `src/locales/index.ts` to include the new namespace
-3. Update `src/lib/i18n.ts` to include the new namespace in the `ns` array
-4. Update `src/locales/types.ts` to include the new namespace type 
+If a translation is missing in the current language, the system will fall back to the default language (English). If the translation is still missing, it will display the key itself or a provided fallback value. 

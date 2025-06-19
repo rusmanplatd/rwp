@@ -10,7 +10,7 @@ import { getSkillDetails } from "@/lib/skills";
 
 const SkillDetailsPage = () => {
   const { skillId } = useParams<{ skillId: string }>();
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation(['skills', 'common', 'projects']);
   
   // Suppress TypeScript errors with dynamic translation keys
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -22,15 +22,15 @@ const SkillDetailsPage = () => {
     return (
       <div className="container mx-auto py-12">
         <Helmet>
-          <title>{tDynamic('skills.notFound')} | {t("portfolio.fullstack")}</title>
+          <title>{tDynamic('skills:notFound')} | {t("common:portfolio.fullstack")}</title>
         </Helmet>
         <div className="text-center">
-          <h1 className="text-3xl font-bold mb-6">{tDynamic('skills.notFound')}</h1>
-          <p className="mb-8">{tDynamic('skills.notFoundDescription')}</p>
+          <h1 className="text-3xl font-bold mb-6">{tDynamic('skills:notFound')}</h1>
+          <p className="mb-8">{tDynamic('skills:notFoundDescription')}</p>
           <Link to="/#skills">
             <Button>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              {tDynamic('skills.backToSkills')}
+              {tDynamic('skills:backToSkills')}
             </Button>
           </Link>
         </div>
@@ -39,18 +39,18 @@ const SkillDetailsPage = () => {
   }
 
   // Get translated skill name
-  const skillName = tDynamic(`skills.${skill.id}`);
+  const skillName = tDynamic(`skills:${skill.id}`);
   // Get translated category name
-  const categoryName = tDynamic(`skills.categories.${skill.category}`);
+  const categoryName = tDynamic(`skills:categories.${skill.category}`);
 
   // Get translated skill description
   const getLocalizedDescription = () => {
     // Try to get a translation key for this skill's description
-    const translationKey = `skills.descriptions.${skill.id}`;
-    const hasTranslation = i18n.exists(translationKey);
+    const translationKey = `descriptions.${skill.id}`;
+    const hasTranslation = i18n.exists(`skills:${translationKey}`);
     
     if (hasTranslation) {
-      return tDynamic(translationKey);
+      return tDynamic(`skills:${translationKey}`);
     }
     
     // Fallback to the hardcoded description
@@ -62,11 +62,11 @@ const SkillDetailsPage = () => {
     if (!skill.experience) return null;
     
     // Try to get a translation key for this skill's experience
-    const translationKey = `skills.experiences.${skill.id}`;
-    const hasTranslation = i18n.exists(translationKey);
+    const translationKey = `experiences.${skill.id}`;
+    const hasTranslation = i18n.exists(`skills:${translationKey}`);
     
     if (hasTranslation) {
-      return tDynamic(translationKey);
+      return tDynamic(`skills:${translationKey}`);
     }
     
     // Fallback to the hardcoded experience
@@ -78,14 +78,14 @@ const SkillDetailsPage = () => {
     if (!skill.useCases || skill.useCases.length === 0) return [];
     
     // Check if we have translations for use cases
-    const translationKeyPrefix = `skills.useCases.${skill.id}`;
+    const translationKeyPrefix = `useCases.${skill.id}`;
     
     return skill.useCases.map((useCase, index) => {
       const translationKey = `${translationKeyPrefix}.${index}`;
-      const hasTranslation = i18n.exists(translationKey);
+      const hasTranslation = i18n.exists(`skills:${translationKey}`);
       
       if (hasTranslation) {
-        return tDynamic(translationKey);
+        return tDynamic(`skills:${translationKey}`);
       }
       
       return useCase;
@@ -99,14 +99,14 @@ const SkillDetailsPage = () => {
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
       <Helmet>
-        <title>{skillName} | {t("portfolio.fullstack")}</title>
+        <title>{skillName} | {t("common:portfolio.fullstack")}</title>
         <meta name="description" content={description} />
       </Helmet>
       
       <div className="mb-8">
         <Link to="/#skills" className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {tDynamic('skills.backToSkills')}
+          {tDynamic('skills:backToSkills')}
         </Link>
         <h1 className="text-4xl font-bold mb-2">{skillName}</h1>
         <Badge variant="outline" className="text-sm">{categoryName}</Badge>
@@ -116,19 +116,19 @@ const SkillDetailsPage = () => {
         <div className="lg:col-span-2">
           <Card>
             <CardContent className="pt-6">
-              <h2 className="text-2xl font-semibold mb-4">{tDynamic('skills.about')}</h2>
+              <h2 className="text-2xl font-semibold mb-4">{tDynamic('skills:about')}</h2>
               <p className="text-gray-700 dark:text-gray-300 mb-6">{description}</p>
               
               {experience && (
                 <>
-                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.experience')}</h3>
+                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills:experience')}</h3>
                   <p className="text-gray-700 dark:text-gray-300 mb-6">{experience}</p>
                 </>
               )}
               
               {useCases.length > 0 && (
                 <>
-                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills.useCasesTitle')}</h3>
+                  <h3 className="text-xl font-semibold mb-3">{tDynamic('skills:useCasesTitle')}</h3>
                   <ul className="list-disc pl-5 mb-6 space-y-2">
                     {useCases.map((useCase, index) => (
                       <li key={index} className="text-gray-700 dark:text-gray-300">{useCase}</li>
@@ -143,12 +143,12 @@ const SkillDetailsPage = () => {
         <div>
           <Card>
             <CardContent className="pt-6">
-              <h2 className="text-xl font-semibold mb-4">{tDynamic('skills.relatedSkills')}</h2>
+              <h2 className="text-xl font-semibold mb-4">{tDynamic('skills:relatedSkills')}</h2>
               <div className="flex flex-wrap gap-2 mb-6">
                 {skill.relatedSkills && skill.relatedSkills.map((relatedSkill, index) => (
                   <Link to={`/skills/${relatedSkill.id}`} key={index}>
                     <Badge variant="outline" className="hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
-                      {tDynamic(`skills.${relatedSkill.id}`)}
+                      {tDynamic(`skills:${relatedSkill.id}`)}
                     </Badge>
                   </Link>
                 ))}
@@ -156,19 +156,19 @@ const SkillDetailsPage = () => {
               
               {skill.projects && skill.projects.length > 0 && (
                 <>
-                  <h2 className="text-xl font-semibold mb-4">{tDynamic('skills.featuredProjects')}</h2>
+                  <h2 className="text-xl font-semibold mb-4">{tDynamic('skills:featuredProjects')}</h2>
                   <div className="space-y-3">
                     {skill.projects.map((project, index) => {
                       // Try to get translated project title and description
-                      const projectTitleKey = `projects.${project.slug}.title`;
-                      const projectDescKey = `projects.${project.slug}.description`;
+                      const projectTitleKey = `${project.slug}.title`;
+                      const projectDescKey = `${project.slug}.description`;
                       
-                      const projectTitle = i18n.exists(projectTitleKey) 
-                        ? tDynamic(projectTitleKey) 
+                      const projectTitle = i18n.exists(`projects:${projectTitleKey}`) 
+                        ? tDynamic(`projects:${projectTitleKey}`) 
                         : project.title;
                         
-                      const projectDesc = i18n.exists(projectDescKey)
-                        ? tDynamic(projectDescKey)
+                      const projectDesc = i18n.exists(`projects:${projectDescKey}`)
+                        ? tDynamic(`projects:${projectDescKey}`)
                         : project.description;
                       
                       return (

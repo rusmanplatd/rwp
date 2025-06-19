@@ -10,7 +10,7 @@ import { ArrowLeft } from "lucide-react";
 import { SEO } from "../../components/SEO";
 
 const BlogPostPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation('blog');
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const currentLanguage = i18n.language;
@@ -33,46 +33,47 @@ const BlogPostPage: React.FC = () => {
   }
   
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
       <SEO 
         title={post.title}
         description={post.excerpt}
         canonical={`/blog/${post.slug}`}
-        image={post.coverImage || undefined}
-        type="article"
-        author={post.author}
-        publishedTime={new Date(post.date).toISOString()}
-        keywords={['blog', 'article', ...post.tags]}
+        image={post.coverImage}
+        keywords={post.tags}
       />
       
-      <div className="max-w-4xl mx-auto">
-        <Link to="/blog" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-8">
+      <div className="mb-8">
+        <Link to="/blog" className="inline-flex items-center text-blue-600 hover:underline mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t('blog.backToAllArticles')}
+          {t('backToAllArticles')}
         </Link>
         
-        <BlogPostHeader post={post} />
-        
-        <div className="mb-12">
-          <MarkdownRenderer content={post.content} />
+        <BlogPostHeader
+          title={post.title}
+          author={post.author}
+          date={post.date}
+          readTime={post.readTime}
+          tags={post.tags}
+        />
+      </div>
+      
+      {post.coverImage && (
+        <div className="mb-8 rounded-lg overflow-hidden">
+          <img 
+            src={post.coverImage} 
+            alt={post.title} 
+            className="w-full h-auto object-cover"
+          />
         </div>
-        
-        <hr className="my-12 border-gray-200 dark:border-gray-700" />
-        
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div>
-            <h3 className="text-lg font-semibold mb-1">{t('blog.writtenBy')} {post.author}</h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              {t('blog.publishedOn')} {new Date(post.date).toLocaleDateString()}
-            </p>
-          </div>
-          
-          <Button asChild>
-            <Link to="/blog">
-              {t('blog.readMoreArticles')}
-            </Link>
-          </Button>
-        </div>
+      )}
+      
+      <div className="prose dark:prose-invert max-w-none">
+        <MarkdownRenderer content={post.content} />
+      </div>
+      
+      <div className="mt-12 pt-8 border-t">
+        <h3 className="text-2xl font-bold mb-6">{t('readMoreArticles')}</h3>
+        {/* Related posts would go here */}
       </div>
     </div>
   );
