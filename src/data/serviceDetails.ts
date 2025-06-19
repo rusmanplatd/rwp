@@ -935,6 +935,234 @@ const serviceDetails: ServiceDetailsMap = {
     ]
   },
   
+  "9": {
+    id: "9",
+    processKeys: [
+      "services.cms.process.discovery",
+      "services.cms.process.planning",
+      "services.cms.process.design",
+      "services.cms.process.development",
+      "services.cms.process.content",
+      "services.cms.process.testing",
+      "services.cms.process.training"
+    ],
+    benefitsKeys: [
+      "services.cms.benefits.management",
+      "services.cms.benefits.workflow",
+      "services.cms.benefits.seo",
+      "services.cms.benefits.scalability",
+      "services.cms.benefits.security",
+      "services.cms.benefits.integration"
+    ],
+    technologiesKeys: [
+      "services.cms.technologies.wordpress",
+      "services.cms.technologies.drupal",
+      "services.cms.technologies.joomla",
+      "services.cms.technologies.custom",
+      "services.cms.technologies.headless",
+      "services.cms.technologies.ecommerce",
+      "services.cms.technologies.plugins"
+    ],
+    pricing: [
+      {
+        nameKey: "services.cms.pricing.basic.name",
+        priceKey: "services.cms.pricing.basic.price",
+        featureKeys: [
+          "services.cms.pricing.basic.features.installation",
+          "services.cms.pricing.basic.features.theme",
+          "services.cms.pricing.basic.features.pages",
+          "services.cms.pricing.basic.features.plugins",
+          "services.cms.pricing.basic.features.seo",
+          "services.cms.pricing.basic.features.support"
+        ]
+      },
+      {
+        nameKey: "services.cms.pricing.standard.name",
+        priceKey: "services.cms.pricing.standard.price",
+        featureKeys: [
+          "services.cms.pricing.standard.features.custom",
+          "services.cms.pricing.standard.features.pages",
+          "services.cms.pricing.standard.features.plugins",
+          "services.cms.pricing.standard.features.ecommerce",
+          "services.cms.pricing.standard.features.migration",
+          "services.cms.pricing.standard.features.seo",
+          "services.cms.pricing.standard.features.support"
+        ]
+      },
+      {
+        nameKey: "services.cms.pricing.premium.name",
+        priceKey: "services.cms.pricing.premium.price",
+        featureKeys: [
+          "services.cms.pricing.premium.features.custom",
+          "services.cms.pricing.premium.features.architecture",
+          "services.cms.pricing.premium.features.integration",
+          "services.cms.pricing.premium.features.advanced",
+          "services.cms.pricing.premium.features.multilingual",
+          "services.cms.pricing.premium.features.security",
+          "services.cms.pricing.premium.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.cms.faqs.best.question",
+        answerKey: "services.cms.faqs.best.answer"
+      },
+      {
+        questionKey: "services.cms.faqs.custom.question",
+        answerKey: "services.cms.faqs.custom.answer"
+      },
+      {
+        questionKey: "services.cms.faqs.migration.question",
+        answerKey: "services.cms.faqs.migration.answer"
+      },
+      {
+        questionKey: "services.cms.faqs.security.question",
+        answerKey: "services.cms.faqs.security.answer"
+      },
+      {
+        questionKey: "services.cms.faqs.maintenance.question",
+        answerKey: "services.cms.faqs.maintenance.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.cms.caseStudies.publisher.title",
+        descriptionKey: "services.cms.caseStudies.publisher.description",
+        resultKeys: [
+          "services.cms.caseStudies.publisher.results.workflow",
+          "services.cms.caseStudies.publisher.results.traffic",
+          "services.cms.caseStudies.publisher.results.engagement",
+          "services.cms.caseStudies.publisher.results.revenue"
+        ]
+      },
+      {
+        titleKey: "services.cms.caseStudies.enterprise.title",
+        descriptionKey: "services.cms.caseStudies.enterprise.description",
+        resultKeys: [
+          "services.cms.caseStudies.enterprise.results.efficiency",
+          "services.cms.caseStudies.enterprise.results.consistency",
+          "services.cms.caseStudies.enterprise.results.governance",
+          "services.cms.caseStudies.enterprise.results.integration"
+        ]
+      }
+    ]
+  },
+  
+  "10": {
+    id: "10",
+    processKeys: [
+      "services.itConsulting.process.discovery",
+      "services.itConsulting.process.assessment",
+      "services.itConsulting.process.strategy",
+      "services.itConsulting.process.roadmap",
+      "services.itConsulting.process.implementation",
+      "services.itConsulting.process.optimization",
+      "services.itConsulting.process.governance"
+    ],
+    benefitsKeys: [
+      "services.itConsulting.benefits.alignment",
+      "services.itConsulting.benefits.efficiency",
+      "services.itConsulting.benefits.risk",
+      "services.itConsulting.benefits.innovation",
+      "services.itConsulting.benefits.cost",
+      "services.itConsulting.benefits.expertise"
+    ],
+    technologiesKeys: [
+      "services.itConsulting.technologies.enterprise",
+      "services.itConsulting.technologies.cloud",
+      "services.itConsulting.technologies.data",
+      "services.itConsulting.technologies.security",
+      "services.itConsulting.technologies.integration",
+      "services.itConsulting.technologies.automation",
+      "services.itConsulting.technologies.emerging"
+    ],
+    pricing: [
+      {
+        nameKey: "services.itConsulting.pricing.assessment.name",
+        priceKey: "services.itConsulting.pricing.assessment.price",
+        featureKeys: [
+          "services.itConsulting.pricing.assessment.features.discovery",
+          "services.itConsulting.pricing.assessment.features.analysis",
+          "services.itConsulting.pricing.assessment.features.gap",
+          "services.itConsulting.pricing.assessment.features.recommendations",
+          "services.itConsulting.pricing.assessment.features.presentation",
+          "services.itConsulting.pricing.assessment.features.report"
+        ]
+      },
+      {
+        nameKey: "services.itConsulting.pricing.strategy.name",
+        priceKey: "services.itConsulting.pricing.strategy.price",
+        featureKeys: [
+          "services.itConsulting.pricing.strategy.features.assessment",
+          "services.itConsulting.pricing.strategy.features.vision",
+          "services.itConsulting.pricing.strategy.features.roadmap",
+          "services.itConsulting.pricing.strategy.features.architecture",
+          "services.itConsulting.pricing.strategy.features.governance",
+          "services.itConsulting.pricing.strategy.features.workshops",
+          "services.itConsulting.pricing.strategy.features.documentation"
+        ]
+      },
+      {
+        nameKey: "services.itConsulting.pricing.implementation.name",
+        priceKey: "services.itConsulting.pricing.implementation.price",
+        featureKeys: [
+          "services.itConsulting.pricing.implementation.features.strategy",
+          "services.itConsulting.pricing.implementation.features.management",
+          "services.itConsulting.pricing.implementation.features.vendor",
+          "services.itConsulting.pricing.implementation.features.change",
+          "services.itConsulting.pricing.implementation.features.quality",
+          "services.itConsulting.pricing.implementation.features.training",
+          "services.itConsulting.pricing.implementation.features.support"
+        ]
+      }
+    ],
+    faqs: [
+      {
+        questionKey: "services.itConsulting.faqs.need.question",
+        answerKey: "services.itConsulting.faqs.need.answer"
+      },
+      {
+        questionKey: "services.itConsulting.faqs.timeline.question",
+        answerKey: "services.itConsulting.faqs.timeline.answer"
+      },
+      {
+        questionKey: "services.itConsulting.faqs.roi.question",
+        answerKey: "services.itConsulting.faqs.roi.answer"
+      },
+      {
+        questionKey: "services.itConsulting.faqs.team.question",
+        answerKey: "services.itConsulting.faqs.team.answer"
+      },
+      {
+        questionKey: "services.itConsulting.faqs.technologies.question",
+        answerKey: "services.itConsulting.faqs.technologies.answer"
+      }
+    ],
+    caseStudies: [
+      {
+        titleKey: "services.itConsulting.caseStudies.digital.title",
+        descriptionKey: "services.itConsulting.caseStudies.digital.description",
+        resultKeys: [
+          "services.itConsulting.caseStudies.digital.results.efficiency",
+          "services.itConsulting.caseStudies.digital.results.customer",
+          "services.itConsulting.caseStudies.digital.results.cost",
+          "services.itConsulting.caseStudies.digital.results.agility"
+        ]
+      },
+      {
+        titleKey: "services.itConsulting.caseStudies.infrastructure.title",
+        descriptionKey: "services.itConsulting.caseStudies.infrastructure.description",
+        resultKeys: [
+          "services.itConsulting.caseStudies.infrastructure.results.cost",
+          "services.itConsulting.caseStudies.infrastructure.results.performance",
+          "services.itConsulting.caseStudies.infrastructure.results.security",
+          "services.itConsulting.caseStudies.infrastructure.results.scalability"
+        ]
+      }
+    ]
+  },
+  
   // ... rest of the services ...
 };
 

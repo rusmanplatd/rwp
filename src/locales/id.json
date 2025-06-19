@@ -1114,16 +1114,236 @@
         "customCms": "Solusi CMS Kustom",
         "ecommerce": "Integrasi E-commerce",
         "maintenance": "Pemeliharaan & Dukungan"
+      },
+      "process": {
+        "discovery": "Analisis Kebutuhan & Penemuan",
+        "planning": "Perencanaan Arsitektur Informasi",
+        "design": "Desain UI/UX & Wireframing",
+        "development": "Pengembangan & Kustomisasi CMS",
+        "content": "Migrasi & Pengaturan Konten",
+        "testing": "Jaminan Kualitas & Pengujian",
+        "training": "Pelatihan Pengguna & Dokumentasi"
+      },
+      "benefits": {
+        "management": "Manajemen konten mudah tanpa keterampilan teknis",
+        "workflow": "Alur kerja konten dan proses persetujuan yang efisien",
+        "seo": "Fitur SEO bawaan dan kemampuan optimasi",
+        "scalability": "Arsitektur yang dapat diskalakan sesuai pertumbuhan bisnis",
+        "security": "Pembaruan keamanan rutin dan perlindungan",
+        "integration": "Integrasi dengan sistem bisnis lainnya"
+      },
+      "technologies": {
+        "wordpress": "WordPress / WP VIP",
+        "drupal": "Drupal / Acquia",
+        "joomla": "Joomla / Typo3",
+        "custom": "Solusi CMS yang Dibangun Khusus",
+        "headless": "Headless CMS (Contentful, Strapi)",
+        "ecommerce": "CMS E-commerce (Magento, WooCommerce)",
+        "plugins": "Plugin & Ekstensi Kustom"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Pengaturan CMS Standar",
+          "price": "Rp 45 - 150 juta",
+          "features": {
+            "installation": "Instalasi & konfigurasi CMS",
+            "theme": "Kustomisasi tema premium",
+            "pages": "Hingga 10 halaman konten",
+            "plugins": "Plugin & fitur esensial",
+            "seo": "Pengaturan SEO dasar",
+            "support": "Dukungan 30 hari pasca-peluncuran"
+          }
+        },
+        "standard": {
+          "name": "Solusi CMS Lanjutan",
+          "price": "Rp 150 - 375 juta",
+          "features": {
+            "custom": "Desain & pengembangan kustom",
+            "pages": "Hingga 25 halaman konten",
+            "plugins": "Plugin & fitur lanjutan",
+            "ecommerce": "Fungsionalitas e-commerce",
+            "migration": "Migrasi konten dari situs yang ada",
+            "seo": "Pengaturan SEO komprehensif",
+            "support": "Dukungan & pemeliharaan 3 bulan"
+          }
+        },
+        "premium": {
+          "name": "Platform CMS Enterprise",
+          "price": "Rp 375 juta+",
+          "features": {
+            "custom": "Pengembangan CMS sepenuhnya kustom",
+            "architecture": "Arsitektur kelas enterprise",
+            "integration": "Integrasi sistem pihak ketiga",
+            "advanced": "Alur kerja & izin pengguna lanjutan",
+            "multilingual": "Dukungan multi-bahasa & multi-situs",
+            "security": "Fitur keamanan & kepatuhan yang ditingkatkan",
+            "support": "Dukungan & pemeliharaan 12 bulan"
+          }
+        }
+      },
+      "faqs": {
+        "best": {
+          "question": "CMS mana yang terbaik untuk bisnis saya?",
+          "answer": "CMS terbaik tergantung pada kebutuhan spesifik, jenis konten, dan tujuan bisnis Anda. WordPress sangat baik untuk sebagian besar bisnis kecil hingga menengah karena fleksibilitas dan kemudahan penggunaannya. Drupal menawarkan fitur yang lebih kuat untuk situs tingkat enterprise yang kompleks. Solusi CMS kustom ideal ketika Anda memiliki persyaratan unik yang tidak dapat dipenuhi oleh platform yang sudah ada. Kami akan membantu Anda mengevaluasi opsi berdasarkan situasi spesifik Anda."
+        },
+        "custom": {
+          "question": "Kapan saya harus mempertimbangkan CMS kustom versus platform yang sudah ada?",
+          "answer": "Pertimbangkan CMS kustom ketika Anda memiliki persyaratan alur kerja yang unik, membutuhkan jenis konten atau hubungan yang khusus, memerlukan integrasi mulus dengan sistem proprietary, atau memiliki kebutuhan keamanan atau kepatuhan tertentu. Meskipun platform seperti WordPress dapat dikustomisasi secara ekstensif, solusi yang dibangun khusus mungkin lebih efisien dan dapat dipertahankan dalam jangka panjang untuk persyaratan yang sangat khusus."
+        },
+        "migration": {
+          "question": "Bagaimana Anda menangani migrasi konten dari website kami yang sudah ada?",
+          "answer": "Proses migrasi konten kami mencakup inventaris dan audit konten, pemetaan konten ke struktur baru, migrasi otomatis menggunakan alat khusus, penyempurnaan manual untuk konten kompleks, jaminan kualitas, pengaturan pengalihan URL, dan verifikasi akhir. Kami memastikan bahwa konten, metadata, akun pengguna, dan aset media ditransfer secara akurat untuk mempertahankan nilai SEO dan pengalaman pengguna."
+        },
+        "security": {
+          "question": "Bagaimana Anda memastikan keamanan CMS?",
+          "answer": "Kami menerapkan beberapa langkah keamanan termasuk pembaruan rutin core dan plugin, lingkungan hosting yang aman, kebijakan kata sandi yang kuat, otentikasi dua faktor, pembatasan upaya login, backup rutin, pemindaian malware, dan audit keamanan. Khusus untuk WordPress, kami menggunakan plugin keamanan, menerapkan izin file yang tepat, dan mengikuti praktik terbaik keamanan WordPress."
+        },
+        "maintenance": {
+          "question": "Pemeliharaan berkelanjutan apa yang dibutuhkan CMS?",
+          "answer": "Pemeliharaan CMS berkelanjutan mencakup pembaruan perangkat lunak rutin, patch keamanan, optimasi kinerja, manajemen backup, pemantauan uptime, pembaruan konten, dan tinjauan fungsionalitas berkala. Paket pemeliharaan kami mencakup layanan penting ini untuk memastikan CMS Anda tetap aman, berkinerja optimal, dan terus memenuhi kebutuhan bisnis Anda seiring perkembangannya."
+        }
+      },
+      "caseStudies": {
+        "publisher": {
+          "title": "Platform Penerbit Digital",
+          "description": "Mengembangkan platform penerbitan berbasis WordPress kustom untuk perusahaan media dengan alur kerja editorial kompleks, manajemen langganan, dan fitur monetisasi konten.",
+          "results": {
+            "workflow": "Mengurangi waktu penerbitan konten sebesar 65%",
+            "traffic": "Meningkatkan trafik organik sebesar 120% dalam 6 bulan",
+            "engagement": "Meningkatkan durasi sesi rata-rata sebesar 3,5 menit",
+            "revenue": "Memungkinkan aliran pendapatan baru melalui konten premium"
+          }
+        },
+        "enterprise": {
+          "title": "CMS Multi-situs Enterprise",
+          "description": "Menciptakan solusi CMS multi-situs terpusat untuk perusahaan global, memungkinkan mereka mengelola puluhan website regional sambil mempertahankan konsistensi merek dan tata kelola konten.",
+          "results": {
+            "efficiency": "Mengurangi waktu pembaruan website sebesar 75%",
+            "consistency": "Mencapai konsistensi merek 100% di semua properti",
+            "governance": "Mengimplementasikan kerangka tata kelola konten yang kuat",
+            "integration": "Terintegrasi mulus dengan CRM dan otomatisasi pemasaran"
+          }
+        }
       }
     },
     "itConsulting": {
       "title": "Konsultasi IT",
-      "description": "Saran ahli tentang strategi teknologi, arsitektur sistem, dan transformasi digital.",
+      "description": "Konsultasi teknologi strategis untuk membantu Anda membuat keputusan yang tepat dan mengoptimalkan investasi IT.",
       "features": {
-        "strategy": "Strategi Teknologi",
+        "strategy": "Pengembangan Strategi IT",
         "systemAnalysis": "Analisis Sistem",
         "projectManagement": "Manajemen Proyek",
         "training": "Pelatihan Tim"
+      },
+      "process": {
+        "discovery": "Penemuan & Pengumpulan Kebutuhan",
+        "assessment": "Penilaian Kondisi Saat Ini",
+        "strategy": "Pengembangan Strategi",
+        "roadmap": "Pembuatan Roadmap Teknologi",
+        "implementation": "Perencanaan Implementasi",
+        "optimization": "Optimasi Proses",
+        "governance": "Kerangka Tata Kelola IT"
+      },
+      "benefits": {
+        "alignment": "Penyelarasan IT dengan tujuan bisnis",
+        "efficiency": "Peningkatan efisiensi operasional",
+        "risk": "Pengurangan risiko teknologi",
+        "innovation": "Percepatan inovasi dan transformasi digital",
+        "cost": "Optimasi pengeluaran IT dan alokasi sumber daya",
+        "expertise": "Akses ke keahlian khusus dan praktik terbaik"
+      },
+      "technologies": {
+        "enterprise": "Arsitektur Enterprise",
+        "cloud": "Strategi & Migrasi Cloud",
+        "data": "Manajemen Data & Analitik",
+        "security": "Keamanan Siber & Kepatuhan",
+        "integration": "Integrasi Sistem",
+        "automation": "Otomatisasi Proses",
+        "emerging": "Teknologi Baru (AI, IoT, Blockchain)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "Penilaian IT",
+          "price": "Rp 150 - 450 juta",
+          "features": {
+            "discovery": "Workshop penemuan",
+            "analysis": "Analisis kondisi saat ini",
+            "gap": "Analisis kesenjangan",
+            "recommendations": "Rekomendasi & prioritas",
+            "presentation": "Presentasi eksekutif",
+            "report": "Laporan penilaian komprehensif"
+          }
+        },
+        "strategy": {
+          "name": "Pengembangan Strategi IT",
+          "price": "Rp 450 juta - 1,1 miliar",
+          "features": {
+            "assessment": "Penilaian IT komprehensif",
+            "vision": "Pengembangan visi & strategi IT",
+            "roadmap": "Roadmap teknologi",
+            "architecture": "Perencanaan arsitektur enterprise",
+            "governance": "Kerangka tata kelola IT",
+            "workshops": "Workshop pemangku kepentingan",
+            "documentation": "Dokumentasi strategi"
+          }
+        },
+        "implementation": {
+          "name": "Dukungan Implementasi",
+          "price": "Rp 1,1 miliar+",
+          "features": {
+            "strategy": "Perencanaan eksekusi strategi",
+            "management": "Manajemen program & proyek",
+            "vendor": "Pemilihan & manajemen vendor",
+            "change": "Manajemen perubahan",
+            "quality": "Jaminan kualitas",
+            "training": "Pelatihan & transfer pengetahuan",
+            "support": "Dukungan pasca-implementasi"
+          }
+        }
+      },
+      "faqs": {
+        "need": {
+          "question": "Bagaimana saya tahu jika organisasi saya membutuhkan konsultasi IT?",
+          "answer": "Pertimbangkan konsultasi IT jika Anda mengalami tantangan seperti ketidakselarasan antara IT dan tujuan bisnis, infrastruktur teknologi yang ketinggalan zaman, masalah keamanan, proses yang tidak efisien, biaya IT yang meningkat, atau jika Anda merencanakan inisiatif transformasi digital. Konsultasi IT juga berharga ketika Anda membutuhkan keahlian khusus untuk proyek atau teknologi tertentu yang tidak dimiliki oleh tim internal Anda."
+        },
+        "timeline": {
+          "question": "Berapa lama durasi khas keterlibatan konsultasi IT?",
+          "answer": "Jangka waktu bervariasi berdasarkan ruang lingkup dan kompleksitas kebutuhan Anda. Penilaian IT biasanya memakan waktu 4-6 minggu, pengembangan strategi 8-12 minggu, dan dukungan implementasi dapat berkisar dari beberapa bulan hingga lebih dari setahun untuk transformasi kompleks. Kami menyusun keterlibatan kami untuk memberikan nilai pada tonggak utama sepanjang proses."
+        },
+        "roi": {
+          "question": "ROI apa yang dapat kami harapkan dari layanan konsultasi IT?",
+          "answer": "ROI dari konsultasi IT biasanya berasal dari penghematan biaya melalui pengoptimalan pengeluaran IT, peningkatan efisiensi operasional, pengurangan downtime, peningkatan postur keamanan, dan peningkatan kemampuan bisnis. Klien kami biasanya melihat ROI berkisar dari 3:1 hingga 10:1 tergantung pada titik awal mereka dan ruang lingkup perubahan yang diimplementasikan. Kami menetapkan metrik yang jelas di awal setiap keterlibatan untuk melacak dan mengukur nilai."
+        },
+        "team": {
+          "question": "Bagaimana Anda bekerja dengan tim IT internal kami?",
+          "answer": "Kami memandang peran kami sebagai mitra untuk tim IT internal Anda, bukan pengganti. Kami berkolaborasi erat dengan staf Anda, melibatkan mereka sepanjang proses untuk memastikan transfer pengetahuan. Pendekatan ini memastikan bahwa tim Anda dapat mempertahankan dan membangun berdasarkan rekomendasi kami setelah keterlibatan berakhir. Kami dapat menyesuaikan keterlibatan kami berdasarkan kemampuan dan ketersediaan tim Anda."
+        },
+        "technologies": {
+          "question": "Apakah Anda netral terhadap vendor dalam rekomendasi teknologi Anda?",
+          "answer": "Ya, kami mempertahankan netralitas vendor dalam rekomendasi kami. Fokus kami adalah mengidentifikasi solusi terbaik untuk kebutuhan bisnis, kendala, dan tujuan jangka panjang Anda. Meskipun kami memiliki pengalaman dengan banyak platform dan teknologi terkemuka, kami tidak memiliki hubungan finansial yang memengaruhi rekomendasi kami. Kami mengevaluasi opsi berdasarkan kriteria objektif yang selaras dengan persyaratan Anda."
+        }
+      },
+      "caseStudies": {
+        "digital": {
+          "title": "Strategi Transformasi Digital",
+          "description": "Mengembangkan strategi transformasi digital komprehensif untuk perusahaan manufaktur menengah, berfokus pada modernisasi sistem lama, implementasi analitik data, dan peningkatan pengalaman pelanggan melalui saluran digital.",
+          "results": {
+            "efficiency": "Peningkatan 30% dalam efisiensi operasional",
+            "customer": "Peningkatan 42% dalam skor kepuasan pelanggan",
+            "cost": "Pengurangan 25% dalam biaya operasional IT",
+            "agility": "Mengurangi time-to-market untuk inisiatif baru sebesar 60%"
+          }
+        },
+        "infrastructure": {
+          "title": "Modernisasi Infrastruktur IT",
+          "description": "Membimbing perusahaan jasa keuangan melalui modernisasi infrastruktur lengkap, termasuk migrasi cloud, peningkatan keamanan, dan implementasi model hybrid cloud dengan kemampuan pemulihan bencana yang kuat.",
+          "results": {
+            "cost": "Pengurangan 40% dalam biaya infrastruktur",
+            "performance": "Mencapai ketersediaan sistem 99,99%",
+            "security": "Menghilangkan kerentanan keamanan kritis",
+            "scalability": "Mengimplementasikan penskalaan elastis untuk menangani pertumbuhan 300%"
+          }
+        }
       }
     },
     "aiMl": {

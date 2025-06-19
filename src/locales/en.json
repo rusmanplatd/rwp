@@ -1114,6 +1114,116 @@
         "customCms": "Custom CMS Solutions",
         "ecommerce": "E-commerce Integration",
         "maintenance": "Maintenance & Support"
+      },
+      "process": {
+        "discovery": "Requirements Analysis & Discovery",
+        "planning": "Information Architecture Planning",
+        "design": "UI/UX Design & Wireframing",
+        "development": "CMS Development & Customization",
+        "content": "Content Migration & Setup",
+        "testing": "Quality Assurance & Testing",
+        "training": "User Training & Documentation"
+      },
+      "benefits": {
+        "management": "Easy content management without technical skills",
+        "workflow": "Streamlined content workflow and approval processes",
+        "seo": "Built-in SEO features and optimization capabilities",
+        "scalability": "Scalable architecture to grow with your business",
+        "security": "Regular security updates and protection",
+        "integration": "Integration with other business systems"
+      },
+      "technologies": {
+        "wordpress": "WordPress / WP VIP",
+        "drupal": "Drupal / Acquia",
+        "joomla": "Joomla / Typo3",
+        "custom": "Custom-built CMS Solutions",
+        "headless": "Headless CMS (Contentful, Strapi)",
+        "ecommerce": "E-commerce CMS (Magento, WooCommerce)",
+        "plugins": "Custom Plugins & Extensions"
+      },
+      "pricing": {
+        "basic": {
+          "name": "Standard CMS Setup",
+          "price": "$3,000 - $10,000",
+          "features": {
+            "installation": "CMS installation & configuration",
+            "theme": "Premium theme customization",
+            "pages": "Up to 10 content pages",
+            "plugins": "Essential plugins & features",
+            "seo": "Basic SEO setup",
+            "support": "30 days post-launch support"
+          }
+        },
+        "standard": {
+          "name": "Advanced CMS Solution",
+          "price": "$10,000 - $25,000",
+          "features": {
+            "custom": "Custom design & development",
+            "pages": "Up to 25 content pages",
+            "plugins": "Advanced plugins & features",
+            "ecommerce": "E-commerce functionality",
+            "migration": "Content migration from existing site",
+            "seo": "Comprehensive SEO setup",
+            "support": "3 months support & maintenance"
+          }
+        },
+        "premium": {
+          "name": "Enterprise CMS Platform",
+          "price": "$25,000+",
+          "features": {
+            "custom": "Fully custom CMS development",
+            "architecture": "Enterprise-grade architecture",
+            "integration": "Third-party system integrations",
+            "advanced": "Advanced workflows & user permissions",
+            "multilingual": "Multi-language & multi-site support",
+            "security": "Enhanced security & compliance features",
+            "support": "12 months support & maintenance"
+          }
+        }
+      },
+      "faqs": {
+        "best": {
+          "question": "Which CMS is best for my business?",
+          "answer": "The best CMS depends on your specific needs, content types, and business goals. WordPress is excellent for most small to medium businesses due to its flexibility and ease of use. Drupal offers more robust features for complex, enterprise-level sites. Custom CMS solutions are ideal when you have unique requirements that off-the-shelf platforms can't meet. We'll help you evaluate options based on your specific situation."
+        },
+        "custom": {
+          "question": "When should I consider a custom CMS versus an existing platform?",
+          "answer": "Consider a custom CMS when you have unique workflow requirements, need specialized content types or relationships, require seamless integration with proprietary systems, or have specific security or compliance needs. While platforms like WordPress can be customized extensively, a custom-built solution may be more efficient and maintainable long-term for highly specialized requirements."
+        },
+        "migration": {
+          "question": "How do you handle content migration from our existing website?",
+          "answer": "Our content migration process includes content inventory and audit, mapping content to the new structure, automated migration using specialized tools, manual refinement for complex content, quality assurance, URL redirection setup, and final verification. We ensure that content, meta data, user accounts, and media assets are transferred accurately to maintain SEO value and user experience."
+        },
+        "security": {
+          "question": "How do you ensure CMS security?",
+          "answer": "We implement multiple security measures including regular core and plugin updates, secure hosting environments, strong password policies, two-factor authentication, limited login attempts, regular backups, malware scanning, and security audits. For WordPress specifically, we use security plugins, implement proper file permissions, and follow WordPress security best practices."
+        },
+        "maintenance": {
+          "question": "What ongoing maintenance does a CMS require?",
+          "answer": "Ongoing CMS maintenance includes regular software updates, security patches, performance optimization, backup management, uptime monitoring, content updates, and periodic functionality reviews. Our maintenance packages cover these essential services to ensure your CMS remains secure, performs optimally, and continues to meet your business needs as they evolve."
+        }
+      },
+      "caseStudies": {
+        "publisher": {
+          "title": "Digital Publisher Platform",
+          "description": "Developed a custom WordPress-based publishing platform for a media company with complex editorial workflows, subscription management, and content monetization features.",
+          "results": {
+            "workflow": "Reduced content publishing time by 65%",
+            "traffic": "Increased organic traffic by 120% within 6 months",
+            "engagement": "Improved average session duration by 3.5 minutes",
+            "revenue": "Enabled new revenue streams through premium content"
+          }
+        },
+        "enterprise": {
+          "title": "Enterprise Multi-site CMS",
+          "description": "Created a centralized multi-site CMS solution for a global enterprise, allowing them to manage dozens of regional websites while maintaining brand consistency and content governance.",
+          "results": {
+            "efficiency": "Reduced website update time by 75%",
+            "consistency": "Achieved 100% brand consistency across all properties",
+            "governance": "Implemented robust content governance framework",
+            "integration": "Seamlessly integrated with CRM and marketing automation"
+          }
+        }
       }
     },
     "itConsulting": {
@@ -1124,6 +1234,116 @@
         "systemAnalysis": "System Analysis",
         "projectManagement": "Project Management",
         "training": "Team Training"
+      },
+      "process": {
+        "discovery": "Discovery & Requirements Gathering",
+        "assessment": "Current State Assessment",
+        "strategy": "Strategy Development",
+        "roadmap": "Technology Roadmap Creation",
+        "implementation": "Implementation Planning",
+        "optimization": "Process Optimization",
+        "governance": "IT Governance Framework"
+      },
+      "benefits": {
+        "alignment": "Alignment of IT with business goals",
+        "efficiency": "Improved operational efficiency",
+        "risk": "Reduced technology risks",
+        "innovation": "Accelerated innovation and digital transformation",
+        "cost": "Optimized IT spending and resource allocation",
+        "expertise": "Access to specialized expertise and best practices"
+      },
+      "technologies": {
+        "enterprise": "Enterprise Architecture",
+        "cloud": "Cloud Strategy & Migration",
+        "data": "Data Management & Analytics",
+        "security": "Cybersecurity & Compliance",
+        "integration": "Systems Integration",
+        "automation": "Process Automation",
+        "emerging": "Emerging Technologies (AI, IoT, Blockchain)"
+      },
+      "pricing": {
+        "assessment": {
+          "name": "IT Assessment",
+          "price": "$10,000 - $30,000",
+          "features": {
+            "discovery": "Discovery workshops",
+            "analysis": "Current state analysis",
+            "gap": "Gap analysis",
+            "recommendations": "Recommendations & prioritization",
+            "presentation": "Executive presentation",
+            "report": "Comprehensive assessment report"
+          }
+        },
+        "strategy": {
+          "name": "IT Strategy Development",
+          "price": "$30,000 - $75,000",
+          "features": {
+            "assessment": "Comprehensive IT assessment",
+            "vision": "IT vision & strategy development",
+            "roadmap": "Technology roadmap",
+            "architecture": "Enterprise architecture planning",
+            "governance": "IT governance framework",
+            "workshops": "Stakeholder workshops",
+            "documentation": "Strategy documentation"
+          }
+        },
+        "implementation": {
+          "name": "Implementation Support",
+          "price": "$75,000+",
+          "features": {
+            "strategy": "Strategy execution planning",
+            "management": "Program & project management",
+            "vendor": "Vendor selection & management",
+            "change": "Change management",
+            "quality": "Quality assurance",
+            "training": "Training & knowledge transfer",
+            "support": "Post-implementation support"
+          }
+        }
+      },
+      "faqs": {
+        "need": {
+          "question": "How do I know if my organization needs IT consulting?",
+          "answer": "Consider IT consulting if you're experiencing challenges like misalignment between IT and business goals, outdated technology infrastructure, security concerns, inefficient processes, escalating IT costs, or if you're planning digital transformation initiatives. IT consulting can also be valuable when you need specialized expertise for specific projects or technologies that your internal team lacks."
+        },
+        "timeline": {
+          "question": "How long does a typical IT consulting engagement last?",
+          "answer": "The timeline varies based on the scope and complexity of your needs. An IT assessment typically takes 4-6 weeks, strategy development 8-12 weeks, and implementation support can range from several months to over a year for complex transformations. We structure our engagements to deliver value at key milestones throughout the process."
+        },
+        "roi": {
+          "question": "What ROI can we expect from IT consulting services?",
+          "answer": "ROI from IT consulting typically comes from cost savings through optimized IT spending, increased operational efficiency, reduced downtime, improved security posture, and enhanced business capabilities. Our clients typically see ROI ranging from 3:1 to 10:1 depending on their starting point and the scope of changes implemented. We establish clear metrics at the start of each engagement to track and measure value."
+        },
+        "team": {
+          "question": "How do you work with our internal IT team?",
+          "answer": "We view our role as partners to your internal IT team, not replacements. We collaborate closely with your staff, involving them throughout the process to ensure knowledge transfer. This approach ensures that your team can maintain and build upon our recommendations after the engagement ends. We can adjust our involvement based on your team's capabilities and availability."
+        },
+        "technologies": {
+          "question": "Are you vendor-neutral in your technology recommendations?",
+          "answer": "Yes, we maintain vendor neutrality in our recommendations. Our focus is on identifying the best solutions for your specific business needs, constraints, and long-term goals. While we have experience with many leading platforms and technologies, we don't have financial relationships that influence our recommendations. We evaluate options based on objective criteria aligned with your requirements."
+        }
+      },
+      "caseStudies": {
+        "digital": {
+          "title": "Digital Transformation Strategy",
+          "description": "Developed a comprehensive digital transformation strategy for a mid-sized manufacturing company, focusing on modernizing legacy systems, implementing data analytics, and improving customer experience through digital channels.",
+          "results": {
+            "efficiency": "30% increase in operational efficiency",
+            "customer": "42% improvement in customer satisfaction scores",
+            "cost": "25% reduction in IT operational costs",
+            "agility": "Reduced time-to-market for new initiatives by 60%"
+          }
+        },
+        "infrastructure": {
+          "title": "IT Infrastructure Modernization",
+          "description": "Guided a financial services firm through a complete infrastructure modernization, including cloud migration, security enhancement, and implementation of a hybrid cloud model with robust disaster recovery capabilities.",
+          "results": {
+            "cost": "40% reduction in infrastructure costs",
+            "performance": "99.99% system availability achieved",
+            "security": "Eliminated critical security vulnerabilities",
+            "scalability": "Implemented elastic scaling to handle 300% growth"
+          }
+        }
       }
     },
     "aiMl": {
