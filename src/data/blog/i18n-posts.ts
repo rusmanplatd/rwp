@@ -311,7 +311,7 @@ You've successfully installed Docker on your Ubuntu Server and learned the basic
 As you continue your Docker journey, explore Docker networks, volumes, and more advanced Docker Compose configurations to build complex, multi-container applications.
 
 Happy containerizing!
-`
+        `
       },
       id: {
         title: "Instalasi dan Pengaturan Docker di Server Ubuntu",
@@ -382,42 +382,42 @@ Jika berhasil, Anda akan melihat pesan yang menunjukkan bahwa instalasi Anda ber
 
 ## Langkah 7: Konfigurasi Docker untuk Mulai saat Boot
 
-Enable Docker to start on system boot:
+Aktifkan Docker untuk mulai saat sistem boot:
 
 \`\`\`bash
 sudo systemctl enable docker
 \`\`\`
 
-## Langkah 8: Tambahkan Your User to the Docker Group
+## Langkah 8: Tambahkan Pengguna Anda ke Grup Docker
 
-To avoid typing sudo whenever you run the docker command, add your username to the docker group:
+Untuk menghindari pengetikan sudo setiap kali Anda menjalankan perintah docker, tambahkan nama pengguna Anda ke grup docker:
 
 \`\`\`bash
-sudo usermod -aG docker your-username
+sudo usermod -aG docker nama-pengguna-anda
 \`\`\`
 
-Apply the new group membership by logging out and back in, or run:
+Terapkan keanggotaan grup baru dengan keluar dan masuk kembali, atau jalankan:
 
 \`\`\`bash
 newgrp docker
 \`\`\`
 
-Verify you can run docker commands without sudo:
+Verifikasi Anda dapat menjalankan perintah docker tanpa sudo:
 
 \`\`\`bash
 docker run hello-world
 \`\`\`
 
-## Langkah 9: Konfigurasi Docker Daemon
+## Langkah 9: Konfigurasi Daemon Docker
 
-Create a daemon.json file to configure Docker:
+Buat file daemon.json untuk mengkonfigurasi Docker:
 
 \`\`\`bash
 sudo mkdir -p /etc/docker
 sudo nano /etc/docker/daemon.json
 \`\`\`
 
-Add the following configuration (adjust as needed):
+Tambahkan konfigurasi berikut (sesuaikan sesuai kebutuhan):
 
 \`\`\`json
 {
@@ -432,90 +432,90 @@ Add the following configuration (adjust as needed):
 }
 \`\`\`
 
-Restart Docker to apply changes:
+Restart Docker untuk menerapkan perubahan:
 
 \`\`\`bash
 sudo systemctl restart docker
 \`\`\`
 
-## Langkah 10: Set Up Docker Compose
+## Langkah 10: Siapkan Docker Compose
 
-Docker Compose is already installed with the docker-compose-plugin package. Verify its installation:
+Docker Compose sudah diinstal dengan paket docker-compose-plugin. Verifikasi instalasinya:
 
 \`\`\`bash
 docker compose version
 \`\`\`
 
-## Langkah 11: Running Your First Container
+## Langkah 11: Menjalankan Kontainer Pertama Anda
 
-Let's run a simple web server container:
+Mari jalankan kontainer server web sederhana:
 
 \`\`\`bash
 docker run -d -p 80:80 --name webserver nginx
 \`\`\`
 
-This command:
-- Runs an Nginx container in detached mode (-d)
-- Maps port 80 of the container to port 80 on the host (-p 80:80)
-- Names the container "webserver" (--name webserver)
+Perintah ini:
+- Menjalankan kontainer Nginx dalam mode terpisah (-d)
+- Memetakan port 80 dari kontainer ke port 80 pada host (-p 80:80)
+- Memberi nama kontainer "webserver" (--name webserver)
 
-Visit http://your-server-ip in a web browser to see the Nginx welcome page.
+Kunjungi http://ip-server-anda di browser web untuk melihat halaman selamat datang Nginx.
 
-## Step 12: Basic Docker Commands
+## Langkah 12: Perintah Docker Dasar
 
-Here are some essential Docker commands to get you started:
+Berikut beberapa perintah Docker penting untuk memulai:
 
-- List running containers:
+- Daftar kontainer yang berjalan:
   \`\`\`bash
   docker ps
   \`\`\`
 
-- List all containers (including stopped ones):
+- Daftar semua kontainer (termasuk yang berhenti):
   \`\`\`bash
   docker ps -a
   \`\`\`
 
-- Stop a container:
+- Hentikan kontainer:
   \`\`\`bash
   docker stop webserver
   \`\`\`
 
-- Start a container:
+- Mulai kontainer:
   \`\`\`bash
   docker start webserver
   \`\`\`
 
-- Remove a container (must be stopped first):
+- Hapus kontainer (harus dihentikan terlebih dahulu):
   \`\`\`bash
   docker rm webserver
   \`\`\`
 
-- List Docker images:
+- Daftar image Docker:
   \`\`\`bash
   docker images
   \`\`\`
 
-- Pull an image from Docker Hub:
+- Tarik image dari Docker Hub:
   \`\`\`bash
   docker pull ubuntu:20.04
   \`\`\`
 
-## Step 13: Creating a Simple Docker Compose Application
+## Langkah 13: Membuat Aplikasi Docker Compose Sederhana
 
-Create a directory for your project:
+Buat direktori untuk proyek Anda:
 
 \`\`\`bash
 mkdir ~/docker-compose-demo
 cd ~/docker-compose-demo
 \`\`\`
 
-Create a docker-compose.yml file:
+Buat file docker-compose.yml:
 
 \`\`\`bash
 nano docker-compose.yml
 \`\`\`
 
-Add the following content:
+Tambahkan konten berikut:
 
 \`\`\`yaml
 version: '3'
@@ -544,57 +544,57 @@ volumes:
   mysql-data:
 \`\`\`
 
-Create an HTML directory and index file:
+Buat direktori HTML dan file index:
 
 \`\`\`bash
 mkdir -p html
-echo '<h1>Hello from Docker Compose!</h1>' > html/index.html
+echo '<h1>Halo dari Docker Compose!</h1>' > html/index.html
 \`\`\`
 
-Start the services:
+Mulai layanan:
 
 \`\`\`bash
 docker compose up -d
 \`\`\`
 
-Visit http://your-server-ip:8080 to see your web page.
+Kunjungi http://ip-server-anda:8080 untuk melihat halaman web Anda.
 
-## Step 14: Docker Security Best Practices
+## Langkah 14: Praktik Terbaik Keamanan Docker
 
-1. **Keep Docker Updated**: Regularly update Docker to the latest version.
+1. **Jaga Docker Tetap Diperbarui**: Secara teratur perbarui Docker ke versi terbaru.
 
-2. **Use Official Images**: Prefer official images from Docker Hub or trusted sources.
+2. **Gunakan Image Resmi**: Lebih memilih image resmi dari Docker Hub atau sumber terpercaya.
 
-3. **Scan Images for Vulnerabilities**:
+3. **Pindai Image untuk Kerentanan**:
    \`\`\`bash
    docker scan your-image-name
    \`\`\`
 
-4. **Limit Container Resources**:
+4. **Batasi Sumber Daya Kontainer**:
    \`\`\`bash
    docker run --memory="512m" --cpus="1.0" nginx
    \`\`\`
 
-5. **Use Non-Root Users**: Create Dockerfiles that use non-root users:
+5. **Gunakan Pengguna Non-Root**: Buat Dockerfile yang menggunakan pengguna non-root:
    \`\`\`dockerfile
    FROM ubuntu:20.04
    RUN useradd -ms /bin/bash appuser
    USER appuser
    \`\`\`
 
-6. **Use Docker Content Trust**:
+6. **Gunakan Docker Content Trust**:
    \`\`\`bash
    export DOCKER_CONTENT_TRUST=1
    \`\`\`
 
-## Conclusion
+## Kesimpulan
 
-You've successfully installed Docker on your Ubuntu Server and learned the basics of container management. Docker provides a powerful platform for developing, shipping, and running applications in isolated environments, making deployment more consistent and efficient.
+Anda telah berhasil menginstal Docker di Server Ubuntu Anda dan mempelajari dasar-dasar manajemen kontainer. Docker menyediakan platform yang kuat untuk mengembangkan, mengirimkan, dan menjalankan aplikasi dalam lingkungan terisolasi, membuat penerapan lebih konsisten dan efisien.
 
-As you continue your Docker journey, explore Docker networks, volumes, and more advanced Docker Compose configurations to build complex, multi-container applications.
+Saat Anda melanjutkan perjalanan Docker Anda, jelajahi jaringan Docker, volume, dan konfigurasi Docker Compose yang lebih canggih untuk membangun aplikasi multi-kontainer yang kompleks.
 
-Happy containerizing!
-`
+Selamat mengontainerisasi!
+        `
       }
     },
     author: "Developer Team",
