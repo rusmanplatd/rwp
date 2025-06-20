@@ -1485,6 +1485,38 @@ export class Boat {
         ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
         ctx.lineWidth = 0.5;
         ctx.stroke();
+        
+        // Add keel with bulb
+        ctx.fillStyle = "rgba(80, 80, 100, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 20, this.height / 2);
+        ctx.lineTo(0, this.height / 1.2);
+        ctx.lineTo(this.width / 20, this.height / 2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Keel bulb
+        ctx.fillStyle = "rgba(100, 100, 120, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          0, 
+          this.height / 1.15, 
+          this.width / 25, 
+          this.height / 15,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        
+        // Add rudder
+        ctx.fillStyle = "rgba(80, 80, 100, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(this.width / 3, this.height / 4);
+        ctx.lineTo(this.width / 3, this.height / 2);
+        ctx.lineTo(this.width / 2.7, this.height / 2);
+        ctx.closePath();
+        ctx.fill();
 
         // Draw deck
         ctx.fillStyle = "rgba(240, 230, 210, 0.9)";
@@ -1495,6 +1527,167 @@ export class Boat {
         ctx.lineTo(this.width / 2, 0);
         ctx.closePath();
         ctx.fill();
+        
+        // Draw cockpit
+        ctx.fillStyle = "rgba(220, 210, 190, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          -this.width / 6,
+          -this.height / 8,
+          this.width / 3,
+          this.height / 6,
+          3
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 60, 60, 0.3)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Cockpit seating
+        ctx.fillStyle = "rgba(180, 170, 150, 0.9)";
+        // Port side seat
+        ctx.beginPath();
+        ctx.roundRect(
+          -this.width / 6,
+          -this.height / 8,
+          this.width / 20,
+          this.height / 6,
+          [0, 0, 0, 3]
+        );
+        ctx.fill();
+        
+        // Starboard side seat
+        ctx.beginPath();
+        ctx.roundRect(
+          this.width / 6 - this.width / 20,
+          -this.height / 8,
+          this.width / 20,
+          this.height / 6,
+          [0, 0, 3, 0]
+        );
+        ctx.fill();
+        
+        // Helm/wheel
+        ctx.strokeStyle = "rgba(80, 60, 40, 0.9)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(
+          0,
+          -this.height / 12,
+          this.width / 25,
+          0,
+          Math.PI * 2
+        );
+        ctx.stroke();
+        
+        // Wheel spokes
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -this.height / 12);
+          ctx.lineTo(
+            Math.cos(angle) * this.width / 30,
+            -this.height / 12 + Math.sin(angle) * this.width / 30
+          );
+          ctx.stroke();
+        }
+        
+        // Add winches
+        for (let i = -1; i <= 1; i += 2) {
+          ctx.fillStyle = "rgba(180, 180, 180, 0.9)";
+          ctx.beginPath();
+          ctx.arc(
+            i * this.width / 8,
+            -this.height / 10,
+            this.width / 50,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+          
+          // Winch top
+          ctx.fillStyle = "rgba(100, 100, 100, 0.9)";
+          ctx.beginPath();
+          ctx.arc(
+            i * this.width / 8,
+            -this.height / 10,
+            this.width / 80,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        
+        // Add lifelines and stanchions
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.lineWidth = 0.5;
+        
+        // Upper lifeline
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2.5, -this.height / 8);
+        ctx.lineTo(-this.width / 6, -this.height / 8);
+        ctx.moveTo(this.width / 6, -this.height / 8);
+        ctx.lineTo(this.width / 2.5, -this.height / 8);
+        ctx.stroke();
+        
+        // Lower lifeline
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2.5, -this.height / 12);
+        ctx.lineTo(-this.width / 6, -this.height / 12);
+        ctx.moveTo(this.width / 6, -this.height / 12);
+        ctx.lineTo(this.width / 2.5, -this.height / 12);
+        ctx.stroke();
+        
+        // Stanchions
+        ctx.strokeStyle = "rgba(200, 200, 200, 0.9)";
+        ctx.lineWidth = 1;
+        for (let i = -2; i <= 2; i++) {
+          if (i !== -1 && i !== 1) { // Skip positions where cockpit is
+            const x = (i * this.width) / 5;
+            ctx.beginPath();
+            ctx.moveTo(x, -this.height / 16);
+            ctx.lineTo(x, -this.height / 5);
+            ctx.stroke();
+          }
+        }
+        
+        // Add cleats
+        for (let i = -1; i <= 1; i += 2) {
+          ctx.fillStyle = "rgba(150, 150, 150, 0.9)";
+          ctx.beginPath();
+          ctx.roundRect(
+            i * this.width / 3,
+            -this.height / 10,
+            this.width / 30,
+            this.height / 40,
+            1
+          );
+          ctx.fill();
+        }
+        
+        // Add bow pulpit
+        ctx.strokeStyle = "rgba(200, 200, 200, 0.9)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(this.width / 2.5, -this.height / 8);
+        ctx.quadraticCurveTo(
+          this.width / 2.3,
+          -this.height / 5,
+          this.width / 2.1,
+          -this.height / 5
+        );
+        ctx.stroke();
+        
+        // Add stern pulpit
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2.5, -this.height / 8);
+        ctx.quadraticCurveTo(
+          -this.width / 2.3,
+          -this.height / 5,
+          -this.width / 2.1,
+          -this.height / 5
+        );
+        ctx.stroke();
 
         // Draw mast
         ctx.strokeStyle = "#8B4513";
@@ -1502,6 +1695,49 @@ export class Boat {
         ctx.beginPath();
         ctx.moveTo(0, -this.height / 8);
         ctx.lineTo(0, -this.height * 1.2);
+        ctx.stroke();
+        
+        // Add spreaders
+        for (let i = 1; i <= 2; i++) {
+          const y = -this.height * (0.3 + i * 0.25);
+          ctx.strokeStyle = "#8B4513";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-this.width / 15, y);
+          ctx.lineTo(this.width / 15, y);
+          ctx.stroke();
+        }
+        
+        // Add shrouds (side stays)
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+        ctx.lineWidth = 0.5;
+        
+        // Lower shrouds
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height * 0.55);
+        ctx.lineTo(-this.width / 3, -this.height / 10);
+        ctx.moveTo(0, -this.height * 0.55);
+        ctx.lineTo(this.width / 3, -this.height / 10);
+        ctx.stroke();
+        
+        // Upper shrouds
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height * 0.8);
+        ctx.lineTo(-this.width / 2.8, -this.height / 10);
+        ctx.moveTo(0, -this.height * 0.8);
+        ctx.lineTo(this.width / 2.8, -this.height / 10);
+        ctx.stroke();
+        
+        // Add forestay
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height * 1.2);
+        ctx.lineTo(this.width / 2.2, -this.height / 10);
+        ctx.stroke();
+        
+        // Add backstay
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height * 1.2);
+        ctx.lineTo(-this.width / 2.2, -this.height / 10);
         ctx.stroke();
 
         // Draw boom
@@ -1551,6 +1787,16 @@ export class Boat {
           );
           ctx.stroke();
         }
+        
+        // Add sail numbers
+        ctx.fillStyle = "rgba(80, 80, 150, 0.8)";
+        ctx.font = `${this.width / 20}px Arial`;
+        ctx.textAlign = "center";
+        ctx.fillText(
+          "21",
+          this.width / 4,
+          -this.height * 0.7
+        );
 
         // Draw jib sail with animated curve
         ctx.fillStyle = this.sailColor;
@@ -1587,20 +1833,51 @@ export class Boat {
           -this.height / 8
         );
         ctx.stroke();
-
-        // Rigging lines
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.4)";
+        
+        // Add telltales (wind indicators) on jib
+        ctx.strokeStyle = "rgba(255, 0, 0, 0.7)";
         ctx.lineWidth = 0.5;
-        // Forestay
+        
+        for (let i = 1; i <= 3; i++) {
+          const y = -this.height * (0.9 - i * 0.2);
+          const x = -this.width / 8 * i;
+          
+          // Animated telltales
+          const telltaleAngle = Math.sin(time * 2 + i) * 0.3 + Math.PI * 0.2;
+          const telltaleLength = this.width / 40;
+          
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(
+            x + Math.cos(telltaleAngle) * telltaleLength,
+            y + Math.sin(telltaleAngle) * telltaleLength
+          );
+          ctx.stroke();
+        }
+        
+        // Add navigation lights
+        // Port (left) red light
+        ctx.fillStyle = "rgba(255, 0, 0, 0.8)";
         ctx.beginPath();
-        ctx.moveTo(0, -this.height * 1.2);
-        ctx.lineTo(-this.width / 2.2, -this.height / 10);
-        ctx.stroke();
-        // Backstay
+        ctx.arc(-this.width / 2.5, -this.height / 8, this.width / 80, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Starboard (right) green light
+        ctx.fillStyle = "rgba(0, 255, 0, 0.8)";
         ctx.beginPath();
-        ctx.moveTo(0, -this.height * 1.2);
-        ctx.lineTo(this.width / 2.2, -this.height / 10);
-        ctx.stroke();
+        ctx.arc(this.width / 2.5, -this.height / 8, this.width / 80, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Add flag on stern
+        this.drawAnimatedFlag(
+          ctx, 
+          time, 
+          -this.width / 2.5, 
+          -this.height / 5, 
+          this.width / 15, 
+          this.height / 20, 
+          "rgba(220, 50, 50, 0.9)"
+        );
         break;
 
       case 1: // Detailed fishing boat
