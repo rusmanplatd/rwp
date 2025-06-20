@@ -10,6 +10,8 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 - **Modern UI Components**: Built with Radix UI and styled with Tailwind CSS
 - **Type Safety**: Fully typed with TypeScript
 - **Fast Development**: Powered by Vite for quick development and optimized builds
+- **Progressive Web App (PWA)**: Offline support and installable experience
+- **Firebase Analytics**: Track user interactions with offline support
 
 ## Tech Stack
 
@@ -23,6 +25,8 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 - Lucide React (Icons)
 - React Hook Form
 - Zod (Form Validation)
+- Firebase Analytics
+- PWA Support (via vite-plugin-pwa)
 
 ### Backend (Go)
 - The server directory contains a Go backend structure (in development)
@@ -63,6 +67,9 @@ A modern, responsive portfolio website built with React, TypeScript, and Vite. T
 ```
 rwp/
 ├── public/              # Static assets
+│   ├── icons/           # PWA icons
+│   ├── manifest.json    # PWA manifest
+│   └── sw.js            # Custom service worker
 ├── server/              # Go backend (in development)
 │   ├── cmd/             # Entry points
 │   ├── design/          # API design
@@ -76,7 +83,10 @@ rwp/
 │   ├── data/            # Data models and mock data
 │   ├── hooks/           # Custom React hooks
 │   ├── lib/             # Utility functions
-│   └── locales/         # Translation files
+│   │   └── firebase.ts  # Firebase configuration
+│   ├── locales/         # Translation files
+│   └── utils/           # Utility functions
+│       └── offline-analytics.ts # Offline analytics support
 └── [config files]       # Various configuration files
 ```
 
@@ -113,3 +123,45 @@ The build artifacts will be stored in the `dist/` directory.
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Progressive Web App (PWA)
+
+This project is configured as a Progressive Web App (PWA), providing:
+
+- **Offline Support**: Core functionality works without an internet connection
+- **Installable**: Can be installed on mobile and desktop devices
+- **Fast Loading**: Caches assets for improved performance
+- **Update Notifications**: Notifies users when a new version is available
+
+### PWA Configuration
+
+The PWA is configured using the `vite-plugin-pwa` plugin in `vite.config.ts`. Key features:
+
+- **Service Worker**: Custom service worker with offline analytics support
+- **Manifest**: Web app manifest in `public/manifest.json`
+- **Icons**: PWA icons in various sizes for different devices
+- **Offline Analytics**: Stores analytics events when offline and sends them when back online
+
+## Firebase Analytics
+
+The project includes Firebase Analytics integration for tracking user interactions:
+
+- **Event Tracking**: Track custom events throughout the application
+- **Offline Support**: Analytics events are stored locally when offline
+- **Automatic Tracking**: Basic events like page views are tracked automatically
+
+### Firebase Setup
+
+To configure Firebase Analytics:
+
+1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
+2. Get your Firebase configuration from Project Settings
+3. Update the configuration in `src/lib/firebase.ts`
+4. Track events using the `logEvent` function:
+
+```typescript
+import { logEvent } from './lib/firebase';
+
+// Track a custom event
+logEvent('button_click', { button_name: 'signup' });
+```

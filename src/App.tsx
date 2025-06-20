@@ -4,6 +4,7 @@ import { HeadProvider } from "./lib/head";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
 import { FluidBackground } from "./components/ui/FluidBackground";
+import { PWAStatus } from "./components/ui/pwa-status";
 import PreloadChunks from "./components/PreloadChunks";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -53,6 +54,7 @@ function App() {
                 </Routes>
               </Suspense>
             </Layout>
+            <PWAStatus />
           </Router>
         </div>
       </ThemeProvider>
