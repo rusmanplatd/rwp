@@ -3,49 +3,42 @@ import mermaid from 'mermaid';
 import { useTheme } from '../ThemeProvider';
 import { ZoomIn, ZoomOut, RotateCcw, Download } from 'lucide-react';
 import { Button } from '../ui/button';
-import { v4 as uuidv4 } from 'uuid';
 
 interface MermaidRendererProps {
   chart: string;
   className?: string;
 }
 
-// Initialize mermaid only once with common settings
-const initializeMermaid = () => {
-  mermaid.initialize({
-    startOnLoad: false,
-    securityLevel: 'loose',
-    fontFamily: 'inherit',
-    flowchart: {
-      htmlLabels: true,
-      curve: 'basis',
-    },
-    sequence: {
-      diagramMarginX: 50,
-      diagramMarginY: 10,
-      actorMargin: 50,
-      width: 150,
-      height: 65,
-    },
-    gantt: {
-      titleTopMargin: 25,
-      barHeight: 20,
-      barGap: 4,
-      topPadding: 50
-    }
-  });
-};
-
-// Initialize once on module load
-initializeMermaid();
+// Initialize mermaid only once
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'loose',
+  fontFamily: 'inherit',
+  flowchart: {
+    htmlLabels: true,
+    curve: 'basis',
+  },
+  sequence: {
+    diagramMarginX: 50,
+    diagramMarginY: 10,
+    actorMargin: 50,
+    width: 150,
+    height: 65,
+  },
+  gantt: {
+    titleTopMargin: 25,
+    barHeight: 20,
+    barGap: 4,
+    topPadding: 50
+  }
+});
 
 const MermaidRenderer: React.FC<MermaidRendererProps> = ({ chart, className = '' }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [zoom, setZoom] = useState(1);
-  const [diagramId] = useState(() => `mermaid-${uuidv4()}`);
-  const [svgContent, setSvgContent] = useState<string | null>(null);
+  const [svgString, setSvgString] = useState<string | null>(null);
   const { theme } = useTheme();
   
   // Reset zoom to 1
@@ -59,10 +52,10 @@ const MermaidRenderer: React.FC<MermaidRendererProps> = ({ chart, className = ''
 
   // Download SVG
   const downloadSvg = () => {
-    if (!svgContent) return;
+    if (!svgString) return;
     
     // Create a Blob from the SVG string
-    const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+    const blob = new Blob([svgString], { type: 'image/svg+xml' });
     
     // Create a download link
     const url = URL.createObjectURL(blob);
@@ -79,121 +72,125 @@ const MermaidRenderer: React.FC<MermaidRendererProps> = ({ chart, className = ''
     URL.revokeObjectURL(url);
   };
 
-  const renderMermaid = async () => {
+  useEffect(() => {
     if (!containerRef.current) return;
     
     setLoading(true);
     setError(null);
+    setSvgString(null);
     
-    try {
-      // Determine theme based on current app theme
-      const isDarkMode = 
-        theme === 'dark' || 
-        (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      
-      // Update mermaid config for the current theme
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: isDarkMode ? 'dark' : 'default',
-        securityLevel: 'loose',
-        fontFamily: 'inherit',
-        flowchart: {
-          htmlLabels: true,
-          curve: 'basis',
-        },
-        sequence: {
-          diagramMarginX: 50,
-          diagramMarginY: 10,
-          actorMargin: 50,
-          width: 150,
-          height: 65,
-        },
-        gantt: {
-          titleTopMargin: 25,
-          barHeight: 20,
-          barGap: 4,
-          topPadding: 50
-        }
-      });
-      
-      // Clear previous content
-      containerRef.current.innerHTML = '';
-      
-      // Create a temporary container outside the DOM for rendering
-      const tempContainer = document.createElement('div');
-      tempContainer.style.position = 'absolute';
-      tempContainer.style.visibility = 'hidden';
-      tempContainer.id = diagramId;
-      document.body.appendChild(tempContainer);
-      
+    // Clear previous content
+    containerRef.current.innerHTML = '';
+    
+    const renderDiagram = async () => {
       try {
-        // Use the proper async API to render the diagram
-        const { svg } = await mermaid.render(diagramId, chart);
+        // Determine theme based on current app theme
+        const isDarkMode = 
+          theme === 'dark' || 
+          (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         
-        // Store the SVG content for download
-        setSvgContent(svg);
+        // Configure mermaid with the current theme
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDarkMode ? 'dark' : 'default',
+          securityLevel: 'loose',
+          fontFamily: 'inherit',
+          flowchart: {
+            htmlLabels: true,
+            curve: 'basis',
+          },
+          sequence: {
+            diagramMarginX: 50,
+            diagramMarginY: 10,
+            actorMargin: 50,
+            width: 150,
+            height: 65,
+          },
+          gantt: {
+            titleTopMargin: 25,
+            barHeight: 20,
+            barGap: 4,
+            topPadding: 50
+          }
+        });
         
-        // Insert the rendered SVG into our actual container
-        if (containerRef.current) {
-          containerRef.current.innerHTML = svg;
+        // Generate a unique ID for this render
+        const id = `mermaid-diagram-${Date.now()}`;
+        
+        // Create a container for the diagram
+        const container = document.createElement('div');
+        container.id = id;
+        container.style.display = 'none';
+        document.body.appendChild(container);
+        
+        try {
+          // Render the diagram
+          const { svg } = await mermaid.render(id, chart);
           
-          // Apply some styling fixes to the SVG
-          const svgElement = containerRef.current.querySelector('svg');
-          if (svgElement) {
-            // Make SVG responsive
-            svgElement.setAttribute('width', '100%');
-            svgElement.setAttribute('height', 'auto');
-            svgElement.style.maxWidth = '100%';
+          // Save the SVG string
+          setSvgString(svg);
+          
+          // Insert the SVG into the container
+          if (containerRef.current) {
+            containerRef.current.innerHTML = svg;
             
-            // Fix background for dark mode
-            if (isDarkMode) {
-              const backgrounds = svgElement.querySelectorAll('[fill="white"]');
-              backgrounds.forEach(bg => {
-                if (bg.getAttribute('class')?.includes('background')) {
-                  bg.setAttribute('fill', 'transparent');
-                }
-              });
+            // Apply styling to the SVG
+            const svgElement = containerRef.current.querySelector('svg');
+            if (svgElement) {
+              // Make SVG responsive
+              svgElement.setAttribute('width', '100%');
+              svgElement.setAttribute('height', 'auto');
+              svgElement.style.maxWidth = '100%';
+              
+              // Fix background for dark mode
+              if (isDarkMode) {
+                const backgrounds = svgElement.querySelectorAll('[fill="white"]');
+                backgrounds.forEach(bg => {
+                  if (bg.getAttribute('class')?.includes('background')) {
+                    bg.setAttribute('fill', 'transparent');
+                  }
+                });
+              }
+            }
+          }
+        } finally {
+          // Clean up the temporary container
+          if (document.body.contains(container)) {
+            document.body.removeChild(container);
+          }
+        }
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Mermaid rendering error:', err);
+        
+        // Improve error handling
+        let errorMessage = 'Failed to render diagram';
+        
+        if (err instanceof Error) {
+          errorMessage = err.message;
+          
+          // Try to extract more useful error information from mermaid errors
+          if (errorMessage.includes('Parse error')) {
+            const match = errorMessage.match(/Parse error on line (\d+):/);
+            if (match && match[1]) {
+              const lineNumber = parseInt(match[1], 10);
+              const chartLines = chart.split('\n');
+              const errorLine = chartLines[lineNumber - 1] || '';
+              
+              errorMessage = `Parse error on line ${lineNumber}: ${errorLine}`;
             }
           }
         }
-      } finally {
-        // Clean up the temporary container
-        document.body.removeChild(tempContainer);
-      }
-      
-      setLoading(false);
-    } catch (err) {
-      console.error('Mermaid rendering error:', err);
-      
-      // Improve error handling
-      let errorMessage = 'Failed to render diagram';
-      
-      if (err instanceof Error) {
-        errorMessage = err.message;
         
-        // Try to extract more useful error information from mermaid errors
-        if (errorMessage.includes('Parse error')) {
-          const match = errorMessage.match(/Parse error on line (\d+):/);
-          if (match && match[1]) {
-            const lineNumber = parseInt(match[1], 10);
-            const chartLines = chart.split('\n');
-            const errorLine = chartLines[lineNumber - 1] || '';
-            
-            errorMessage = `Parse error on line ${lineNumber}: ${errorLine}`;
-          }
-        }
+        setError(errorMessage);
+        setLoading(false);
       }
-      
-      setError(errorMessage);
-      setLoading(false);
-    }
-  };
-  
-  // Initial render after component mount
-  useEffect(() => {
+    };
+    
     // Small delay to ensure DOM is ready
     const timer = setTimeout(() => {
-      renderMermaid();
+      renderDiagram();
     }, 100);
     
     return () => clearTimeout(timer);
@@ -261,7 +258,7 @@ const MermaidRenderer: React.FC<MermaidRendererProps> = ({ chart, className = ''
           className="h-8 w-8"
           onClick={downloadSvg}
           title="Download SVG"
-          disabled={loading || !svgContent}
+          disabled={loading || !svgString}
         >
           <Download className="h-4 w-4" />
         </Button>
