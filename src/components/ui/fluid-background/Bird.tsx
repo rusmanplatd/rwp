@@ -65,8 +65,8 @@ export class Bird {
     this.verticalOffset = Math.random() * Math.PI * 2;
     
     // Different bird types (0-5) - Added Garuda as type 5
-    // Make Garuda extremely rare (only 2% chance) to make it more special and beast-like
-    const garudaChance = 0.02;
+    // Make Garuda extremely rare (only 1% chance) to make it more special and beast-like
+    const garudaChance = 0.01;
     this.birdType = Math.random() < garudaChance ? 5 : Math.floor(Math.random() * 5);
     
     // Set realistic seabird colors based on theme
@@ -152,10 +152,12 @@ export class Bird {
     
     // Make Garuda much larger and adjust its flying behavior to be more beast-like
     if (this.birdType === 5) {
-      this.size *= 2.5; // 2.5x larger for a more imposing beast-like presence
-      this.wingSpeed *= 0.6; // Slower, more powerful wing flaps
-      this.flapAmplitude *= 1.4; // Larger wing movements for more intimidating appearance
-      this.speed *= 0.7; // Slower, more menacing flight speed
+      this.size *= 3.0; // 3.0x larger for an even more imposing beast-like presence
+      this.wingSpeed *= 0.5; // Even slower, more powerful wing flaps
+      this.flapAmplitude *= 1.6; // Larger wing movements for more intimidating appearance
+      this.speed *= 0.6; // Slower, more menacing flight speed
+      this.verticalAmplitude *= 1.5; // More pronounced vertical movement
+      this.verticalSpeed *= 0.7; // Slower vertical oscillation for more intimidating presence
     }
   }
   
@@ -1247,38 +1249,150 @@ export class Bird {
     ctx.lineWidth = this.size / 12;
     ctx.fillStyle = this.color;
     
-    // Muscular body - larger and more majestic than other birds
+    // Muscular, beast-like body with anatomical details
+    // Create body gradient for more realistic musculature
+    const bodyGradient = ctx.createRadialGradient(
+      0, 0, 0,
+      0, 0, this.size * 2.0
+    );
+    bodyGradient.addColorStop(0, this.color);
+    bodyGradient.addColorStop(0.7, 'rgba(200, 150, 0, 0.95)');
+    bodyGradient.addColorStop(1, 'rgba(150, 100, 0, 0.9)');
+    
+    ctx.fillStyle = bodyGradient;
     ctx.beginPath();
-    ctx.ellipse(0, 0, this.size * 2.0, this.size * 1.1, Math.PI * 0.05, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, this.size * 2.2, this.size * 1.3, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     
-    // Strong neck - thick and powerful
+    // Add muscle definition with darker lines
+    ctx.strokeStyle = 'rgba(100, 50, 0, 0.5)';
+    ctx.lineWidth = this.size / 30;
+    
+    // Chest muscles
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 0.5, -this.size * 0.2);
+    ctx.quadraticCurveTo(
+      0, -this.size * 0.5,
+      this.size * 0.5, -this.size * 0.2
+    );
+    ctx.stroke();
+    
+    // Shoulder muscles
+    ctx.beginPath();
+    ctx.arc(-this.size * 0.7, -this.size * 0.3, this.size * 0.4, Math.PI * 0.2, Math.PI * 0.8);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.arc(this.size * 0.7, -this.size * 0.3, this.size * 0.4, Math.PI * 0.2, Math.PI * 0.8);
+    ctx.stroke();
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    
+    // Powerful, beast-like neck with scales and musculature
+    // Create neck gradient
+    const neckGradient = ctx.createLinearGradient(
+      this.size * 1.0, -this.size * 0.5,
+      this.size * 1.8, -this.size * 1.0
+    );
+    neckGradient.addColorStop(0, 'rgba(200, 150, 0, 0.95)');
+    neckGradient.addColorStop(0.5, 'rgba(180, 130, 0, 0.95)');
+    neckGradient.addColorStop(1, 'rgba(160, 100, 0, 0.95)');
+    
+    ctx.fillStyle = neckGradient;
     ctx.beginPath();
     ctx.moveTo(this.size * 1.0, -this.size * 0.2);
     ctx.quadraticCurveTo(
-      this.size * 1.3, -this.size * 0.6,
-      this.size * 1.6, -this.size * 0.8
+      this.size * 1.4, -this.size * 0.6,
+      this.size * 1.7, -this.size * 0.9
     );
     ctx.quadraticCurveTo(
-      this.size * 1.7, -this.size * 0.9,
-      this.size * 1.8, -this.size * 1.0
+      this.size * 1.8, -this.size * 1.0,
+      this.size * 1.9, -this.size * 1.1
     );
-    ctx.lineTo(this.size * 2.0, -this.size * 0.9);
-    ctx.lineTo(this.size * 1.9, -this.size * 0.7);
+    ctx.lineTo(this.size * 2.1, -this.size * 1.0);
+    ctx.lineTo(this.size * 2.0, -this.size * 0.8);
     ctx.quadraticCurveTo(
-      this.size * 1.8, -this.size * 0.5,
+      this.size * 1.9, -this.size * 0.5,
       this.size * 1.6, -this.size * 0.3
     );
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
     
-    // Human-like head - distinctive Garuda feature with more detail
+    // Add neck scales for reptilian appearance
+    ctx.strokeStyle = 'rgba(100, 50, 0, 0.5)';
+    ctx.lineWidth = this.size / 40;
+    
+    for (let i = 0; i < 5; i++) {
+      const scaleY = -this.size * (0.3 + i * 0.15);
+      const scaleWidth = this.size * (0.8 - i * 0.1);
+      const scaleX = this.size * (1.2 + i * 0.1);
+      
+      ctx.beginPath();
+      ctx.moveTo(scaleX - scaleWidth/2, scaleY);
+      ctx.quadraticCurveTo(
+        scaleX, scaleY - this.size * 0.05,
+        scaleX + scaleWidth/2, scaleY
+      );
+      ctx.stroke();
+    }
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    
+    // Beast-like head - more reptilian and predatory
+    // Create head gradient
+    const headGradient = ctx.createRadialGradient(
+      this.size * 1.8, -this.size * 1.2, 0,
+      this.size * 1.8, -this.size * 1.2, this.size * 0.9
+    );
+    headGradient.addColorStop(0, 'rgba(180, 130, 0, 0.95)');
+    headGradient.addColorStop(0.7, 'rgba(150, 100, 0, 0.95)');
+    headGradient.addColorStop(1, 'rgba(120, 70, 0, 0.95)');
+    
+    ctx.fillStyle = headGradient;
     ctx.beginPath();
-    ctx.ellipse(this.size * 1.8, -this.size * 1.2, this.size * 0.75, this.size * 0.85, Math.PI * 0.1, 0, Math.PI * 2);
+    
+    // More angular, beast-like head shape
+    ctx.moveTo(this.size * 1.3, -this.size * 0.9);
+    ctx.lineTo(this.size * 1.5, -this.size * 1.5);
+    ctx.lineTo(this.size * 2.0, -this.size * 1.7);
+    ctx.lineTo(this.size * 2.4, -this.size * 1.4);
+    ctx.lineTo(this.size * 2.3, -this.size * 0.9);
+    ctx.lineTo(this.size * 1.9, -this.size * 0.7);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    
+    // Add head scales/plates
+    ctx.strokeStyle = 'rgba(100, 50, 0, 0.6)';
+    ctx.lineWidth = this.size / 35;
+    
+    // Forehead plates
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.6, -this.size * 1.5);
+    ctx.lineTo(this.size * 1.9, -this.size * 1.6);
+    ctx.lineTo(this.size * 2.2, -this.size * 1.4);
+    ctx.stroke();
+    
+    // Cheek scales
+    ctx.beginPath();
+    ctx.moveTo(this.size * 2.2, -this.size * 1.2);
+    ctx.lineTo(this.size * 2.0, -this.size * 1.0);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(this.size * 2.2, -this.size * 1.1);
+    ctx.lineTo(this.size * 2.0, -this.size * 0.9);
+    ctx.stroke();
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
     
     // Facial features - beast-like with predatory details
     // Eyes - fierce and glowing with beast-like intensity
@@ -1445,80 +1559,129 @@ export class Bird {
       ctx.fill();
     }
     
-    // Majestic wings - enhanced with more detail and shimmer
-    // Create wing gradient for more majestic appearance
+    // Beast-like wings with leathery texture and bone structure
+    // Create wing gradient for more realistic, leathery appearance
     const wingGradient = ctx.createLinearGradient(
       -this.size * 3.0, -this.size * 2.0,
       -this.size * 3.0, this.size * 0.5
     );
-    wingGradient.addColorStop(0, 'rgba(255, 240, 150, 0.95)');
-    wingGradient.addColorStop(0.4, this.color);
-    wingGradient.addColorStop(0.7, this.color);
-    wingGradient.addColorStop(1, 'rgba(255, 240, 150, 0.85)');
+    wingGradient.addColorStop(0, 'rgba(180, 100, 0, 0.95)');
+    wingGradient.addColorStop(0.4, 'rgba(150, 80, 0, 0.95)');
+    wingGradient.addColorStop(0.7, 'rgba(120, 60, 0, 0.95)');
+    wingGradient.addColorStop(1, 'rgba(100, 40, 0, 0.95)');
     
-    // Main wing structure
+    // Main wing structure - more bat/dragon-like
     ctx.fillStyle = wingGradient;
     ctx.beginPath();
     ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
     
     if (wingFlap > 0) {
-      // Wing up position - majestically spread with enhanced curve
+      // Wing up position - beast-like spread with bone structure
       ctx.bezierCurveTo(
-        -this.size * 2.5, -this.size * 3.2 * wingFlap,
-        -this.size * 5, -this.size * 2.7 * wingFlap,
-        -this.size * 6.8, -this.size * 1.0 * wingFlap
+        -this.size * 2.5, -this.size * 3.4 * wingFlap,
+        -this.size * 5, -this.size * 2.8 * wingFlap,
+        -this.size * 7.0, -this.size * 1.0 * wingFlap
       );
       
-      // Primary feathers - detailed and layered with more definition
-      for (let i = 1; i <= 9; i++) {
-        const featherX = -this.size * (2.0 + i * 0.5);
-        const featherY = -this.size * wingFlap * (2.0 - i * 0.15);
-        const featherLength = this.size * 1.0;
-        
-        ctx.lineTo(featherX, featherY);
-        
-        // Create more detailed feather shapes
-        if (i < 9) {
-          ctx.lineTo(featherX - featherLength * 0.12, featherY + featherLength * 0.22);
-          ctx.lineTo(featherX - featherLength * 0.18, featherY + featherLength * 0.16);
-        }
-      }
-      
-      // Secondary feathers - more decorative and defined
-      for (let i = 1; i <= 5; i++) {
-        const featherX = -this.size * (3.0 + i * 0.6);
-        const featherY = -this.size * wingFlap * (0.5 - i * 0.1);
-        
-        ctx.lineTo(featherX, featherY);
-        ctx.lineTo(featherX - this.size * 0.25, featherY + this.size * 0.18);
-      }
-      
-      ctx.lineTo(-this.size * 6.0, -this.size * 0.2);
-      ctx.lineTo(-this.size * 5.5, this.size * 0.2);
-      ctx.lineTo(-this.size * 4.0, this.size * 0.1);
-      ctx.lineTo(-this.size * 2.0, this.size * 0.3);
+      // Draw the main wing membrane
+      ctx.lineTo(-this.size * 7.0, this.size * 0.2);
+      ctx.lineTo(-this.size * 5.0, this.size * 0.3);
+      ctx.lineTo(-this.size * 3.0, this.size * 0.2);
       ctx.lineTo(-this.size * 0.5, this.size * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Add bone structure - more realistic
+      ctx.strokeStyle = 'rgba(80, 40, 0, 0.7)';
+      ctx.lineWidth = this.size / 20;
+      
+      // Main "arm" bone
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
+      ctx.bezierCurveTo(
+        -this.size * 2.5, -this.size * 3.0 * wingFlap,
+        -this.size * 4.5, -this.size * 2.5 * wingFlap,
+        -this.size * 7.0, -this.size * 1.0 * wingFlap
+      );
+      ctx.stroke();
+      
+      // "Finger" bones
+      for (let i = 1; i <= 4; i++) {
+        const startX = -this.size * (1.5 + i * 1.0);
+        const startY = -this.size * (1.5 + i * 0.3) * wingFlap;
+        const endX = -this.size * (3.5 + i * 1.0);
+        const endY = this.size * (0.1 + i * 0.05);
+        
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.quadraticCurveTo(
+          (startX + endX) / 2, (startY + endY) / 2 - this.size * 0.5,
+          endX, endY
+        );
+        ctx.stroke();
+      }
+      
+      // Add membrane texture - veins
+      ctx.strokeStyle = 'rgba(120, 60, 0, 0.4)';
+      ctx.lineWidth = this.size / 40;
+      
+      for (let i = 0; i < 12; i++) {
+        const startX = -this.size * (1.0 + i * 0.5);
+        const startY = -this.size * Math.max(0.3, 2.0 * wingFlap - i * 0.2);
+        const controlX = startX - this.size * 0.8;
+        const controlY = (startY + this.size * 0.2) / 2;
+        const endX = startX - this.size * 1.5;
+        const endY = Math.min(this.size * 0.2, startY + this.size * 0.5);
+        
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.quadraticCurveTo(controlX, controlY, endX, endY);
+        ctx.stroke();
+      }
     } else {
-      // Wing down position - still majestic but more compact
+      // Wing down position - folded but still beast-like
       ctx.bezierCurveTo(
         -this.size * 2.5, this.size * 0.8 * -wingFlap,
         -this.size * 5, this.size * 0.5 * -wingFlap,
         -this.size * 6.5, this.size * 0.3 * -wingFlap
       );
       
-      // Subtle feather details even when wing is down
-      for (let i = 1; i <= 6; i++) {
-        const featherX = -this.size * (1.5 + i * 0.8);
-        ctx.lineTo(featherX, this.size * 0.15);
-        ctx.lineTo(featherX - this.size * 0.3, this.size * 0.1);
-      }
-      
+      // Complete the wing shape
+      ctx.lineTo(-this.size * 6.5, this.size * 0.4);
+      ctx.lineTo(-this.size * 4.0, this.size * 0.3);
+      ctx.lineTo(-this.size * 2.0, this.size * 0.2);
       ctx.lineTo(-this.size * 0.5, this.size * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Add folded bone structure
+      ctx.strokeStyle = 'rgba(80, 40, 0, 0.7)';
+      ctx.lineWidth = this.size / 25;
+      
+      // Main "arm" bone
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
+      ctx.bezierCurveTo(
+        -this.size * 2.0, this.size * 0.6 * -wingFlap,
+        -this.size * 4.0, this.size * 0.4 * -wingFlap,
+        -this.size * 6.5, this.size * 0.3 * -wingFlap
+      );
+      ctx.stroke();
+      
+      // Folded "finger" bones
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(-this.size * (2.0 + i * 1.0), this.size * 0.05);
+        ctx.lineTo(-this.size * (2.5 + i * 1.0), this.size * 0.15);
+        ctx.stroke();
+      }
     }
     
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
     
     // Wing decorative patterns - enhanced with more intricate designs
     if (wingFlap > 0) {
@@ -1613,94 +1776,124 @@ export class Bird {
     ctx.fill();
     ctx.stroke();
     
-    // Ornate tail - long and decorative with enhanced features
-    // Create tail gradient for more majestic appearance
+    // Reptilian tail - long, spiked and menacing
+    // Create tail gradient for more beast-like appearance
     const tailGradient = ctx.createLinearGradient(
       -this.size * 2.0, this.size * 0.2,
-      -this.size * 5.0, this.size * 0.2
+      -this.size * 6.0, this.size * 0.2
     );
-    tailGradient.addColorStop(0, this.color);
-    tailGradient.addColorStop(0.7, this.color);
-    tailGradient.addColorStop(1, 'rgba(255, 240, 150, 0.9)');
+    tailGradient.addColorStop(0, 'rgba(150, 80, 0, 0.95)');
+    tailGradient.addColorStop(0.4, 'rgba(120, 60, 0, 0.95)');
+    tailGradient.addColorStop(0.7, 'rgba(100, 50, 0, 0.95)');
+    tailGradient.addColorStop(1, 'rgba(80, 40, 0, 0.95)');
     
     ctx.fillStyle = tailGradient;
     ctx.beginPath();
     ctx.moveTo(-this.size * 2.0, this.size * 0.2);
     
-    // Main tail structure - longer and more majestic
-    ctx.lineTo(-this.size * 5.2, -this.size * 0.3);
-    ctx.lineTo(-this.size * 5.7, 0);
-    ctx.lineTo(-this.size * 5.2, this.size * 0.3);
+    // Main tail structure - segmented reptilian tail
+    // Base of the tail
+    ctx.lineTo(-this.size * 2.5, -this.size * 0.3);
+    ctx.lineTo(-this.size * 3.0, -this.size * 0.4);
+    ctx.lineTo(-this.size * 3.5, -this.size * 0.3);
+    ctx.lineTo(-this.size * 4.0, -this.size * 0.2);
+    ctx.lineTo(-this.size * 4.5, -this.size * 0.1);
+    ctx.lineTo(-this.size * 5.0, 0);
+    ctx.lineTo(-this.size * 5.5, this.size * 0.1);
+    ctx.lineTo(-this.size * 6.0, this.size * 0.2);
     
-    // Tail feathers with detailed structure - more ornate
-    for (let i = 0; i < 7; i++) {
-      const angle = (i - 3) * 0.12;
-      const length = this.size * (4.2 + Math.cos(angle) * 0.5);
+    // Bottom of the tail
+    ctx.lineTo(-this.size * 5.5, this.size * 0.3);
+    ctx.lineTo(-this.size * 5.0, this.size * 0.4);
+    ctx.lineTo(-this.size * 4.5, this.size * 0.5);
+    ctx.lineTo(-this.size * 4.0, this.size * 0.6);
+    ctx.lineTo(-this.size * 3.5, this.size * 0.5);
+    ctx.lineTo(-this.size * 3.0, this.size * 0.4);
+    ctx.lineTo(-this.size * 2.5, this.size * 0.3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Add tail segments/scales
+    ctx.strokeStyle = 'rgba(80, 40, 0, 0.7)';
+    ctx.lineWidth = this.size / 30;
+    
+    for (let i = 1; i <= 8; i++) {
+      const segmentX = -this.size * (2.0 + i * 0.5);
       
-      ctx.lineTo(
-        -this.size * 2.0 - length * Math.cos(angle),
-        this.size * 0.2 + length * Math.sin(angle)
+      ctx.beginPath();
+      ctx.moveTo(segmentX, -this.size * 0.3);
+      ctx.quadraticCurveTo(
+        segmentX + this.size * 0.1, 0,
+        segmentX, this.size * 0.3
       );
-      
-      // Create gaps between feathers for more detail
-      if (i < 6) {
-        const nextAngle = (i - 2.5) * 0.12;
-        const nextLength = this.size * (4.0 + Math.cos(nextAngle) * 0.5);
-        
-        ctx.lineTo(
-          -this.size * 2.0 - nextLength * Math.cos(nextAngle),
-          this.size * 0.2 + nextLength * Math.sin(nextAngle)
-        );
-      }
+      ctx.stroke();
     }
     
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    // Add menacing spikes along the tail
+    ctx.fillStyle = 'rgba(100, 50, 0, 0.9)';
     
-    // Tail decorative patterns - more intricate
-    ctx.fillStyle = this.accentColor;
-    
-    // Main tail pattern - enhanced design
-    ctx.beginPath();
-    ctx.moveTo(-this.size * 3.0, this.size * 0.1);
-    ctx.lineTo(-this.size * 4.5, -this.size * 0.2);
-    ctx.lineTo(-this.size * 4.8, 0);
-    ctx.lineTo(-this.size * 4.5, this.size * 0.2);
-    ctx.lineTo(-this.size * 3.0, this.size * 0.1);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    
-    // Circular tail patterns with more detail
-    for (let i = 0; i < 3; i++) {
-      const offsetX = i * this.size * 0.8;
+    for (let i = 0; i < 6; i++) {
+      const spikeBaseX = -this.size * (2.5 + i * 0.6);
+      const spikeBaseY = -this.size * 0.3;
+      const spikeHeight = this.size * (0.5 + Math.random() * 0.3);
+      const spikeWidth = this.size * 0.15;
       
-      // Main circle
+      // Create sharp spike
       ctx.beginPath();
-      ctx.arc(
-        -this.size * (3.5 + offsetX), 
-        this.size * 0.1, 
-        this.size * 0.25, 
-        0, 
-        Math.PI * 2
-      );
+      ctx.moveTo(spikeBaseX - spikeWidth, spikeBaseY);
+      ctx.lineTo(spikeBaseX, spikeBaseY - spikeHeight);
+      ctx.lineTo(spikeBaseX + spikeWidth, spikeBaseY);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
+    }
+    
+    // Add tail tip spikes - more threatening
+    const tipX = -this.size * 6.0;
+    const tipY = this.size * 0.2;
+    
+    // Create a cluster of spikes at the tail tip
+    for (let i = 0; i < 3; i++) {
+      const angle = (i - 1) * Math.PI / 6;
+      const spikeLength = this.size * (0.7 + Math.random() * 0.3);
       
-      // Add decorative inner circle
-      if (i === 0) {
-        ctx.fillStyle = 'rgba(255, 240, 150, 0.9)';
-        ctx.beginPath();
-        ctx.arc(
-          -this.size * (3.5 + offsetX), 
-          this.size * 0.1, 
-          this.size * 0.12, 
-          0, 
-          Math.PI * 2
-        );
-        ctx.fill();
-      }
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(
+        tipX - Math.cos(angle) * spikeLength,
+        tipY + Math.sin(angle) * spikeLength
+      );
+      ctx.lineTo(
+        tipX - Math.cos(angle + 0.1) * (spikeLength * 0.8),
+        tipY + Math.sin(angle + 0.1) * (spikeLength * 0.8)
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    
+    // Add armored plates/scales along the tail
+    ctx.fillStyle = 'rgba(180, 100, 0, 0.7)';
+    
+    for (let i = 0; i < 5; i++) {
+      const plateX = -this.size * (3.0 + i * 0.7);
+      const plateY = this.size * 0.1;
+      const plateSize = this.size * (0.3 - i * 0.02);
+      
+      // Diamond-shaped armor plate
+      ctx.beginPath();
+      ctx.moveTo(plateX, plateY - plateSize);
+      ctx.lineTo(plateX + plateSize, plateY);
+      ctx.lineTo(plateX, plateY + plateSize);
+      ctx.lineTo(plateX - plateSize, plateY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
     }
     
     // Powerful legs and talons
