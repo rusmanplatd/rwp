@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" fill="#27AE60" rx="20" ry="20"/>
+  <path d="M128 30c-54.124 0-98 43.876-98 98s43.876 98 98 98 98-43.876 98-98-43.876-98-98-98zm39.848 136.508l-14.107-5.852-9.746 23.127-14.135-5.824 9.745-23.127-28.655-11.87-7.536 17.82-14.136-5.853 18.466-43.873 14.136 5.852 6.63 15.766 28.655 11.87 6.63-15.766 14.107 5.853-9.054 21.847z" fill="#2ECC71"/>
+  <path d="M167.848 166.508l-14.107-5.852-9.746 23.127-14.135-5.824 9.745-23.127-28.655-11.87-7.536 17.82-14.136-5.853 18.466-43.873 14.136 5.852 6.63 15.766 28.655 11.87 6.63-15.766 14.107 5.853-9.054 21.847z" fill="#FFFFFF"/>
+  
+  <!-- Checkmark icon to represent best practices -->
+  <path d="M85 128l30 30 60-60" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Organization structure icon -->
+  <rect x="160" y="80" width="15" height="15" fill="#FFFFFF" rx="2" ry="2"/>
+  <rect x="160" y="105" width="15" height="15" fill="#FFFFFF" rx="2" ry="2"/>
+  <rect x="160" y="130" width="15" height="15" fill="#FFFFFF" rx="2" ry="2"/>
+  <line x1="155" y1="87" x2="145" y2="87" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="155" y1="112" x2="145" y2="112" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="155" y1="137" x2="145" y2="137" stroke="#FFFFFF" stroke-width="3"/>
+</svg> 
