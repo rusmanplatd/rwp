@@ -6,12 +6,14 @@ interface Particles3DProps {
   count?: number;
   size?: number;
   isDarkTheme?: boolean;
+  themeTransition?: number; // 0 = light, 1 = dark
 }
 
 export function Particles3D({ 
   count = 100,
   size = 0.05,
-  isDarkTheme = false
+  isDarkTheme = false,
+  themeTransition = isDarkTheme ? 1 : 0
 }: Particles3DProps) {
   const { scene } = useThree();
   const [particles, setParticles] = useState<THREE.Points | null>(null);
@@ -53,9 +55,14 @@ export function Particles3D({
     particleGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
     particleGeometry.setAttribute('lifetime', new THREE.BufferAttribute(lifetimes, 1));
     
+    // Interpolate particle color based on theme transition
+    const lightColor = new THREE.Color(0xFFFFFF); // White
+    const darkColor = new THREE.Color(0xAAAAAA); // Light gray
+    const particleColor = lightColor.clone().lerp(darkColor, themeTransition);
+    
     // Create particle material
     const particleMaterial = new THREE.PointsMaterial({
-      color: isDarkTheme ? 0xAAAAAA : 0xFFFFFF,
+      color: particleColor,
       size: size,
       transparent: true,
       opacity: 0.4,
@@ -82,7 +89,7 @@ export function Particles3D({
         particleMaterial.dispose();
       }
     };
-  }, [scene, count, size, isDarkTheme]);
+  }, [scene, count, size, themeTransition]);
   
   // Animate particles
   useFrame((_, delta) => {

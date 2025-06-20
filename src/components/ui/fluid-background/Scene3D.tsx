@@ -14,6 +14,7 @@ interface Scene3DProps {
   boatCount?: number;
   birdCount?: number;
   isDarkTheme?: boolean;
+  themeTransition?: number; // 0 = light, 1 = dark
 }
 
 export function Scene3D({
@@ -21,7 +22,8 @@ export function Scene3D({
   amplitude = 0.75,
   boatCount = 15,
   birdCount = 8,
-  isDarkTheme = false
+  isDarkTheme = false,
+  themeTransition = isDarkTheme ? 1 : 0
 }: Scene3DProps) {
   // Create multiple boats
   const boats = Array.from({ length: boatCount }).map((_, index) => {
@@ -73,21 +75,31 @@ export function Scene3D({
     );
   });
   
+  // Calculate light intensity based on theme transition
+  const ambientIntensity = 0.6 - (themeTransition * 0.3); // 0.6 for light, 0.3 for dark
+  const directionalIntensity = 1.2 - (themeTransition * 0.4); // 1.2 for light, 0.8 for dark
+  
+  // Interpolate colors for directional light
+  const lightR = 255 - (themeTransition * (255 - 136));
+  const lightG = 255 - (themeTransition * (255 - 153));
+  const lightB = 255 - (themeTransition * (255 - 187));
+  const lightColor = `rgb(${Math.round(lightR)}, ${Math.round(lightG)}, ${Math.round(lightB)})`;
+
   return (
     <Canvas style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
       {/* Camera setup */}
       <PerspectiveCamera makeDefault position={[0, 2, 5]} fov={60} />
       
       {/* Environment lighting */}
-      <ambientLight intensity={isDarkTheme ? 0.3 : 0.6} />
+      <ambientLight intensity={ambientIntensity} />
       <directionalLight 
         position={[1, 8, 2]} 
-        intensity={isDarkTheme ? 0.8 : 1.2} 
-        color={isDarkTheme ? '#8899bb' : '#ffffff'} 
+        intensity={directionalIntensity} 
+        color={lightColor} 
       />
       
       {/* Skybox */}
-      <Skybox3D isDarkTheme={isDarkTheme} />
+      <Skybox3D isDarkTheme={isDarkTheme} themeTransition={themeTransition} />
       
       {/* Water surface */}
       <Water3D 
@@ -96,6 +108,7 @@ export function Scene3D({
         speed={speed}
         amplitude={amplitude}
         isDarkTheme={isDarkTheme}
+        themeTransition={themeTransition}
       />
       
       {/* Add all scene elements */}
@@ -104,7 +117,7 @@ export function Scene3D({
       {fishes}
       
       {/* Atmospheric particles */}
-      <Particles3D count={80} isDarkTheme={isDarkTheme} />
+      <Particles3D count={80} isDarkTheme={isDarkTheme} themeTransition={themeTransition} />
     </Canvas>
   );
 } 

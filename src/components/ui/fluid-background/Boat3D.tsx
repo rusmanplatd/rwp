@@ -7,13 +7,15 @@ interface Boat3DProps {
   scale?: number;
   speed?: number;
   isDarkTheme?: boolean;
+  themeTransition?: number; // 0 = light, 1 = dark
 }
 
 export function Boat3D({ 
   position = [0, 0, 0], 
   scale = 0.05,
   speed = 0.2,
-  isDarkTheme = false
+  isDarkTheme = false,
+  themeTransition = isDarkTheme ? 1 : 0
 }: Boat3DProps) {
   const { scene } = useThree();
   const [boatModel, setBoatModel] = useState<THREE.Group | null>(null);
@@ -24,10 +26,29 @@ export function Boat3D({
     const createSimpleBoat = () => {
       const group = new THREE.Group();
       
+      // Interpolate boat colors based on theme transition
+      const lightHullColor = 0x8B4513; // Brown
+      const darkHullColor = 0x444444; // Dark gray
+      const lightDeckColor = 0xA0522D; // Sienna
+      const darkDeckColor = 0x666666; // Gray
+      const lightMastColor = 0xA0522D; // Sienna
+      const darkMastColor = 0x777777; // Light gray
+      const lightSailColor = 0xFFFFFF; // White
+      const darkSailColor = 0xCCCCCC; // Light gray
+      const lightDetailColor = 0x8B4513; // Brown
+      const darkDetailColor = 0x555555; // Gray
+      
+      // Calculate interpolated colors
+      const hullColorValue = Math.round(lightHullColor * (1 - themeTransition) + darkHullColor * themeTransition);
+      const deckColorValue = Math.round(lightDeckColor * (1 - themeTransition) + darkDeckColor * themeTransition);
+      const mastColorValue = Math.round(lightMastColor * (1 - themeTransition) + darkMastColor * themeTransition);
+      const sailColorValue = Math.round(lightSailColor * (1 - themeTransition) + darkSailColor * themeTransition);
+      const detailColorValue = Math.round(lightDetailColor * (1 - themeTransition) + darkDetailColor * themeTransition);
+      
       // Boat hull
       const hullGeometry = new THREE.BoxGeometry(1, 0.3, 2);
       const hullMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x444444 : 0x8B4513,
+        color: hullColorValue,
         roughness: 0.7,
         metalness: 0.2
       });
@@ -38,7 +59,7 @@ export function Boat3D({
       // Boat deck
       const deckGeometry = new THREE.BoxGeometry(0.8, 0.1, 1.8);
       const deckMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x666666 : 0xA0522D,
+        color: deckColorValue,
         roughness: 0.8,
         metalness: 0.1
       });
@@ -49,7 +70,7 @@ export function Boat3D({
       // Boat mast
       const mastGeometry = new THREE.CylinderGeometry(0.03, 0.03, 1.2, 8);
       const mastMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x777777 : 0xA0522D,
+        color: mastColorValue,
         roughness: 0.7,
         metalness: 0.1
       });
@@ -60,7 +81,7 @@ export function Boat3D({
       // Boat sail
       const sailGeometry = new THREE.PlaneGeometry(0.8, 1);
       const sailMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0xCCCCCC : 0xFFFFFF,
+        color: sailColorValue,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.9,
@@ -75,7 +96,7 @@ export function Boat3D({
       // Add some details
       const detailGeometry = new THREE.BoxGeometry(0.4, 0.15, 0.4);
       const detailMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x555555 : 0x8B4513,
+        color: detailColorValue,
         roughness: 0.7,
         metalness: 0.2
       });
@@ -107,7 +128,7 @@ export function Boat3D({
         });
       }
     };
-  }, [scene, position, scale, isDarkTheme]);
+  }, [scene, position, scale, themeTransition]);
   
   // Animate boat
   useFrame((_, delta) => {

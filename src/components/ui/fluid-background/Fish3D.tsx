@@ -7,13 +7,15 @@ interface Fish3DProps {
   scale?: number;
   jumpDelay?: number;
   isDarkTheme?: boolean;
+  themeTransition?: number; // 0 = light, 1 = dark
 }
 
 export function Fish3D({ 
   position = [0, 0, 0], 
   scale = 0.04,
   jumpDelay = 0,
-  isDarkTheme = false
+  isDarkTheme = false,
+  themeTransition = isDarkTheme ? 1 : 0
 }: Fish3DProps) {
   const { scene } = useThree();
   const [fishModel, setFishModel] = useState<THREE.Group | null>(null);
@@ -31,10 +33,20 @@ export function Fish3D({
     const createFish = () => {
       const group = new THREE.Group();
       
+      // Interpolate fish colors based on theme transition
+      const lightBodyColor = 0x00AAFF; // Bright blue
+      const darkBodyColor = 0x4488FF; // Blue
+      const lightTailColor = 0x0099EE; // Blue
+      const darkTailColor = 0x3377EE; // Blue
+      
+      // Calculate interpolated colors
+      const bodyColorValue = Math.round(lightBodyColor * (1 - themeTransition) + darkBodyColor * themeTransition);
+      const tailColorValue = Math.round(lightTailColor * (1 - themeTransition) + darkTailColor * themeTransition);
+      
       // Fish body
       const bodyGeometry = new THREE.ConeGeometry(0.1, 0.4, 8);
       const bodyMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x4488FF : 0x00AAFF,
+        color: bodyColorValue,
         roughness: 0.6,
         metalness: 0.3
       });
@@ -45,7 +57,7 @@ export function Fish3D({
       // Fish tail
       const tailGeometry = new THREE.ConeGeometry(0.08, 0.15, 8);
       const tailMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x3377EE : 0x0099EE,
+        color: tailColorValue,
         roughness: 0.6,
         metalness: 0.3
       });
@@ -58,7 +70,7 @@ export function Fish3D({
       // Fish fins
       const finGeometry = new THREE.PlaneGeometry(0.15, 0.08);
       const finMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x4488FF : 0x00AAFF,
+        color: bodyColorValue,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.9,
@@ -105,7 +117,7 @@ export function Fish3D({
         });
       }
     };
-  }, [scene, position, scale, isDarkTheme]);
+  }, [scene, position, scale, themeTransition]);
   
   // Animate fish jump
   useFrame(() => {

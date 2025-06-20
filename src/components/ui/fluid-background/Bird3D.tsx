@@ -7,13 +7,15 @@ interface Bird3DProps {
   scale?: number;
   speed?: number;
   isDarkTheme?: boolean;
+  themeTransition?: number; // 0 = light, 1 = dark
 }
 
 export function Bird3D({ 
   position = [0, 2, 0], 
   scale = 0.03,
   speed = 0.3,
-  isDarkTheme = false
+  isDarkTheme = false,
+  themeTransition = isDarkTheme ? 1 : 0
 }: Bird3DProps) {
   const { scene } = useThree();
   const [birdModel, setBirdModel] = useState<THREE.Group | null>(null);
@@ -30,10 +32,20 @@ export function Bird3D({
     const createBird = () => {
       const group = new THREE.Group();
       
+      // Interpolate bird colors based on theme transition
+      const lightBodyColor = 0x333333; // Dark gray
+      const darkBodyColor = 0x999999; // Light gray
+      const lightWingColor = 0x444444; // Dark gray
+      const darkWingColor = 0x888888; // Light gray
+      
+      // Calculate interpolated colors
+      const bodyColorValue = Math.round(lightBodyColor * (1 - themeTransition) + darkBodyColor * themeTransition);
+      const wingColorValue = Math.round(lightWingColor * (1 - themeTransition) + darkWingColor * themeTransition);
+      
       // Bird body
       const bodyGeometry = new THREE.ConeGeometry(0.05, 0.2, 8);
       const bodyMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x999999 : 0x333333,
+        color: bodyColorValue,
         roughness: 0.8,
         metalness: 0.1
       });
@@ -45,7 +57,7 @@ export function Bird3D({
       // Bird head
       const headGeometry = new THREE.SphereGeometry(0.05, 8, 8);
       const headMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x999999 : 0x333333,
+        color: bodyColorValue,
         roughness: 0.8,
         metalness: 0.1
       });
@@ -57,7 +69,7 @@ export function Bird3D({
       // Bird wings - left and right
       const wingGeometry = new THREE.PlaneGeometry(0.2, 0.1);
       const wingMaterial = new THREE.MeshStandardMaterial({ 
-        color: isDarkTheme ? 0x888888 : 0x444444,
+        color: wingColorValue,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.9,
@@ -103,7 +115,7 @@ export function Bird3D({
         });
       }
     };
-  }, [scene, position, scale, isDarkTheme]);
+  }, [scene, position, scale, themeTransition]);
   
   // Animate bird
   useFrame(() => {
