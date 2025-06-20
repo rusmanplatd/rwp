@@ -65,8 +65,7 @@ export class Bird {
     this.verticalOffset = Math.random() * Math.PI * 2;
     
     // Different bird types (0-5) - Added Garuda as type 5
-    // Make Garuda extremely rare (only 1% chance) to make it more special and beast-like
-    const garudaChance = 0.01;
+    const garudaChance = 0.1;
     this.birdType = Math.random() < garudaChance ? 5 : Math.floor(Math.random() * 5);
     
     // Set realistic seabird colors based on theme
@@ -1560,7 +1559,7 @@ export class Bird {
     }
     
     // Beast-like wings with leathery texture and bone structure
-    // Create wing gradient for more realistic, leathery appearance
+    // Create wing gradient for more realistic, leathery appearance with proper perspective
     const wingGradient = ctx.createLinearGradient(
       -this.size * 3.0, -this.size * 2.0,
       -this.size * 3.0, this.size * 0.5
@@ -1570,69 +1569,85 @@ export class Bird {
     wingGradient.addColorStop(0.7, 'rgba(120, 60, 0, 0.95)');
     wingGradient.addColorStop(1, 'rgba(100, 40, 0, 0.95)');
     
-    // Main wing structure - more bat/dragon-like
+    // Main wing structure - more bat/dragon-like with proper perspective
     ctx.fillStyle = wingGradient;
     ctx.beginPath();
     ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
     
     if (wingFlap > 0) {
-      // Wing up position - beast-like spread with bone structure
+      // Wing up position - beast-like spread with proper perspective
+      // Adjust curve to show proper wing perspective - higher at shoulder, tapering outward
       ctx.bezierCurveTo(
-        -this.size * 2.5, -this.size * 3.4 * wingFlap,
-        -this.size * 5, -this.size * 2.8 * wingFlap,
-        -this.size * 7.0, -this.size * 1.0 * wingFlap
+        -this.size * 2.0, -this.size * 3.6 * wingFlap, // Higher curve near body
+        -this.size * 4.5, -this.size * 2.4 * wingFlap, // Middle section with less height
+        -this.size * 7.0, -this.size * 0.8 * wingFlap  // Wing tip lower for proper perspective
       );
       
-      // Draw the main wing membrane
+      // Draw the main wing membrane with perspective-correct bottom curve
       ctx.lineTo(-this.size * 7.0, this.size * 0.2);
-      ctx.lineTo(-this.size * 5.0, this.size * 0.3);
-      ctx.lineTo(-this.size * 3.0, this.size * 0.2);
+      // Create a more natural curve for the bottom edge of the wing
+      ctx.bezierCurveTo(
+        -this.size * 5.5, this.size * 0.1,  // Control point 1
+        -this.size * 4.0, this.size * 0.25, // Control point 2
+        -this.size * 2.5, this.size * 0.15  // End point
+      );
       ctx.lineTo(-this.size * 0.5, this.size * 0.2);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       
-      // Add bone structure - more realistic
+      // Add bone structure with proper perspective
       ctx.strokeStyle = 'rgba(80, 40, 0, 0.7)';
       ctx.lineWidth = this.size / 20;
       
-      // Main "arm" bone
+      // Main "arm" bone with proper curve
       ctx.beginPath();
       ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
       ctx.bezierCurveTo(
-        -this.size * 2.5, -this.size * 3.0 * wingFlap,
-        -this.size * 4.5, -this.size * 2.5 * wingFlap,
-        -this.size * 7.0, -this.size * 1.0 * wingFlap
+        -this.size * 2.0, -this.size * 3.2 * wingFlap,
+        -this.size * 4.5, -this.size * 2.2 * wingFlap,
+        -this.size * 7.0, -this.size * 0.8 * wingFlap
       );
       ctx.stroke();
       
-      // "Finger" bones
+      // "Finger" bones with perspective-correct angles
       for (let i = 1; i <= 4; i++) {
-        const startX = -this.size * (1.5 + i * 1.0);
-        const startY = -this.size * (1.5 + i * 0.3) * wingFlap;
-        const endX = -this.size * (3.5 + i * 1.0);
-        const endY = this.size * (0.1 + i * 0.05);
+        // Adjust starting points to follow main bone curve
+        const startX = -this.size * (1.5 + i * 1.2);
+        const startY = -this.size * (3.2 - i * 0.6) * wingFlap;
+        
+        // Adjust ending points to create proper fan shape
+        const endX = -this.size * (3.5 + i * 0.9);
+        const endY = this.size * (0.05 + i * 0.04);
         
         ctx.beginPath();
         ctx.moveTo(startX, startY);
-        ctx.quadraticCurveTo(
-          (startX + endX) / 2, (startY + endY) / 2 - this.size * 0.5,
-          endX, endY
-        );
+        // Adjust control point for more natural curve
+        const controlX = (startX + endX) / 2 - this.size * 0.3;
+        const controlY = (startY + endY) / 2 - this.size * (0.4 - i * 0.08);
+        
+        ctx.quadraticCurveTo(controlX, controlY, endX, endY);
         ctx.stroke();
       }
       
-      // Add membrane texture - veins
+      // Add membrane texture - veins with proper perspective
       ctx.strokeStyle = 'rgba(120, 60, 0, 0.4)';
       ctx.lineWidth = this.size / 40;
       
-      for (let i = 0; i < 12; i++) {
-        const startX = -this.size * (1.0 + i * 0.5);
-        const startY = -this.size * Math.max(0.3, 2.0 * wingFlap - i * 0.2);
-        const controlX = startX - this.size * 0.8;
-        const controlY = (startY + this.size * 0.2) / 2;
-        const endX = startX - this.size * 1.5;
-        const endY = Math.min(this.size * 0.2, startY + this.size * 0.5);
+      // Create more natural vein patterns that follow wing curvature
+      for (let i = 0; i < 15; i++) {
+        // Adjust starting points to follow the wing's curve
+        const progress = i / 14; // 0 to 1 representing position along wing
+        const startX = -this.size * (1.0 + progress * 6.0);
+        const startY = -this.size * (3.0 - progress * 2.2) * wingFlap * (1 - progress * 0.8);
+        
+        // Create veins that curve toward the trailing edge
+        const endX = startX - this.size * (1.0 - progress * 0.5);
+        const endY = Math.min(this.size * 0.15, startY + this.size * (0.8 + progress * 0.8));
+        
+        // Control point for natural curve
+        const controlX = startX - this.size * 0.5;
+        const controlY = (startY + endY) / 2 - this.size * 0.1 * (1 - progress);
         
         ctx.beginPath();
         ctx.moveTo(startX, startY);
@@ -1640,41 +1655,77 @@ export class Bird {
         ctx.stroke();
       }
     } else {
-      // Wing down position - folded but still beast-like
+      // Wing down position - folded with proper perspective
+      // Create a more natural folded wing curve that follows body contour
       ctx.bezierCurveTo(
-        -this.size * 2.5, this.size * 0.8 * -wingFlap,
-        -this.size * 5, this.size * 0.5 * -wingFlap,
-        -this.size * 6.5, this.size * 0.3 * -wingFlap
+        -this.size * 2.0, this.size * 0.6 * -wingFlap, // Higher near body
+        -this.size * 4.0, this.size * 0.4 * -wingFlap, // Middle section
+        -this.size * 6.5, this.size * 0.2 * -wingFlap  // Wing tip slightly raised
       );
       
-      // Complete the wing shape
-      ctx.lineTo(-this.size * 6.5, this.size * 0.4);
-      ctx.lineTo(-this.size * 4.0, this.size * 0.3);
-      ctx.lineTo(-this.size * 2.0, this.size * 0.2);
+      // Complete the wing shape with a natural curve
+      ctx.lineTo(-this.size * 6.5, this.size * 0.3);
+      // Create a more natural curve for bottom edge of folded wing
+      ctx.bezierCurveTo(
+        -this.size * 5.0, this.size * 0.35, // Control point 1
+        -this.size * 3.5, this.size * 0.3,  // Control point 2
+        -this.size * 2.0, this.size * 0.25  // End point
+      );
       ctx.lineTo(-this.size * 0.5, this.size * 0.2);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       
-      // Add folded bone structure
+      // Add folded bone structure with proper perspective
       ctx.strokeStyle = 'rgba(80, 40, 0, 0.7)';
       ctx.lineWidth = this.size / 25;
       
-      // Main "arm" bone
+      // Main "arm" bone with natural curve following body
       ctx.beginPath();
       ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
       ctx.bezierCurveTo(
-        -this.size * 2.0, this.size * 0.6 * -wingFlap,
-        -this.size * 4.0, this.size * 0.4 * -wingFlap,
-        -this.size * 6.5, this.size * 0.3 * -wingFlap
+        -this.size * 2.0, this.size * 0.4 * -wingFlap,
+        -this.size * 4.0, this.size * 0.3 * -wingFlap,
+        -this.size * 6.5, this.size * 0.2 * -wingFlap
       );
       ctx.stroke();
       
-      // Folded "finger" bones
-      for (let i = 1; i <= 3; i++) {
+      // Folded "finger" bones with proper perspective
+      for (let i = 1; i <= 4; i++) {
+        // Create more natural folded finger bones
+        const startX = -this.size * (1.8 + i * 1.1);
+        const startY = this.size * (0.0 - wingFlap * 0.1);
+        const length = this.size * (0.6 + i * 0.1);
+        const angle = Math.PI * (0.3 - i * 0.03);
+        
         ctx.beginPath();
-        ctx.moveTo(-this.size * (2.0 + i * 1.0), this.size * 0.05);
-        ctx.lineTo(-this.size * (2.5 + i * 1.0), this.size * 0.15);
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(
+          startX + Math.cos(angle) * length,
+          startY + Math.sin(angle) * length
+        );
+        ctx.stroke();
+      }
+      
+      // Add folded membrane texture
+      ctx.strokeStyle = 'rgba(120, 60, 0, 0.3)';
+      ctx.lineWidth = this.size / 50;
+      
+      // Create subtle folded membrane wrinkles
+      for (let i = 0; i < 8; i++) {
+        const startX = -this.size * (2.0 + i * 0.6);
+        const endX = -this.size * (2.5 + i * 0.7);
+        const y = this.size * (0.15 - i * 0.01);
+        const controlY = y - this.size * 0.1;
+        
+        ctx.beginPath();
+        ctx.moveTo(startX, y);
+        ctx.quadraticCurveTo(
+          (startX + endX) / 2,
+          controlY,
+          endX,
+          y
+        );
         ctx.stroke();
       }
     }
@@ -1741,33 +1792,89 @@ export class Bird {
       }
     }
     
-    // Second wing (partially visible behind body)
-    ctx.fillStyle = wingGradient;
+    // Draw body again to create proper layering for 3D effect
+    // This ensures the body appears in front of the left wing but behind the right wing
+    const bodyGradient = ctx.createRadialGradient(
+      0, 0, 0,
+      0, 0, this.size * 2.2
+    );
+    bodyGradient.addColorStop(0, this.color);
+    bodyGradient.addColorStop(0.7, 'rgba(200, 150, 0, 0.95)');
+    bodyGradient.addColorStop(1, 'rgba(150, 100, 0, 0.9)');
+    
+    ctx.fillStyle = bodyGradient;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 2.2, this.size * 1.3, Math.PI * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Second wing (only small portion visible behind body for 3D effect)
+    // Create a darker gradient for the second wing to enhance depth perception
+    const secondWingGradient = ctx.createLinearGradient(
+      this.size * 1.0, -this.size * 1.5,
+      this.size * 3.0, this.size * 0.5
+    );
+    secondWingGradient.addColorStop(0, 'rgba(140, 80, 0, 0.8)');
+    secondWingGradient.addColorStop(0.4, 'rgba(110, 60, 0, 0.8)');
+    secondWingGradient.addColorStop(0.7, 'rgba(90, 45, 0, 0.8)');
+    secondWingGradient.addColorStop(1, 'rgba(70, 30, 0, 0.8)');
+    
+    // Save context to create clipping region
+    ctx.save();
+    
+    // Create clipping region to only show part of the wing
+    // This simulates the 3D effect where only a portion of the rear wing is visible
+    ctx.beginPath();
+    
+    if (wingFlap > 0) {
+      // When wing is up, show a small portion on the upper right side
+      ctx.moveTo(this.size * 0.8, -this.size * 0.5);
+      ctx.lineTo(this.size * 2.0, -this.size * 2.0 * wingFlap);
+      ctx.lineTo(this.size * 3.0, -this.size * 1.0 * wingFlap);
+      ctx.lineTo(this.size * 2.0, this.size * 0.0);
+      ctx.lineTo(this.size * 0.8, this.size * 0.2);
+    } else {
+      // When wing is down, show a small portion on the right side
+      ctx.moveTo(this.size * 0.8, -this.size * 0.5);
+      ctx.lineTo(this.size * 1.5, -this.size * 0.2);
+      ctx.lineTo(this.size * 2.5, this.size * 0.1);
+      ctx.lineTo(this.size * 2.0, this.size * 0.3);
+      ctx.lineTo(this.size * 0.8, this.size * 0.2);
+    }
+    
+    ctx.closePath();
+    ctx.clip();
+    
+    // Draw the actual wing (will only be visible in the clipped region)
+    ctx.fillStyle = secondWingGradient;
     ctx.beginPath();
     ctx.moveTo(this.size * 0.5, -this.size * 0.3);
     
     if (wingFlap > 0) {
-      // Wing up position - more elegant
+      // Wing up position with proper perspective
       ctx.bezierCurveTo(
-        this.size * 1.5, -this.size * 2.0 * wingFlap,
-        this.size * 2.5, -this.size * 1.8 * wingFlap,
-        this.size * 3.0, -this.size * 1.0 * wingFlap
+        this.size * 1.2, -this.size * 2.4 * wingFlap,
+        this.size * 2.2, -this.size * 1.6 * wingFlap,
+        this.size * 3.0, -this.size * 0.7 * wingFlap
       );
+      
       ctx.bezierCurveTo(
-        this.size * 2.5, -this.size * 0.5 * wingFlap,
-        this.size * 1.5, -this.size * 0.3 * wingFlap,
-        this.size * 0.5, this.size * 0.2
+        this.size * 2.5, -this.size * 0.2 * wingFlap,
+        this.size * 2.0, this.size * 0.0,
+        this.size * 1.5, this.size * 0.1
       );
+      ctx.lineTo(this.size * 0.5, this.size * 0.2);
     } else {
-      // Wing down position
+      // Wing down position with proper perspective
       ctx.bezierCurveTo(
-        this.size * 1.5, this.size * 0.5 * -wingFlap,
-        this.size * 2.5, this.size * 0.3 * -wingFlap,
-        this.size * 3.0, this.size * 0.2 * -wingFlap
+        this.size * 1.2, this.size * 0.4 * -wingFlap,
+        this.size * 2.2, this.size * 0.3 * -wingFlap,
+        this.size * 3.0, this.size * 0.15 * -wingFlap
       );
+      
       ctx.bezierCurveTo(
-        this.size * 2.5, this.size * 0.1,
-        this.size * 1.5, this.size * 0.2,
+        this.size * 2.5, this.size * 0.2,
+        this.size * 1.8, this.size * 0.15,
         this.size * 0.5, this.size * 0.2
       );
     }
@@ -1775,6 +1882,25 @@ export class Bird {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    
+    // Add subtle bone structure to visible part of second wing
+    if (wingFlap > 0.3) {
+      ctx.strokeStyle = 'rgba(80, 40, 0, 0.5)';
+      ctx.lineWidth = this.size / 30;
+      
+      // Just one visible bone for 3D effect
+      ctx.beginPath();
+      ctx.moveTo(this.size * 1.0, -this.size * 0.5);
+      ctx.bezierCurveTo(
+        this.size * 1.5, -this.size * 1.5 * wingFlap,
+        this.size * 2.0, -this.size * 1.0 * wingFlap,
+        this.size * 2.5, -this.size * 0.5 * wingFlap
+      );
+      ctx.stroke();
+    }
+    
+    // Restore context to remove clipping
+    ctx.restore();
     
     // Reptilian tail - long, spiked and menacing
     // Create tail gradient for more beast-like appearance

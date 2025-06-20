@@ -631,6 +631,60 @@ export class Boat {
     // Save context state
     ctx.save();
 
+    // Create a clipping path to hide the part of the boat that should be underwater
+    const canvasWidth = this.canvas.width / window.devicePixelRatio;
+    
+    // Create clipping path for the visible part (above water)
+    ctx.beginPath();
+    
+    // Start from left edge of canvas
+    ctx.moveTo(0, 0);
+    
+    // Top edge of canvas
+    ctx.lineTo(canvasWidth, 0);
+    
+    // Right edge to wave height
+    ctx.lineTo(canvasWidth, actualWaveHeight);
+    
+    // Follow the wave shape around the boat
+    // We'll use a simple approximation of the wave around the boat area
+    // For a more accurate clipping, we would need the actual wave path
+    const waveSegmentWidth = 20; // Width of each wave segment
+    const boatLeftEdge = this.x;
+    const boatRightEdge = this.x + this.width;
+    const waveMargin = this.width; // Extra margin to ensure smooth clipping
+    
+    // Draw wave segments from right edge to boat
+    for (let x = canvasWidth; x > boatRightEdge + waveMargin; x -= waveSegmentWidth) {
+      // Simple wave approximation
+      const waveY = actualWaveHeight + Math.sin((x + time) * 0.05) * 2;
+      ctx.lineTo(x, waveY);
+    }
+    
+    // Draw more detailed wave segments around the boat
+    for (let x = boatRightEdge + waveMargin; x >= boatLeftEdge - waveMargin; x -= waveSegmentWidth/2) {
+      // More detailed wave around boat
+      const waveY = actualWaveHeight + 
+                    Math.sin((x + time) * 0.05) * 2 + 
+                    Math.sin((x + time * 1.5) * 0.1) * 1;
+      ctx.lineTo(x, waveY);
+    }
+    
+    // Draw wave segments from boat to left edge
+    for (let x = boatLeftEdge - waveMargin; x > 0; x -= waveSegmentWidth) {
+      // Simple wave approximation
+      const waveY = actualWaveHeight + Math.sin((x + time) * 0.05) * 2;
+      ctx.lineTo(x, waveY);
+    }
+    
+    // Complete the clipping path
+    ctx.lineTo(0, actualWaveHeight);
+    ctx.lineTo(0, 0);
+    ctx.closePath();
+    
+    // Apply the clipping path
+    ctx.clip();
+
     // Translate to boat position and apply enhanced rotation for more dynamic bobbing effect
     ctx.translate(this.x + this.width / 2, yPos);
     const rotationAmount = Math.sin(time + this.bobOffset) * 0.05 + Math.sin(time * 0.3 + this.bobOffset) * 0.02;
