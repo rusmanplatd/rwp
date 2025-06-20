@@ -19,7 +19,9 @@ export class SunMoon {
     const minutes = now.getMinutes();
     
     // Convert time to a 0-1 position (0 = midnight, 0.5 = noon, 1 = next midnight)
-    this.timePosition = (hours + minutes / 60) / 24;
+    // Using 12-hour format for calculation (AM: 0-0.5, PM: 0.5-1)
+    const hour12 = hours % 12;
+    this.timePosition = (hours >= 12 ? 0.5 : 0) + (hour12 + minutes / 60) / 24;
     
     // Size relative to canvas
     const canvasWidth = canvas.width / window.devicePixelRatio;
@@ -49,15 +51,15 @@ export class SunMoon {
     let normalizedTime: number;
     
     if (this.isDarkTheme) {
-      // Night time (6 PM - 6 AM) mapped to 0-1
+      // In dark theme, moon is always visible
       if (this.timePosition > 0.75 || this.timePosition < 0.25) {
-        // If time is between 6 PM (0.75) and 6 AM (0.25)
+        // Night time (6 PM - 6 AM) mapped to 0-1
         normalizedTime = this.timePosition > 0.75 
           ? (this.timePosition - 0.75) * 2 // 6 PM to midnight: 0 to 0.5
           : 0.5 + (this.timePosition * 2); // midnight to 6 AM: 0.5 to 1
       } else {
-        // Moon not visible during day, position it just below horizon
-        normalizedTime = this.timePosition < 0.5 ? 0 : 1;
+        // During day time, use a normalized position for visibility
+        normalizedTime = (this.timePosition - 0.25) * 2; // Map 0.25-0.75 to 0-1
       }
     } else {
       // Day time (6 AM - 6 PM) mapped to 0-1
@@ -81,16 +83,16 @@ export class SunMoon {
     let visible = true;
     
     if (this.isDarkTheme) {
-      // Night time (6 PM - 6 AM) mapped to 0-1
+      // In dark theme, moon is always visible
+      // Use the same time position but map it to a full cycle
       if (this.timePosition > 0.75 || this.timePosition < 0.25) {
-        // If time is between 6 PM (0.75) and 6 AM (0.25)
+        // Night time (6 PM - 6 AM) mapped to 0-1
         normalizedTime = this.timePosition > 0.75 
           ? (this.timePosition - 0.75) * 2 // 6 PM to midnight: 0 to 0.5
           : 0.5 + (this.timePosition * 2); // midnight to 6 AM: 0.5 to 1
       } else {
-        // Moon not visible during day
-        normalizedTime = 0.5;
-        visible = false;
+        // During day time, use a normalized position for visibility
+        normalizedTime = (this.timePosition - 0.25) * 2; // Map 0.25-0.75 to 0-1
       }
     } else {
       // Day time (6 AM - 6 PM) mapped to 0-1
@@ -126,7 +128,7 @@ export class SunMoon {
   draw(ctx: CanvasRenderingContext2D, time: number) {
     // Skip drawing if celestial body is below horizon
     const canvasHeight = this.canvas.height / window.devicePixelRatio;
-    if (this.y > canvasHeight) {
+    if (!this.isDarkTheme && this.y > canvasHeight) {
       return;
     }
     

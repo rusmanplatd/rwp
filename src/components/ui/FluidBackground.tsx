@@ -232,7 +232,7 @@ export function FluidBackground({
       // Draw waves in random order for more scattered appearance
       const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);
       waveDrawOrder.forEach(wave => {
-        wave.draw(ctx, time, mouseX, mouseY);
+        wave.draw(ctx, time, mouseX, mouseY, currentSunMoon);
       });
 
       // Update and draw particles

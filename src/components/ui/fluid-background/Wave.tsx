@@ -104,7 +104,8 @@ export class Wave {
     ctx: CanvasRenderingContext2D,
     time: number,
     mouseX: number | null,
-    mouseY: number | null
+    mouseY: number | null,
+    sunMoon?: { x: number; y: number; size: number; isDarkTheme: boolean } | null
   ) {
     const width = this.canvas.width / window.devicePixelRatio;
     const height = this.canvas.height / window.devicePixelRatio;
@@ -222,5 +223,112 @@ export class Wave {
       : "rgba(255, 255, 255, 0.10)";
     ctx.lineWidth = 0.6;
     ctx.stroke();
+    
+    // Add moon reflection if in dark theme and sunMoon is provided
+    if (this.isDarkTheme && sunMoon && sunMoon.isDarkTheme) {
+      this.drawMoonReflection(ctx, time, sunMoon);
+    }
+  }
+  
+  // Draw moon reflection on water
+  drawMoonReflection(
+    ctx: CanvasRenderingContext2D, 
+    time: number, 
+    sunMoon: { x: number; y: number; size: number }
+  ) {
+    const width = this.canvas.width / window.devicePixelRatio;
+    const height = this.canvas.height / window.devicePixelRatio;
+    const centerY = height * this.height;
+    
+    // Only draw reflection if moon is above the horizon
+    if (sunMoon.y > centerY) return;
+    
+    // Calculate reflection position (same x, mirrored y below the wave)
+    const reflectionX = sunMoon.x;
+    
+    // Find the wave height at the moon's x position
+    const waveHeightAtMoon = this.getWaveHeight(reflectionX, time);
+    
+    // Calculate reflection distance - how far below the wave the reflection should appear
+    const distanceFromWave = (waveHeightAtMoon - sunMoon.y) * 0.5;
+    const reflectionY = waveHeightAtMoon + distanceFromWave;
+    
+    // Reflection should be elongated vertically and narrower horizontally
+    const reflectionWidthFactor = 0.7;
+    const reflectionHeightFactor = 1.5;
+    
+    // Make reflection size proportional to moon size but smaller
+    const reflectionSize = sunMoon.size * 0.7;
+    
+    // Reflection should ripple with the waves
+    const rippleFactor = 0.2 + Math.sin(time * 0.5) * 0.1;
+    
+    // Create a clipping path to only show reflection below the wave line
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, waveHeightAtMoon);
+    
+    // Draw wave path as clipping region
+    for (let i = 0; i <= this.points; i++) {
+      const x = (width / this.points) * i;
+      const y = this.getWaveHeight(x, time);
+      ctx.lineTo(x, y);
+    }
+    
+    // Complete clipping path
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.clip();
+    
+    // Draw the reflection with gradient
+    const reflectionGradient = ctx.createRadialGradient(
+      reflectionX, reflectionY, reflectionSize * 0.1,
+      reflectionX, reflectionY, reflectionSize * (1 + rippleFactor)
+    );
+    
+    // Reflection colors - more transparent and bluish than the moon
+    reflectionGradient.addColorStop(0, "rgba(220, 225, 240, 0.4)");
+    reflectionGradient.addColorStop(0.3, "rgba(200, 210, 240, 0.25)");
+    reflectionGradient.addColorStop(0.6, "rgba(180, 195, 230, 0.15)");
+    reflectionGradient.addColorStop(1, "rgba(160, 180, 220, 0)");
+    
+    // Apply distortion to the reflection
+    ctx.save();
+    ctx.translate(reflectionX, reflectionY);
+    ctx.scale(reflectionWidthFactor, reflectionHeightFactor);
+    
+    // Add slight wave distortion
+    const waveDistortion = Math.sin(time * 0.8) * 0.05;
+    ctx.transform(1, waveDistortion, 0, 1, 0, 0);
+    
+    // Draw the reflection
+    ctx.fillStyle = reflectionGradient;
+    ctx.beginPath();
+    ctx.arc(0, 0, reflectionSize, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add ripple effect
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+    ctx.lineWidth = 1;
+    
+    // Draw ripples around reflection
+    const rippleCount = 2;
+    for (let i = 1; i <= rippleCount; i++) {
+      const rippleSize = reflectionSize * (1 + i * 0.3);
+      const rippleOpacity = 0.1 - i * 0.03;
+      
+      ctx.strokeStyle = `rgba(255, 255, 255, ${rippleOpacity})`;
+      ctx.beginPath();
+      ctx.ellipse(
+        0, 0, 
+        rippleSize, rippleSize * 0.5,
+        Math.sin(time * 0.3) * 0.2, 0, Math.PI * 2
+      );
+      ctx.stroke();
+    }
+    
+    ctx.restore(); // Restore from transform
+    ctx.restore(); // Restore from clipping
   }
 }
