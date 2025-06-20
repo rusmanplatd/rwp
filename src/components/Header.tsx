@@ -17,12 +17,6 @@ const usePrefetchOnHover = () => {
       case '/skills':
         import('../pages/SkillsPage').catch(() => {});
         break;
-      case '/mermaid-test':
-        import('./blog/MermaidTest').catch(() => {});
-        break;
-      case '/night-sky':
-        import('../pages/night-sky').catch(() => {});
-        break;
       default:
         // Do nothing for other routes
         break;

@@ -16,8 +16,6 @@ const BlogPage = React.lazy(() => import("./pages/blog/BlogPage"));
 const BlogPostPage = React.lazy(() => import("./pages/blog/BlogPostPage"));
 const SkillDetailsPage = React.lazy(() => import("./pages/SkillDetailsPage"));
 const SkillsPage = React.lazy(() => import("./pages/SkillsPage"));
-const MermaidTest = React.lazy(() => import("./components/blog/MermaidTest"));
-const NightSkyPage = React.lazy(() => import("./pages/night-sky"));
 
 // Loading fallback
 const LoadingFallback = () => (
@@ -52,8 +50,6 @@ function App() {
                   <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="/skills" element={<SkillsPage />} />
                   <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
-                  <Route path="/night-sky" element={<NightSkyPage />} />
-                  <Route path="/mermaid-test" element={<MermaidTest />} />
                 </Routes>
               </Suspense>
             </Layout>
