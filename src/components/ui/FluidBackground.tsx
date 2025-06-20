@@ -6,13 +6,15 @@ interface FluidBackgroundProps {
   waveCount?: number;
   speed?: number;
   amplitude?: number;
+  boatCount?: number;
 }
 
 export function FluidBackground({ 
   className = "",
   waveCount = 3,
   speed = 0.5,
-  amplitude = 1.0
+  amplitude = 1.0,
+  boatCount = 15
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
@@ -65,15 +67,32 @@ export function FluidBackground({
       particles.push(new Particle(canvas, isDarkTheme));
     }
     
-    // Create multiple boats (4-7 boats)
-    const boatCount = Math.floor(Math.random() * 4) + 4; // 4-7 boats
+    // Create multiple boats scattered across all waves
     const boats: Boat[] = [];
+    const canvasWidth = canvas.width / window.devicePixelRatio;
+    
+    // Distribute boats across the entire canvas width with some randomness
     for (let i = 0; i < boatCount; i++) {
-      // Stagger initial positions across the entire canvas width
-      const initialOffset = (i * -300) - Math.random() * 400;
-      // Vary vertical position slightly
-      const verticalVariation = Math.random() * 0.1 - 0.05; // -5% to +5% variation
-      boats.push(new Boat(canvas, isDarkTheme, initialOffset, verticalVariation));
+      // Assign each boat to a random wave
+      const waveIndex = Math.floor(Math.random() * waves.length);
+      
+      // Calculate horizontal position across the entire canvas with good distribution
+      // Use a combination of even spacing and randomness
+      const segmentWidth = canvasWidth * 1.5 / boatCount;
+      const basePosition = i * segmentWidth - canvasWidth * 0.25;
+      const randomOffset = (Math.random() - 0.5) * segmentWidth * 0.8;
+      const initialOffset = basePosition + randomOffset;
+      
+      // Vary vertical position based on the wave they're assigned to
+      const verticalVariation = (waveIndex / waves.length) * 0.2 - 0.1; // -10% to +10% variation
+      
+      boats.push(new Boat(
+        canvas, 
+        isDarkTheme, 
+        initialOffset, 
+        verticalVariation,
+        waveIndex // Pass the wave index the boat should follow
+      ));
     }
     
     // Create jumping fish (5-8 fish)
@@ -135,7 +154,9 @@ export function FluidBackground({
       // Update and draw boats
       boats.forEach(boat => {
         boat.update(time);
-        boat.draw(ctx, time, waves[0].getWaveHeight(boat.x, time));
+        // Use the wave corresponding to the boat's assigned waveIndex
+        const waveToFollow = waves[boat.waveIndex % waves.length];
+        boat.draw(ctx, time, waveToFollow.getWaveHeight(boat.x, time));
       });
       
       // Update and draw fish
@@ -157,7 +178,7 @@ export function FluidBackground({
       window.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [theme, waveCount, speed, amplitude]);
+  }, [theme, waveCount, speed, amplitude, boatCount]);
   
   return (
     <canvas 
@@ -260,12 +281,14 @@ class Boat {
   canvas: HTMLCanvasElement;
   bobOffset: number;
   boatType: number; // Different boat designs
+  waveIndex: number; // Which wave this boat follows
   
   constructor(
     canvas: HTMLCanvasElement, 
     isDarkTheme: boolean, 
     initialOffset: number = 0,
-    verticalVariation: number = 0
+    verticalVariation: number = 0,
+    waveIndex: number = 0 // Default to first wave
   ) {
     this.canvas = canvas;
     this.width = 40 + Math.random() * 30; // Random size between 40-70
@@ -276,6 +299,7 @@ class Boat {
     this.speed = 20 + Math.random() * 30; // Random speed
     this.bobOffset = Math.random() * Math.PI * 2;
     this.boatType = Math.floor(Math.random() * 5); // 0-4 for different boat types
+    this.waveIndex = waveIndex;
     
     // Set colors based on theme
     if (isDarkTheme) {
