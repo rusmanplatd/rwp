@@ -7,6 +7,7 @@ import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import ProjectCarousel from "./ProjectCarousel";
 import { socialLinks } from "./Footer";
+import MermaidRenderer from "./blog/MermaidRenderer";
 
 interface ProjectDetailsProps {
   projectSlug?: string;
@@ -268,9 +269,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
                   
                   <div className="overflow-auto">
                     <div className="architecture-diagram mx-auto max-w-full">
-                      {/* Architecture diagram will be rendered here */}
-                      <pre className="text-xs overflow-auto p-4 bg-gray-50 dark:bg-gray-800 rounded-md">
-                        {`flowchart TB
+                      <MermaidRenderer chart={`flowchart TB
     subgraph "Client Layer"
         UI["React UI<br/>(TypeScript)"]
         ChartJS["Chart.js & D3.js<br/>Visualizations"]
@@ -303,8 +302,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
     
     UI <--> API
     API <--> DB
-    WebSockets <--> Redis`}
-                      </pre>
+    WebSockets <--> Redis`} />
                     </div>
                   </div>
                   

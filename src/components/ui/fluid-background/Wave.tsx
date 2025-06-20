@@ -5,9 +5,12 @@ export class Wave {
   amplitude: number;
   phase: number;
   frequency: number;
+  secondaryFrequency: number;
+  tertiaryFrequency: number;
   color: string;
   points: number;
   height: number;
+  irregularityFactor: number;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -18,13 +21,24 @@ export class Wave {
   ) {
     this.canvas = canvas;
     this.isDarkTheme = isDarkTheme;
-    this.speed = speed * 0.7; // Reduce speed by 30% for softer movement
-    this.amplitude = amplitude * 0.8; // Reduce amplitude by 20% for gentler waves
+    this.speed = speed * 0.7;
+    this.amplitude = amplitude * 0.8;
     this.phase = phaseOffset * Math.PI * 2;
-    this.frequency = 0.003 + Math.random() * 0.003; // Lower frequency range for smoother waves
-    this.points = Math.floor(canvas.width / window.devicePixelRatio / 8); // More points for smoother curves
-    // Position waves lower: 60-80% from top instead of 20-50%
-    this.height = Math.random() * 0.2 + 0.6;
+    
+    // Create more varied frequencies for scattered effect
+    this.frequency = 0.003 + Math.random() * 0.004;
+    // Add significantly different secondary and tertiary frequencies
+    this.secondaryFrequency = this.frequency * (1.2 + Math.random() * 1.0); 
+    this.tertiaryFrequency = this.frequency * (0.3 + Math.random() * 0.5);
+    
+    // More points for detailed scattered waves
+    this.points = Math.floor(canvas.width / window.devicePixelRatio / 6);
+    
+    // Scattered heights - more variation
+    this.height = Math.random() * 0.25 + 0.55;
+    
+    // Add irregularity factor for scattered appearance
+    this.irregularityFactor = 0.3 + Math.random() * 0.7;
 
     // Set colors based on theme with increased transparency for softer look
     if (isDarkTheme) {
@@ -42,24 +56,44 @@ export class Wave {
     }
   }
 
+  // Add noise function for scattered effect
+  noise(x: number, time: number): number {
+    // Create a pseudo-random value based on position and time
+    const noiseValue = Math.sin(x * 0.1 + time * 0.2) * 
+                       Math.sin(x * 0.15 + time * 0.1) * 
+                       Math.cos(x * 0.05 + time * 0.05);
+    return noiseValue * this.irregularityFactor;
+  }
+
   // Get wave height at a specific x position for boat positioning
   getWaveHeight(x: number, time: number): number {
     const width = this.canvas.width / window.devicePixelRatio;
     const height = this.canvas.height / window.devicePixelRatio;
     const centerY = height * this.height;
 
-    // Calculate wave height at position x with smoother compound sine waves
+    // Calculate wave height at position x with scattered compound sine waves
     const normalizedX = (x / width) * this.points;
+    
+    // Add noise for scattered effect
+    const noiseEffect = this.noise(x, time) * height * 0.03;
+    
     const waveHeight =
       centerY +
       Math.sin(normalizedX * this.frequency + time * this.speed + this.phase) *
-        (height * 0.08 * this.amplitude) + // Reduced primary wave height
+        (height * 0.08 * this.amplitude) +
       Math.sin(
-        normalizedX * this.frequency * 1.5 + // Reduced secondary frequency
-          time * (this.speed * 0.6) + // Slower secondary wave
-          this.phase
+        normalizedX * this.secondaryFrequency + 
+          time * (this.speed * 0.6) + 
+          this.phase * 1.2
       ) *
-        (height * 0.04 * this.amplitude); // Reduced secondary wave height
+        (height * 0.04 * this.amplitude) +
+      Math.sin(
+        normalizedX * this.tertiaryFrequency + 
+          time * (this.speed * 0.4) + 
+          this.phase * 0.7
+      ) *
+        (height * 0.03 * this.amplitude) +
+      noiseEffect;
 
     return waveHeight;
   }
@@ -78,41 +112,44 @@ export class Wave {
     ctx.beginPath();
     ctx.moveTo(0, centerY);
 
-    // Calculate wave points with smoother transitions
+    // Calculate wave points with scattered transitions
     for (let i = 0; i <= this.points; i++) {
       const x = (width / this.points) * i;
+      
+      // Add noise for scattered effect
+      const noiseEffect = this.noise(x, time) * height * 0.03;
 
-      // Base wave calculation with compound sine waves for more natural look
-      // Using smoother wave combinations with reduced amplitudes
+      // Base wave calculation with compound sine waves for scattered look
       let y =
         centerY +
         Math.sin(i * this.frequency + time * this.speed + this.phase) *
-          (height * 0.08 * this.amplitude) + // Reduced primary wave height
+          (height * 0.08 * this.amplitude) +
         Math.sin(
-          i * this.frequency * 1.5 + // Reduced secondary frequency
-            time * (this.speed * 0.6) + // Slower secondary wave
-            this.phase
+          i * this.secondaryFrequency + 
+            time * (this.speed * 0.6) + 
+            this.phase * 1.2
         ) *
-          (height * 0.04 * this.amplitude) + // Reduced secondary wave height
-        // Add a third very subtle wave component for more natural movement
+          (height * 0.04 * this.amplitude) +
         Math.sin(
-          i * this.frequency * 0.5 + // Very slow tertiary frequency
-            time * (this.speed * 0.3) + // Very slow tertiary wave
-            this.phase * 1.5
+          i * this.tertiaryFrequency + 
+            time * (this.speed * 0.4) + 
+            this.phase * 0.7
         ) *
-          (height * 0.02 * this.amplitude); // Very subtle tertiary wave height
+          (height * 0.03 * this.amplitude) +
+        // Add scattered pattern with noise
+        noiseEffect;
 
       // Add gentler mouse interaction
       if (mouseX !== null && mouseY !== null) {
         const distX = x - mouseX;
         const distY = y - mouseY;
         const distance = Math.sqrt(distX * distX + distY * distY);
-        const maxDistance = 180; // Increased interaction radius
+        const maxDistance = 180;
 
         if (distance < maxDistance) {
-          // Smoother falloff for mouse interaction
+          // Scattered mouse interaction
           const force = (1 - distance / maxDistance) * (1 - distance / maxDistance) * 15 * this.amplitude;
-          y += force * Math.sin(time * 1.5); // Gentler pulsating effect
+          y += force * Math.sin(time * 1.5 + x * 0.01);
         }
       }
 
@@ -150,29 +187,33 @@ export class Wave {
     ctx.fillStyle = gradient;
     ctx.fill();
 
-    // Add softer highlight line on top of the wave for extra definition
+    // Add scattered highlight line on top of the wave
     ctx.beginPath();
     ctx.moveTo(0, centerY);
 
     for (let i = 0; i <= this.points; i++) {
       const x = (width / this.points) * i;
+      
+      // Add noise for scattered effect
+      const noiseEffect = this.noise(x, time) * height * 0.03;
 
       const y =
         centerY +
         Math.sin(i * this.frequency + time * this.speed + this.phase) *
           (height * 0.08 * this.amplitude) +
         Math.sin(
-          i * this.frequency * 1.5 +
-            time * (this.speed * 0.6) +
-            this.phase
+          i * this.secondaryFrequency + 
+            time * (this.speed * 0.6) + 
+            this.phase * 1.2
         ) *
           (height * 0.04 * this.amplitude) +
         Math.sin(
-          i * this.frequency * 0.5 +
-            time * (this.speed * 0.3) +
-            this.phase * 1.5
+          i * this.tertiaryFrequency + 
+            time * (this.speed * 0.4) + 
+            this.phase * 0.7
         ) *
-          (height * 0.02 * this.amplitude);
+          (height * 0.03 * this.amplitude) +
+        noiseEffect;
 
       ctx.lineTo(x, y);
     }

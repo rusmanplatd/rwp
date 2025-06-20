@@ -17,7 +17,7 @@ interface FluidBackgroundProps {
 
 export function FluidBackground({ 
   className = "",
-  waveCount = 3,
+  waveCount = 5,
   speed = 0.35,
   amplitude = 0.75,
   boatCount = 15,
@@ -58,12 +58,17 @@ export function FluidBackground({
     // Create waves with different properties
     const waves: Wave[] = [];
     for (let i = 0; i < waveCount; i++) {
+      // Use non-linear phase distribution for more scattered appearance
+      const phaseOffset = (i / waveCount) * (1 + Math.random() * 0.5);
+      
       waves.push(new Wave(
         canvas,
         isDarkTheme,
-        speed * (0.8 + Math.random() * 0.3),
-        amplitude * (0.7 + Math.random() * 0.5),
-        i / waveCount
+        // More varied speeds for scattered effect
+        speed * (0.7 + Math.random() * 0.6),
+        // More varied amplitudes for scattered effect
+        amplitude * (0.6 + Math.random() * 0.8),
+        phaseOffset
       ));
     }
 
@@ -80,18 +85,19 @@ export function FluidBackground({
     
     // Distribute boats across the entire canvas width with some randomness
     for (let i = 0; i < boatCount; i++) {
-      // Assign each boat to a random wave
+      // Assign each boat to a random wave - more scattered distribution
       const waveIndex = Math.floor(Math.random() * waves.length);
       
       // Calculate horizontal position across the entire canvas with good distribution
       // Use a combination of even spacing and randomness
       const segmentWidth = canvasWidth * 1.5 / boatCount;
       const basePosition = i * segmentWidth - canvasWidth * 0.25;
-      const randomOffset = (Math.random() - 0.5) * segmentWidth * 0.8;
+      // More randomness in positioning for scattered effect
+      const randomOffset = (Math.random() - 0.5) * segmentWidth * 1.2;
       const initialOffset = basePosition + randomOffset;
       
-      // Vary vertical position based on the wave they're assigned to
-      const verticalVariation = (waveIndex / waves.length) * 0.2 - 0.1;
+      // More variation in vertical positioning
+      const verticalVariation = (Math.random() * 0.3) - 0.15; // -15% to +15% variation
       
       boats.push(new Boat(
         canvas, 
@@ -108,12 +114,12 @@ export function FluidBackground({
       birds.push(new Bird(canvas, isDarkTheme));
     }
     
-    // Create jumping fish (5-8 fish)
-    const fishCount = Math.floor(Math.random() * 4) + 5;
+    // Create jumping fish (5-10 fish) - more fish for scattered effect
+    const fishCount = Math.floor(Math.random() * 6) + 5; // 5-10 fish
     const fishes: Fish[] = [];
     for (let i = 0; i < fishCount; i++) {
-      // Stagger jump times
-      const jumpDelay = i * 2 + Math.random() * 5;
+      // More varied jump times for scattered effect
+      const jumpDelay = i * 1.5 + Math.random() * 8;
       fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
     
@@ -153,8 +159,9 @@ export function FluidBackground({
       // Update time
       time += deltaTime * 0.001;
       
-      // Draw waves
-      waves.forEach(wave => {
+      // Draw waves in random order for more scattered appearance
+      const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);
+      waveDrawOrder.forEach(wave => {
         wave.draw(ctx, time, mouseX, mouseY);
       });
 
@@ -178,10 +185,12 @@ export function FluidBackground({
         boat.draw(ctx, time, waveToFollow.getWaveHeight(boat.x, time));
       });
       
-      // Update and draw fish
-      fishes.forEach(fish => {
+      // Update and draw fish - use random waves for each fish
+      fishes.forEach((fish, index) => {
         fish.update(time);
-        fish.draw(ctx, time, waves[0].getWaveHeight(fish.x, time));
+        // Use different waves for different fish
+        const waveIndex = index % waves.length;
+        fish.draw(ctx, time, waves[waveIndex].getWaveHeight(fish.x, time));
       });
       
       lastTime = timestamp - (deltaTime % interval);
