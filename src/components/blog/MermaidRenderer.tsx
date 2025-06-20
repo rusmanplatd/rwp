@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
-import mermaid from 'mermaid';
+import mermaid, { type MermaidConfig } from 'mermaid';
 import { useTheme } from '../ThemeProvider';
 import { 
   ZoomIn, 
@@ -197,7 +197,7 @@ let mermaidInitialized = false;
 const initializeMermaid = (isDarkMode: boolean) => {
   const config = {
     ...MERMAID_CONFIG,
-    theme: isDarkMode ? 'dark' : 'default',
+    theme: isDarkMode ? 'dark' : 'default' as const,
     themeVariables: {
       ...MERMAID_CONFIG.themeVariables,
       ...(isDarkMode && {
@@ -214,11 +214,11 @@ const initializeMermaid = (isDarkMode: boolean) => {
   };
   
   if (!mermaidInitialized) {
-    mermaid.initialize(config);
+    mermaid.initialize(config as MermaidConfig);
     mermaidInitialized = true;
   } else {
     // Reinitialize with new theme
-    mermaid.initialize(config);
+    mermaid.initialize(config as MermaidConfig);
   }
 };
 
@@ -238,7 +238,7 @@ const MermaidRenderer: React.FC<MermaidRendererProps> = ({
   
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [zoom, setZoom] = useState(ZOOM_LIMITS.default);
+  const [zoom, setZoom] = useState<number>(ZOOM_LIMITS.default);
   const [svgString, setSvgString] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -319,7 +319,7 @@ const MermaidRenderer: React.FC<MermaidRendererProps> = ({
         document.body.removeChild(textArea);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
-      } catch (fallbackErr) {
+      } catch {
         setError('Failed to copy to clipboard');
       }
     }
