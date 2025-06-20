@@ -106,6 +106,7 @@
   "viewGithub": "View on GitHub",
   "projectNotFound": "Project Not Found",
   "projectNotFoundDescription": "Sorry, the project you're looking for doesn't exist or has been removed.",
+  "projectNotFoundImageAlt": "Project not found illustration",
   "ecommerce-platform": {
     "title": "E-commerce Platform",
     "description": "A full-featured e-commerce platform with product management, cart functionality, and secure checkout."

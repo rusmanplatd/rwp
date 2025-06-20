@@ -106,6 +106,7 @@
   "viewGithub": "Lihat di GitHub",
   "projectNotFound": "Proyek Tidak Ditemukan",
   "projectNotFoundDescription": "Maaf, proyek yang Anda cari tidak ada atau telah dihapus.",
+  "projectNotFoundImageAlt": "Ilustrasi proyek tidak ditemukan",
   "ecommerce-platform": {
     "title": "Platform E-commerce",
     "description": "Platform e-commerce lengkap dengan manajemen produk, fungsi keranjang, dan pembayaran yang aman."

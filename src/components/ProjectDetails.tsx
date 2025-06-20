@@ -15,7 +15,7 @@ interface ProjectDetailsProps {
 }
 
 // Project data
-const projects = {
+export const projects = {
   "1": {
     id: "1",
     slug: "ecommerce-platform",
@@ -106,7 +106,7 @@ const projects = {
 };
 
 // Create a lookup object to find projects by slug
-const projectsBySlug = Object.values(projects).reduce((acc, project) => {
+export const projectsBySlug = Object.values(projects).reduce((acc, project) => {
   acc[project.slug] = project;
   return acc;
 }, {} as Record<string, typeof projects[keyof typeof projects]>);
@@ -173,10 +173,31 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
                 <Code className="h-5 w-5 text-gray-500" />
                 <h3 className="font-medium">{t('projects:techStack')}</h3>
               </div>
-              <div className="flex flex-wrap gap-1">
-                {project.techStack.frontend.map((tech, index) => (
-                  <Badge key={index} variant="outline">{tDynamic(tech)}</Badge>
-                ))}
+              <div className="space-y-3">
+                <div>
+                  <h4 className="text-sm text-gray-500 mb-1">{t('projects:frontend')}</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {project.techStack.frontend.map((tech, index) => (
+                      <Badge key={index} variant="outline">{tDynamic(tech)}</Badge>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-sm text-gray-500 mb-1">{t('projects:backend')}</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {project.techStack.backend.map((tech, index) => (
+                      <Badge key={index} variant="outline">{tDynamic(tech)}</Badge>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-sm text-gray-500 mb-1">{t('projects:deployment')}</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {project.techStack.deployment.map((tech, index) => (
+                      <Badge key={index} variant="outline">{tDynamic(tech)}</Badge>
+                    ))}
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
