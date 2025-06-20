@@ -6,6 +6,7 @@ import { Boat } from "./fluid-background/Boat";
 import { Fish } from "./fluid-background/FIsh";
 import { Wave } from "./fluid-background/Wave";
 import { SunMoon } from "./fluid-background/SunMoon";
+import { Star } from "./fluid-background/Star";
 
 interface FluidBackgroundProps {
   className?: string;
@@ -14,6 +15,7 @@ interface FluidBackgroundProps {
   amplitude?: number;
   boatCount?: number;
   birdCount?: number;
+  starCount?: number;
 }
 
 export function FluidBackground({ 
@@ -22,7 +24,8 @@ export function FluidBackground({
   speed = 0.35,
   amplitude = 0.75,
   boatCount = 12, // Increased boat count to ensure Indonesian flag visibility
-  birdCount = 8
+  birdCount = 8,
+  starCount = 100
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
@@ -139,6 +142,14 @@ export function FluidBackground({
       fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
     
+    // Create stars for dark theme
+    const stars: Star[] = [];
+    if (isDarkTheme) {
+      for (let i = 0; i < starCount; i++) {
+        stars.push(new Star(canvas));
+      }
+    }
+    
     // Create sun or moon based on theme and current time
     const sunMoon = new SunMoon(canvas, isDarkTheme);
     
@@ -207,6 +218,14 @@ export function FluidBackground({
       // Draw sun or moon with current time position
       currentSunMoon.draw(ctx, time);
       
+      // Draw stars if dark theme
+      if (isDarkTheme) {
+        stars.forEach(star => {
+          star.update();
+          star.draw(ctx, time);
+        });
+      }
+      
       // Draw waves in random order for more scattered appearance
       const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);
       waveDrawOrder.forEach(wave => {
@@ -259,7 +278,7 @@ export function FluidBackground({
       window.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [theme, waveCount, speed, amplitude, boatCount, birdCount]);
+  }, [theme, waveCount, speed, amplitude, boatCount, birdCount, starCount]);
   
   return (
     <canvas 
