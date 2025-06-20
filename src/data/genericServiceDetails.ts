@@ -158,6 +158,87 @@ const genericServiceDetails: { [key: string]: GenericServiceDetail } = {
       "realtime",
       "microservices"
     ]
+  },
+  
+  golang: {
+    id: "golang",
+    serviceKey: "golang",
+    processSteps: [
+      "requirements",
+      "design",
+      "development",
+      "testing",
+      "deployment",
+      "monitoring"
+    ],
+    benefits: [
+      "performance",
+      "reliability",
+      "scalability",
+      "maintenance",
+      "resources"
+    ],
+    technologies: [
+      "golang",
+      "gin",
+      "echo",
+      "grpc",
+      "docker",
+      "kubernetes",
+      "postgresql",
+      "mongodb",
+      "redis"
+    ],
+    pricingTiers: [
+      {
+        tier: "basic",
+        features: [
+          "coreFeatures",
+          "basicDatabase",
+          "authentication",
+          "documentation",
+          "deployment"
+        ]
+      },
+      {
+        tier: "professional",
+        features: [
+          "coreFeatures",
+          "advancedDatabase",
+          "authentication",
+          "microservices",
+          "deployment",
+          "testing",
+          "monitoring"
+        ]
+      },
+      {
+        tier: "enterprise",
+        features: [
+          "coreFeatures",
+          "advancedDatabase",
+          "authentication",
+          "microservices",
+          "deployment",
+          "testing",
+          "monitoring",
+          "scaling",
+          "support",
+          "optimization"
+        ]
+      }
+    ],
+    faqIds: [
+      "whatIs",
+      "whyUse",
+      "bestFor",
+      "howLong",
+      "cost"
+    ],
+    caseStudyIds: [
+      "highLoad",
+      "dataProcessing"
+    ]
   }
 };
 

@@ -243,5 +243,119 @@
         "results": "Meningkatkan frekuensi deployment sebesar 1200%, mengurangi waktu henti sistem sebesar 99%, dan memungkinkan penskalaan independen komponen sistem."
       }
     }
+  },
+  
+  "golang": {
+    "title": "Pengembangan Go (Golang)",
+    "description": "Pengembangan backend berkinerja tinggi, konkuren, dan efisien dengan Go untuk sistem yang kuat dan dapat diskalakan.",
+    "features": {
+      "performance": "Kinerja Tinggi",
+      "concurrency": "Konkurensi Bawaan",
+      "simplicity": "Sintaks Sederhana & Bersih",
+      "compilation": "Kompilasi Statis",
+      "ecosystem": "Ekosistem yang Berkembang"
+    },
+    "process": {
+      "requirements": "Analisis Kebutuhan",
+      "design": "Desain Arsitektur Sistem",
+      "development": "Pengembangan Iteratif",
+      "testing": "Pengujian Komprehensif",
+      "deployment": "Penerapan Terkontainerisasi",
+      "monitoring": "Pemantauan Kinerja"
+    },
+    "benefits": {
+      "performance": "Kinerja Luar Biasa",
+      "reliability": "Keandalan Tinggi",
+      "scalability": "Skalabilitas Sangat Baik",
+      "maintenance": "Overhead Pemeliharaan Rendah",
+      "resources": "Penggunaan Sumber Daya Efisien"
+    },
+    "technologies": {
+      "golang": "Go (Golang)",
+      "gin": "Framework Gin",
+      "echo": "Framework Echo",
+      "grpc": "gRPC",
+      "docker": "Docker",
+      "kubernetes": "Kubernetes",
+      "postgresql": "PostgreSQL",
+      "mongodb": "MongoDB",
+      "redis": "Redis"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Paket Pemula",
+        "price": "Mulai dari Rp 52.500.000",
+        "features": {
+          "coreFeatures": "Pengembangan API Inti",
+          "basicDatabase": "Integrasi Database",
+          "authentication": "Otentikasi Dasar",
+          "documentation": "Dokumentasi API",
+          "deployment": "Penerapan Terkontainerisasi"
+        }
+      },
+      "professional": {
+        "name": "Paket Profesional",
+        "price": "Mulai dari Rp 120.000.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Pemula",
+          "advancedDatabase": "Pemodelan Data Lanjutan",
+          "authentication": "Otentikasi OAuth & JWT",
+          "microservices": "Microservices Dasar",
+          "deployment": "Pipeline CI/CD",
+          "testing": "Pengujian Komprehensif",
+          "monitoring": "Pemantauan Dasar"
+        }
+      },
+      "enterprise": {
+        "name": "Paket Enterprise",
+        "price": "Mulai dari Rp 225.000.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Profesional",
+          "advancedDatabase": "Lapisan Data Berkinerja Tinggi",
+          "authentication": "Keamanan Lanjutan",
+          "microservices": "Microservices Terdistribusi",
+          "deployment": "Orkestrasi Multi-lingkungan",
+          "testing": "Suite Pengujian Lanjutan",
+          "monitoring": "Pemantauan Komprehensif",
+          "scaling": "Konfigurasi Auto-scaling",
+          "support": "Dukungan Prioritas",
+          "optimization": "Optimasi Kinerja"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "Apa itu Go (Golang)?",
+        "answer": "Go adalah bahasa pemrograman yang dikompilasi dan diketik secara statis yang dirancang di Google. Ini menggabungkan efisiensi bahasa yang dikompilasi dengan kesederhanaan dan keamanan bahasa modern, dengan fitur konkurensi bawaan dan pustaka standar yang kuat."
+      },
+      "whyUse": {
+        "question": "Mengapa memilih Go untuk proyek saya?",
+        "answer": "Go unggul dalam membangun sistem berkinerja tinggi dan dapat diskalakan dengan penggunaan sumber daya minimal. Ini ideal untuk microservices, aplikasi cloud, dan sistem yang membutuhkan konkurensi tinggi. Kesederhanaannya juga menghasilkan basis kode yang lebih mudah dipelihara dan onboarding yang lebih cepat."
+      },
+      "bestFor": {
+        "question": "Jenis aplikasi apa yang paling cocok untuk Go?",
+        "answer": "Go sangat cocok untuk layanan backend, API, microservices, aplikasi jaringan, pipeline pemrosesan data, dan aplikasi cloud-native. Ini banyak digunakan dalam alat DevOps, platform kontainerisasi, dan layanan web berkinerja tinggi."
+      },
+      "howLong": {
+        "question": "Berapa lama pengembangan Go?",
+        "answer": "Jadwal pengembangan bervariasi tergantung kompleksitas proyek. API sederhana mungkin membutuhkan waktu 3-6 minggu, sementara sistem terdistribusi yang kompleks dapat memakan waktu 3-8 bulan. Kesederhanaan Go sering kali menghasilkan siklus pengembangan yang lebih cepat dibandingkan dengan beberapa bahasa lain untuk proyek serupa."
+      },
+      "cost": {
+        "question": "Berapa biaya pengembangan Go?",
+        "answer": "Biaya pengembangan Go tergantung pada persyaratan dan kompleksitas proyek. Aplikasi dasar biasanya mulai sekitar Rp 52,5 juta, sementara solusi enterprise dapat berkisar dari Rp 225 juta hingga Rp 900 juta lebih. Efisiensi Go sering kali menghasilkan biaya pemeliharaan jangka panjang yang lebih rendah."
+      }
+    },
+    "caseStudies": {
+      "highLoad": {
+        "title": "Platform API Beban Tinggi",
+        "description": "Kami mengembangkan platform API berkinerja tinggi menggunakan Go yang menangani jutaan permintaan setiap hari dengan pemanfaatan sumber daya minimal dan keandalan luar biasa.",
+        "results": "Mengurangi biaya server sebesar 65%, meningkatkan waktu respons sebesar 80%, dan mencapai uptime 99,99% sambil menangani 10x volume lalu lintas sebelumnya."
+      },
+      "dataProcessing": {
+        "title": "Pipeline Pemrosesan Data Real-time",
+        "description": "Membangun sistem pemrosesan data yang dapat diskalakan di Go yang menyerap, memproses, dan menganalisis terabyte data setiap hari dengan latensi minimal dan throughput tinggi.",
+        "results": "Memproses data 12x lebih cepat dari sistem sebelumnya, mengurangi biaya infrastruktur sebesar 70%, dan memungkinkan wawasan real-time yang sebelumnya tertunda selama berjam-jam."
+      }
+    }
   }
 }

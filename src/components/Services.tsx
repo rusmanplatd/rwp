@@ -44,6 +44,20 @@ export const services: ServiceItem[] = [
       "nodejs.features.ecosystem",
       "nodejs.features.runtimes",
     ],
+  },
+  {
+    id: "golang",
+    slug: "golang-development",
+    titleKey: "golang.title",
+    descriptionKey: "golang.description",
+    icon: "🔄",
+    featuresKeys: [
+      "golang.features.performance",
+      "golang.features.concurrency",
+      "golang.features.simplicity",
+      "golang.features.compilation",
+      "golang.features.ecosystem",
+    ],
   }
 ];
 
