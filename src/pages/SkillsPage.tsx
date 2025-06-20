@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Helmet } from "react-helmet-async";
+import { Head, Meta } from "@/lib/head";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { getAllSkills } from "@/lib/skills";
@@ -42,10 +42,9 @@ const SkillsPage = () => {
   
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
-      <Helmet>
-        <title>{tDynamic('skills:pageTitle')} | {t("common:portfolio.fullstack")}</title>
-        <meta name="description" content={tDynamic('skills:pageDescription')} />
-      </Helmet>
+      <Head title={`${tDynamic('skills:pageTitle')} | ${t("common:portfolio.fullstack")}`}>
+        <Meta name="description" content={tDynamic('skills:pageDescription')} />
+      </Head>
       
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-4">{tDynamic('skills:pageTitle')}</h1>

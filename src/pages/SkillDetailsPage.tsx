@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Helmet } from "react-helmet-async";
+import { Head, Meta } from "@/lib/head";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,9 +21,7 @@ const SkillDetailsPage = () => {
   if (!skill) {
     return (
       <div className="container mx-auto py-12">
-        <Helmet>
-          <title>{tDynamic('skills:notFound')} | {t("common:portfolio.fullstack")}</title>
-        </Helmet>
+        <Head title={`${tDynamic('skills:notFound')} | ${t("common:portfolio.fullstack")}`} />
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-6">{tDynamic('skills:notFound')}</h1>
           <p className="mb-8">{tDynamic('skills:notFoundDescription')}</p>
@@ -98,10 +96,9 @@ const SkillDetailsPage = () => {
 
   return (
     <div className="container mx-auto py-12 animate-fadeIn">
-      <Helmet>
-        <title>{skillName} | {t("common:portfolio.fullstack")}</title>
-        <meta name="description" content={description} />
-      </Helmet>
+      <Head title={`${skillName} | ${t("common:portfolio.fullstack")}`}>
+        <Meta name="description" content={description} />
+      </Head>
       
       <div className="mb-8">
         <Link to="/#skills" className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4">

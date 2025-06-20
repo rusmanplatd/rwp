@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
+import { HeadProvider } from "./lib/head";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
 import { FluidBackground } from "./components/ui/FluidBackground";
@@ -25,7 +25,7 @@ const LoadingFallback = () => (
 
 function App() {
   return (
-    <HelmetProvider>
+    <HeadProvider>
       <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
         <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
           <FluidBackground 
@@ -54,7 +54,7 @@ function App() {
           </Router>
         </div>
       </ThemeProvider>
-    </HelmetProvider>
+    </HeadProvider>
   );
 }
 
