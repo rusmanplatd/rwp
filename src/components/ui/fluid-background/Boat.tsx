@@ -20,34 +20,52 @@ export class Boat {
     waveIndex: number = 0 // Default to first wave
   ) {
     this.canvas = canvas;
-    this.width = 40 + Math.random() * 30; // Random size between 40-70
-    this.height = this.width * 0.7;
-    this.x = initialOffset; // Start with provided offset
-    // Apply vertical variation to y position
-    this.y =
-      (canvas.height / window.devicePixelRatio) * (0.6 + verticalVariation); // Position with variation
-    this.speed = 20 + Math.random() * 30; // Random speed
+    this.width = 30 + Math.random() * 40;
+    this.height = this.width * 0.6;
+    this.x = initialOffset;
+    this.y = (canvas.height / window.devicePixelRatio) * (0.6 + verticalVariation);
+    this.speed = 5 + Math.random() * 15;
     this.bobOffset = Math.random() * Math.PI * 2;
     this.boatType = Math.floor(Math.random() * 5); // 0-4 for different boat types
     this.waveIndex = waveIndex;
 
-    // Set colors based on theme
+    // Set realistic boat colors based on theme and boat type
     if (isDarkTheme) {
-      // Dark theme colors
-      this.color = `rgba(${30 + Math.random() * 20}, ${
-        40 + Math.random() * 20
-      }, ${70 + Math.random() * 30}, 0.8)`;
-      this.sailColor = `rgba(${200 + Math.random() * 55}, ${
-        220 + Math.random() * 35
-      }, ${240 + Math.random() * 15}, 0.9)`;
+      // Dark theme colors - slightly brighter for visibility
+      const boatColors = [
+        // Wooden sailboat
+        { hull: "rgba(120, 80, 50, 0.85)", sail: "rgba(220, 220, 240, 0.9)" },
+        // Fishing boat
+        { hull: "rgba(50, 70, 100, 0.85)", sail: "rgba(200, 210, 230, 0.9)" },
+        // Yacht
+        { hull: "rgba(240, 240, 245, 0.85)", sail: "rgba(230, 230, 240, 0.9)" },
+        // Steamboat
+        { hull: "rgba(80, 60, 50, 0.85)", sail: "rgba(180, 180, 200, 0.9)" },
+        // Cargo ship
+        { hull: "rgba(100, 110, 130, 0.85)", sail: "rgba(160, 170, 190, 0.9)" }
+      ];
+      
+      const selectedBoat = boatColors[this.boatType];
+      this.color = selectedBoat.hull;
+      this.sailColor = selectedBoat.sail;
     } else {
-      // Light theme colors
-      this.color = `rgba(${50 + Math.random() * 30}, ${
-        70 + Math.random() * 30
-      }, ${110 + Math.random() * 40}, 0.8)`;
-      this.sailColor = `rgba(${240 + Math.random() * 15}, ${
-        240 + Math.random() * 15
-      }, ${240 + Math.random() * 15}, 0.9)`;
+      // Light theme colors - more realistic boat colors
+      const boatColors = [
+        // Wooden sailboat
+        { hull: "rgba(100, 60, 30, 0.85)", sail: "rgba(250, 250, 255, 0.9)" },
+        // Fishing boat
+        { hull: "rgba(30, 50, 80, 0.85)", sail: "rgba(240, 245, 255, 0.9)" },
+        // Yacht
+        { hull: "rgba(255, 255, 255, 0.85)", sail: "rgba(245, 245, 250, 0.9)" },
+        // Steamboat
+        { hull: "rgba(60, 40, 30, 0.85)", sail: "rgba(200, 200, 210, 0.9)" },
+        // Cargo ship
+        { hull: "rgba(80, 90, 110, 0.85)", sail: "rgba(150, 160, 180, 0.9)" }
+      ];
+      
+      const selectedBoat = boatColors[this.boatType];
+      this.color = selectedBoat.hull;
+      this.sailColor = selectedBoat.sail;
     }
   }
 

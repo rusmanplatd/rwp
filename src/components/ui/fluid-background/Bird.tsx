@@ -18,12 +18,12 @@ export class Bird {
   
   constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
     this.canvas = canvas;
-    this.size = 5 + Math.random() * 8; // Random size between 5-13
+    this.size = 5 + Math.random() * 4;
     
-    // Randomly start from left or right side
+    // Randomly choose direction
     this.direction = Math.random() > 0.5 ? 1 : -1;
     
-    // Position based on direction
+    // Set initial position based on direction
     if (this.direction > 0) {
       // Flying right, start from left side
       this.x = -this.size * 3;
@@ -48,31 +48,63 @@ export class Bird {
     // Different bird types (0-4)
     this.birdType = Math.floor(Math.random() * 5);
     
-    // Set colors based on theme
+    // Set realistic seabird colors based on theme
     if (isDarkTheme) {
-      // Dark theme - lighter birds with more variety
-      const hue = Math.random() > 0.7 ? 
-        Math.random() * 60 : // Yellow/orange tones for some birds
-        180 + Math.random() * 60; // Blue/purple tones for others
+      // Dark theme - more visible seabirds
+      const birdTypes = [
+        { // Seagull - white with gray accents
+          main: "rgba(230, 235, 240, 0.9)",
+          accent: "rgba(180, 190, 200, 0.9)"
+        },
+        { // Albatross - white with dark wingtips
+          main: "rgba(240, 240, 245, 0.9)",
+          accent: "rgba(100, 110, 120, 0.9)"
+        },
+        { // Pelican - gray-white
+          main: "rgba(210, 215, 220, 0.9)",
+          accent: "rgba(160, 170, 180, 0.9)"
+        },
+        { // Cormorant - dark
+          main: "rgba(60, 65, 70, 0.9)",
+          accent: "rgba(40, 45, 50, 0.9)"
+        },
+        { // Tern - light gray
+          main: "rgba(200, 210, 220, 0.9)",
+          accent: "rgba(150, 160, 170, 0.9)"
+        }
+      ];
       
-      const saturation = 20 + Math.random() * 30;
-      const lightness = 70 + Math.random() * 20;
-      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, 0.9)`;
-      
-      // Accent color for details
-      this.accentColor = `hsla(${hue + 30}, ${saturation + 20}%, ${lightness - 20}%, 0.9)`;
+      const selectedBird = birdTypes[this.birdType];
+      this.color = selectedBird.main;
+      this.accentColor = selectedBird.accent;
     } else {
-      // Light theme - darker birds with more variety
-      const hue = Math.random() > 0.7 ? 
-        Math.random() * 60 + 20 : // Brown/orange tones for some birds
-        200 + Math.random() * 40; // Blue/teal tones for others
+      // Light theme - more realistic seabird colors
+      const birdTypes = [
+        { // Seagull - white with gray accents
+          main: "rgba(245, 245, 250, 0.9)",
+          accent: "rgba(180, 190, 200, 0.9)"
+        },
+        { // Albatross - white with dark wingtips
+          main: "rgba(240, 240, 245, 0.9)",
+          accent: "rgba(80, 90, 100, 0.9)"
+        },
+        { // Pelican - light gray-brown
+          main: "rgba(220, 215, 210, 0.9)",
+          accent: "rgba(180, 170, 160, 0.9)"
+        },
+        { // Cormorant - black
+          main: "rgba(40, 40, 45, 0.9)",
+          accent: "rgba(30, 30, 35, 0.9)"
+        },
+        { // Tern - light gray with black cap
+          main: "rgba(220, 225, 230, 0.9)",
+          accent: "rgba(40, 45, 50, 0.9)"
+        }
+      ];
       
-      const saturation = 30 + Math.random() * 40;
-      const lightness = 20 + Math.random() * 30;
-      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, 0.9)`;
-      
-      // Accent color for details
-      this.accentColor = `hsla(${hue - 20}, ${saturation - 10}%, ${lightness + 10}%, 0.9)`;
+      const selectedBird = birdTypes[this.birdType];
+      this.color = selectedBird.main;
+      this.accentColor = selectedBird.accent;
     }
   }
   

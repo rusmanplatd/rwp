@@ -29,41 +29,43 @@ export class Fish {
     this.nextJumpTime = jumpDelay + Math.random() * 10; // Initial jump time with staggered delay
     this.fishType = Math.floor(Math.random() * 6); // 0-5 for different fish types
 
-    // Set colors based on theme
+    // Set colors based on theme with realistic ocean fish colors
     if (isDarkTheme) {
+      // Dark theme - slightly brighter colors for visibility
       const options = [
-        "rgba(120, 180, 210, 0.9)", // Light blue
-        "rgba(200, 210, 255, 0.9)", // Light purple
-        "rgba(220, 220, 255, 0.9)", // Silver
-        "rgba(255, 150, 150, 0.9)", // Pinkish
-        "rgba(180, 230, 230, 0.9)", // Light teal
+        "rgba(120, 180, 210, 0.9)", // Light blue (mackerel)
+        "rgba(190, 190, 220, 0.9)", // Silver (herring)
+        "rgba(100, 140, 180, 0.9)", // Blue (tuna)
+        "rgba(200, 120, 80, 0.9)",  // Orange-red (salmon)
+        "rgba(150, 200, 200, 0.9)", // Light teal (sardine)
       ];
       this.color = options[Math.floor(Math.random() * options.length)];
       
       // Accent color for patterns and details
       const accentOptions = [
-        "rgba(100, 150, 200, 0.9)",
-        "rgba(150, 150, 220, 0.9)",
-        "rgba(255, 100, 100, 0.9)",
-        "rgba(255, 200, 100, 0.9)",
+        "rgba(80, 120, 170, 0.9)",  // Deep blue
+        "rgba(130, 130, 180, 0.9)", // Blue-gray
+        "rgba(220, 100, 80, 0.9)",  // Coral
+        "rgba(220, 180, 80, 0.9)",  // Gold
       ];
       this.accentColor = accentOptions[Math.floor(Math.random() * accentOptions.length)];
     } else {
+      // Light theme - realistic ocean fish colors
       const options = [
-        "rgba(70, 130, 180, 0.9)", // Steel blue
-        "rgba(100, 149, 237, 0.9)", // Cornflower blue
-        "rgba(30, 144, 255, 0.9)", // Dodger blue
-        "rgba(255, 69, 0, 0.9)", // Orange-red
-        "rgba(0, 128, 128, 0.9)", // Teal
+        "rgba(70, 130, 180, 0.9)",  // Steel blue (marlin)
+        "rgba(192, 192, 192, 0.9)", // Silver (mackerel)
+        "rgba(0, 90, 170, 0.9)",    // Deep blue (tuna)
+        "rgba(220, 100, 60, 0.9)",  // Salmon
+        "rgba(0, 128, 128, 0.9)",   // Teal (mahi-mahi)
       ];
       this.color = options[Math.floor(Math.random() * options.length)];
       
       // Accent color for patterns and details
       const accentOptions = [
-        "rgba(50, 100, 150, 0.9)",
-        "rgba(255, 215, 0, 0.9)",
-        "rgba(220, 20, 60, 0.9)",
-        "rgba(0, 206, 209, 0.9)",
+        "rgba(40, 80, 130, 0.9)",   // Dark blue
+        "rgba(245, 215, 80, 0.9)",  // Gold
+        "rgba(200, 60, 50, 0.9)",   // Red
+        "rgba(0, 180, 180, 0.9)",   // Turquoise
       ];
       this.accentColor = accentOptions[Math.floor(Math.random() * accentOptions.length)];
     }

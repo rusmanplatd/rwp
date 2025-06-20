@@ -40,18 +40,20 @@ export class Wave {
     // Add irregularity factor for scattered appearance
     this.irregularityFactor = 0.3 + Math.random() * 0.7;
 
-    // Set colors based on theme with increased transparency for softer look
+    // Set colors based on theme with more realistic ocean colors
     if (isDarkTheme) {
-      const hue = Math.random() * 60 + 200; // Blue to purple range
-      const saturation = 70 + Math.random() * 20;
-      const lightness = 60 + Math.random() * 20;
-      const opacity = 0.12 + Math.random() * 0.08; // Reduced opacity
+      // Dark theme - deeper blue to dark purple range
+      const hue = Math.random() * 40 + 210; // Deep blue to purple range
+      const saturation = 65 + Math.random() * 20;
+      const lightness = 25 + Math.random() * 15;
+      const opacity = 0.15 + Math.random() * 0.08;
       this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
     } else {
-      const hue = Math.random() * 60 + 190; // Blue range
-      const saturation = 60 + Math.random() * 20;
-      const lightness = 40 + Math.random() * 20;
-      const opacity = 0.12 + Math.random() * 0.08; // Reduced opacity
+      // Light theme - ocean blue range
+      const hue = Math.random() * 30 + 195; // Ocean blue range
+      const saturation = 70 + Math.random() * 20;
+      const lightness = 35 + Math.random() * 15;
+      const opacity = 0.15 + Math.random() * 0.08;
       this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
     }
   }
@@ -173,9 +175,9 @@ export class Wave {
       const l = parts[2].trim();
       const a = parts[3] ? parseFloat(parts[3].trim()) : 1;
 
-      // Smoother gradient transition
-      gradient.addColorStop(0, `hsla(${h}, ${s}, ${l}, ${a * 0.7})`);
-      gradient.addColorStop(0.4, `hsla(${h}, ${s}, ${l}, ${a * 0.5})`);
+      // Smoother gradient transition with deeper fade
+      gradient.addColorStop(0, `hsla(${h}, ${s}, ${l}, ${a * 0.8})`);
+      gradient.addColorStop(0.4, `hsla(${h}, ${s}, ${l}, ${a * 0.6})`);
       gradient.addColorStop(0.7, `hsla(${h}, ${s}, ${l}, ${a * 0.3})`);
       gradient.addColorStop(1, `hsla(${h}, ${s}, ${l}, 0)`);
     } else {
