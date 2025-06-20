@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 // Define the shape of our head tags
 export interface HeadTag {
@@ -60,7 +60,7 @@ export function HeadProvider({ children }: { children: React.ReactNode }) {
     };
   }, [tags]);
 
-  const addTag = (tag: HeadTag): string => {
+  const addTag = useCallback((tag: HeadTag): string => {
     const tagWithId = { ...tag, id: tag.id || generateId() };
     
     setTags(prevTags => {
@@ -84,14 +84,22 @@ export function HeadProvider({ children }: { children: React.ReactNode }) {
     });
     
     return tagWithId.id as string;
-  };
+  }, []);
 
-  const removeTag = (id: string) => {
+  const removeTag = useCallback((id: string) => {
     setTags(prevTags => prevTags.filter(tag => tag.id !== id));
-  };
+  }, []);
+
+  const setTitleCallback = useCallback((newTitle: string) => {
+    setTitle(newTitle);
+  }, []);
 
   return (
-    <HeadContext.Provider value={{ setTitle, addTag, removeTag }}>
+    <HeadContext.Provider value={{ 
+      setTitle: setTitleCallback, 
+      addTag, 
+      removeTag 
+    }}>
       {children}
     </HeadContext.Provider>
   );

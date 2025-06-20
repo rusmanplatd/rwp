@@ -16,6 +16,13 @@ interface MarkdownRendererProps {
   content: string;
 }
 
+// Define an interface for the node structure we expect
+interface MarkdownNode {
+  type: string;
+  tagName?: string;
+  children?: MarkdownNode[];
+}
+
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
   return (
     <div className="prose dark:prose-invert prose-blue max-w-none">
@@ -31,9 +38,21 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
           h3: (props) => (
             <h3 className="text-xl font-semibold mt-5 mb-2" {...props} />
           ),
-          p: (props) => (
-            <p className="my-4 leading-relaxed" {...props} />
-          ),
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          p: ({ node, children, ...props }: { node?: { children?: MarkdownNode[] }, children?: React.ReactNode } & React.HTMLAttributes<HTMLParagraphElement>) => {
+            // Check if this paragraph contains a table as a direct child
+            const hasTableChild = node?.children?.some(
+              (child: MarkdownNode) => child.type === 'element' && child.tagName === 'table'
+            );
+            
+            // If it has a table child, render just the children without the paragraph wrapper
+            if (hasTableChild) {
+              return <>{children}</>;
+            }
+            
+            // Otherwise render as normal paragraph
+            return <p className="my-4 leading-relaxed" {...props}>{children}</p>;
+          },
           ul: (props) => (
             <ul className="list-disc pl-6 my-4" {...props} />
           ),
