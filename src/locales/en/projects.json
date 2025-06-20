@@ -32,6 +32,20 @@
   "goToSlide": "Go to slide {{number}}",
   "previousSlide": "Previous slide",
   "nextSlide": "Next slide",
+  "zoomImage": "Zoom image",
+  "closeFullscreen": "Close fullscreen view",
+  "architecture": "Architecture",
+  "architectureOverview": "System Architecture",
+  "architectureDescription": "The Enterprise Risk Management Platform uses a modern, scalable architecture designed for performance, security, and flexibility. The system is divided into four main layers that work together to provide a comprehensive risk management solution.",
+  "architectureDiagramAlt": "Architecture diagram showing the system layers",
+  "clientLayer": "Client Layer",
+  "clientLayerDescription": "The client layer is built with React and TypeScript, providing a responsive user interface that works across devices. Chart.js and D3.js are used for advanced data visualizations, enabling intuitive risk matrix displays and executive dashboards.",
+  "apiLayer": "API Layer",
+  "apiLayerDescription": "The API layer uses Node.js with Express to handle requests from the client. It includes a WebSocket server for real-time updates and a comprehensive authentication and authorization system to ensure data security.",
+  "dataLayer": "Data Layer",
+  "dataLayerDescription": "The data layer uses PostgreSQL for reliable data storage, with Redis for caching and pub/sub functionality. A dedicated document storage system manages risk-related documentation with versioning and access controls.",
+  "infrastructureLayer": "Infrastructure Layer",
+  "infrastructureLayerDescription": "The application is containerized with Docker for consistent deployment across environments. AWS cloud services provide scalability and reliability, while a CI/CD pipeline ensures smooth updates and testing.",
   "tags": {
     "stripe": "Stripe",
     "websockets": "WebSockets",
@@ -45,7 +59,16 @@
     "postgresql": "PostgreSQL",
     "typescript": "TypeScript",
     "next.js": "Next.js",
-    "mongodb": "MongoDB"
+    "mongodb": "MongoDB",
+    "chartjs": "Chart.js",
+    "aws": "AWS",
+    "docker": "Docker",
+    "redis": "Redis",
+    "jest": "Jest",
+    "cypress": "Cypress",
+    "d3js": "D3.js",
+    "cicd": "CI/CD",
+    "tailwindcss": "Tailwind CSS"
   },
   "featureItems": {
     "userAuth": "User authentication and profiles",
@@ -61,7 +84,17 @@
     "taskComments": "Task comments and attachments",
     "customWorkflows": "Customizable workflows and labels",
     "calendarViews": "Calendar and timeline views",
-    "analyticsBoard": "Performance analytics dashboard"
+    "analyticsBoard": "Performance analytics dashboard",
+    "riskAssessment": "Comprehensive risk assessment framework with customizable risk criteria",
+    "riskMatrix": "Interactive 5×5 risk matrix with severity and likelihood visualization",
+    "mitigationPlans": "Structured risk mitigation planning with task assignment and deadlines",
+    "riskDashboard": "Executive dashboard with KRIs (Key Risk Indicators) and trend analysis",
+    "reportGeneration": "Automated report generation with customizable templates and export options",
+    "userRoles": "Granular role-based access control with custom permission sets",
+    "auditTrail": "Detailed audit trail capturing all system activities for compliance",
+    "riskCategories": "Hierarchical risk categorization with custom taxonomies",
+    "notificationSystem": "Configurable alert and notification system for risk thresholds",
+    "documentManagement": "Secure document management for risk-related documentation"
   },
   "challengeItems": {
     "realTimeInventory": "Implementing real-time inventory updates across multiple sessions",
@@ -69,7 +102,12 @@
     "dbOptimization": "Optimizing database queries for large product catalogs",
     "realTimePerformance": "Implementing real-time updates without performance degradation",
     "permissionSystem": "Building a flexible permission system for different team roles",
-    "dragDropInterface": "Creating an intuitive drag-and-drop interface across devices"
+    "dragDropInterface": "Creating an intuitive drag-and-drop interface across devices",
+    "dataVisualization": "Designing intuitive data visualizations for complex risk metrics across different stakeholder perspectives",
+    "complexFiltering": "Implementing advanced filtering and search capabilities for large risk datasets with multiple dimensions",
+    "realTimeUpdates": "Ensuring real-time updates and notifications across distributed teams without compromising system performance",
+    "regulatoryCompliance": "Supporting multiple regulatory frameworks and compliance standards within a single unified system",
+    "dataSecurity": "Implementing robust security measures for sensitive risk data while maintaining system usability"
   },
   "solutionItems": {
     "websockets": "Used WebSockets for real-time updates between clients",
@@ -77,29 +115,32 @@
     "dbIndexing": "Implemented database indexing and query caching strategies",
     "socketio": "Used Socket.io with optimized event handling for real-time updates",
     "roleBasedAccess": "Developed a role-based access control system with granular permissions",
-    "responsiveDragDrop": "Implemented a responsive drag-and-drop system with touch support"
+    "responsiveDragDrop": "Implemented a responsive drag-and-drop system with touch support",
+    "customDashboards": "Developed interactive dashboards with Chart.js and D3.js for dynamic risk data visualization",
+    "advancedFilters": "Built a sophisticated filtering system with saved searches and custom views for different user roles",
+    "websocketUpdates": "Implemented WebSocket-based real-time updates with Redis pub/sub for horizontal scaling",
+    "complianceFramework": "Created a flexible compliance framework that maps regulatory requirements to system controls",
+    "encryptionSystem": "Implemented end-to-end encryption for sensitive data with granular access controls"
   },
   "projectData": {
-    "ecommerce": {
-      "title": "E-commerce Platform",
-      "description": "A full-featured e-commerce platform with product catalog, shopping cart, user authentication, and payment processing.",
-      "longDescription": "This e-commerce platform was built to provide a seamless shopping experience for users while giving store owners powerful tools to manage their inventory, orders, and customer relationships.\n\nThe application features a responsive design that works across all devices, real-time inventory updates, secure payment processing with Stripe, and comprehensive admin dashboard with sales analytics.\n\nThe frontend is built with React and TypeScript, utilizing modern React patterns like hooks and context for state management. The backend uses Node.js with Express, connected to a PostgreSQL database for data persistence."
-    },
-    "taskManagement": {
-      "title": "Task Management App",
-      "description": "A collaborative task management application with real-time updates, team workspaces, and analytics dashboard.",
-      "longDescription": "This task management application was designed to help teams collaborate effectively and track project progress in real-time. It provides a centralized platform for managing tasks, assigning responsibilities, and monitoring team productivity.\n\nThe app features a drag-and-drop interface for easy task organization, real-time updates using WebSockets, customizable workflows, and detailed analytics to track team performance.\n\nThe frontend is built with TypeScript and Next.js for optimal performance and SEO, while the backend uses MongoDB for flexible data storage and real-time capabilities."
+    "riskManagement": {
+      "title": "Enterprise Risk Management Platform",
+      "description": "A comprehensive risk management solution that helps organizations identify, assess, and mitigate risks across their operations with advanced analytics and reporting capabilities.",
+      "longDescription": "The Enterprise Risk Management Platform is designed to transform how organizations approach risk management by providing a centralized system for identifying, assessing, monitoring, and mitigating risks across all operational areas.\n\nThe platform features a sophisticated risk assessment framework that allows organizations to define custom risk criteria tailored to their specific industry and operational context. The interactive 5×5 risk matrix provides an intuitive visualization of risk severity and likelihood, enabling stakeholders to quickly identify high-priority risks requiring immediate attention.\n\nKey capabilities include structured mitigation planning with task assignment and tracking, executive dashboards with real-time Key Risk Indicators (KRIs), and comprehensive reporting tools that support regulatory compliance requirements across multiple frameworks (ISO 31000, COSO, SOX, etc.).\n\nThe system architecture prioritizes security and scalability, with a React and TypeScript frontend providing a responsive user experience across devices. The Node.js and Express backend, coupled with PostgreSQL, ensures data integrity and performance even with large datasets. Chart.js and D3.js power the advanced data visualizations, while WebSocket integration enables real-time collaboration and notifications.\n\nThe platform has been designed with extensive input from risk management professionals across industries, ensuring it addresses real-world challenges in enterprise risk management while remaining flexible enough to adapt to each organization's unique requirements."
     }
   },
   "timelineValues": {
     "threeMonths": "3 months",
-    "fourMonths": "4 months"
+    "fourMonths": "4 months",
+    "sixMonths": "6 months"
   },
   "teamValues": {
     "twoDevs": "2 developers",
-    "threeDevs": "3 developers"
+    "threeDevs": "3 developers",
+    "fullTeam": "Full cross-functional team (5 developers, 1 designer, 1 QA specialist)"
   },
   "contactCTA": "Interested in a similar project?",
+  "contactDescription": "Looking for a custom risk management solution for your organization? Our team of experts can help you design and implement a tailored platform that meets your specific requirements.",
   "contactUs": "Contact Us",
   "viewAllProjects": "View All Projects",
   "projectDetails": "Project Details",
@@ -107,12 +148,28 @@
   "projectNotFound": "Project Not Found",
   "projectNotFoundDescription": "Sorry, the project you're looking for doesn't exist or has been removed.",
   "projectNotFoundImageAlt": "Project not found illustration",
-  "ecommerce-platform": {
-    "title": "E-commerce Platform",
-    "description": "A full-featured e-commerce platform with product management, cart functionality, and secure checkout."
+  "risk-management-app": {
+    "title": "Enterprise Risk Management Platform",
+    "description": "A comprehensive solution for identifying, assessing, and mitigating organizational risks with advanced analytics and compliance capabilities."
   },
-  "task-management-app": {
-    "title": "Task Management App",
-    "description": "A collaborative task management application with real-time updates and team workflow features."
+  "captions": {
+    "riskDashboard": "Executive dashboard with real-time Key Risk Indicators (KRIs) and trend analysis",
+    "riskMatrix": "Interactive 5×5 risk matrix showing severity and likelihood of identified risks",
+    "mitigationPlanning": "Structured risk mitigation planning with task assignment and tracking",
+    "reportGeneration": "Automated report generation with customizable templates for different stakeholders",
+    "complianceFramework": "Flexible compliance framework mapping regulatory requirements to system controls"
+  },
+  "testimonials": "Client Testimonials",
+  "testimonialsData": {
+    "riskManagement": {
+      "quote1": "The Enterprise Risk Management Platform has transformed how we identify and mitigate risks across our organization. The interactive dashboards and real-time updates have significantly improved our decision-making process.",
+      "author1": "Sarah Johnson",
+      "role1": "Chief Risk Officer",
+      "company1": "Global Financial Services Inc.",
+      "quote2": "Implementation was smooth and the customization options allowed us to adapt the platform to our specific industry requirements. The compliance framework has been invaluable for our regulatory reporting.",
+      "author2": "Michael Chen",
+      "role2": "VP of Operations",
+      "company2": "Nexus Manufacturing Group"
+    }
   }
 } 

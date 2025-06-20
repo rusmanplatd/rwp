@@ -32,6 +32,20 @@
   "goToSlide": "Ke slide {{number}}",
   "previousSlide": "Slide sebelumnya",
   "nextSlide": "Slide berikutnya",
+  "zoomImage": "Perbesar gambar",
+  "closeFullscreen": "Tutup tampilan layar penuh",
+  "architecture": "Arsitektur",
+  "architectureOverview": "Arsitektur Sistem",
+  "architectureDescription": "Platform Manajemen Risiko Perusahaan menggunakan arsitektur modern dan terukur yang dirancang untuk kinerja, keamanan, dan fleksibilitas. Sistem dibagi menjadi empat lapisan utama yang bekerja sama untuk menyediakan solusi manajemen risiko yang komprehensif.",
+  "architectureDiagramAlt": "Diagram arsitektur yang menunjukkan lapisan sistem",
+  "clientLayer": "Lapisan Klien",
+  "clientLayerDescription": "Lapisan klien dibangun dengan React dan TypeScript, menyediakan antarmuka pengguna yang responsif yang berfungsi di berbagai perangkat. Chart.js dan D3.js digunakan untuk visualisasi data lanjutan, memungkinkan tampilan matriks risiko dan dasbor eksekutif yang intuitif.",
+  "apiLayer": "Lapisan API",
+  "apiLayerDescription": "Lapisan API menggunakan Node.js dengan Express untuk menangani permintaan dari klien. Ini termasuk server WebSocket untuk pembaruan real-time dan sistem otentikasi dan otorisasi komprehensif untuk memastikan keamanan data.",
+  "dataLayer": "Lapisan Data",
+  "dataLayerDescription": "Lapisan data menggunakan PostgreSQL untuk penyimpanan data yang andal, dengan Redis untuk caching dan fungsionalitas pub/sub. Sistem penyimpanan dokumen khusus mengelola dokumentasi terkait risiko dengan versioning dan kontrol akses.",
+  "infrastructureLayer": "Lapisan Infrastruktur",
+  "infrastructureLayerDescription": "Aplikasi dikontainerisasi dengan Docker untuk deployment yang konsisten di berbagai lingkungan. Layanan cloud AWS menyediakan skalabilitas dan keandalan, sementara pipeline CI/CD memastikan pembaruan dan pengujian yang lancar.",
   "tags": {
     "stripe": "Stripe",
     "websockets": "WebSockets",
@@ -45,7 +59,16 @@
     "postgresql": "PostgreSQL",
     "typescript": "TypeScript",
     "next.js": "Next.js",
-    "mongodb": "MongoDB"
+    "mongodb": "MongoDB",
+    "chartjs": "Chart.js",
+    "aws": "AWS",
+    "docker": "Docker",
+    "redis": "Redis",
+    "jest": "Jest",
+    "cypress": "Cypress",
+    "d3js": "D3.js",
+    "cicd": "CI/CD",
+    "tailwindcss": "Tailwind CSS"
   },
   "featureItems": {
     "userAuth": "Autentikasi dan profil pengguna",
@@ -61,7 +84,17 @@
     "taskComments": "Komentar dan lampiran tugas",
     "customWorkflows": "Alur kerja dan label yang dapat disesuaikan",
     "calendarViews": "Tampilan kalender dan timeline",
-    "analyticsBoard": "Dashboard analitik kinerja"
+    "analyticsBoard": "Dashboard analitik kinerja",
+    "riskAssessment": "Kerangka penilaian risiko komprehensif dengan kriteria risiko yang dapat disesuaikan",
+    "riskMatrix": "Matriks risiko interaktif 5×5 dengan visualisasi tingkat keparahan dan kemungkinan",
+    "mitigationPlans": "Perencanaan mitigasi risiko terstruktur dengan penugasan dan tenggat waktu",
+    "riskDashboard": "Dashboard eksekutif dengan KRI (Key Risk Indicators) dan analisis tren",
+    "reportGeneration": "Pembuatan laporan otomatis dengan template yang dapat disesuaikan dan opsi ekspor",
+    "userRoles": "Kontrol akses berbasis peran yang terperinci dengan set izin kustom",
+    "auditTrail": "Jejak audit detail yang mencatat semua aktivitas sistem untuk kepatuhan",
+    "riskCategories": "Kategorisasi risiko hierarkis dengan taksonomi kustom",
+    "notificationSystem": "Sistem peringatan dan notifikasi yang dapat dikonfigurasi untuk ambang batas risiko",
+    "documentManagement": "Manajemen dokumen yang aman untuk dokumentasi terkait risiko"
   },
   "challengeItems": {
     "realTimeInventory": "Mengimplementasikan pembaruan inventaris real-time di beberapa sesi",
@@ -69,7 +102,12 @@
     "dbOptimization": "Mengoptimalkan kueri database untuk katalog produk besar",
     "realTimePerformance": "Mengimplementasikan pembaruan real-time tanpa penurunan kinerja",
     "permissionSystem": "Membangun sistem izin yang fleksibel untuk berbagai peran tim",
-    "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di berbagai perangkat"
+    "dragDropInterface": "Membuat antarmuka drag-and-drop yang intuitif di berbagai perangkat",
+    "dataVisualization": "Merancang visualisasi data yang intuitif untuk metrik risiko kompleks dari berbagai perspektif pemangku kepentingan",
+    "complexFiltering": "Mengimplementasikan kemampuan pencarian dan penyaringan lanjutan untuk kumpulan data risiko besar dengan beberapa dimensi",
+    "realTimeUpdates": "Memastikan pembaruan dan notifikasi real-time di seluruh tim terdistribusi tanpa mengorbankan kinerja sistem",
+    "regulatoryCompliance": "Mendukung berbagai kerangka peraturan dan standar kepatuhan dalam satu sistem terpadu",
+    "dataSecurity": "Mengimplementasikan langkah-langkah keamanan yang kuat untuk data risiko sensitif sambil mempertahankan kegunaan sistem"
   },
   "solutionItems": {
     "websockets": "Menggunakan WebSockets untuk pembaruan real-time antar klien",
@@ -77,29 +115,32 @@
     "dbIndexing": "Mengimplementasikan strategi pengindeksan database dan caching kueri",
     "socketio": "Menggunakan Socket.io dengan penanganan event yang dioptimalkan untuk pembaruan real-time",
     "roleBasedAccess": "Mengembangkan sistem kontrol akses berbasis peran dengan izin terperinci",
-    "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh"
+    "responsiveDragDrop": "Mengimplementasikan sistem drag-and-drop responsif dengan dukungan sentuh",
+    "customDashboards": "Mengembangkan dashboard interaktif dengan Chart.js dan D3.js untuk visualisasi data risiko dinamis",
+    "advancedFilters": "Membangun sistem penyaringan canggih dengan pencarian tersimpan dan tampilan kustom untuk berbagai peran pengguna",
+    "websocketUpdates": "Mengimplementasikan pembaruan real-time berbasis WebSocket dengan Redis pub/sub untuk penskalaan horizontal",
+    "complianceFramework": "Membuat kerangka kepatuhan fleksibel yang memetakan persyaratan peraturan ke kontrol sistem",
+    "encryptionSystem": "Mengimplementasikan enkripsi end-to-end untuk data sensitif dengan kontrol akses terperinci"
   },
   "projectData": {
-    "ecommerce": {
-      "title": "Platform E-commerce",
-      "description": "Platform e-commerce lengkap dengan katalog produk, keranjang belanja, autentikasi pengguna, dan pemrosesan pembayaran.",
-      "longDescription": "Platform e-commerce ini dibangun untuk memberikan pengalaman berbelanja yang mulus bagi pengguna sambil memberikan pemilik toko alat yang ampuh untuk mengelola inventaris, pesanan, dan hubungan pelanggan mereka.\n\nAplikasi ini memiliki desain responsif yang berfungsi di semua perangkat, pembaruan inventaris real-time, pemrosesan pembayaran aman dengan Stripe, dan dashboard admin komprehensif dengan analitik penjualan.\n\nFrontend dibangun dengan React dan TypeScript, memanfaatkan pola React modern seperti hooks dan context untuk manajemen state. Backend menggunakan Node.js dengan Express, terhubung ke database PostgreSQL untuk persistensi data."
-    },
-    "taskManagement": {
-      "title": "Aplikasi Manajemen Tugas",
-      "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time, workspace tim, dan dashboard analitik.",
-      "longDescription": "Aplikasi manajemen tugas ini dirancang untuk membantu tim berkolaborasi secara efektif dan melacak kemajuan proyek secara real-time. Ini menyediakan platform terpusat untuk mengelola tugas, menetapkan tanggung jawab, dan memantau produktivitas tim.\n\nAplikasi ini memiliki antarmuka drag-and-drop untuk organisasi tugas yang mudah, pembaruan real-time menggunakan WebSockets, alur kerja yang dapat disesuaikan, dan analitik terperinci untuk melacak kinerja tim.\n\nFrontend dibangun dengan TypeScript dan Next.js untuk kinerja dan SEO optimal, sementara backend menggunakan MongoDB untuk penyimpanan data yang fleksibel dan kemampuan real-time."
+    "riskManagement": {
+      "title": "Platform Manajemen Risiko Perusahaan",
+      "description": "Solusi manajemen risiko komprehensif yang membantu organisasi mengidentifikasi, menilai, dan memitigasi risiko di seluruh operasi mereka dengan kemampuan analitik dan pelaporan lanjutan.",
+      "longDescription": "Platform Manajemen Risiko Perusahaan dirancang untuk mengubah cara organisasi mendekati manajemen risiko dengan menyediakan sistem terpusat untuk mengidentifikasi, menilai, memantau, dan memitigasi risiko di semua area operasional.\n\nPlatform ini menampilkan kerangka penilaian risiko canggih yang memungkinkan organisasi menentukan kriteria risiko khusus yang disesuaikan dengan industri dan konteks operasional spesifik mereka. Matriks risiko interaktif 5×5 memberikan visualisasi intuitif tentang tingkat keparahan dan kemungkinan risiko, memungkinkan pemangku kepentingan untuk dengan cepat mengidentifikasi risiko prioritas tinggi yang memerlukan perhatian segera.\n\nKemampuan utama termasuk perencanaan mitigasi terstruktur dengan penugasan dan pelacakan tugas, dashboard eksekutif dengan Indikator Risiko Utama (KRI) real-time, dan alat pelaporan komprehensif yang mendukung persyaratan kepatuhan regulasi di berbagai kerangka kerja (ISO 31000, COSO, SOX, dll.).\n\nArsitektur sistem memprioritaskan keamanan dan skalabilitas, dengan frontend React dan TypeScript yang memberikan pengalaman pengguna yang responsif di berbagai perangkat. Backend Node.js dan Express, ditambah dengan PostgreSQL, memastikan integritas data dan kinerja bahkan dengan kumpulan data besar. Chart.js dan D3.js mendukung visualisasi data lanjutan, sementara integrasi WebSocket memungkinkan kolaborasi dan notifikasi real-time.\n\nPlatform ini telah dirancang dengan masukan ekstensif dari profesional manajemen risiko di berbagai industri, memastikan platform ini mengatasi tantangan dunia nyata dalam manajemen risiko perusahaan sambil tetap fleksibel untuk beradaptasi dengan persyaratan unik setiap organisasi."
     }
   },
   "timelineValues": {
     "threeMonths": "3 bulan",
-    "fourMonths": "4 bulan"
+    "fourMonths": "4 bulan",
+    "sixMonths": "6 bulan"
   },
   "teamValues": {
     "twoDevs": "2 pengembang",
-    "threeDevs": "3 pengembang"
+    "threeDevs": "3 pengembang",
+    "fullTeam": "Tim lintas fungsi lengkap (5 pengembang, 1 desainer, 1 spesialis QA)"
   },
   "contactCTA": "Tertarik dengan proyek serupa?",
+  "contactDescription": "Mencari solusi manajemen risiko khusus untuk organisasi Anda? Tim ahli kami dapat membantu Anda merancang dan mengimplementasikan platform yang disesuaikan dengan kebutuhan spesifik Anda.",
   "contactUs": "Hubungi Kami",
   "viewAllProjects": "Lihat Semua Proyek",
   "projectDetails": "Detail Proyek",
@@ -107,12 +148,28 @@
   "projectNotFound": "Proyek Tidak Ditemukan",
   "projectNotFoundDescription": "Maaf, proyek yang Anda cari tidak ada atau telah dihapus.",
   "projectNotFoundImageAlt": "Ilustrasi proyek tidak ditemukan",
-  "ecommerce-platform": {
-    "title": "Platform E-commerce",
-    "description": "Platform e-commerce lengkap dengan manajemen produk, fungsi keranjang, dan pembayaran yang aman."
+  "risk-management-app": {
+    "title": "Platform Manajemen Risiko Perusahaan",
+    "description": "Solusi komprehensif untuk mengidentifikasi, menilai, dan memitigasi risiko organisasi dengan kemampuan analitik dan kepatuhan lanjutan."
   },
-  "task-management-app": {
-    "title": "Aplikasi Manajemen Tugas",
-    "description": "Aplikasi manajemen tugas kolaboratif dengan pembaruan real-time dan fitur alur kerja tim."
+  "captions": {
+    "riskDashboard": "Dashboard eksekutif dengan Indikator Risiko Utama (KRI) real-time dan analisis tren",
+    "riskMatrix": "Matriks risiko interaktif 5×5 yang menunjukkan tingkat keparahan dan kemungkinan risiko teridentifikasi",
+    "mitigationPlanning": "Perencanaan mitigasi risiko terstruktur dengan penugasan dan pelacakan",
+    "reportGeneration": "Pembuatan laporan otomatis dengan template yang dapat disesuaikan untuk berbagai pemangku kepentingan",
+    "complianceFramework": "Kerangka kepatuhan fleksibel yang memetakan persyaratan peraturan ke kontrol sistem"
+  },
+  "testimonials": "Testimoni Klien",
+  "testimonialsData": {
+    "riskManagement": {
+      "quote1": "Platform Manajemen Risiko Perusahaan telah mengubah cara kami mengidentifikasi dan memitigasi risiko di seluruh organisasi kami. Dashboard interaktif dan pembaruan real-time telah secara signifikan meningkatkan proses pengambilan keputusan kami.",
+      "author1": "Sarah Johnson",
+      "role1": "Chief Risk Officer",
+      "company1": "Global Financial Services Inc.",
+      "quote2": "Implementasi berjalan lancar dan opsi kustomisasi memungkinkan kami untuk mengadaptasi platform sesuai dengan persyaratan industri spesifik kami. Kerangka kepatuhan sangat berharga untuk pelaporan regulasi kami.",
+      "author2": "Michael Chen",
+      "role2": "VP of Operations",
+      "company2": "Nexus Manufacturing Group"
+    }
   }
 } 

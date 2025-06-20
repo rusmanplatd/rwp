@@ -34,14 +34,9 @@ export const socialLinks = {
 // Project preview data with just the non-translatable parts
 const projectPreviews = {
   "1": {
-    slug: "ecommerce-platform",
-    screenshot: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
-    tags: ["skills.react", "skills.nodejs", "skills.postgresql", "projects.tags.stripe"]
-  },
-  "2": {
-    slug: "task-management-app",
-    screenshot: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
-    tags: ["skills.typescript", "skills.nextjs", "skills.mongodb", "projects.tags.websockets"]
+    slug: "risk-management-app",
+    screenshot: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
+    tags: ["skills.react", "skills.typescript", "skills.postgresql", "projects.tags.chartjs", "projects.tags.redis", "skills.aws"]
   }
 };
 

@@ -4,7 +4,7 @@ import { Bird } from "./fluid-background/Bird";
 import { Particle } from "./fluid-background/Particle";
 import { Boat } from "./fluid-background/Boat";
 import { Fish } from "./fluid-background/FIsh";
-import { Wave } from "./fluid-background/Wafe";
+import { Wave } from "./fluid-background/Wave";
 
 interface FluidBackgroundProps {
   className?: string;
