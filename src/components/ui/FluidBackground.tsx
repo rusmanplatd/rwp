@@ -20,7 +20,7 @@ export function FluidBackground({
   waveCount = 5,
   speed = 0.35,
   amplitude = 0.75,
-  boatCount = 15,
+  boatCount = 9,
   birdCount = 8
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
