@@ -65,20 +65,24 @@ export function FluidBackground({
       particles.push(new Particle(canvas, isDarkTheme));
     }
     
-    // Create multiple boats (2-4 boats)
-    const boatCount = Math.floor(Math.random() * 3) + 2; // 2-4 boats
+    // Create multiple boats (4-7 boats)
+    const boatCount = Math.floor(Math.random() * 4) + 4; // 4-7 boats
     const boats: Boat[] = [];
     for (let i = 0; i < boatCount; i++) {
-      // Stagger initial positions
-      const initialOffset = (i * -200) - Math.random() * 300;
-      boats.push(new Boat(canvas, isDarkTheme, initialOffset));
+      // Stagger initial positions across the entire canvas width
+      const initialOffset = (i * -300) - Math.random() * 400;
+      // Vary vertical position slightly
+      const verticalVariation = Math.random() * 0.1 - 0.05; // -5% to +5% variation
+      boats.push(new Boat(canvas, isDarkTheme, initialOffset, verticalVariation));
     }
     
-    // Create jumping fish
-    const fishCount = Math.floor(Math.random() * 3) + 2; // 2-4 fish
+    // Create jumping fish (5-8 fish)
+    const fishCount = Math.floor(Math.random() * 4) + 5; // 5-8 fish
     const fishes: Fish[] = [];
     for (let i = 0; i < fishCount; i++) {
-      fishes.push(new Fish(canvas, isDarkTheme));
+      // Stagger jump times
+      const jumpDelay = i * 2 + Math.random() * 5;
+      fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
     
     // Mouse interaction
@@ -257,12 +261,18 @@ class Boat {
   bobOffset: number;
   boatType: number; // Different boat designs
   
-  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean, initialOffset: number = 0) {
+  constructor(
+    canvas: HTMLCanvasElement, 
+    isDarkTheme: boolean, 
+    initialOffset: number = 0,
+    verticalVariation: number = 0
+  ) {
     this.canvas = canvas;
     this.width = 40 + Math.random() * 30; // Random size between 40-70
     this.height = this.width * 0.7;
     this.x = initialOffset; // Start with provided offset
-    this.y = canvas.height / window.devicePixelRatio * 0.6; // Position at 60% from top
+    // Apply vertical variation to y position
+    this.y = canvas.height / window.devicePixelRatio * (0.6 + verticalVariation); // Position with variation
     this.speed = 20 + Math.random() * 30; // Random speed
     this.bobOffset = Math.random() * Math.PI * 2;
     this.boatType = Math.floor(Math.random() * 3); // 0, 1, or 2 for different boat types
@@ -423,7 +433,7 @@ class Fish {
   nextJumpTime: number;
   fishType: number;
   
-  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean, jumpDelay: number = 0) {
     this.canvas = canvas;
     this.size = 10 + Math.random() * 15;
     this.resetPosition(); // This will set x and y values
@@ -432,8 +442,8 @@ class Fish {
     this.jumpTime = 0;
     this.isJumping = false;
     this.jumpDuration = 1.2 + Math.random() * 0.8; // 1.2-2 seconds for jump
-    this.nextJumpTime = 5 + Math.random() * 15; // Wait 5-20 seconds for next jump
-    this.fishType = Math.floor(Math.random() * 3); // 0, 1, or 2 for different fish types
+    this.nextJumpTime = jumpDelay + Math.random() * 10; // Initial jump time with staggered delay
+    this.fishType = Math.floor(Math.random() * 5); // 0-4 for different fish types
     
     // Set colors based on theme
     if (isDarkTheme) {
@@ -509,146 +519,321 @@ class Fish {
     ctx.translate(this.x, yPos);
     ctx.rotate(rotation);
     
-    // Draw fish based on type
-    switch(this.fishType) {
-      case 0: // Simple fish
-        // Fish body
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Tail
-        ctx.beginPath();
-        ctx.moveTo(this.size * 0.8, 0);
-        ctx.lineTo(this.size * 1.5, -this.size/2);
-        ctx.lineTo(this.size * 1.5, this.size/2);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Eye
-        ctx.fillStyle = 'white';
-        ctx.beginPath();
-        ctx.arc(-this.size/2, -this.size/6, this.size/6, 0, Math.PI * 2);
-        ctx.fill();
-        
-        ctx.fillStyle = 'black';
-        ctx.beginPath();
-        ctx.arc(-this.size/2, -this.size/6, this.size/10, 0, Math.PI * 2);
-        ctx.fill();
-        break;
-        
-      case 1: // Tropical fish
-        // Fish body
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.size, this.size/1.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Fancy tail
-        ctx.beginPath();
-        ctx.moveTo(this.size * 0.7, -this.size/2);
-        ctx.lineTo(this.size * 1.6, -this.size);
-        ctx.lineTo(this.size * 1.6, this.size);
-        ctx.lineTo(this.size * 0.7, this.size/2);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Top fin
-        ctx.beginPath();
-        ctx.moveTo(-this.size/4, -this.size/2);
-        ctx.quadraticCurveTo(
-          this.size/2, -this.size * 1.5,
-          this.size/2, -this.size/2
-        );
-        ctx.closePath();
-        ctx.fill();
-        
-        // Eye
-        ctx.fillStyle = 'white';
-        ctx.beginPath();
-        ctx.arc(-this.size/1.5, 0, this.size/5, 0, Math.PI * 2);
-        ctx.fill();
-        
-        ctx.fillStyle = 'black';
-        ctx.beginPath();
-        ctx.arc(-this.size/1.5, 0, this.size/8, 0, Math.PI * 2);
-        ctx.fill();
-        break;
-        
-      case 2: // Dolphin-like fish
-        // Body
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.size * 1.2, this.size/2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Snout
-        ctx.beginPath();
-        ctx.moveTo(-this.size, 0);
-        ctx.quadraticCurveTo(
-          -this.size * 1.5, 0,
-          -this.size * 1.3, -this.size/4
-        );
-        ctx.quadraticCurveTo(
-          -this.size * 1.1, -this.size/3,
-          -this.size, 0
-        );
-        ctx.closePath();
-        ctx.fill();
-        
-        // Tail
-        ctx.beginPath();
-        ctx.moveTo(this.size, -this.size/4);
-        ctx.lineTo(this.size * 1.5, -this.size);
-        ctx.lineTo(this.size * 1.5, this.size);
-        ctx.lineTo(this.size, this.size/4);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Dorsal fin
-        ctx.beginPath();
-        ctx.moveTo(0, -this.size/2);
-        ctx.lineTo(0, -this.size * 1.2);
-        ctx.lineTo(this.size/2, -this.size/2);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Eye
-        ctx.fillStyle = 'white';
-        ctx.beginPath();
-        ctx.arc(-this.size * 0.8, -this.size/6, this.size/8, 0, Math.PI * 2);
-        ctx.fill();
-        
-        ctx.fillStyle = 'black';
-        ctx.beginPath();
-        ctx.arc(-this.size * 0.8, -this.size/6, this.size/12, 0, Math.PI * 2);
-        ctx.fill();
-        break;
+         // Create gradients that might be needed for fish types
+     const wingGradient = ctx.createLinearGradient(0, -this.size/4, 0, -this.size * 1.5);
+     wingGradient.addColorStop(0, this.color);
+     wingGradient.addColorStop(1, 'rgba(255, 255, 255, 0.7)');
+     
+     // Draw fish based on type
+     switch(this.fishType) {
+       case 0: // Simple fish
+         // Fish body
+         ctx.fillStyle = this.color;
+         ctx.beginPath();
+         ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Tail
+         ctx.beginPath();
+         ctx.moveTo(this.size * 0.8, 0);
+         ctx.lineTo(this.size * 1.5, -this.size/2);
+         ctx.lineTo(this.size * 1.5, this.size/2);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Eye
+         ctx.fillStyle = 'white';
+         ctx.beginPath();
+         ctx.arc(-this.size/2, -this.size/6, this.size/6, 0, Math.PI * 2);
+         ctx.fill();
+         
+         ctx.fillStyle = 'black';
+         ctx.beginPath();
+         ctx.arc(-this.size/2, -this.size/6, this.size/10, 0, Math.PI * 2);
+         ctx.fill();
+         break;
+         
+       case 1: // Tropical fish
+         // Fish body
+         ctx.fillStyle = this.color;
+         ctx.beginPath();
+         ctx.ellipse(0, 0, this.size, this.size/1.5, 0, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Fancy tail
+         ctx.beginPath();
+         ctx.moveTo(this.size * 0.7, -this.size/2);
+         ctx.lineTo(this.size * 1.6, -this.size);
+         ctx.lineTo(this.size * 1.6, this.size);
+         ctx.lineTo(this.size * 0.7, this.size/2);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Top fin
+         ctx.beginPath();
+         ctx.moveTo(-this.size/4, -this.size/2);
+         ctx.quadraticCurveTo(
+           this.size/2, -this.size * 1.5,
+           this.size/2, -this.size/2
+         );
+         ctx.closePath();
+         ctx.fill();
+         
+         // Eye
+         ctx.fillStyle = 'white';
+         ctx.beginPath();
+         ctx.arc(-this.size/1.5, 0, this.size/5, 0, Math.PI * 2);
+         ctx.fill();
+         
+         ctx.fillStyle = 'black';
+         ctx.beginPath();
+         ctx.arc(-this.size/1.5, 0, this.size/8, 0, Math.PI * 2);
+         ctx.fill();
+         break;
+         
+       case 2: // Dolphin-like fish
+         // Body
+         ctx.fillStyle = this.color;
+         ctx.beginPath();
+         ctx.ellipse(0, 0, this.size * 1.2, this.size/2, 0, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Snout
+         ctx.beginPath();
+         ctx.moveTo(-this.size, 0);
+         ctx.quadraticCurveTo(
+           -this.size * 1.5, 0,
+           -this.size * 1.3, -this.size/4
+         );
+         ctx.quadraticCurveTo(
+           -this.size * 1.1, -this.size/3,
+           -this.size, 0
+         );
+         ctx.closePath();
+         ctx.fill();
+         
+         // Tail
+         ctx.beginPath();
+         ctx.moveTo(this.size, -this.size/4);
+         ctx.lineTo(this.size * 1.5, -this.size);
+         ctx.lineTo(this.size * 1.5, this.size);
+         ctx.lineTo(this.size, this.size/4);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Dorsal fin
+         ctx.beginPath();
+         ctx.moveTo(0, -this.size/2);
+         ctx.lineTo(0, -this.size * 1.2);
+         ctx.lineTo(this.size/2, -this.size/2);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Eye
+         ctx.fillStyle = 'white';
+         ctx.beginPath();
+         ctx.arc(-this.size * 0.8, -this.size/6, this.size/8, 0, Math.PI * 2);
+         ctx.fill();
+         
+         ctx.fillStyle = 'black';
+         ctx.beginPath();
+         ctx.arc(-this.size * 0.8, -this.size/6, this.size/12, 0, Math.PI * 2);
+         ctx.fill();
+         break;
+         
+       case 3: // Flying fish with wings
+         // Body
+         ctx.fillStyle = this.color;
+         ctx.beginPath();
+         ctx.ellipse(0, 0, this.size, this.size/2.5, 0, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Tail
+         ctx.beginPath();
+         ctx.moveTo(this.size * 0.8, 0);
+         ctx.lineTo(this.size * 1.6, -this.size/3);
+         ctx.lineTo(this.size * 1.6, this.size/3);
+         ctx.closePath();
+         ctx.fill();
+         
+                   // Wings (larger for flying fish)
+          ctx.beginPath();
+          ctx.moveTo(0, -this.size/4);
+          ctx.quadraticCurveTo(
+            0, -this.size * 2,
+            this.size, -this.size/4
+          );
+          ctx.lineTo(0, -this.size/4);
+          ctx.closePath();
+          
+          // Use the pre-created wing gradient
+          ctx.fillStyle = wingGradient;
+          ctx.fill();
+         
+         // Second wing (bottom)
+         ctx.beginPath();
+         ctx.moveTo(0, this.size/4);
+         ctx.quadraticCurveTo(
+           0, this.size * 1.2,
+           this.size * 0.8, this.size/4
+         );
+         ctx.lineTo(0, this.size/4);
+         ctx.closePath();
+         ctx.fillStyle = wingGradient;
+         ctx.fill();
+         
+         // Eye
+         ctx.fillStyle = 'white';
+         ctx.beginPath();
+         ctx.arc(-this.size/1.5, 0, this.size/7, 0, Math.PI * 2);
+         ctx.fill();
+         
+         ctx.fillStyle = 'black';
+         ctx.beginPath();
+         ctx.arc(-this.size/1.5, 0, this.size/12, 0, Math.PI * 2);
+         ctx.fill();
+         break;
+         
+       case 4: // Swordfish/marlin
+         // Elongated body
+         ctx.fillStyle = this.color;
+         ctx.beginPath();
+         ctx.ellipse(0, 0, this.size * 1.4, this.size/3, 0, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Sword/bill
+         ctx.beginPath();
+         ctx.moveTo(-this.size * 1.2, 0);
+         ctx.lineTo(-this.size * 2.2, 0);
+         ctx.lineTo(-this.size * 1.2, -this.size/8);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Tall dorsal fin
+         ctx.beginPath();
+         ctx.moveTo(-this.size/2, -this.size/3);
+         ctx.lineTo(this.size/2, -this.size * 1.8);
+         ctx.lineTo(this.size, -this.size/3);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Tail
+         ctx.beginPath();
+         ctx.moveTo(this.size * 1.2, -this.size/6);
+         ctx.lineTo(this.size * 1.8, -this.size);
+         ctx.lineTo(this.size * 1.8, this.size);
+         ctx.lineTo(this.size * 1.2, this.size/6);
+         ctx.closePath();
+         ctx.fill();
+         
+         // Eye
+         ctx.fillStyle = 'white';
+         ctx.beginPath();
+         ctx.arc(-this.size, 0, this.size/8, 0, Math.PI * 2);
+         ctx.fill();
+         
+         ctx.fillStyle = 'black';
+         ctx.beginPath();
+         ctx.arc(-this.size, 0, this.size/14, 0, Math.PI * 2);
+         ctx.fill();
+         
+         // Gill detail
+         ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+         ctx.lineWidth = 1;
+         ctx.beginPath();
+         ctx.arc(-this.size/2, 0, this.size/4, Math.PI * 0.7, Math.PI * 1.3);
+         ctx.stroke();
+         break;
     }
     
-    // Add water splash when fish is near peak of jump
-    if (progress > 0.4 && progress < 0.6) {
-      const splashIntensity = 1 - Math.abs(progress - 0.5) * 10; // Max at 0.5, zero at 0.4/0.6
-      
-      // Draw water droplets
-      ctx.resetTransform(); // Reset transform to draw relative to canvas
-      
-      const dropletCount = Math.floor(5 * splashIntensity);
-      for (let i = 0; i < dropletCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 20 * splashIntensity;
-        const dropSize = Math.random() * 3 * splashIntensity + 1;
-        
-        const dropX = this.x + Math.cos(angle) * distance;
-        const dropY = yPos + Math.sin(angle) * distance;
-        
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-        ctx.beginPath();
-        ctx.arc(dropX, dropY, dropSize, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+         // Add water splash effects
+     // Entry splash (beginning of jump)
+     if (progress > 0 && progress < 0.2) {
+       const splashIntensity = 1 - progress * 5; // Fades out as fish rises
+       
+       // Draw water droplets
+       ctx.resetTransform(); // Reset transform to draw relative to canvas
+       
+       const dropletCount = Math.floor(8 * splashIntensity);
+       for (let i = 0; i < dropletCount; i++) {
+         const angle = Math.random() * Math.PI - Math.PI/2; // Mostly upward
+         const distance = Math.random() * 30 * splashIntensity;
+         const dropSize = Math.random() * 3 * splashIntensity + 1;
+         
+         const dropX = this.x + Math.cos(angle) * distance;
+         const dropY = baseY + Math.sin(angle) * distance;
+         
+         ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+         ctx.beginPath();
+         ctx.arc(dropX, dropY, dropSize, 0, Math.PI * 2);
+         ctx.fill();
+       }
+       
+       // Small splash circle
+       ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+       ctx.beginPath();
+       ctx.arc(this.x, baseY, this.size * splashIntensity, 0, Math.PI * 2);
+       ctx.fill();
+     }
+     
+     // Peak splash (middle of jump)
+     if (progress > 0.4 && progress < 0.6) {
+       const splashIntensity = 1 - Math.abs(progress - 0.5) * 10; // Max at 0.5, zero at 0.4/0.6
+       
+       // Draw water droplets
+       ctx.resetTransform(); // Reset transform to draw relative to canvas
+       
+       const dropletCount = Math.floor(6 * splashIntensity);
+       for (let i = 0; i < dropletCount; i++) {
+         const angle = Math.random() * Math.PI * 2;
+         const distance = Math.random() * 25 * splashIntensity;
+         const dropSize = Math.random() * 3 * splashIntensity + 1;
+         
+         const dropX = this.x + Math.cos(angle) * distance;
+         const dropY = yPos + Math.sin(angle) * distance;
+         
+         ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+         ctx.beginPath();
+         ctx.arc(dropX, dropY, dropSize, 0, Math.PI * 2);
+         ctx.fill();
+       }
+     }
+     
+     // Re-entry splash (end of jump)
+     if (progress > 0.8 && progress < 1) {
+       const splashIntensity = (progress - 0.8) * 5; // Grows as fish falls back
+       
+       // Draw water droplets
+       ctx.resetTransform(); // Reset transform to draw relative to canvas
+       
+       const dropletCount = Math.floor(10 * splashIntensity);
+       for (let i = 0; i < dropletCount; i++) {
+         const angle = Math.random() * Math.PI - Math.PI/2; // Mostly upward
+         const distance = Math.random() * 40 * splashIntensity;
+         const dropSize = Math.random() * 4 * splashIntensity + 1;
+         
+         const dropX = this.x + Math.cos(angle) * distance;
+         const dropY = baseY + Math.sin(angle) * distance;
+         
+         ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+         ctx.beginPath();
+         ctx.arc(dropX, dropY, dropSize, 0, Math.PI * 2);
+         ctx.fill();
+       }
+       
+       // Larger splash circle
+       ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+       ctx.beginPath();
+       ctx.arc(this.x, baseY, this.size * 2 * splashIntensity, 0, Math.PI * 2);
+       ctx.fill();
+       
+       // Ripple effect
+       ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+       ctx.lineWidth = 2 * splashIntensity;
+       ctx.beginPath();
+       ctx.arc(this.x, baseY, this.size * 3 * splashIntensity, 0, Math.PI * 2);
+       ctx.stroke();
+     }
     
     // Restore context state
     ctx.restore();
