@@ -30,6 +30,20 @@ export const services: ServiceItem[] = [
       "laravel.features.api",
       "laravel.features.security",
     ],
+  },
+  {
+    id: "nodejs",
+    slug: "nodejs-development",
+    titleKey: "nodejs.title",
+    descriptionKey: "nodejs.description",
+    icon: "⚡",
+    featuresKeys: [
+      "nodejs.features.javascript",
+      "nodejs.features.typescript",
+      "nodejs.features.performance",
+      "nodejs.features.ecosystem",
+      "nodejs.features.runtimes",
+    ],
   }
 ];
 

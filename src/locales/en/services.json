@@ -129,5 +129,119 @@
         "results": "Reduced administrative tasks by 70%, improved customer response time by 85%, and increased team productivity by 40%."
       }
     }
+  },
+  
+  "nodejs": {
+    "title": "Node.js/Deno/Bun Development",
+    "description": "High-performance JavaScript runtime development for scalable web applications, APIs, and microservices.",
+    "features": {
+      "javascript": "Modern JavaScript/ES6+",
+      "typescript": "TypeScript Support",
+      "performance": "High Performance",
+      "ecosystem": "Rich Ecosystem",
+      "runtimes": "Multiple Runtimes"
+    },
+    "process": {
+      "requirements": "Requirements Analysis",
+      "architecture": "Architecture Planning",
+      "development": "Agile Development",
+      "testing": "Comprehensive Testing",
+      "deployment": "CI/CD Deployment",
+      "monitoring": "Performance Monitoring"
+    },
+    "benefits": {
+      "speed": "Fast Development Cycle",
+      "scalability": "Highly Scalable",
+      "performance": "Excellent Performance",
+      "ecosystem": "Vast Package Ecosystem",
+      "community": "Strong Community Support"
+    },
+    "technologies": {
+      "nodejs": "Node.js",
+      "deno": "Deno",
+      "bun": "Bun",
+      "express": "Express.js",
+      "fastify": "Fastify",
+      "nest": "NestJS",
+      "typescript": "TypeScript",
+      "mongodb": "MongoDB",
+      "postgresql": "PostgreSQL"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Starter Package",
+        "price": "Starting at $2,500",
+        "features": {
+          "coreFeatures": "Core API Features",
+          "basicDatabase": "Basic Database Integration",
+          "authentication": "Basic Authentication",
+          "documentation": "API Documentation",
+          "deployment": "Single Environment Deployment"
+        }
+      },
+      "professional": {
+        "name": "Professional Package",
+        "price": "Starting at $6,000",
+        "features": {
+          "coreFeatures": "All Starter Features",
+          "advancedDatabase": "Advanced Database Design",
+          "authentication": "OAuth & JWT Auth",
+          "microservices": "Microservices Architecture",
+          "deployment": "Multi-environment CI/CD",
+          "testing": "Automated Testing Suite",
+          "monitoring": "Basic Monitoring"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise Package",
+        "price": "Starting at $12,000",
+        "features": {
+          "coreFeatures": "All Professional Features",
+          "advancedDatabase": "Database Optimization",
+          "authentication": "SSO & Advanced Security",
+          "microservices": "Advanced Microservices",
+          "deployment": "Enterprise Deployment",
+          "testing": "Comprehensive Testing",
+          "monitoring": "Advanced Monitoring",
+          "scaling": "Auto-scaling Configuration",
+          "support": "24/7 Premium Support",
+          "training": "Team Training"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "What are Node.js, Deno, and Bun?",
+        "answer": "They are JavaScript runtimes that allow developers to run JavaScript outside the browser. Node.js is the original server-side JavaScript runtime, Deno is a secure runtime by Node.js creator, and Bun is a newer, performance-focused alternative."
+      },
+      "whyUse": {
+        "question": "Why choose JavaScript runtimes for my backend?",
+        "answer": "JavaScript runtimes offer excellent performance for I/O-intensive operations, enable full-stack JavaScript development, have a vast ecosystem of packages, and support modern development practices with strong community backing."
+      },
+      "differences": {
+        "question": "What are the differences between Node.js, Deno, and Bun?",
+        "answer": "Node.js has the largest ecosystem and community. Deno focuses on security with built-in TypeScript support. Bun prioritizes performance and compatibility while streamlining the development experience. We can help you choose the best option for your specific needs."
+      },
+      "howLong": {
+        "question": "How long does Node.js/Deno/Bun development take?",
+        "answer": "Development time varies based on project complexity. Simple APIs may take 2-6 weeks, while complex distributed systems can take 3-6 months or more to develop fully."
+      },
+      "cost": {
+        "question": "How much does JavaScript runtime development cost?",
+        "answer": "Costs vary based on project requirements, complexity, and features. Basic applications start around $2,500, while enterprise solutions can range from $12,000 to $40,000+."
+      }
+    },
+    "caseStudies": {
+      "realtime": {
+        "title": "Real-time Analytics Platform",
+        "description": "We built a high-performance real-time analytics platform using Node.js and WebSockets, processing millions of events daily with minimal latency.",
+        "results": "Reduced data processing latency by 95%, increased system throughput by 300%, and enabled real-time business insights."
+      },
+      "microservices": {
+        "title": "Microservices Migration",
+        "description": "Helped a client migrate from a monolithic architecture to a modern microservices architecture using Node.js and containerization.",
+        "results": "Improved deployment frequency by 1200%, reduced system downtime by 99%, and enabled independent scaling of system components."
+      }
+    }
   }
 }

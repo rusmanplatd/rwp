@@ -129,5 +129,119 @@
         "results": "Mengurangi tugas administratif sebesar 70%, meningkatkan waktu respons pelanggan sebesar 85%, dan meningkatkan produktivitas tim sebesar 40%."
       }
     }
+  },
+  
+  "nodejs": {
+    "title": "Pengembangan Node.js/Deno/Bun",
+    "description": "Pengembangan runtime JavaScript berkinerja tinggi untuk aplikasi web, API, dan layanan mikro yang dapat diskalakan.",
+    "features": {
+      "javascript": "JavaScript/ES6+ Modern",
+      "typescript": "Dukungan TypeScript",
+      "performance": "Kinerja Tinggi",
+      "ecosystem": "Ekosistem Kaya",
+      "runtimes": "Beberapa Runtime"
+    },
+    "process": {
+      "requirements": "Analisis Kebutuhan",
+      "architecture": "Perencanaan Arsitektur",
+      "development": "Pengembangan Agile",
+      "testing": "Pengujian Komprehensif",
+      "deployment": "Penerapan CI/CD",
+      "monitoring": "Pemantauan Kinerja"
+    },
+    "benefits": {
+      "speed": "Siklus Pengembangan Cepat",
+      "scalability": "Sangat Dapat Diskalakan",
+      "performance": "Kinerja Luar Biasa",
+      "ecosystem": "Ekosistem Paket yang Luas",
+      "community": "Dukungan Komunitas yang Kuat"
+    },
+    "technologies": {
+      "nodejs": "Node.js",
+      "deno": "Deno",
+      "bun": "Bun",
+      "express": "Express.js",
+      "fastify": "Fastify",
+      "nest": "NestJS",
+      "typescript": "TypeScript",
+      "mongodb": "MongoDB",
+      "postgresql": "PostgreSQL"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Paket Pemula",
+        "price": "Mulai dari Rp 37.500.000",
+        "features": {
+          "coreFeatures": "Fitur API Inti",
+          "basicDatabase": "Integrasi Database Dasar",
+          "authentication": "Otentikasi Dasar",
+          "documentation": "Dokumentasi API",
+          "deployment": "Penerapan Lingkungan Tunggal"
+        }
+      },
+      "professional": {
+        "name": "Paket Profesional",
+        "price": "Mulai dari Rp 90.000.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Pemula",
+          "advancedDatabase": "Desain Database Lanjutan",
+          "authentication": "Otentikasi OAuth & JWT",
+          "microservices": "Arsitektur Microservices",
+          "deployment": "CI/CD Multi-lingkungan",
+          "testing": "Suite Pengujian Otomatis",
+          "monitoring": "Pemantauan Dasar"
+        }
+      },
+      "enterprise": {
+        "name": "Paket Enterprise",
+        "price": "Mulai dari Rp 180.000.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Profesional",
+          "advancedDatabase": "Optimasi Database",
+          "authentication": "SSO & Keamanan Lanjutan",
+          "microservices": "Microservices Lanjutan",
+          "deployment": "Penerapan Enterprise",
+          "testing": "Pengujian Komprehensif",
+          "monitoring": "Pemantauan Lanjutan",
+          "scaling": "Konfigurasi Auto-scaling",
+          "support": "Dukungan Premium 24/7",
+          "training": "Pelatihan Tim"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "Apa itu Node.js, Deno, dan Bun?",
+        "answer": "Ketiganya adalah runtime JavaScript yang memungkinkan pengembang menjalankan JavaScript di luar browser. Node.js adalah runtime JavaScript sisi server yang asli, Deno adalah runtime aman yang dibuat oleh pembuat Node.js, dan Bun adalah alternatif yang lebih baru dan berfokus pada kinerja."
+      },
+      "whyUse": {
+        "question": "Mengapa memilih runtime JavaScript untuk backend saya?",
+        "answer": "Runtime JavaScript menawarkan kinerja luar biasa untuk operasi I/O intensif, memungkinkan pengembangan JavaScript full-stack, memiliki ekosistem paket yang luas, dan mendukung praktik pengembangan modern dengan dukungan komunitas yang kuat."
+      },
+      "differences": {
+        "question": "Apa perbedaan antara Node.js, Deno, dan Bun?",
+        "answer": "Node.js memiliki ekosistem dan komunitas terbesar. Deno berfokus pada keamanan dengan dukungan TypeScript bawaan. Bun memprioritaskan kinerja dan kompatibilitas sambil menyederhanakan pengalaman pengembangan. Kami dapat membantu Anda memilih opsi terbaik untuk kebutuhan spesifik Anda."
+      },
+      "howLong": {
+        "question": "Berapa lama pengembangan Node.js/Deno/Bun?",
+        "answer": "Waktu pengembangan bervariasi berdasarkan kompleksitas proyek. API sederhana mungkin membutuhkan waktu 2-6 minggu, sementara sistem terdistribusi yang kompleks dapat memakan waktu 3-6 bulan atau lebih untuk dikembangkan sepenuhnya."
+      },
+      "cost": {
+        "question": "Berapa biaya pengembangan runtime JavaScript?",
+        "answer": "Biaya bervariasi berdasarkan persyaratan proyek, kompleksitas, dan fitur. Aplikasi dasar mulai sekitar Rp 37,5 juta, sementara solusi enterprise dapat berkisar dari Rp 180 juta hingga Rp 600 juta lebih."
+      }
+    },
+    "caseStudies": {
+      "realtime": {
+        "title": "Platform Analitik Real-time",
+        "description": "Kami membangun platform analitik real-time berkinerja tinggi menggunakan Node.js dan WebSockets, memproses jutaan peristiwa setiap hari dengan latensi minimal.",
+        "results": "Mengurangi latensi pemrosesan data sebesar 95%, meningkatkan throughput sistem sebesar 300%, dan memungkinkan wawasan bisnis real-time."
+      },
+      "microservices": {
+        "title": "Migrasi Microservices",
+        "description": "Membantu klien bermigrasi dari arsitektur monolitik ke arsitektur microservices modern menggunakan Node.js dan kontainerisasi.",
+        "results": "Meningkatkan frekuensi deployment sebesar 1200%, mengurangi waktu henti sistem sebesar 99%, dan memungkinkan penskalaan independen komponen sistem."
+      }
+    }
   }
 }

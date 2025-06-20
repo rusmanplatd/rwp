@@ -77,6 +77,87 @@ const genericServiceDetails: { [key: string]: GenericServiceDetail } = {
       "ecommerce",
       "crm"
     ]
+  },
+  
+  nodejs: {
+    id: "nodejs",
+    serviceKey: "nodejs",
+    processSteps: [
+      "requirements",
+      "architecture",
+      "development",
+      "testing",
+      "deployment",
+      "monitoring"
+    ],
+    benefits: [
+      "speed",
+      "scalability",
+      "performance",
+      "ecosystem",
+      "community"
+    ],
+    technologies: [
+      "nodejs",
+      "deno",
+      "bun",
+      "express",
+      "fastify",
+      "nest",
+      "typescript",
+      "mongodb",
+      "postgresql"
+    ],
+    pricingTiers: [
+      {
+        tier: "basic",
+        features: [
+          "coreFeatures",
+          "basicDatabase",
+          "authentication",
+          "documentation",
+          "deployment"
+        ]
+      },
+      {
+        tier: "professional",
+        features: [
+          "coreFeatures",
+          "advancedDatabase",
+          "authentication",
+          "microservices",
+          "deployment",
+          "testing",
+          "monitoring"
+        ]
+      },
+      {
+        tier: "enterprise",
+        features: [
+          "coreFeatures",
+          "advancedDatabase",
+          "authentication",
+          "microservices",
+          "deployment",
+          "testing",
+          "monitoring",
+          "scaling",
+          "support",
+          "training"
+        ]
+      }
+    ],
+    faqIds: [
+      "whatIs",
+      "whyUse",
+      "differences",
+      "howLong",
+      "cost"
+    ],
+    caseStudyIds: [
+      "realtime",
+      "microservices"
+    ]
   }
 };
 
