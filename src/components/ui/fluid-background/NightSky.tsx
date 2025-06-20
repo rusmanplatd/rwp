@@ -92,7 +92,7 @@ export class NightSky {
     skyGradient.addColorStop(0.6, `rgba(${12 + timeShift}, ${18 + timeShift}, ${35 + timeShift}, 1)`); // Dark blue
     skyGradient.addColorStop(0.8, `rgba(${18 + timeShift}, ${25 + timeShift}, ${50 + timeShift}, 1)`); // Lighter blue near horizon
     skyGradient.addColorStop(0.95, `rgba(${25 + timeShift}, ${32 + timeShift}, ${60 + timeShift}, 1)`); // Light blue at horizon
-    skyGradient.addColorStop(1, `rgba(${30 + timeShift}, ${35 + timeShift}, ${65 + timeShift}, 0.95}`); // Lightest at horizon
+    skyGradient.addColorStop(1, `rgba(${30 + timeShift}, ${35 + timeShift}, ${65 + timeShift}, 0.95)`); // Lightest at horizon
     
     ctx.fillStyle = skyGradient;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
@@ -1112,18 +1112,40 @@ class CelestialEvent {
     // Skip drawing if past max age
     if (this.age > this.maxAge) return;
     
+    // Use time parameter to add subtle animation effects based on the event type
+    const timeFactor = Math.sin(time * 0.3) * 0.1;
+    
     // Save context
     ctx.save();
     
     // Apply atmospheric extinction - objects lower in the sky appear dimmer
     const atmosphericFactor = 1 - (this.y / (this.canvas.height / window.devicePixelRatio)) * 0.4;
     
+    // Apply subtle position variation based on time for all celestial events
+    const animatedX = this.x + (timeFactor * 2);
+    const animatedY = this.y + (timeFactor * 1.5);
+    
     if (this.type === 'comet') {
+      // For comets, we'll keep the original position to maintain proper movement
       this.drawComet(ctx, time, atmosphericFactor);
     } else if (this.type === 'supernova') {
+      // For supernovae, we'll temporarily adjust the position
+      const originalX = this.x;
+      const originalY = this.y;
+      this.x = animatedX;
+      this.y = animatedY;
       this.drawSupernova(ctx, time, atmosphericFactor);
+      this.x = originalX;
+      this.y = originalY;
     } else if (this.type === 'binary') {
+      // For binary systems, we'll temporarily adjust the position
+      const originalX = this.x;
+      const originalY = this.y;
+      this.x = animatedX;
+      this.y = animatedY;
       this.drawBinarySystem(ctx, time, atmosphericFactor);
+      this.x = originalX;
+      this.y = originalY;
     }
     
     // Restore context
