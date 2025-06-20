@@ -1,1 +1,133 @@
-{}
+{
+  "title": "Our Services",
+  "description": "Explore the range of professional services we offer to help you build and grow your digital presence.",
+  "learnMore": "Learn More",
+  "pageTitle": "Professional Services",
+  "pageDescription": "Discover our comprehensive range of professional services tailored to your needs.",
+  "notFound": "Service Not Found",
+  "notFoundDescription": "The service you are looking for does not exist or has been moved.",
+  "backToServices": "Back to Services",
+  "process": "Our Process",
+  "benefits": "Benefits",
+  "technologies": "Technologies",
+  "pricing": "Pricing Plans",
+  "mostPopular": "Most Popular",
+  "getStarted": "Get Started",
+  "caseStudies": "Case Studies",
+  "results": "Results",
+  "faq": "Frequently Asked Questions",
+  "readyToStart": "Ready to Get Started?",
+  "ctaDescription": "Contact us today to discuss your project requirements and how we can help you achieve your goals.",
+  "contactUs": "Contact Us",
+  
+  "laravel": {
+    "title": "Laravel Development",
+    "description": "Professional Laravel application development with modern best practices and scalable architecture.",
+    "features": {
+      "mvc": "MVC Architecture",
+      "eloquent": "Eloquent ORM",
+      "blade": "Blade Templates",
+      "api": "RESTful APIs",
+      "security": "Advanced Security"
+    },
+    "process": {
+      "requirements": "Requirements Gathering",
+      "design": "System Design",
+      "development": "Development",
+      "testing": "Testing & QA",
+      "deployment": "Deployment",
+      "maintenance": "Maintenance & Support"
+    },
+    "benefits": {
+      "rapidDevelopment": "Rapid Development",
+      "security": "Built-in Security Features",
+      "scalability": "Scalable Architecture",
+      "performance": "Optimized Performance",
+      "maintenance": "Easy Maintenance"
+    },
+    "technologies": {
+      "php": "PHP 8+",
+      "mysql": "MySQL/PostgreSQL",
+      "redis": "Redis",
+      "vue": "Vue.js",
+      "livewire": "Laravel Livewire",
+      "tailwind": "Tailwind CSS"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Basic Package",
+        "price": "Starting at $3,000",
+        "features": {
+          "coreFeatures": "Core Laravel Features",
+          "basicDatabase": "Basic Database Design",
+          "authentication": "User Authentication",
+          "basicApi": "Basic API Endpoints",
+          "deployment": "Deployment Assistance"
+        }
+      },
+      "professional": {
+        "name": "Professional Package",
+        "price": "Starting at $7,500",
+        "features": {
+          "coreFeatures": "All Basic Features",
+          "advancedDatabase": "Advanced Database Design",
+          "authentication": "Advanced Authentication",
+          "fullApi": "Comprehensive API",
+          "deployment": "Deployment & CI/CD",
+          "testing": "Automated Testing",
+          "caching": "Performance Optimization"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise Package",
+        "price": "Starting at $15,000",
+        "features": {
+          "coreFeatures": "All Professional Features",
+          "advancedDatabase": "Enterprise Database Solutions",
+          "authentication": "SSO & Advanced Auth",
+          "fullApi": "Full API with Documentation",
+          "deployment": "Multi-environment Deployment",
+          "testing": "Comprehensive Testing Suite",
+          "caching": "Advanced Caching Strategies",
+          "monitoring": "Monitoring & Alerts",
+          "scaling": "Horizontal Scaling Support",
+          "support": "Premium Support"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "What is Laravel?",
+        "answer": "Laravel is a PHP web application framework with expressive, elegant syntax. It provides tools needed for robust, modern web applications including routing, dependency injection, queues, and more."
+      },
+      "whyUse": {
+        "question": "Why choose Laravel for my project?",
+        "answer": "Laravel offers a clean architecture, built-in security features, excellent documentation, and a vibrant community. It accelerates development while maintaining code quality and scalability."
+      },
+      "howLong": {
+        "question": "How long does Laravel development take?",
+        "answer": "Development time varies based on project complexity. Simple applications may take 4-8 weeks, while complex enterprise solutions can take 3-6 months or more."
+      },
+      "maintenance": {
+        "question": "What about maintenance after launch?",
+        "answer": "We offer ongoing maintenance packages to ensure your Laravel application stays secure, up-to-date, and running smoothly with regular updates and performance optimizations."
+      },
+      "cost": {
+        "question": "How much does Laravel development cost?",
+        "answer": "Laravel development costs vary based on project requirements, complexity, and features. Basic applications start around $3,000, while enterprise solutions can range from $15,000 to $50,000+."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "E-commerce Platform",
+        "description": "We built a scalable e-commerce platform using Laravel, handling thousands of products and hundreds of concurrent users with optimized performance.",
+        "results": "Increased sales by 45%, reduced page load times by 60%, and improved conversion rates by 25%."
+      },
+      "crm": {
+        "title": "Customer Relationship Management System",
+        "description": "A custom CRM solution built with Laravel to streamline client management, automate workflows, and provide actionable insights.",
+        "results": "Reduced administrative tasks by 70%, improved customer response time by 85%, and increased team productivity by 40%."
+      }
+    }
+  }
+}

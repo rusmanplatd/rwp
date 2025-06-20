@@ -14,7 +14,19 @@ export class Boat {
   sailBillowOffset: number; // For sail animation
   flagWaveOffset: number; // For flag animation
   splashOffsets: number[]; // For water splash animations
-  passengers: {x: number, y: number, color: string}[]; // For passenger animations
+  passengers: {
+    x: number, 
+    y: number, 
+    color: string, 
+    clothingColor: string, 
+    clothingType: number, // 0: casual, 1: formal, 2: swimwear, 3: sailor
+    hasHat: boolean,
+    hairColor: string,
+    hairStyle: number, // 0: short, 1: medium, 2: long, 3: bald
+    facialExpression: number, // 0: neutral, 1: happy, 2: surprised
+    facialHair: boolean, // Whether the passenger has facial hair
+    accessory: number // 0: none, 1: sunglasses, 2: regular glasses, 3: necklace
+  }[]; // For passenger animations with clothing details and more human-like features
   hasIndonesianFlag: boolean; // Whether this boat has Indonesian flag
 
   constructor(
@@ -52,17 +64,153 @@ export class Boat {
       this.splashOffsets.push(Math.random() * Math.PI * 2);
     }
     
-    // Initialize passengers (for larger boats)
+    // Initialize passengers with more diversity and quantity
     this.passengers = [];
-    if (this.boatType === 3 || this.boatType === 4) { // Catamaran or Steamboat
-      const passengerCount = Math.floor(Math.random() * 3) + 2;
+    
+    // Add passengers based on boat type
+    if (this.boatType === 3) { // Luxury catamaran - more passengers
+      const passengerCount = Math.floor(Math.random() * 4) + 5; // 5-8 passengers
+      
+      // Create a diverse group of passengers with varied positions and skin tones
       for (let i = 0; i < passengerCount; i++) {
+        // Create more organized positioning on the catamaran
+        let xPos, yPos;
+        
+        if (i < 3) {
+          // Front deck passengers
+          xPos = (i - 1) * (this.width / 8);
+          yPos = -this.height * 0.15;
+        } else if (i < 6) {
+          // Upper deck passengers
+          xPos = ((i - 3) - 1) * (this.width / 8);
+          yPos = -this.height * 0.45;
+        } else {
+          // Random positions for remaining passengers
+          xPos = (Math.random() - 0.5) * this.width * 0.4;
+          yPos = -this.height * (0.2 + Math.random() * 0.3);
+        }
+        
+        // Create diverse skin tones
+        const skinToneType = Math.floor(Math.random() * 5); // 0-4 different skin tone types
+        let skinTone = `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`; // Default medium tone
+        
+        switch (skinToneType) {
+          case 0: // Light
+            skinTone = `rgba(${220 + Math.random() * 35}, ${190 + Math.random() * 30}, ${170 + Math.random() * 30}, 0.9)`;
+            break;
+          case 1: // Medium
+            skinTone = `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`;
+            break;
+          case 2: // Tan
+            skinTone = `rgba(${170 + Math.random() * 30}, ${120 + Math.random() * 30}, ${80 + Math.random() * 30}, 0.9)`;
+            break;
+          case 3: // Brown
+            skinTone = `rgba(${110 + Math.random() * 30}, ${75 + Math.random() * 25}, ${50 + Math.random() * 20}, 0.9)`;
+            break;
+          case 4: // Dark
+            skinTone = `rgba(${60 + Math.random() * 30}, ${40 + Math.random() * 20}, ${30 + Math.random() * 15}, 0.9)`;
+            break;
+        }
+        
         this.passengers.push({
-          x: (Math.random() - 0.5) * this.width * 0.5,
-          y: -this.height * (0.2 + Math.random() * 0.2),
-          color: Math.random() > 0.5 ? 
-            `rgba(${50 + Math.random() * 150}, ${50 + Math.random() * 150}, ${50 + Math.random() * 150}, 0.9)` : 
-            `rgba(${200 + Math.random() * 55}, ${200 + Math.random() * 55}, ${200 + Math.random() * 55}, 0.9)`
+          x: xPos,
+          y: yPos,
+          color: skinTone,
+          clothingColor: `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`,
+          clothingType: Math.floor(Math.random() * 4),
+          hasHat: Math.random() < 0.5,
+          hairColor: `rgba(${150 + Math.random() * 100}, ${100 + Math.random() * 100}, ${50 + Math.random() * 50}, 0.9)`,
+          hairStyle: Math.floor(Math.random() * 4),
+          facialExpression: Math.floor(Math.random() * 3),
+          facialHair: Math.random() < 0.5,
+          accessory: Math.floor(Math.random() * 4)
+        });
+      }
+    } else if (this.boatType === 4) { // Steamboat
+      const passengerCount = Math.floor(Math.random() * 3) + 3; // 3-5 passengers
+      
+      for (let i = 0; i < passengerCount; i++) {
+        // More organized positioning on the steamboat
+        let xPos, yPos;
+        
+        if (i < 2) {
+          // Front deck passengers
+          xPos = (i - 0.5) * (this.width / 6);
+          yPos = -this.height * 0.15;
+        } else {
+          // Upper deck passengers
+          xPos = ((i - 2) - 0.5) * (this.width / 6);
+          yPos = -this.height * 0.35;
+        }
+        
+        // Create diverse skin tones
+        const skinToneType = Math.floor(Math.random() * 5); // 0-4 different skin tone types
+        let skinTone = `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`; // Default medium tone
+        
+        switch (skinToneType) {
+          case 0: // Light
+            skinTone = `rgba(${220 + Math.random() * 35}, ${190 + Math.random() * 30}, ${170 + Math.random() * 30}, 0.9)`;
+            break;
+          case 1: // Medium
+            skinTone = `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`;
+            break;
+          case 2: // Tan
+            skinTone = `rgba(${170 + Math.random() * 30}, ${120 + Math.random() * 30}, ${80 + Math.random() * 30}, 0.9)`;
+            break;
+          case 3: // Brown
+            skinTone = `rgba(${110 + Math.random() * 30}, ${75 + Math.random() * 25}, ${50 + Math.random() * 20}, 0.9)`;
+            break;
+          case 4: // Dark
+            skinTone = `rgba(${60 + Math.random() * 30}, ${40 + Math.random() * 20}, ${30 + Math.random() * 15}, 0.9)`;
+            break;
+        }
+        
+        this.passengers.push({
+          x: xPos,
+          y: yPos,
+          color: skinTone,
+          clothingColor: `rgba(${190 + Math.random() * 30}, ${140 + Math.random() * 30}, ${100 + Math.random() * 30}, 0.9)`,
+          clothingType: Math.floor(Math.random() * 4),
+          hasHat: Math.random() < 0.5,
+          hairColor: `rgba(${150 + Math.random() * 100}, ${100 + Math.random() * 100}, ${50 + Math.random() * 50}, 0.9)`,
+          hairStyle: Math.floor(Math.random() * 4),
+          facialExpression: Math.floor(Math.random() * 3),
+          facialHair: Math.random() < 0.5,
+          accessory: Math.floor(Math.random() * 4)
+        });
+      }
+    } else if (this.boatType === 5) { // Pirate ship - add some pirates
+      const pirateCount = Math.floor(Math.random() * 3) + 2; // 2-4 pirates
+      
+      for (let i = 0; i < pirateCount; i++) {
+        // Position pirates around the ship
+        let xPos, yPos;
+        
+        if (i === 0) {
+          // Captain at the helm
+          xPos = -this.width / 5;
+          yPos = -this.height * 0.3;
+        } else {
+          // Crew members
+          xPos = (Math.random() - 0.5) * this.width * 0.4;
+          yPos = -this.height * (0.15 + Math.random() * 0.15);
+        }
+        
+        // Pirate skin tones - tend toward tanned from being at sea
+        const skinTone = `rgba(${160 + Math.random() * 40}, ${110 + Math.random() * 30}, ${70 + Math.random() * 30}, 0.9)`;
+        
+        this.passengers.push({
+          x: xPos,
+          y: yPos,
+          color: skinTone,
+          clothingColor: `rgba(${160 + Math.random() * 40}, ${110 + Math.random() * 30}, ${70 + Math.random() * 30}, 0.9)`,
+          clothingType: Math.floor(Math.random() * 4),
+          hasHat: Math.random() < 0.5,
+          hairColor: `rgba(${150 + Math.random() * 100}, ${100 + Math.random() * 100}, ${50 + Math.random() * 50}, 0.9)`,
+          hairStyle: Math.floor(Math.random() * 4),
+          facialExpression: Math.floor(Math.random() * 3),
+          facialHair: Math.random() < 0.5,
+          accessory: Math.floor(Math.random() * 4)
         });
       }
     }
@@ -476,13 +624,13 @@ export class Boat {
     }
   }
   
-  // Helper method to draw passengers
+  // Helper method to draw passengers with detailed clothing
   drawPassengers(ctx: CanvasRenderingContext2D, time: number) {
     this.passengers.forEach((passenger, index) => {
       // Slight bobbing motion for passengers
       const bobY = Math.sin(time * 1.2 + index) * 1;
       
-      // Draw passenger body
+      // Draw passenger with more human-like details
       ctx.fillStyle = passenger.color;
       
       // Head
@@ -490,7 +638,118 @@ export class Boat {
       ctx.arc(passenger.x, passenger.y + bobY, this.width / 25, 0, Math.PI * 2);
       ctx.fill();
       
-      // Body
+      // Face details
+      const faceDetailColor = "rgba(40, 30, 20, 0.7)";
+      
+      // Eyes
+      ctx.fillStyle = faceDetailColor;
+      const eyeSize = this.width / 100;
+      const eyeY = passenger.y + bobY - this.width / 80;
+      
+      // Left eye
+      ctx.beginPath();
+      ctx.ellipse(
+        passenger.x - this.width / 60, 
+        eyeY, 
+        eyeSize, 
+        eyeSize * 1.2, 
+        0, 0, Math.PI * 2
+      );
+      ctx.fill();
+      
+      // Right eye
+      ctx.beginPath();
+      ctx.ellipse(
+        passenger.x + this.width / 60, 
+        eyeY, 
+        eyeSize, 
+        eyeSize * 1.2, 
+        0, 0, Math.PI * 2
+      );
+      ctx.fill();
+      
+      // Mouth - sometimes smiling
+      ctx.strokeStyle = faceDetailColor;
+      ctx.lineWidth = this.width / 150;
+      ctx.beginPath();
+      
+      const mouthY = passenger.y + bobY + this.width / 60;
+      const smileAmount = Math.sin(time * 0.5 + index * 3) > 0 ? 1 : -0.2;
+      
+      ctx.arc(
+        passenger.x, 
+        mouthY, 
+        this.width / 80, 
+        Math.PI * 0.2, 
+        Math.PI * 0.8, 
+        smileAmount < 0
+      );
+      ctx.stroke();
+      
+      // Hair
+      ctx.fillStyle = `rgba(${30 + Math.random() * 20}, ${20 + Math.random() * 20}, ${10 + Math.random() * 20}, 0.8)`;
+      ctx.beginPath();
+      ctx.arc(
+        passenger.x, 
+        passenger.y + bobY - this.width / 50, 
+        this.width / 22, 
+        Math.PI, 
+        Math.PI * 2
+      );
+      ctx.fill();
+      
+      // Draw hat if passenger has one
+      if (passenger.hasHat) {
+        // Hat based on clothing type
+        const hatColor = passenger.clothingType === 3 ? 
+          "rgba(250, 250, 250, 0.9)" : // Sailor hat
+          `rgba(${50 + Math.random() * 150}, ${50 + Math.random() * 150}, ${50 + Math.random() * 150}, 0.9)`;
+          
+        ctx.fillStyle = hatColor;
+        ctx.beginPath();
+        
+        if (passenger.clothingType === 3) {
+          // Sailor hat
+          ctx.ellipse(
+            passenger.x,
+            passenger.y + bobY - this.width / 20,
+            this.width / 20,
+            this.width / 40,
+            0, 0, Math.PI * 2
+          );
+        } else {
+          // Regular hat
+          ctx.arc(
+            passenger.x,
+            passenger.y + bobY - this.width / 25,
+            this.width / 20,
+            Math.PI, 0, true
+          );
+        }
+        
+        ctx.fill();
+      }
+      
+      // Body - with clothing color based on type
+      let clothingColor = passenger.clothingColor;
+      
+      // Adjust color based on clothing type
+      switch (passenger.clothingType) {
+        case 0: // Casual - keep original
+          break;
+        case 1: // Formal - darker colors
+          clothingColor = "rgba(50, 50, 60, 0.9)";
+          break;
+        case 2: // Swimwear - bright colors
+          clothingColor = `rgba(${150 + Math.random() * 105}, ${150 + Math.random() * 105}, ${Math.random() * 100}, 0.9)`;
+          break;
+        case 3: // Sailor - navy blue
+          clothingColor = "rgba(20, 40, 90, 0.9)";
+          break;
+      }
+      
+      // Torso with clothing
+      ctx.fillStyle = clothingColor;
       ctx.beginPath();
       ctx.ellipse(
         passenger.x, 
@@ -501,19 +760,522 @@ export class Boat {
       );
       ctx.fill();
       
-      // Occasionally wave arm
-      if (Math.sin(time + index * 5) > 0.7) {
-        ctx.strokeStyle = passenger.color;
-        ctx.lineWidth = this.width / 50;
+      // Neck
+      ctx.fillStyle = passenger.color;
+      ctx.beginPath();
+      ctx.rect(
+        passenger.x - this.width / 100,
+        passenger.y + this.width / 40 + bobY,
+        this.width / 50,
+        this.width / 40
+      );
+      ctx.fill();
+      
+      // Legs with pants color based on clothing type
+      let pantsColor;
+      
+      switch (passenger.clothingType) {
+        case 0: // Casual - blue jeans
+          pantsColor = "rgba(40, 70, 120, 0.9)";
+          break;
+        case 1: // Formal - dark pants
+          pantsColor = "rgba(40, 40, 50, 0.9)";
+          break;
+        case 2: // Swimwear - shorts (skin color)
+          pantsColor = passenger.color;
+          break;
+        case 3: // Sailor - white pants
+          pantsColor = "rgba(250, 250, 250, 0.9)";
+          break;
+        default:
+          pantsColor = "rgba(80, 80, 100, 0.9)";
+      }
+      
+      ctx.fillStyle = pantsColor;
+      
+      // Left leg
+      ctx.beginPath();
+      ctx.rect(
+        passenger.x - this.width / 40,
+        passenger.y + this.width / 15 + bobY,
+        this.width / 80,
+        passenger.clothingType === 2 ? this.width / 40 : this.width / 20 // Shorter for swimwear
+      );
+      ctx.fill();
+      
+      // Right leg
+      ctx.beginPath();
+      ctx.rect(
+        passenger.x + this.width / 80,
+        passenger.y + this.width / 15 + bobY,
+        this.width / 80,
+        passenger.clothingType === 2 ? this.width / 40 : this.width / 20 // Shorter for swimwear
+      );
+      ctx.fill();
+      
+      // Arms - one or both arms may be waving
+      ctx.strokeStyle = passenger.color;
+      ctx.lineWidth = this.width / 50;
+      
+      // Left arm (always down or slightly angled)
+      const leftArmAngle = Math.PI / 2 + Math.sin(time + index) * 0.2;
+      const leftArmLength = this.width / 25;
+      
+      ctx.beginPath();
+      ctx.moveTo(passenger.x - this.width / 40, passenger.y + this.width / 25 + bobY);
+      ctx.lineTo(
+        passenger.x - this.width / 40 + Math.cos(leftArmAngle) * leftArmLength,
+        passenger.y + this.width / 25 + bobY + Math.sin(leftArmAngle) * leftArmLength
+      );
+      ctx.stroke();
+      
+      // Right arm (may be waving)
+      const isWaving = Math.sin(time + index * 5) > 0.7;
+      const rightArmAngle = isWaving 
+        ? -Math.PI / 4 + Math.sin(time * 3 + index) * 0.5 
+        : Math.PI / 2 - Math.sin(time + index) * 0.2;
+      const rightArmLength = this.width / 25;
+      
+      ctx.beginPath();
+      ctx.moveTo(passenger.x + this.width / 40, passenger.y + this.width / 25 + bobY);
+      ctx.lineTo(
+        passenger.x + this.width / 40 + Math.cos(rightArmAngle) * rightArmLength,
+        passenger.y + this.width / 25 + bobY + Math.sin(rightArmAngle) * rightArmLength
+      );
+      ctx.stroke();
+      
+      // Add clothing details based on type
+      if (passenger.clothingType === 0) { // Casual - shirt collar
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.lineWidth = this.width / 200;
         ctx.beginPath();
-        ctx.moveTo(passenger.x, passenger.y + this.width / 25 + bobY);
-        ctx.lineTo(
-          passenger.x + this.width / 15 * Math.sin(time * 3 + index), 
-          passenger.y - this.width / 25 + bobY
+        ctx.moveTo(passenger.x - this.width / 60, passenger.y + this.width / 30 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x + this.width / 60, passenger.y + this.width / 30 + bobY);
+        ctx.stroke();
+      }
+      else if (passenger.clothingType === 1) { // Formal - tie
+        ctx.fillStyle = `rgba(${180 + Math.random() * 75}, ${Math.random() * 100}, ${Math.random() * 100}, 0.9)`;
+        ctx.beginPath();
+        ctx.moveTo(passenger.x, passenger.y + this.width / 30 + bobY);
+        ctx.lineTo(passenger.x - this.width / 120, passenger.y + this.width / 15 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 12 + bobY);
+        ctx.lineTo(passenger.x + this.width / 120, passenger.y + this.width / 15 + bobY);
+        ctx.closePath();
+        ctx.fill();
+      }
+      else if (passenger.clothingType === 2) { // Swimwear - sunglasses
+        ctx.fillStyle = "rgba(40, 40, 40, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 50,
+          passenger.y + bobY - this.width / 70,
+          this.width / 25,
+          this.width / 100,
+          this.width / 200
         );
+        ctx.fill();
+      }
+      else if (passenger.clothingType === 3) { // Sailor - white collar
+        ctx.fillStyle = "rgba(250, 250, 250, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 25, passenger.y + this.width / 30 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 20 + bobY);
+        ctx.lineTo(passenger.x + this.width / 25, passenger.y + this.width / 30 + bobY);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Blue stripes
+        ctx.strokeStyle = "rgba(20, 40, 90, 0.9)";
+        ctx.lineWidth = this.width / 200;
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 30, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x + this.width / 30, passenger.y + this.width / 25 + bobY);
         ctx.stroke();
       }
     });
+  }
+  
+  // Helper method to draw different hat styles
+  drawHat(ctx: CanvasRenderingContext2D, passenger: {x: number, y: number, clothingType: number}, bobY: number) {
+    const hatType = passenger.clothingType === 3 ? 0 : Math.floor(Math.random() * 3); // Sailors always get sailor hats
+    
+    switch (hatType) {
+      case 0: // Sailor hat or captain hat
+        if (passenger.clothingType === 3) {
+          // Sailor hat (white flat top)
+          ctx.fillStyle = "rgba(250, 250, 250, 0.9)";
+          ctx.beginPath();
+          ctx.ellipse(
+            passenger.x,
+            passenger.y + bobY - this.width / 20,
+            this.width / 20,
+            this.width / 40,
+            0, 0, Math.PI * 2
+          );
+          ctx.fill();
+          
+          // Hat band
+          ctx.fillStyle = "rgba(30, 50, 100, 0.9)";
+          ctx.beginPath();
+          ctx.rect(
+            passenger.x - this.width / 25,
+            passenger.y + bobY - this.width / 20 - this.width / 60,
+            this.width / 12.5,
+            this.width / 60
+          );
+          ctx.fill();
+        } else {
+          // Captain/fancy hat
+          ctx.fillStyle = "rgba(40, 40, 50, 0.9)";
+          ctx.beginPath();
+          ctx.ellipse(
+            passenger.x,
+            passenger.y + bobY - this.width / 20,
+            this.width / 18,
+            this.width / 45,
+            0, 0, Math.PI * 2
+          );
+          ctx.fill();
+          
+          // Hat top
+          ctx.beginPath();
+          ctx.rect(
+            passenger.x - this.width / 40,
+            passenger.y + bobY - this.width / 15,
+            this.width / 20,
+            -this.width / 30
+          );
+          ctx.fill();
+        }
+        break;
+        
+      case 1: // Sun hat
+        ctx.fillStyle = "rgba(220, 190, 140, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          passenger.x,
+          passenger.y + bobY - this.width / 30,
+          this.width / 18,
+          this.width / 45,
+          0, 0, Math.PI * 2
+        );
+        ctx.fill();
+        break;
+        
+      case 2: // Baseball cap
+        ctx.fillStyle = `rgba(${Math.random() * 100 + 50}, ${Math.random() * 100 + 50}, ${Math.random() * 100 + 50}, 0.9)`;
+        
+        // Cap main part
+        ctx.beginPath();
+        ctx.arc(
+          passenger.x,
+          passenger.y + bobY - this.width / 30,
+          this.width / 30,
+          Math.PI, 
+          0,
+          true
+        );
+        ctx.fill();
+        
+        // Cap bill
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 30, passenger.y + bobY - this.width / 30);
+        ctx.lineTo(passenger.x - this.width / 20, passenger.y + bobY - this.width / 40);
+        ctx.lineTo(passenger.x, passenger.y + bobY - this.width / 30);
+        ctx.fill();
+        break;
+    }
+  }
+  
+  // Helper method to draw different clothing styles
+  drawClothing(ctx: CanvasRenderingContext2D, passenger: {x: number, y: number, color: string, clothingColor: string, clothingType: number}, bobY: number) {
+    // Body shape first (will be partially covered by clothes)
+    ctx.fillStyle = passenger.color;
+    ctx.beginPath();
+    ctx.ellipse(
+      passenger.x, 
+      passenger.y + this.width / 20 + bobY, 
+      this.width / 30, 
+      this.width / 15, 
+      0, 0, Math.PI * 2
+    );
+    ctx.fill();
+    
+    // Neck
+    ctx.fillStyle = passenger.color;
+    ctx.beginPath();
+    ctx.rect(
+      passenger.x - this.width / 100,
+      passenger.y + this.width / 40 + bobY,
+      this.width / 50,
+      this.width / 40
+    );
+    ctx.fill();
+    
+    // Legs with appropriate pants/shorts based on clothing type
+    this.drawLegs(ctx, passenger, bobY);
+    
+    // Draw different clothing types
+    switch (passenger.clothingType) {
+      case 0: // Casual clothing
+        // T-shirt
+        ctx.fillStyle = passenger.clothingColor;
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 30,
+          passenger.y + this.width / 40 + bobY,
+          this.width / 15,
+          this.width / 12,
+          this.width / 100
+        );
+        ctx.fill();
+        
+        // Shirt collar
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 60, passenger.y + this.width / 30 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x + this.width / 60, passenger.y + this.width / 30 + bobY);
+        ctx.closePath();
+        ctx.fill();
+        break;
+        
+      case 1: // Formal clothing
+        // Suit/jacket
+        ctx.fillStyle = "rgba(50, 50, 60, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 25,
+          passenger.y + this.width / 40 + bobY,
+          this.width / 12.5,
+          this.width / 11,
+          this.width / 100
+        );
+        ctx.fill();
+        
+        // Shirt
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 60, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 15 + bobY);
+        ctx.lineTo(passenger.x + this.width / 60, passenger.y + this.width / 25 + bobY);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Tie
+        ctx.fillStyle = `rgba(${180 + Math.random() * 75}, ${Math.random() * 100}, ${Math.random() * 100}, 0.9)`;
+        ctx.beginPath();
+        ctx.moveTo(passenger.x, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x - this.width / 120, passenger.y + this.width / 15 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 12 + bobY);
+        ctx.lineTo(passenger.x + this.width / 120, passenger.y + this.width / 15 + bobY);
+        ctx.closePath();
+        ctx.fill();
+        break;
+        
+      case 2: // Swimwear/vacation clothing
+        // Colorful shirt or top
+        const vacationColor = `rgba(${150 + Math.random() * 105}, ${150 + Math.random() * 105}, ${Math.random() * 100}, 0.9)`;
+        ctx.fillStyle = vacationColor;
+        
+        // Hawaiian shirt or similar
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 30,
+          passenger.y + this.width / 40 + bobY,
+          this.width / 15,
+          this.width / 12,
+          this.width / 100
+        );
+        ctx.fill();
+        
+        // Pattern on shirt (simple dots)
+        ctx.fillStyle = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.8)`;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.arc(
+            passenger.x - this.width / 60 + (i % 2) * (this.width / 30),
+            passenger.y + this.width / 30 + bobY + Math.floor(i/2) * (this.width / 30),
+            this.width / 150,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        
+        // Sunglasses
+        ctx.fillStyle = "rgba(40, 40, 40, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 50,
+          passenger.y + bobY - this.width / 70,
+          this.width / 25,
+          this.width / 100,
+          this.width / 200
+        );
+        ctx.fill();
+        break;
+        
+      case 3: // Sailor/nautical clothing
+        // Navy blue top
+        ctx.fillStyle = "rgba(20, 40, 90, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          passenger.x - this.width / 30,
+          passenger.y + this.width / 40 + bobY,
+          this.width / 15,
+          this.width / 12,
+          this.width / 100
+        );
+        ctx.fill();
+        
+        // White sailor collar
+        ctx.fillStyle = "rgba(250, 250, 250, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 25, passenger.y + this.width / 25 + bobY);
+        ctx.lineTo(passenger.x, passenger.y + this.width / 15 + bobY);
+        ctx.lineTo(passenger.x + this.width / 25, passenger.y + this.width / 25 + bobY);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Blue stripes on collar
+        ctx.strokeStyle = "rgba(20, 40, 90, 0.9)";
+        ctx.lineWidth = this.width / 200;
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 30, passenger.y + this.width / 22 + bobY);
+        ctx.lineTo(passenger.x + this.width / 30, passenger.y + this.width / 22 + bobY);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(passenger.x - this.width / 35, passenger.y + this.width / 19 + bobY);
+        ctx.lineTo(passenger.x + this.width / 35, passenger.y + this.width / 19 + bobY);
+        ctx.stroke();
+        break;
+    }
+  }
+  
+  // Helper method to draw clothing details
+  drawClothingDetails(ctx: CanvasRenderingContext2D, passenger: {x: number, y: number, clothingType: number}, bobY: number) {
+    // Add clothing details based on type
+    if (passenger.clothingType === 0) { // Casual - shirt collar
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.lineWidth = this.width / 200;
+      ctx.beginPath();
+      ctx.moveTo(passenger.x - this.width / 60, passenger.y + this.width / 30 + bobY);
+      ctx.lineTo(passenger.x, passenger.y + this.width / 25 + bobY);
+      ctx.lineTo(passenger.x + this.width / 60, passenger.y + this.width / 30 + bobY);
+      ctx.stroke();
+    }
+    else if (passenger.clothingType === 1) { // Formal - tie
+      ctx.fillStyle = `rgba(${180 + Math.random() * 75}, ${Math.random() * 100}, ${Math.random() * 100}, 0.9)`;
+      ctx.beginPath();
+      ctx.moveTo(passenger.x, passenger.y + this.width / 30 + bobY);
+      ctx.lineTo(passenger.x - this.width / 120, passenger.y + this.width / 15 + bobY);
+      ctx.lineTo(passenger.x, passenger.y + this.width / 12 + bobY);
+      ctx.lineTo(passenger.x + this.width / 120, passenger.y + this.width / 15 + bobY);
+      ctx.closePath();
+      ctx.fill();
+    }
+    else if (passenger.clothingType === 2) { // Swimwear - sunglasses
+      ctx.fillStyle = "rgba(40, 40, 40, 0.9)";
+      ctx.beginPath();
+      ctx.roundRect(
+        passenger.x - this.width / 50,
+        passenger.y + bobY - this.width / 70,
+        this.width / 25,
+        this.width / 100,
+        this.width / 200
+      );
+      ctx.fill();
+    }
+    else if (passenger.clothingType === 3) { // Sailor - white collar
+      ctx.fillStyle = "rgba(250, 250, 250, 0.9)";
+      ctx.beginPath();
+      ctx.moveTo(passenger.x - this.width / 25, passenger.y + this.width / 30 + bobY);
+      ctx.lineTo(passenger.x, passenger.y + this.width / 20 + bobY);
+      ctx.lineTo(passenger.x + this.width / 25, passenger.y + this.width / 30 + bobY);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Blue stripes
+      ctx.strokeStyle = "rgba(20, 40, 90, 0.9)";
+      ctx.lineWidth = this.width / 200;
+      ctx.beginPath();
+      ctx.moveTo(passenger.x - this.width / 30, passenger.y + this.width / 25 + bobY);
+      ctx.lineTo(passenger.x + this.width / 30, passenger.y + this.width / 25 + bobY);
+      ctx.stroke();
+    }
+  }
+  
+  // Helper method to draw legs with appropriate pants/shorts
+  drawLegs(ctx: CanvasRenderingContext2D, passenger: {x: number, y: number, color: string, clothingColor: string, clothingType: number}, bobY: number) {
+    // Determine pants/shorts color based on clothing type
+    let legwearColor;
+    
+    switch (passenger.clothingType) {
+      case 0: // Casual - blue jeans
+        legwearColor = "rgba(40, 70, 120, 0.9)";
+        break;
+      case 1: // Formal - dark pants
+        legwearColor = "rgba(40, 40, 50, 0.9)";
+        break;
+      case 2: // Vacation - shorts
+        legwearColor = `rgba(${200 + Math.random() * 55}, ${200 + Math.random() * 55}, ${150 + Math.random() * 55}, 0.9)`;
+        break;
+      case 3: // Sailor - white pants
+        legwearColor = "rgba(250, 250, 250, 0.9)";
+        break;
+      default:
+        legwearColor = "rgba(80, 80, 100, 0.9)";
+    }
+    
+    ctx.fillStyle = legwearColor;
+    
+    // Left leg
+    ctx.beginPath();
+    ctx.rect(
+      passenger.x - this.width / 40,
+      passenger.y + this.width / 15 + bobY,
+      this.width / 80,
+      passenger.clothingType === 2 ? this.width / 40 : this.width / 20 // Shorter for shorts
+    );
+    ctx.fill();
+    
+    // Right leg
+    ctx.beginPath();
+    ctx.rect(
+      passenger.x + this.width / 80,
+      passenger.y + this.width / 15 + bobY,
+      this.width / 80,
+      passenger.clothingType === 2 ? this.width / 40 : this.width / 20 // Shorter for shorts
+    );
+    ctx.fill();
+    
+    // If shorts, draw skin below shorts
+    if (passenger.clothingType === 2) {
+      ctx.fillStyle = passenger.color;
+      
+      // Left lower leg
+      ctx.beginPath();
+      ctx.rect(
+        passenger.x - this.width / 40,
+        passenger.y + this.width / 15 + this.width / 40 + bobY,
+        this.width / 80,
+        this.width / 40
+      );
+      ctx.fill();
+      
+      // Right lower leg
+      ctx.beginPath();
+      ctx.rect(
+        passenger.x + this.width / 80,
+        passenger.y + this.width / 15 + this.width / 40 + bobY,
+        this.width / 80,
+        this.width / 40
+      );
+      ctx.fill();
+    }
   }
 
   // Helper method to draw animated paddlewheel

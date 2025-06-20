@@ -16,7 +16,22 @@ export interface ServiceItem {
 }
 
 // Service data with translation keys
-export const services: ServiceItem[] = [];
+export const services: ServiceItem[] = [
+  {
+    id: "laravel",
+    slug: "laravel-development",
+    titleKey: "laravel.title",
+    descriptionKey: "laravel.description",
+    icon: "🚀",
+    featuresKeys: [
+      "laravel.features.mvc",
+      "laravel.features.eloquent",
+      "laravel.features.blade",
+      "laravel.features.api",
+      "laravel.features.security",
+    ],
+  }
+];
 
 const Services = () => {
   const { t } = useTranslation(['services']);

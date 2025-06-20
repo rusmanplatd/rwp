@@ -1,1 +1,133 @@
-{}
+{
+  "title": "Layanan Kami",
+  "description": "Jelajahi berbagai layanan profesional yang kami tawarkan untuk membantu Anda membangun dan mengembangkan kehadiran digital Anda.",
+  "learnMore": "Pelajari Lebih Lanjut",
+  "pageTitle": "Layanan Profesional",
+  "pageDescription": "Temukan berbagai layanan profesional kami yang disesuaikan dengan kebutuhan Anda.",
+  "notFound": "Layanan Tidak Ditemukan",
+  "notFoundDescription": "Layanan yang Anda cari tidak ada atau telah dipindahkan.",
+  "backToServices": "Kembali ke Layanan",
+  "process": "Proses Kami",
+  "benefits": "Manfaat",
+  "technologies": "Teknologi",
+  "pricing": "Paket Harga",
+  "mostPopular": "Paling Populer",
+  "getStarted": "Mulai Sekarang",
+  "caseStudies": "Studi Kasus",
+  "results": "Hasil",
+  "faq": "Pertanyaan yang Sering Diajukan",
+  "readyToStart": "Siap untuk Memulai?",
+  "ctaDescription": "Hubungi kami hari ini untuk mendiskusikan kebutuhan proyek Anda dan bagaimana kami dapat membantu Anda mencapai tujuan Anda.",
+  "contactUs": "Hubungi Kami",
+  
+  "laravel": {
+    "title": "Pengembangan Laravel",
+    "description": "Pengembangan aplikasi Laravel profesional dengan praktik terbaik modern dan arsitektur yang dapat diskalakan.",
+    "features": {
+      "mvc": "Arsitektur MVC",
+      "eloquent": "Eloquent ORM",
+      "blade": "Template Blade",
+      "api": "API RESTful",
+      "security": "Keamanan Lanjutan"
+    },
+    "process": {
+      "requirements": "Pengumpulan Persyaratan",
+      "design": "Desain Sistem",
+      "development": "Pengembangan",
+      "testing": "Pengujian & QA",
+      "deployment": "Penerapan",
+      "maintenance": "Pemeliharaan & Dukungan"
+    },
+    "benefits": {
+      "rapidDevelopment": "Pengembangan Cepat",
+      "security": "Fitur Keamanan Bawaan",
+      "scalability": "Arsitektur yang Dapat Diskalakan",
+      "performance": "Kinerja Optimal",
+      "maintenance": "Pemeliharaan Mudah"
+    },
+    "technologies": {
+      "php": "PHP 8+",
+      "mysql": "MySQL/PostgreSQL",
+      "redis": "Redis",
+      "vue": "Vue.js",
+      "livewire": "Laravel Livewire",
+      "tailwind": "Tailwind CSS"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Paket Dasar",
+        "price": "Mulai dari Rp 45.000.000",
+        "features": {
+          "coreFeatures": "Fitur Inti Laravel",
+          "basicDatabase": "Desain Database Dasar",
+          "authentication": "Otentikasi Pengguna",
+          "basicApi": "Endpoint API Dasar",
+          "deployment": "Bantuan Penerapan"
+        }
+      },
+      "professional": {
+        "name": "Paket Profesional",
+        "price": "Mulai dari Rp 112.500.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Dasar",
+          "advancedDatabase": "Desain Database Lanjutan",
+          "authentication": "Otentikasi Lanjutan",
+          "fullApi": "API Komprehensif",
+          "deployment": "Penerapan & CI/CD",
+          "testing": "Pengujian Otomatis",
+          "caching": "Optimasi Kinerja"
+        }
+      },
+      "enterprise": {
+        "name": "Paket Enterprise",
+        "price": "Mulai dari Rp 225.000.000",
+        "features": {
+          "coreFeatures": "Semua Fitur Profesional",
+          "advancedDatabase": "Solusi Database Enterprise",
+          "authentication": "SSO & Otentikasi Lanjutan",
+          "fullApi": "API Lengkap dengan Dokumentasi",
+          "deployment": "Penerapan Multi-lingkungan",
+          "testing": "Suite Pengujian Komprehensif",
+          "caching": "Strategi Caching Lanjutan",
+          "monitoring": "Pemantauan & Peringatan",
+          "scaling": "Dukungan Penskalaan Horizontal",
+          "support": "Dukungan Premium"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "Apa itu Laravel?",
+        "answer": "Laravel adalah framework aplikasi web PHP dengan sintaks yang ekspresif dan elegan. Ini menyediakan alat yang diperlukan untuk aplikasi web modern yang kuat termasuk routing, dependency injection, queues, dan banyak lagi."
+      },
+      "whyUse": {
+        "question": "Mengapa memilih Laravel untuk proyek saya?",
+        "answer": "Laravel menawarkan arsitektur yang bersih, fitur keamanan bawaan, dokumentasi yang sangat baik, dan komunitas yang aktif. Ini mempercepat pengembangan sambil mempertahankan kualitas kode dan skalabilitas."
+      },
+      "howLong": {
+        "question": "Berapa lama pengembangan Laravel?",
+        "answer": "Waktu pengembangan bervariasi berdasarkan kompleksitas proyek. Aplikasi sederhana mungkin membutuhkan waktu 4-8 minggu, sedangkan solusi enterprise yang kompleks dapat memakan waktu 3-6 bulan atau lebih."
+      },
+      "maintenance": {
+        "question": "Bagaimana dengan pemeliharaan setelah peluncuran?",
+        "answer": "Kami menawarkan paket pemeliharaan berkelanjutan untuk memastikan aplikasi Laravel Anda tetap aman, up-to-date, dan berjalan lancar dengan pembaruan rutin dan optimasi kinerja."
+      },
+      "cost": {
+        "question": "Berapa biaya pengembangan Laravel?",
+        "answer": "Biaya pengembangan Laravel bervariasi berdasarkan persyaratan proyek, kompleksitas, dan fitur. Aplikasi dasar mulai sekitar Rp 45 juta, sementara solusi enterprise dapat berkisar dari Rp 225 juta hingga Rp 750 juta lebih."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "Platform E-commerce",
+        "description": "Kami membangun platform e-commerce yang dapat diskalakan menggunakan Laravel, menangani ribuan produk dan ratusan pengguna bersamaan dengan kinerja yang dioptimalkan.",
+        "results": "Meningkatkan penjualan sebesar 45%, mengurangi waktu muat halaman sebesar 60%, dan meningkatkan tingkat konversi sebesar 25%."
+      },
+      "crm": {
+        "title": "Sistem Manajemen Hubungan Pelanggan",
+        "description": "Solusi CRM kustom yang dibangun dengan Laravel untuk merampingkan manajemen klien, mengotomatisasi alur kerja, dan memberikan wawasan yang dapat ditindaklanjuti.",
+        "results": "Mengurangi tugas administratif sebesar 70%, meningkatkan waktu respons pelanggan sebesar 85%, dan meningkatkan produktivitas tim sebesar 40%."
+      }
+    }
+  }
+}
