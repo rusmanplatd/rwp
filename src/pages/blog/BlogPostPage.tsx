@@ -32,49 +32,51 @@ const BlogPostPage: React.FC = () => {
   }
   
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <SEO 
-        title={post.title}
-        description={post.excerpt}
-        canonical={`/blog/${post.slug}`}
-        image={post.coverImage}
-        keywords={post.tags}
-      />
-      
-      <div className="mb-8">
-        <Link to="/blog" className="inline-flex items-center text-blue-600 hover:underline mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          {t('backToAllArticles')}
-        </Link>
-        
-        <BlogPostHeader
+    <div className="bg-slate-50 min-h-screen">
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        <SEO 
           title={post.title}
-          author={post.author}
-          date={post.date}
-          readTime={post.readTime}
-          tags={post.tags}
-          excerpt={post.excerpt}
-          coverImage={post.coverImage}
+          description={post.excerpt}
+          canonical={`/blog/${post.slug}`}
+          image={post.coverImage}
+          keywords={post.tags}
         />
-      </div>
-      
-      {post.coverImage && (
-        <div className="mb-8 rounded-lg overflow-hidden">
-          <img 
-            src={post.coverImage} 
-            alt={post.title} 
-            className="w-full h-auto object-cover"
+        
+        <div className="mb-8">
+          <Link to="/blog" className="inline-flex items-center text-blue-600 hover:underline mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            {t('backToAllArticles')}
+          </Link>
+          
+          <BlogPostHeader
+            title={post.title}
+            author={post.author}
+            date={post.date}
+            readTime={post.readTime}
+            tags={post.tags}
+            excerpt={post.excerpt}
+            coverImage={post.coverImage}
           />
         </div>
-      )}
-      
-      <div className="prose dark:prose-invert max-w-none">
-        <MarkdownRenderer content={post.content} />
-      </div>
-      
-      <div className="mt-12 pt-8 border-t">
-        <h3 className="text-2xl font-bold mb-6">{t('readMoreArticles')}</h3>
-        {/* Related posts would go here */}
+        
+        {post.coverImage && (
+          <div className="mb-8 rounded-lg overflow-hidden">
+            <img 
+              src={post.coverImage} 
+              alt={post.title} 
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        )}
+        
+        <div className="prose dark:prose-invert max-w-none">
+          <MarkdownRenderer content={post.content} />
+        </div>
+        
+        <div className="mt-12 pt-8 border-t">
+          <h3 className="text-2xl font-bold mb-6">{t('readMoreArticles')}</h3>
+          {/* Related posts would go here */}
+        </div>
       </div>
     </div>
   );
