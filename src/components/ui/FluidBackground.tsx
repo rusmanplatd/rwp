@@ -5,6 +5,7 @@ import { Particle } from "./fluid-background/Particle";
 import { Boat } from "./fluid-background/Boat";
 import { Fish } from "./fluid-background/FIsh";
 import { Wave } from "./fluid-background/Wave";
+import { SunMoon } from "./fluid-background/SunMoon";
 
 interface FluidBackgroundProps {
   className?: string;
@@ -20,7 +21,7 @@ export function FluidBackground({
   waveCount = 5,
   speed = 0.35,
   amplitude = 0.75,
-  boatCount = 9,
+  boatCount = 12, // Increased boat count to ensure Indonesian flag visibility
   birdCount = 8
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -83,14 +84,28 @@ export function FluidBackground({
     const boats: Boat[] = [];
     const canvasWidth = canvas.width / window.devicePixelRatio;
     
-    // Distribute boats across the entire canvas width with some randomness
-    for (let i = 0; i < boatCount; i++) {
+    // First, create a guaranteed catamaran with Indonesian flag in a visible position
+    const guaranteedCatamaranWaveIndex = Math.floor(Math.random() * waves.length);
+    const guaranteedCatamaran = new Boat(
+      canvas,
+      isDarkTheme,
+      canvasWidth * 0.6, // Position in the visible area
+      0.05, // Slight vertical variation
+      guaranteedCatamaranWaveIndex
+    );
+    // Force this boat to be a catamaran with Indonesian flag
+    guaranteedCatamaran.boatType = 3;
+    guaranteedCatamaran.hasIndonesianFlag = true;
+    boats.push(guaranteedCatamaran);
+    
+    // Distribute remaining boats across the entire canvas width with some randomness
+    for (let i = 0; i < boatCount - 1; i++) {
       // Assign each boat to a random wave - more scattered distribution
       const waveIndex = Math.floor(Math.random() * waves.length);
       
       // Calculate horizontal position across the entire canvas with good distribution
       // Use a combination of even spacing and randomness
-      const segmentWidth = canvasWidth * 1.5 / boatCount;
+      const segmentWidth = canvasWidth * 1.5 / (boatCount - 1);
       const basePosition = i * segmentWidth - canvasWidth * 0.25;
       // More randomness in positioning for scattered effect
       const randomOffset = (Math.random() - 0.5) * segmentWidth * 1.2;
@@ -122,6 +137,9 @@ export function FluidBackground({
       const jumpDelay = i * 1.5 + Math.random() * 8;
       fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
+    
+    // Create sun or moon based on theme
+    const sunMoon = new SunMoon(canvas, isDarkTheme);
     
     // Mouse interaction
     let mouseX: number | null = null;
@@ -174,6 +192,9 @@ export function FluidBackground({
       
       // Update time
       time += deltaTime * 0.001;
+      
+      // Draw sun or moon
+      sunMoon.draw(ctx, time);
       
       // Draw waves in random order for more scattered appearance
       const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);

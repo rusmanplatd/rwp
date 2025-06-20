@@ -30,10 +30,10 @@ function App() {
       <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
         <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
           <FluidBackground 
-            waveCount={3} 
+            waveCount={2} 
             speed={0.3} 
             amplitude={0.9}
-            boatCount={9}
+            boatCount={7}
             birdCount={9}
           />
           <PreloadChunks />

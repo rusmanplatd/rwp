@@ -15,6 +15,7 @@ export class Boat {
   flagWaveOffset: number; // For flag animation
   splashOffsets: number[]; // For water splash animations
   passengers: {x: number, y: number, color: string}[]; // For passenger animations
+  hasIndonesianFlag: boolean; // Whether this boat has Indonesian flag
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -24,16 +25,24 @@ export class Boat {
     waveIndex: number = 0 // Default to first wave
   ) {
     this.canvas = canvas;
-    this.width = 30 + Math.random() * 40;
+    this.width = 200 + Math.random() * 40; // Smaller boats for better visibility
     this.height = this.width * 0.6;
     this.x = initialOffset;
     this.y = (canvas.height / window.devicePixelRatio) * (0.6 + verticalVariation);
     this.speed = 5 + Math.random() * 15;
     this.bobOffset = Math.random() * Math.PI * 2;
-    this.boatType = Math.floor(Math.random() * 6); // 0-5 for different boat types (added pirate ship)
+    
+    // Force at least one catamaran (boat type 3) to ensure Indonesian flag is visible
+    if (Math.random() < 0.4) { // 40% chance to be a catamaran
+      this.boatType = 3; // Luxury catamaran
+    } else {
+      this.boatType = Math.floor(Math.random() * 6); // 0-5 for different boat types
+    }
+    
     this.waveIndex = waveIndex;
     this.sailBillowOffset = Math.random() * Math.PI * 2;
     this.flagWaveOffset = Math.random() * Math.PI * 2;
+    this.hasIndonesianFlag = this.boatType === 3; // Make luxury catamaran have Indonesian flag
     
     // Initialize splash effects
     this.splashOffsets = [];
@@ -173,12 +182,14 @@ export class Boat {
   
   // Helper method to draw water splashes
   drawWaterSplashes(ctx: CanvasRenderingContext2D, time: number) {
+    // Use time to animate splash positions
+    const splashTime = time * 0.5;
     ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
     
     // Draw splashes on both sides of the boat
     for (let side = -1; side <= 1; side += 2) {
       for (let i = 0; i < this.splashOffsets.length; i++) {
-        const splashPhase = this.splashOffsets[i];
+        const splashPhase = this.splashOffsets[i] + splashTime;
         const splashX = (side * this.width / 2.2) + Math.cos(splashPhase) * 5;
         const splashY = Math.sin(splashPhase * 2) * 3;
         const splashSize = 2 + Math.sin(splashPhase) * 2;
@@ -200,6 +211,67 @@ export class Boat {
         }
       }
     }
+  }
+  
+  // Helper method to draw Indonesian flag (red and white)
+  drawIndonesianFlag(ctx: CanvasRenderingContext2D, time: number, x: number, y: number, width: number, height: number) {
+    const flagPoleWidth = 1;
+    
+    // Draw flag pole
+    ctx.strokeStyle = "rgba(150, 150, 150, 0.9)";
+    ctx.lineWidth = flagPoleWidth;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y - height * 1.2);
+    ctx.stroke();
+    
+    // Draw waving Indonesian flag (red on top, white on bottom)
+    ctx.beginPath();
+    ctx.moveTo(x, y - height * 1.2); // Top of pole
+    
+    // Create wavy flag shape - top edge (red part)
+    for (let i = 1; i <= 10; i++) {
+      const waveX = x + (i * width / 10);
+      const waveY = y - height * 1.2 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
+      ctx.lineTo(waveX, waveY);
+    }
+    
+    // Right edge
+    ctx.lineTo(x + width, y - height * 0.6 + Math.sin(time * 2 + this.flagWaveOffset + 5) * (height * 0.1));
+    
+    // Bottom edge with waves (white part)
+    for (let i = 10; i >= 1; i--) {
+      const waveX = x + (i * width / 10);
+      const waveY = y - height * 0.1 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.1);
+      ctx.lineTo(waveX, waveY);
+    }
+    
+    ctx.closePath();
+    
+    // Create gradient for the Indonesian flag with more vibrant colors
+    const gradient = ctx.createLinearGradient(x, y - height * 1.2, x, y);
+    gradient.addColorStop(0, "rgba(255, 0, 0, 1.0)"); // Bright red on top
+    gradient.addColorStop(0.499, "rgba(255, 0, 0, 1.0)"); // Bright red
+    gradient.addColorStop(0.5, "rgba(255, 255, 255, 1.0)"); // Pure white
+    gradient.addColorStop(1, "rgba(255, 255, 255, 1.0)"); // Pure white on bottom
+    
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    
+    // Add some shading/highlights
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let i = 1; i <= 10; i += 3) {
+      const startX = x + (i * width / 10);
+      const startY = y - height * 1.2 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
+      const endX = x + (i * width / 10);
+      const endY = y - height * 0.1 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.1);
+      
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+    }
+    ctx.stroke();
   }
   
   // Helper method to draw animated flag
@@ -747,7 +819,7 @@ export class Boat {
 
         // Cabin windows
         ctx.fillStyle = "rgba(100, 180, 220, 0.7)";
-        for (let i = -1; i <= 1; i += 2) {
+        for (let i = -1; i <= 1; i++) {
           ctx.beginPath();
           ctx.ellipse(
             (i * this.width) / 8,
@@ -781,18 +853,28 @@ export class Boat {
         ctx.lineTo(this.width / 2 + this.width / 8, -this.height * 0.4);
         ctx.stroke();
 
-        // Draw main sail with curve
+        // Draw main sail with animated curve
         ctx.fillStyle = this.sailColor;
         ctx.beginPath();
         ctx.moveTo(0, -this.height * 0.4); // Start at boom height
         ctx.lineTo(0, -this.height * 1.3); // Up to top of mast
-        // Curved sail edge
-        ctx.quadraticCurveTo(
-          this.width / 3,
-          -this.height * 0.8,
-          this.width / 2 + this.width / 8,
-          -this.height * 0.4
-        );
+        
+        // Curved sail edge with billowing animation
+        for (let i = 1; i <= 10; i++) {
+          const t = i / 10;
+          const baseX = (this.width / 2 + this.width / 8) * t;
+          const baseY = -this.height * (1.3 - 0.9 * t);
+          
+          // Add billowing effect
+          const billowAmount = Math.sin(time * 1.4 + this.sailBillowOffset + t * Math.PI) * (this.width / 18);
+          
+          ctx.lineTo(
+            baseX + billowAmount,
+            baseY
+          );
+        }
+        
+        ctx.lineTo(this.width / 2 + this.width / 8, -this.height * 0.4);
         ctx.closePath();
         ctx.fill();
 
@@ -811,18 +893,28 @@ export class Boat {
           ctx.stroke();
         }
 
-        // Draw jib sail with curve
+        // Draw jib sail with animated curve
         ctx.fillStyle = this.sailColor;
         ctx.beginPath();
         ctx.moveTo(0, -this.height * 0.5); // Attach point on mast
         ctx.lineTo(0, -this.height * 1.1); // Up the mast
-        // Curved front edge
-        ctx.quadraticCurveTo(
-          -this.width / 5,
-          -this.height * 0.7,
-          -this.width / 2,
-          -this.height / 6
-        );
+        
+        // Curved front edge with animation
+        for (let i = 1; i <= 8; i++) {
+          const t = i / 8;
+          const baseX = -this.width / 2 * t;
+          const baseY = -this.height * 1.1 + t * (this.height * 0.95);
+          
+          // Add billowing effect (different phase from main sail)
+          const billowAmount = Math.sin(time * 1.5 + this.sailBillowOffset + Math.PI/2 + t * Math.PI) * (this.width / 22);
+          
+          ctx.lineTo(
+            baseX + billowAmount,
+            baseY
+          );
+        }
+        
+        ctx.lineTo(-this.width / 2, -this.height / 6);
         ctx.closePath();
         ctx.fill();
 
@@ -981,16 +1073,40 @@ export class Boat {
         ctx.moveTo(0, -this.height / 2);
         ctx.lineTo(0, -this.height * 1.2);
         ctx.stroke();
+        
+        // Add a second, smaller mast for the flag
+        ctx.strokeStyle = "#8B4513";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(this.width / 4, -this.height / 2);
+        ctx.lineTo(this.width / 4, -this.height * 0.8);
+        ctx.stroke();
 
-        // Sail (triangular)
+        // Sail (triangular with animation)
         ctx.fillStyle = this.sailColor;
         ctx.beginPath();
         ctx.moveTo(0, -this.height / 2);
         ctx.lineTo(0, -this.height * 1.2);
+        
+        // Add billowing animation to the sail edge
+        for (let i = 1; i <= 8; i++) {
+          const t = i / 8;
+          const baseX = this.width / 2 * t;
+          const baseY = -this.height * 1.2 + t * (this.height * 0.7);
+          
+          // Add billowing effect
+          const billowAmount = Math.sin(time * 1.3 + this.sailBillowOffset + t * Math.PI) * (this.width / 20);
+          
+          ctx.lineTo(
+            baseX + billowAmount,
+            baseY
+          );
+        }
+        
         ctx.lineTo(this.width / 2, -this.height / 2);
         ctx.closePath();
         ctx.fill();
-
+        
         // Sail seams
         ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
         ctx.lineWidth = 0.5;
@@ -1018,6 +1134,16 @@ export class Boat {
           ctx.lineTo((i * this.width) / 9, -this.height / 6);
           ctx.stroke();
         }
+        
+        // Draw Indonesian flag on the catamaran (always present and larger)
+        this.drawIndonesianFlag(
+          ctx, 
+          time, 
+          this.width / 4, 
+          -this.height * 0.8, 
+          this.width / 2.5, // Wider flag
+          this.height / 4   // Taller flag
+        );
         break;
 
       case 4: // Steamboat/riverboat
@@ -1457,6 +1583,11 @@ export class Boat {
         break;
     }
 
+    // Draw passengers on boats that have them (except pirate ship which already has them drawn)
+    if (this.passengers.length > 0 && this.boatType !== 5) {
+      this.drawPassengers(ctx, time);
+    }
+    
     // Restore context state
     ctx.restore();
   }
