@@ -64,8 +64,8 @@ export class Bird {
     this.verticalAmplitude = 10 + Math.random() * 20;
     this.verticalOffset = Math.random() * Math.PI * 2;
     
-    // Different bird types (0-4)
-    this.birdType = Math.floor(Math.random() * 5);
+    // Different bird types (0-5) - Added Garuda as type 5
+    this.birdType = Math.floor(Math.random() * 6);
     
     // Set realistic seabird colors based on theme
     if (isDarkTheme) {
@@ -95,6 +95,11 @@ export class Bird {
           main: "rgba(200, 210, 220, 0.9)",
           accent: "rgba(150, 160, 170, 0.9)",
           outline: "rgba(100, 110, 120, 0.5)"
+        },
+        { // Garuda - golden with red accents
+          main: "rgba(255, 215, 0, 0.9)",
+          accent: "rgba(220, 20, 60, 0.9)",
+          outline: "rgba(139, 69, 19, 0.6)"
         }
       ];
       
@@ -129,6 +134,11 @@ export class Bird {
           main: "rgba(180, 185, 190, 0.95)",
           accent: "rgba(30, 35, 40, 0.95)",
           outline: "rgba(20, 25, 30, 0.7)"
+        },
+        { // Garuda - golden with red accents (more vibrant for light mode)
+          main: "rgba(255, 215, 0, 0.95)",
+          accent: "rgba(220, 20, 60, 0.95)",
+          outline: "rgba(139, 69, 19, 0.8)"
         }
       ];
       
@@ -136,6 +146,11 @@ export class Bird {
       this.color = selectedBird.main;
       this.accentColor = selectedBird.accent;
       this.outlineColor = selectedBird.outline;
+    }
+    
+    // Make Garuda larger
+    if (this.birdType === 5) {
+      this.size *= 1.5; // 50% larger than other birds
     }
   }
   
@@ -790,6 +805,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.9, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Neck - add neck definition
     ctx.beginPath();
@@ -804,6 +820,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 0.9, -this.size * 0.5, this.size * 0.6, this.size * 0.5, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Eye
     ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
@@ -826,12 +843,14 @@ export class Bird {
     ctx.lineTo(this.size * 1.5, -this.size * 0.4);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Breast with different color - more defined shape
     ctx.fillStyle = this.accentColor;
     ctx.beginPath();
     ctx.ellipse(this.size * 0.4, this.size * 0.2, this.size * 0.8, this.size * 0.7, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Breast pattern - subtle texture
     ctx.fillStyle = this.color;
@@ -889,6 +908,7 @@ export class Bird {
     ctx.lineTo(0, this.size * 0.2);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Wing accent - different colored wingtips
     if (wingFlap > 0) {
@@ -931,6 +951,7 @@ export class Bird {
     
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Legs with more detail
     if (wingFlap > 0.1) {
@@ -982,6 +1003,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(0, 0, this.size * 1.8, this.size * 0.9, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Neck - add strong neck definition
     ctx.beginPath();
@@ -996,6 +1018,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 1.4, -this.size * 0.35, this.size * 0.7, this.size * 0.6, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Eye - fierce look with more detail
     ctx.fillStyle = 'rgba(255, 220, 0, 0.9)';
@@ -1028,6 +1051,7 @@ export class Bird {
       this.size * 1.3, -this.size * 0.7
     );
     ctx.fill();
+    ctx.stroke();
     
     // Hooked beak - more detailed and sharper
     ctx.fillStyle = this.accentColor;
@@ -1041,6 +1065,7 @@ export class Bird {
     ctx.lineTo(this.size * 1.9, -this.size * 0.1);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Cere (fleshy area above beak)
     ctx.fillStyle = 'rgba(200, 200, 100, 0.9)';
@@ -1111,6 +1136,7 @@ export class Bird {
     ctx.lineTo(-this.size * 0.2, 0);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Wing accent - darker wingtips
     if (wingFlap > 0) {
@@ -1145,6 +1171,7 @@ export class Bird {
     
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Tail pattern - distinctive raptor banding
     ctx.fillStyle = this.accentColor;
@@ -1155,6 +1182,7 @@ export class Bird {
     ctx.lineTo(-this.size * 2.8, this.size * 0.3);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Talons (only visible when wings are up)
     if (wingFlap > 0.2) {
@@ -1168,6 +1196,7 @@ export class Bird {
       ctx.lineTo(-this.size * 0.3, this.size * 1.2);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
       
       // Left talon claws
       ctx.strokeStyle = 'rgba(30, 30, 30, 0.9)';
@@ -1190,6 +1219,7 @@ export class Bird {
       ctx.lineTo(this.size * 0.7, this.size * 1.2);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
       
       // Right talon claws
       for (let i = 0; i < 3; i++) {
@@ -1197,6 +1227,426 @@ export class Bird {
         ctx.beginPath();
         ctx.moveTo(this.size * (0.5 + offset), this.size * 1.3);
         ctx.lineTo(this.size * (0.5 + offset), this.size * 1.45);
+        ctx.stroke();
+      }
+    }
+  }
+  
+  // Helper method to draw a Garuda - mythical bird with detailed features
+  drawGaruda(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Set up main outline and fill styles
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    ctx.fillStyle = this.color;
+    
+    // Muscular body - larger and more majestic than other birds
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 2.0, this.size * 1.1, Math.PI * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Strong neck - thick and powerful
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.0, -this.size * 0.2);
+    ctx.quadraticCurveTo(
+      this.size * 1.3, -this.size * 0.6,
+      this.size * 1.6, -this.size * 0.8
+    );
+    ctx.quadraticCurveTo(
+      this.size * 1.7, -this.size * 0.9,
+      this.size * 1.8, -this.size * 1.0
+    );
+    ctx.lineTo(this.size * 2.0, -this.size * 0.9);
+    ctx.lineTo(this.size * 1.9, -this.size * 0.7);
+    ctx.quadraticCurveTo(
+      this.size * 1.8, -this.size * 0.5,
+      this.size * 1.6, -this.size * 0.3
+    );
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Human-like head - distinctive Garuda feature
+    ctx.beginPath();
+    ctx.ellipse(this.size * 1.8, -this.size * 1.2, this.size * 0.7, this.size * 0.8, Math.PI * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Facial features - more human-like
+    // Eyes - fierce and alert
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.beginPath();
+    ctx.ellipse(this.size * 2.0, -this.size * 1.3, this.size * 0.25, this.size * 0.2, Math.PI * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Pupils - intense gaze
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+    ctx.beginPath();
+    ctx.ellipse(this.size * 2.1, -this.size * 1.3, this.size * 0.12, this.size * 0.15, Math.PI * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye highlight
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.beginPath();
+    ctx.arc(this.size * 2.15, -this.size * 1.35, this.size * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Beak - eagle-like, hooked and powerful
+    ctx.fillStyle = this.accentColor;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 2.3, -this.size * 1.2);
+    ctx.quadraticCurveTo(
+      this.size * 2.8, -this.size * 1.1,
+      this.size * 2.7, -this.size * 0.9
+    );
+    ctx.lineTo(this.size * 2.3, -this.size * 0.8);
+    ctx.quadraticCurveTo(
+      this.size * 2.2, -this.size * 0.9,
+      this.size * 2.3, -this.size * 1.2
+    );
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Crown/crest - distinctive ornate feature
+    ctx.fillStyle = this.accentColor;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.4, -this.size * 1.8);
+    
+    // Create ornate crown with multiple peaks
+    for (let i = 0; i < 5; i++) {
+      const peakX = this.size * (1.4 + i * 0.2);
+      const peakHeight = this.size * (0.3 + Math.sin(i * 0.8) * 0.2);
+      
+      ctx.lineTo(peakX, -this.size * 1.8 - peakHeight);
+      ctx.lineTo(peakX + this.size * 0.1, -this.size * 1.8 - peakHeight * 0.7);
+    }
+    
+    ctx.lineTo(this.size * 2.4, -this.size * 1.8);
+    ctx.lineTo(this.size * 2.2, -this.size * 1.6);
+    ctx.quadraticCurveTo(
+      this.size * 1.8, -this.size * 1.7,
+      this.size * 1.4, -this.size * 1.6
+    );
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Majestic wings - large and detailed
+    // Main wing structure
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 0.5, -this.size * 0.3);
+    
+    if (wingFlap > 0) {
+      // Wing up position - majestically spread
+      ctx.bezierCurveTo(
+        -this.size * 2.5, -this.size * 3 * wingFlap,
+        -this.size * 5, -this.size * 2.5 * wingFlap,
+        -this.size * 6.5, -this.size * 1.0 * wingFlap
+      );
+      
+      // Primary feathers - detailed and layered
+      for (let i = 1; i <= 9; i++) {
+        const featherX = -this.size * (2.0 + i * 0.5);
+        const featherY = -this.size * wingFlap * (2.0 - i * 0.15);
+        const featherLength = this.size * 1.0;
+        
+        ctx.lineTo(featherX, featherY);
+        
+        // Create detailed feather shapes
+        if (i < 9) {
+          ctx.lineTo(featherX - featherLength * 0.1, featherY + featherLength * 0.2);
+          ctx.lineTo(featherX - featherLength * 0.15, featherY + featherLength * 0.15);
+        }
+      }
+      
+      // Secondary feathers - more decorative
+      for (let i = 1; i <= 5; i++) {
+        const featherX = -this.size * (3.0 + i * 0.6);
+        const featherY = -this.size * wingFlap * (0.8 - i * 0.1);
+        
+        ctx.lineTo(featherX, featherY);
+        ctx.lineTo(featherX - this.size * 0.2, featherY + this.size * 0.15);
+      }
+      
+      ctx.lineTo(-this.size * 6.0, -this.size * 0.2);
+      ctx.lineTo(-this.size * 5.5, this.size * 0.2);
+      ctx.lineTo(-this.size * 4.0, this.size * 0.1);
+      ctx.lineTo(-this.size * 2.0, this.size * 0.3);
+      ctx.lineTo(-this.size * 0.5, this.size * 0.2);
+    } else {
+      // Wing down position - still majestic but more compact
+      ctx.bezierCurveTo(
+        -this.size * 2.5, this.size * 0.8 * -wingFlap,
+        -this.size * 5, this.size * 0.5 * -wingFlap,
+        -this.size * 6.5, this.size * 0.3 * -wingFlap
+      );
+      
+      // Subtle feather details even when wing is down
+      for (let i = 1; i <= 6; i++) {
+        const featherX = -this.size * (1.5 + i * 0.8);
+        ctx.lineTo(featherX, this.size * 0.15);
+        ctx.lineTo(featherX - this.size * 0.3, this.size * 0.1);
+      }
+      
+      ctx.lineTo(-this.size * 0.5, this.size * 0.2);
+    }
+    
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Wing decorative patterns - distinctive Garuda feature
+    if (wingFlap > 0) {
+      // Gold and red patterns on wings
+      ctx.fillStyle = this.accentColor;
+      
+      // Main decorative pattern
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 2.0, -this.size * 1.8 * wingFlap);
+      ctx.bezierCurveTo(
+        -this.size * 3.0, -this.size * 1.6 * wingFlap,
+        -this.size * 4.0, -this.size * 1.2 * wingFlap,
+        -this.size * 5.0, -this.size * 0.7 * wingFlap
+      );
+      ctx.bezierCurveTo(
+        -this.size * 4.5, -this.size * 0.9 * wingFlap,
+        -this.size * 3.5, -this.size * 1.3 * wingFlap,
+        -this.size * 2.5, -this.size * 1.5 * wingFlap
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Secondary decorative patterns
+      for (let i = 0; i < 3; i++) {
+        const offsetX = i * this.size * 1.2;
+        const offsetY = i * this.size * 0.3 * wingFlap;
+        const scale = 1.0 - i * 0.2;
+        
+        ctx.beginPath();
+        ctx.ellipse(
+          -this.size * (3.5 + offsetX * 0.1), 
+          -this.size * (1.0 + offsetY) * wingFlap, 
+          this.size * 0.5 * scale, 
+          this.size * 0.3 * scale, 
+          Math.PI * 0.2, 
+          0, 
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    
+    // Second wing (partially visible behind body)
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 0.5, -this.size * 0.3);
+    
+    if (wingFlap > 0) {
+      // Wing up position
+      ctx.bezierCurveTo(
+        this.size * 1.5, -this.size * 2.0 * wingFlap,
+        this.size * 2.5, -this.size * 1.8 * wingFlap,
+        this.size * 3.0, -this.size * 1.0 * wingFlap
+      );
+      ctx.bezierCurveTo(
+        this.size * 2.5, -this.size * 0.5 * wingFlap,
+        this.size * 1.5, -this.size * 0.3 * wingFlap,
+        this.size * 0.5, this.size * 0.2
+      );
+    } else {
+      // Wing down position
+      ctx.bezierCurveTo(
+        this.size * 1.5, this.size * 0.5 * -wingFlap,
+        this.size * 2.5, this.size * 0.3 * -wingFlap,
+        this.size * 3.0, this.size * 0.2 * -wingFlap
+      );
+      ctx.bezierCurveTo(
+        this.size * 2.5, this.size * 0.1,
+        this.size * 1.5, this.size * 0.2,
+        this.size * 0.5, this.size * 0.2
+      );
+    }
+    
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Ornate tail - long and decorative
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 2.0, this.size * 0.2);
+    
+    // Main tail structure
+    ctx.lineTo(-this.size * 5.0, -this.size * 0.3);
+    ctx.lineTo(-this.size * 5.5, 0);
+    ctx.lineTo(-this.size * 5.0, this.size * 0.3);
+    
+    // Tail feathers with detailed structure
+    for (let i = 0; i < 7; i++) {
+      const angle = (i - 3) * 0.12;
+      const length = this.size * (4.0 + Math.cos(angle) * 0.5);
+      
+      ctx.lineTo(
+        -this.size * 2.0 - length * Math.cos(angle),
+        this.size * 0.2 + length * Math.sin(angle)
+      );
+      
+      // Create gaps between feathers
+      if (i < 6) {
+        const nextAngle = (i - 2.5) * 0.12;
+        const nextLength = this.size * (3.8 + Math.cos(nextAngle) * 0.5);
+        
+        ctx.lineTo(
+          -this.size * 2.0 - nextLength * Math.cos(nextAngle),
+          this.size * 0.2 + nextLength * Math.sin(nextAngle)
+        );
+      }
+    }
+    
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Tail decorative patterns
+    ctx.fillStyle = this.accentColor;
+    
+    // Main tail pattern
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 3.0, this.size * 0.1);
+    ctx.lineTo(-this.size * 4.5, -this.size * 0.2);
+    ctx.lineTo(-this.size * 4.8, 0);
+    ctx.lineTo(-this.size * 4.5, this.size * 0.2);
+    ctx.lineTo(-this.size * 3.0, this.size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    
+    // Circular tail patterns
+    for (let i = 0; i < 3; i++) {
+      const offsetX = i * this.size * 0.8;
+      
+      ctx.beginPath();
+      ctx.arc(
+        -this.size * (3.5 + offsetX), 
+        this.size * 0.1, 
+        this.size * 0.25, 
+        0, 
+        Math.PI * 2
+      );
+      ctx.fill();
+      ctx.stroke();
+    }
+    
+    // Powerful legs and talons
+    if (wingFlap > 0.1) {
+      ctx.fillStyle = this.color;
+      
+      // Muscular legs
+      // Left leg
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.8, this.size * 0.9);
+      ctx.quadraticCurveTo(
+        -this.size * 1.0, this.size * 1.3,
+        -this.size * 0.9, this.size * 1.7
+      );
+      ctx.quadraticCurveTo(
+        -this.size * 0.8, this.size * 1.8,
+        -this.size * 0.6, this.size * 1.7
+      );
+      ctx.quadraticCurveTo(
+        -this.size * 0.5, this.size * 1.5,
+        -this.size * 0.5, this.size * 1.2
+      );
+      ctx.quadraticCurveTo(
+        -this.size * 0.6, this.size * 1.0,
+        -this.size * 0.8, this.size * 0.9
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Right leg
+      ctx.beginPath();
+      ctx.moveTo(this.size * 0.3, this.size * 0.9);
+      ctx.quadraticCurveTo(
+        this.size * 0.5, this.size * 1.3,
+        this.size * 0.4, this.size * 1.7
+      );
+      ctx.quadraticCurveTo(
+        this.size * 0.3, this.size * 1.8,
+        this.size * 0.1, this.size * 1.7
+      );
+      ctx.quadraticCurveTo(
+        0, this.size * 1.5,
+        0, this.size * 1.2
+      );
+      ctx.quadraticCurveTo(
+        this.size * 0.1, this.size * 1.0,
+        this.size * 0.3, this.size * 0.9
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Powerful talons
+      ctx.fillStyle = this.accentColor;
+      
+      // Left talon
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.9, this.size * 1.7);
+      ctx.lineTo(-this.size * 1.1, this.size * 2.0);
+      ctx.lineTo(-this.size * 0.9, this.size * 2.1);
+      ctx.lineTo(-this.size * 0.7, this.size * 2.0);
+      ctx.lineTo(-this.size * 0.6, this.size * 1.7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Left talon claws - sharp and curved
+      ctx.strokeStyle = 'rgba(30, 30, 30, 0.9)';
+      ctx.lineWidth = this.size / 12;
+      
+      for (let i = 0; i < 3; i++) {
+        const offset = (i - 1) * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(-this.size * (0.9 + offset), this.size * 2.1);
+        
+        // Curved claw shape
+        ctx.quadraticCurveTo(
+          -this.size * (0.9 + offset - 0.1), this.size * 2.2,
+          -this.size * (0.9 + offset - 0.2), this.size * 2.3
+        );
+        ctx.stroke();
+      }
+      
+      // Right talon
+      ctx.fillStyle = this.accentColor;
+      ctx.beginPath();
+      ctx.moveTo(this.size * 0.4, this.size * 1.7);
+      ctx.lineTo(this.size * 0.6, this.size * 2.0);
+      ctx.lineTo(this.size * 0.4, this.size * 2.1);
+      ctx.lineTo(this.size * 0.2, this.size * 2.0);
+      ctx.lineTo(this.size * 0.1, this.size * 1.7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Right talon claws
+      for (let i = 0; i < 3; i++) {
+        const offset = (i - 1) * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(this.size * (0.4 + offset), this.size * 2.1);
+        
+        // Curved claw shape
+        ctx.quadraticCurveTo(
+          this.size * (0.4 + offset + 0.1), this.size * 2.2,
+          this.size * (0.4 + offset + 0.2), this.size * 2.3
+        );
         ctx.stroke();
       }
     }
@@ -1238,8 +1688,15 @@ export class Bird {
         break;
         
       case 4: // Hawk/Eagle
-      default:
         this.drawHawk(ctx, wingFlap);
+        break;
+        
+      case 5: // Garuda - mythical bird
+        this.drawGaruda(ctx, wingFlap);
+        break;
+        
+      default:
+        this.drawSeagull(ctx, wingFlap);
         break;
     }
     

@@ -34,8 +34,8 @@ export class Wave {
     // More points for smoother waves
     this.points = Math.floor(canvas.width / window.devicePixelRatio / 4);
     
-    // Scattered heights - less variation for softer appearance
-    this.height = Math.random() * 0.2 + 0.55;
+    // Position waves lower on the canvas (increased value means lower position)
+    this.height = Math.random() * 0.15 + 0.75;
     
     // Reduced irregularity for smoother appearance
     this.irregularityFactor = 0.2 + Math.random() * 0.5;

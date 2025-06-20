@@ -33,7 +33,7 @@ function App() {
             waveCount={1} 
             speed={0.3} 
             amplitude={0.9}
-            boatCount={7}
+            boatCount={5}
             birdCount={9}
           />
           <PreloadChunks />
