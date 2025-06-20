@@ -65,8 +65,21 @@ export function FluidBackground({
       particles.push(new Particle(canvas, isDarkTheme));
     }
     
-    // Create boat
-    const boat = new Boat(canvas, isDarkTheme);
+    // Create multiple boats (2-4 boats)
+    const boatCount = Math.floor(Math.random() * 3) + 2; // 2-4 boats
+    const boats: Boat[] = [];
+    for (let i = 0; i < boatCount; i++) {
+      // Stagger initial positions
+      const initialOffset = (i * -200) - Math.random() * 300;
+      boats.push(new Boat(canvas, isDarkTheme, initialOffset));
+    }
+    
+    // Create jumping fish
+    const fishCount = Math.floor(Math.random() * 3) + 2; // 2-4 fish
+    const fishes: Fish[] = [];
+    for (let i = 0; i < fishCount; i++) {
+      fishes.push(new Fish(canvas, isDarkTheme));
+    }
     
     // Mouse interaction
     let mouseX: number | null = null;
@@ -115,9 +128,17 @@ export function FluidBackground({
         particle.draw(ctx);
       });
       
-      // Update and draw boat
-      boat.update(time);
-      boat.draw(ctx, time, waves[0].getWaveHeight(boat.x, time));
+      // Update and draw boats
+      boats.forEach(boat => {
+        boat.update(time);
+        boat.draw(ctx, time, waves[0].getWaveHeight(boat.x, time));
+      });
+      
+      // Update and draw fish
+      fishes.forEach(fish => {
+        fish.update(time);
+        fish.draw(ctx, time, waves[0].getWaveHeight(fish.x, time));
+      });
       
       lastTime = timestamp - (deltaTime % interval);
     };
@@ -234,23 +255,27 @@ class Boat {
   sailColor: string;
   canvas: HTMLCanvasElement;
   bobOffset: number;
+  boatType: number; // Different boat designs
   
-  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean, initialOffset: number = 0) {
     this.canvas = canvas;
-    this.width = 60;
-    this.height = 40;
-    this.x = -this.width; // Start off-screen
+    this.width = 40 + Math.random() * 30; // Random size between 40-70
+    this.height = this.width * 0.7;
+    this.x = initialOffset; // Start with provided offset
     this.y = canvas.height / window.devicePixelRatio * 0.6; // Position at 60% from top
-    this.speed = 30 + Math.random() * 20;
+    this.speed = 20 + Math.random() * 30; // Random speed
     this.bobOffset = Math.random() * Math.PI * 2;
+    this.boatType = Math.floor(Math.random() * 3); // 0, 1, or 2 for different boat types
     
     // Set colors based on theme
     if (isDarkTheme) {
-      this.color = 'rgba(40, 50, 80, 0.8)';
-      this.sailColor = 'rgba(220, 230, 255, 0.9)';
+      // Dark theme colors
+      this.color = `rgba(${30 + Math.random() * 20}, ${40 + Math.random() * 20}, ${70 + Math.random() * 30}, 0.8)`;
+      this.sailColor = `rgba(${200 + Math.random() * 55}, ${220 + Math.random() * 35}, ${240 + Math.random() * 15}, 0.9)`;
     } else {
-      this.color = 'rgba(60, 80, 120, 0.8)';
-      this.sailColor = 'rgba(255, 255, 255, 0.9)';
+      // Light theme colors
+      this.color = `rgba(${50 + Math.random() * 30}, ${70 + Math.random() * 30}, ${110 + Math.random() * 40}, 0.8)`;
+      this.sailColor = `rgba(${240 + Math.random() * 15}, ${240 + Math.random() * 15}, ${240 + Math.random() * 15}, 0.9)`;
     }
   }
   
@@ -283,32 +308,347 @@ class Boat {
     
     // Draw boat hull
     ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.moveTo(-this.width/2, 0);
-    ctx.bezierCurveTo(
-      -this.width/2, this.height/2,
-      this.width/2, this.height/2,
-      this.width/2, 0
-    );
-    ctx.closePath();
-    ctx.fill();
     
-    // Draw sail
-    ctx.fillStyle = this.sailColor;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -this.height);
-    ctx.lineTo(this.width/3, -this.height/2);
-    ctx.closePath();
-    ctx.fill();
+    switch(this.boatType) {
+      case 0: // Standard boat
+        ctx.beginPath();
+        ctx.moveTo(-this.width/2, 0);
+        ctx.bezierCurveTo(
+          -this.width/2, this.height/2,
+          this.width/2, this.height/2,
+          this.width/2, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw sail
+        ctx.fillStyle = this.sailColor;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -this.height);
+        ctx.lineTo(this.width/3, -this.height/2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw mast
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -this.height);
+        ctx.stroke();
+        break;
+        
+      case 1: // Fishing boat
+        ctx.beginPath();
+        ctx.moveTo(-this.width/2, 0);
+        ctx.bezierCurveTo(
+          -this.width/2, this.height/2,
+          this.width/2, this.height/2,
+          this.width/2, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw cabin
+        ctx.fillStyle = this.sailColor;
+        ctx.fillRect(-this.width/4, -this.height/2, this.width/2, this.height/2);
+        
+        // Draw fishing rod
+        ctx.strokeStyle = '#8B4513';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(this.width/3, -this.height/3);
+        ctx.lineTo(this.width/2, -this.height);
+        ctx.lineTo(this.width/2 + 10, -this.height + 10);
+        ctx.stroke();
+        break;
+        
+      case 2: // Sailboat with two sails
+        ctx.beginPath();
+        ctx.moveTo(-this.width/2, 0);
+        ctx.bezierCurveTo(
+          -this.width/2, this.height/2,
+          this.width/2, this.height/2,
+          this.width/2, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw mast
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -this.height * 1.2);
+        ctx.stroke();
+        
+        // Draw main sail
+        ctx.fillStyle = this.sailColor;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -this.height * 1.2);
+        ctx.lineTo(this.width/2, -this.height * 0.6);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw jib sail
+        ctx.fillStyle = this.sailColor;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height * 0.4);
+        ctx.lineTo(0, -this.height * 0.8);
+        ctx.lineTo(-this.width/3, -this.height * 0.3);
+        ctx.closePath();
+        ctx.fill();
+        break;
+    }
     
-    // Draw mast
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -this.height);
-    ctx.stroke();
+    // Restore context state
+    ctx.restore();
+  }
+}
+
+// Fish class for jumping animation
+class Fish {
+  x: number = 0;
+  y: number = 0;
+  size: number;
+  speed: number;
+  color: string;
+  canvas: HTMLCanvasElement;
+  jumpHeight: number;
+  jumpTime: number;
+  isJumping: boolean;
+  jumpDuration: number;
+  nextJumpTime: number;
+  fishType: number;
+  
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+    this.canvas = canvas;
+    this.size = 10 + Math.random() * 15;
+    this.resetPosition(); // This will set x and y values
+    this.speed = 40 + Math.random() * 60;
+    this.jumpHeight = 80 + Math.random() * 120;
+    this.jumpTime = 0;
+    this.isJumping = false;
+    this.jumpDuration = 1.2 + Math.random() * 0.8; // 1.2-2 seconds for jump
+    this.nextJumpTime = 5 + Math.random() * 15; // Wait 5-20 seconds for next jump
+    this.fishType = Math.floor(Math.random() * 3); // 0, 1, or 2 for different fish types
+    
+    // Set colors based on theme
+    if (isDarkTheme) {
+      const options = [
+        'rgba(120, 180, 210, 0.9)', // Light blue
+        'rgba(200, 210, 255, 0.9)', // Light purple
+        'rgba(220, 220, 255, 0.9)', // Silver
+        'rgba(255, 150, 150, 0.9)'  // Pinkish
+      ];
+      this.color = options[Math.floor(Math.random() * options.length)];
+    } else {
+      const options = [
+        'rgba(70, 130, 180, 0.9)', // Steel blue
+        'rgba(100, 149, 237, 0.9)', // Cornflower blue
+        'rgba(30, 144, 255, 0.9)',  // Dodger blue
+        'rgba(255, 69, 0, 0.9)'     // Orange-red
+      ];
+      this.color = options[Math.floor(Math.random() * options.length)];
+    }
+  }
+  
+  resetPosition() {
+    // Position fish somewhere along the width of the canvas
+    this.x = Math.random() * (this.canvas.width / window.devicePixelRatio);
+    // Position below the waves (not visible until jump)
+    this.y = this.canvas.height / window.devicePixelRatio + this.size;
+  }
+  
+  update(time: number) {
+    if (this.isJumping) {
+      // Update jump progress
+      this.jumpTime += 0.016; // Approximately 16ms per frame
+      
+      // Calculate jump arc (parabola)
+      const progress = this.jumpTime / this.jumpDuration;
+      
+      if (progress >= 1) {
+        // Jump complete, reset
+        this.isJumping = false;
+        this.jumpTime = 0;
+        this.nextJumpTime = time + 5 + Math.random() * 15; // Schedule next jump
+        this.resetPosition();
+      }
+    } else if (time > this.nextJumpTime) {
+      // Start a new jump
+      this.isJumping = true;
+      this.jumpTime = 0;
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number, waveHeight: number) {
+    if (!this.isJumping) return;
+    
+    // Calculate jump position
+    const progress = this.jumpTime / this.jumpDuration;
+    
+    // Parabolic arc: y = -4h(x-0.5)² + h where h is jump height
+    // This gives a peak at x=0.5 (middle of jump) and lands at x=1
+    const jumpOffset = -4 * this.jumpHeight * Math.pow(progress - 0.5, 2) + this.jumpHeight;
+    
+    // Base y position is the wave height
+    const baseY = waveHeight !== undefined ? waveHeight : this.canvas.height / window.devicePixelRatio * 0.6;
+    const yPos = baseY - jumpOffset;
+    
+    // Calculate rotation based on jump progress
+    // Fish points up during first half of jump, then down during second half
+    const rotation = Math.PI * (-0.5 + progress);
+    
+    // Save context state
+    ctx.save();
+    
+    // Translate to fish position and apply rotation
+    ctx.translate(this.x, yPos);
+    ctx.rotate(rotation);
+    
+    // Draw fish based on type
+    switch(this.fishType) {
+      case 0: // Simple fish
+        // Fish body
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Tail
+        ctx.beginPath();
+        ctx.moveTo(this.size * 0.8, 0);
+        ctx.lineTo(this.size * 1.5, -this.size/2);
+        ctx.lineTo(this.size * 1.5, this.size/2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Eye
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(-this.size/2, -this.size/6, this.size/6, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.fillStyle = 'black';
+        ctx.beginPath();
+        ctx.arc(-this.size/2, -this.size/6, this.size/10, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+        
+      case 1: // Tropical fish
+        // Fish body
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size, this.size/1.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Fancy tail
+        ctx.beginPath();
+        ctx.moveTo(this.size * 0.7, -this.size/2);
+        ctx.lineTo(this.size * 1.6, -this.size);
+        ctx.lineTo(this.size * 1.6, this.size);
+        ctx.lineTo(this.size * 0.7, this.size/2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Top fin
+        ctx.beginPath();
+        ctx.moveTo(-this.size/4, -this.size/2);
+        ctx.quadraticCurveTo(
+          this.size/2, -this.size * 1.5,
+          this.size/2, -this.size/2
+        );
+        ctx.closePath();
+        ctx.fill();
+        
+        // Eye
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(-this.size/1.5, 0, this.size/5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.fillStyle = 'black';
+        ctx.beginPath();
+        ctx.arc(-this.size/1.5, 0, this.size/8, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+        
+      case 2: // Dolphin-like fish
+        // Body
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size * 1.2, this.size/2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Snout
+        ctx.beginPath();
+        ctx.moveTo(-this.size, 0);
+        ctx.quadraticCurveTo(
+          -this.size * 1.5, 0,
+          -this.size * 1.3, -this.size/4
+        );
+        ctx.quadraticCurveTo(
+          -this.size * 1.1, -this.size/3,
+          -this.size, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+        
+        // Tail
+        ctx.beginPath();
+        ctx.moveTo(this.size, -this.size/4);
+        ctx.lineTo(this.size * 1.5, -this.size);
+        ctx.lineTo(this.size * 1.5, this.size);
+        ctx.lineTo(this.size, this.size/4);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Dorsal fin
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size/2);
+        ctx.lineTo(0, -this.size * 1.2);
+        ctx.lineTo(this.size/2, -this.size/2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Eye
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(-this.size * 0.8, -this.size/6, this.size/8, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.fillStyle = 'black';
+        ctx.beginPath();
+        ctx.arc(-this.size * 0.8, -this.size/6, this.size/12, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+    }
+    
+    // Add water splash when fish is near peak of jump
+    if (progress > 0.4 && progress < 0.6) {
+      const splashIntensity = 1 - Math.abs(progress - 0.5) * 10; // Max at 0.5, zero at 0.4/0.6
+      
+      // Draw water droplets
+      ctx.resetTransform(); // Reset transform to draw relative to canvas
+      
+      const dropletCount = Math.floor(5 * splashIntensity);
+      for (let i = 0; i < dropletCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 20 * splashIntensity;
+        const dropSize = Math.random() * 3 * splashIntensity + 1;
+        
+        const dropX = this.x + Math.cos(angle) * distance;
+        const dropY = yPos + Math.sin(angle) * distance;
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        ctx.beginPath();
+        ctx.arc(dropX, dropY, dropSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     
     // Restore context state
     ctx.restore();
