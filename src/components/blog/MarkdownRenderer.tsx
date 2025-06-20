@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
+import remarkGfm from "remark-gfm";
 import MermaidRenderer from "./MermaidRenderer";
 
 // Lazy load CodeBlock only
@@ -21,12 +22,19 @@ interface MarkdownNode {
   type: string;
   tagName?: string;
   children?: MarkdownNode[];
+  properties?: {
+    checked?: boolean;
+  };
 }
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
+  // Memoize the rendered markdown to prevent unnecessary re-renders
+  const memoizedContent = useMemo(() => content, [content]);
+
   return (
     <div className="prose dark:prose-invert prose-blue max-w-none">
       <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSanitize]}
         components={{
           h1: (props) => (
@@ -59,9 +67,30 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
           ol: (props) => (
             <ol className="list-decimal pl-6 my-4" {...props} />
           ),
-          li: (props) => (
-            <li className="mb-1" {...props} />
-          ),
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          li: ({ node, children, ...props }: { node?: MarkdownNode, children?: React.ReactNode } & React.LiHTMLAttributes<HTMLLIElement>) => {
+            // Handle task list items (checkboxes)
+            if (node?.children?.[0]?.type === 'element' && 
+                node.children[0].tagName === 'input' && 
+                node.children[0].properties?.checked !== undefined) {
+              
+              const isChecked = node.children[0].properties.checked;
+              
+              return (
+                <li className="flex items-start gap-2 mb-1" {...props}>
+                  <input 
+                    type="checkbox" 
+                    checked={isChecked} 
+                    readOnly 
+                    className="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600"
+                  />
+                  <span className={isChecked ? "line-through opacity-70" : ""}>{children}</span>
+                </li>
+              );
+            }
+            
+            return <li className="mb-1" {...props}>{children}</li>;
+          },
           a: (props) => (
             <a 
               className="text-blue-600 dark:text-blue-400 hover:underline" 
@@ -109,14 +138,14 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           pre: ({ children }: any) => <>{children}</>,
           img: (props) => (
-            <img className="max-w-full h-auto rounded-lg my-6" {...props} />
+            <img className="max-w-full h-auto rounded-lg my-6" {...props} alt={props.alt || "Image"} loading="lazy" />
           ),
           hr: (props) => (
             <hr className="my-8 border-gray-200 dark:border-gray-700" {...props} />
           ),
           table: (props) => (
             <div className="overflow-x-auto my-6">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700" {...props} />
+              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 border border-gray-200 dark:border-gray-700 rounded-lg" {...props} />
             </div>
           ),
           th: (props) => (
@@ -125,9 +154,15 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
           td: (props) => (
             <td className="px-4 py-2 border-t border-gray-200 dark:border-gray-700" {...props} />
           ),
+          thead: (props) => (
+            <thead className="bg-gray-50 dark:bg-gray-800" {...props} />
+          ),
+          tbody: (props) => (
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700" {...props} />
+          ),
         }}
       >
-        {content}
+        {memoizedContent}
       </ReactMarkdown>
     </div>
   );

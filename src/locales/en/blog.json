@@ -15,6 +15,7 @@
   "date": "Date",
   "readTime": "Read time",
   "copyCode": "Copy code",
+  "downloadCode": "Download code",
   "minuteRead": "min read",
   "tags": {
     "PHP": "PHP",
