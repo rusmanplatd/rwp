@@ -8,6 +8,7 @@ import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
 import { sshGuidePost } from "./posts/ssh-guide";
 import { seleniumAutomationGuidePost } from "./posts/selenium-automation-guide";
 import { creatingTodoAppReactPost } from "./posts/creating-todo-app-react";
+import { jupyterNotebookGuidePost } from "./posts/jupyter-notebook-guide";
 
 export interface BlogPost {
   id: string;
@@ -48,6 +49,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  jupyterNotebookGuidePost,
   creatingTodoAppReactPost,
   seleniumAutomationGuidePost,
   sshGuidePost,
