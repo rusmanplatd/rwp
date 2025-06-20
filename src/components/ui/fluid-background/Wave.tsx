@@ -49,11 +49,11 @@ export class Wave {
       const opacity = 0.12 + Math.random() * 0.06;
       this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
     } else {
-      // Light theme - ocean blue range
-      const hue = Math.random() * 30 + 195;
-      const saturation = 65 + Math.random() * 15;
-      const lightness = 35 + Math.random() * 15;
-      const opacity = 0.12 + Math.random() * 0.06;
+      // Light theme - vibrant ocean blue range
+      const hue = Math.random() * 20 + 195; // Narrower range centered on blue
+      const saturation = 75 + Math.random() * 15; // Higher saturation for more vibrant blue
+      const lightness = 40 + Math.random() * 15; // Slightly brighter
+      const opacity = 0.18 + Math.random() * 0.08; // Higher opacity for more visible blue
       this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
     }
   }

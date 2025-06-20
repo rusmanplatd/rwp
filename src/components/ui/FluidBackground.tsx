@@ -218,10 +218,10 @@ export function FluidBackground({
       } else {
         // Draw basic sky gradient background for light theme
         const skyGradient = ctx.createLinearGradient(0, 0, 0, window.innerHeight * 0.7);
-        // Light theme - day sky
-        skyGradient.addColorStop(0, "rgba(135, 206, 235, 0.4)"); // Sky blue
-        skyGradient.addColorStop(0.5, "rgba(135, 206, 235, 0.3)");
-        skyGradient.addColorStop(1, "rgba(135, 206, 235, 0.2)");
+        // Light theme - day sky with more vibrant blue
+        skyGradient.addColorStop(0, "rgba(100, 181, 246, 0.6)"); // More vibrant sky blue
+        skyGradient.addColorStop(0.5, "rgba(100, 181, 246, 0.5)");
+        skyGradient.addColorStop(1, "rgba(100, 181, 246, 0.4)");
         ctx.fillStyle = skyGradient;
         ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
         
