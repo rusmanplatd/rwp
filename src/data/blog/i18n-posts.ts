@@ -18,6 +18,7 @@ import { jupyterNotebookGuidePost } from "./posts/jupyter-notebook-guide";
 import { ansibleBasicsGuidePost } from "./posts/ansible-basics-guide";
 import { ansibleVaultGuidePost } from "./posts/ansible-vault-guide";
 import { ansibleRolesGuidePost } from "./posts/ansible-roles-guide";
+import { ansibleIntermediateGuidePost } from "./posts/ansible-intermediate-guide";
 
 export interface BlogPost {
   id: string;
@@ -58,6 +59,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  ansibleIntermediateGuidePost,
   ansibleRolesGuidePost,
   ansibleVaultGuidePost,
   ansibleBasicsGuidePost,
