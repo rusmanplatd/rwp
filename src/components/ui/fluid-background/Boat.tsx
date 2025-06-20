@@ -28,6 +28,8 @@ export class Boat {
     this.width = 200 + Math.random() * 40; // Smaller boats for better visibility
     this.height = this.width * 0.6;
     this.x = initialOffset;
+    // The y position is only used as a fallback if wave height is not available
+    // This should rarely be used since we're using wave heights for positioning
     this.y = (canvas.height / window.devicePixelRatio) * (0.6 + verticalVariation);
     this.speed = 5 + Math.random() * 15;
     this.bobOffset = Math.random() * Math.PI * 2;
@@ -120,10 +122,9 @@ export class Boat {
     // Reset when off-screen
     if (this.x > this.canvas.width / window.devicePixelRatio + this.width) {
       this.x = -this.width;
-      // Randomize vertical position a bit for next pass
-      this.y =
-        (this.canvas.height / window.devicePixelRatio) * 0.6 +
-        (Math.random() * 30 - 15);
+      // We don't need to reset vertical position anymore as it's determined by waves
+      // But keep a fallback in case wave height is not available for some reason
+      this.y = (this.canvas.height / window.devicePixelRatio) * 0.6;
       
       // Randomize passenger positions for next pass
       if (this.passengers.length > 0) {
@@ -217,78 +218,140 @@ export class Boat {
     }
   }
   
-  // Helper method to draw Indonesian flag (red and white)
+  // Helper method to draw Indonesian flag (red and white) - completely redesigned for stability
   drawIndonesianFlag(ctx: CanvasRenderingContext2D, time: number, x: number, y: number, width: number, height: number) {
     // Save context to restore later
     ctx.save();
     
-    const flagPoleWidth = 1.5;
+    const flagPoleWidth = 2;
     
     // Draw flag pole (thicker and more visible)
-    ctx.strokeStyle = "rgba(120, 120, 120, 1.0)";
+    ctx.strokeStyle = "rgba(100, 100, 100, 1.0)";
     ctx.lineWidth = flagPoleWidth;
     ctx.beginPath();
     ctx.moveTo(x, y);
-    ctx.lineTo(x, y - height * 1.2);
+    ctx.lineTo(x, y - height * 1.3);
     ctx.stroke();
     
-    // Create a clip path for the flag to ensure clean edges
-    ctx.beginPath();
-    ctx.moveTo(x, y - height * 1.2); // Top of pole
+    // Calculate flag dimensions
+    const flagTopY = y - height * 1.3;
+    const flagHeight = height;
     
-    // Create wavy flag shape - top edge
+    // Create wave effect parameters
+    const waveAmplitude = height * 0.08; // Reduced wave amplitude for stability
+    const waveFrequency = 1.2; // Wave frequency
+    
+    // Draw the flag rectangle first (as background)
+    ctx.fillStyle = "rgba(255, 255, 255, 1.0)";
+    
+    // Create wavy flag path
+    ctx.beginPath();
+    
+    // Top-left corner
+    ctx.moveTo(x, flagTopY);
+    
+    // Top edge with waves
     for (let i = 0; i <= 10; i++) {
       const waveX = x + (i * width / 10);
-      const waveY = y - height * 1.2 + Math.sin(time * 1.5 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
+      const waveY = flagTopY + Math.sin(time * waveFrequency + this.flagWaveOffset + i * 0.5) * waveAmplitude;
       ctx.lineTo(waveX, waveY);
     }
     
     // Right edge
-    ctx.lineTo(x + width, y);
+    const rightEdgeX = x + width;
+    const rightEdgeBottomY = flagTopY + flagHeight + Math.sin(time * waveFrequency + this.flagWaveOffset + 10 * 0.5) * waveAmplitude;
+    ctx.lineTo(rightEdgeX, rightEdgeBottomY);
     
-    // Bottom edge with waves
+    // Bottom edge with waves (reverse direction)
     for (let i = 10; i >= 0; i--) {
       const waveX = x + (i * width / 10);
-      const waveY = y + Math.sin(time * 1.5 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
+      const waveY = flagTopY + flagHeight + Math.sin(time * waveFrequency + this.flagWaveOffset + i * 0.5) * waveAmplitude;
       ctx.lineTo(waveX, waveY);
     }
     
+    // Close path
     ctx.closePath();
     
-    // Use this path as both clip path and flag outline
+    // Fill with white (base color)
+    ctx.fill();
+    
+    // Now draw the red top half
+    // Save context for clipping
     ctx.save();
+    
+    // Create clip path for top half with same wave pattern
+    ctx.beginPath();
+    
+    // Top-left corner
+    ctx.moveTo(x, flagTopY);
+    
+    // Top edge with waves
+    for (let i = 0; i <= 10; i++) {
+      const waveX = x + (i * width / 10);
+      const waveY = flagTopY + Math.sin(time * waveFrequency + this.flagWaveOffset + i * 0.5) * waveAmplitude;
+      ctx.lineTo(waveX, waveY);
+    }
+    
+    // Right edge to middle
+    ctx.lineTo(rightEdgeX, flagTopY + flagHeight/2);
+    
+    // Straight line back to middle left
+    ctx.lineTo(x, flagTopY + flagHeight/2);
+    
+    // Close path
+    ctx.closePath();
+    
+    // Create clip for top half
     ctx.clip();
     
-    // Draw the red part (top half)
+    // Fill the red top half
     ctx.fillStyle = "rgb(255, 0, 0)"; // Pure red
-    ctx.fillRect(x, y - height * 1.2 - 5, width + 5, height * 0.6 + 5);
+    ctx.fillRect(x - 5, flagTopY - 5, width + 10, flagHeight + 10); // Extend beyond borders to ensure full coverage
     
-    // Draw the white part (bottom half)
-    ctx.fillStyle = "rgb(255, 255, 255)"; // Pure white
-    ctx.fillRect(x, y - height * 0.6, width + 5, height * 0.6 + 5);
-    
-    // Restore context after clipping
+    // Restore context after red half
     ctx.restore();
     
     // Draw flag outline
+    ctx.beginPath();
+    
+    // Retrace the entire flag path
+    // Top-left corner
+    ctx.moveTo(x, flagTopY);
+    
+    // Top edge with waves
+    for (let i = 0; i <= 10; i++) {
+      const waveX = x + (i * width / 10);
+      const waveY = flagTopY + Math.sin(time * waveFrequency + this.flagWaveOffset + i * 0.5) * waveAmplitude;
+      ctx.lineTo(waveX, waveY);
+    }
+    
+    // Right edge
+    ctx.lineTo(rightEdgeX, rightEdgeBottomY);
+    
+    // Bottom edge with waves (reverse direction)
+    for (let i = 10; i >= 0; i--) {
+      const waveX = x + (i * width / 10);
+      const waveY = flagTopY + flagHeight + Math.sin(time * waveFrequency + this.flagWaveOffset + i * 0.5) * waveAmplitude;
+      ctx.lineTo(waveX, waveY);
+    }
+    
+    // Close path
+    ctx.closePath();
+    
+    // Draw outline
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+    
+    // Draw dividing line between red and white
+    ctx.beginPath();
+    ctx.moveTo(x, flagTopY + flagHeight/2);
+    ctx.lineTo(x + width, flagTopY + flagHeight/2);
     ctx.strokeStyle = "rgba(0, 0, 0, 0.2)";
     ctx.lineWidth = 0.5;
     ctx.stroke();
     
-    // Add some shading for realism
-    ctx.save();
-    ctx.clip();
-    
-    // Subtle shadow on fold line between red and white
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x, y - height * 0.6);
-    ctx.lineTo(x + width, y - height * 0.6);
-    ctx.stroke();
-    
-    // Restore all context changes
-    ctx.restore();
+    // Restore final context
     ctx.restore();
   }
   
@@ -552,9 +615,18 @@ export class Boat {
     const bob = Math.sin(time * 1.5 + this.bobOffset) * 3;
     const extraBob = Math.sin(time * 0.7 + this.bobOffset * 2) * 1; // Secondary bobbing
 
-    // Adjust y position based on wave height if provided
-    const yPos =
-      waveHeight !== undefined ? waveHeight - this.height / 2 : this.y + bob + extraBob;
+    // Ensure waveHeight is always defined to prevent flying boats
+    let actualWaveHeight = waveHeight;
+    
+    // If waveHeight is undefined (shouldn't happen with proper setup), use fallback
+    if (actualWaveHeight === undefined || actualWaveHeight === null) {
+      actualWaveHeight = this.y;
+    }
+    
+    // Make boat sit ON the water by adjusting vertical position
+    // Only a small portion (about 1/4) of the hull should be below the wave line for better appearance
+    const waterlineOffset = this.height / 4; // Only 1/4 of the boat should be below water
+    const yPos = actualWaveHeight - waterlineOffset + bob * 0.5 + extraBob * 0.5;
 
     // Save context state
     ctx.save();
@@ -2037,17 +2109,16 @@ export class Boat {
           ctx.fill();
         }
         
-        // Draw Indonesian flag on the galley
-        if (Math.random() < 0.4) { // 40% chance for galley to have Indonesian flag
-          this.drawIndonesianFlag(
-            ctx, 
-            time, 
-            this.width / 4, 
-            -this.height / 2.5, 
-            this.width / 5, 
-            this.height / 7
-          );
-        }
+        // Draw Indonesian flag on the galley - fixed positioning and always display
+        // Use a fixed flag position instead of random chance to ensure visibility
+        this.drawIndonesianFlag(
+          ctx, 
+          time, 
+          this.width / 5, // Better horizontal position
+          -this.height / 2.2, // Higher position for better visibility
+          this.width / 4.5, // Wider flag
+          this.height / 6 // Taller flag
+        );
         break;
     }
 

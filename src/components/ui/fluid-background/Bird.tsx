@@ -6,6 +6,7 @@ export class Bird {
   speed: number;
   color: string;
   accentColor: string;
+  outlineColor: string; // Added outline color for better visibility
   canvas: HTMLCanvasElement;
   wingOffset: number;
   wingSpeed: number;
@@ -18,22 +19,40 @@ export class Bird {
   
   constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
     this.canvas = canvas;
-    this.size = 5 + Math.random() * 4;
+    
+    // Increase base size slightly for better visibility
+    this.size = isDarkTheme ? (5 + Math.random() * 4) : (6 + Math.random() * 5);
     
     // Randomly choose direction
     this.direction = Math.random() > 0.5 ? 1 : -1;
     
-    // Set initial position based on direction
-    if (this.direction > 0) {
-      // Flying right, start from left side
-      this.x = -this.size * 3;
+    const width = canvas.width / window.devicePixelRatio;
+    const height = canvas.height / window.devicePixelRatio;
+    
+    // Determine starting position with more randomness
+    const startPosition = Math.random();
+    
+    if (startPosition < 0.6) {
+      // 60% chance to start from edges (traditional behavior)
+      if (this.direction > 0) {
+        // Flying right, start from left side
+        this.x = -this.size * 3;
+      } else {
+        // Flying left, start from right side
+        this.x = width + this.size * 3;
+      }
+    } else if (startPosition < 0.8) {
+      // 20% chance to start from random position on screen
+      this.x = Math.random() * width;
     } else {
-      // Flying left, start from right side
-      this.x = canvas.width / window.devicePixelRatio + this.size * 3;
+      // 20% chance to start from top or bottom edges
+      this.x = Math.random() * width;
+      // If starting from top/bottom, randomize direction again
+      this.direction = Math.random() > 0.5 ? 1 : -1;
     }
     
-    // Position in top 40% of screen
-    this.y = (canvas.height / window.devicePixelRatio) * (0.1 + Math.random() * 0.3);
+    // Position in top 60% of screen with more vertical variation
+    this.y = height * (0.05 + Math.random() * 0.55);
     
     this.speed = (15 + Math.random() * 25) * this.direction; // Speed with direction
     this.wingOffset = Math.random() * Math.PI * 2; // Random wing phase
@@ -54,57 +73,69 @@ export class Bird {
       const birdTypes = [
         { // Seagull - white with gray accents
           main: "rgba(230, 235, 240, 0.9)",
-          accent: "rgba(180, 190, 200, 0.9)"
+          accent: "rgba(180, 190, 200, 0.9)",
+          outline: "rgba(100, 110, 120, 0.5)"
         },
         { // Albatross - white with dark wingtips
           main: "rgba(240, 240, 245, 0.9)",
-          accent: "rgba(100, 110, 120, 0.9)"
+          accent: "rgba(100, 110, 120, 0.9)",
+          outline: "rgba(80, 90, 100, 0.5)"
         },
         { // Pelican - gray-white
           main: "rgba(210, 215, 220, 0.9)",
-          accent: "rgba(160, 170, 180, 0.9)"
+          accent: "rgba(160, 170, 180, 0.9)",
+          outline: "rgba(120, 130, 140, 0.5)"
         },
         { // Cormorant - dark
           main: "rgba(60, 65, 70, 0.9)",
-          accent: "rgba(40, 45, 50, 0.9)"
+          accent: "rgba(40, 45, 50, 0.9)",
+          outline: "rgba(20, 25, 30, 0.5)"
         },
         { // Tern - light gray
           main: "rgba(200, 210, 220, 0.9)",
-          accent: "rgba(150, 160, 170, 0.9)"
+          accent: "rgba(150, 160, 170, 0.9)",
+          outline: "rgba(100, 110, 120, 0.5)"
         }
       ];
       
       const selectedBird = birdTypes[this.birdType];
       this.color = selectedBird.main;
       this.accentColor = selectedBird.accent;
+      this.outlineColor = selectedBird.outline;
     } else {
-      // Light theme - more realistic seabird colors
+      // Light theme - more visible seabird colors with higher contrast
       const birdTypes = [
-        { // Seagull - white with gray accents
-          main: "rgba(245, 245, 250, 0.9)",
-          accent: "rgba(180, 190, 200, 0.9)"
+        { // Seagull - darker for better visibility
+          main: "rgba(200, 210, 220, 0.95)",
+          accent: "rgba(120, 130, 150, 0.95)",
+          outline: "rgba(70, 80, 100, 0.7)"
         },
-        { // Albatross - white with dark wingtips
-          main: "rgba(240, 240, 245, 0.9)",
-          accent: "rgba(80, 90, 100, 0.9)"
+        { // Albatross - more contrast
+          main: "rgba(210, 215, 225, 0.95)",
+          accent: "rgba(60, 70, 90, 0.95)",
+          outline: "rgba(40, 50, 70, 0.7)"
         },
-        { // Pelican - light gray-brown
-          main: "rgba(220, 215, 210, 0.9)",
-          accent: "rgba(180, 170, 160, 0.9)"
+        { // Pelican - darker gray-brown for visibility
+          main: "rgba(180, 170, 160, 0.95)",
+          accent: "rgba(130, 120, 110, 0.95)",
+          outline: "rgba(90, 80, 70, 0.7)"
         },
-        { // Cormorant - black
-          main: "rgba(40, 40, 45, 0.9)",
-          accent: "rgba(30, 30, 35, 0.9)"
+        { // Cormorant - darker black
+          main: "rgba(30, 30, 35, 0.95)",
+          accent: "rgba(20, 20, 25, 0.95)",
+          outline: "rgba(10, 10, 15, 0.7)"
         },
-        { // Tern - light gray with black cap
-          main: "rgba(220, 225, 230, 0.9)",
-          accent: "rgba(40, 45, 50, 0.9)"
+        { // Tern - darker gray with more visible cap
+          main: "rgba(180, 185, 190, 0.95)",
+          accent: "rgba(30, 35, 40, 0.95)",
+          outline: "rgba(20, 25, 30, 0.7)"
         }
       ];
       
       const selectedBird = birdTypes[this.birdType];
       this.color = selectedBird.main;
       this.accentColor = selectedBird.accent;
+      this.outlineColor = selectedBird.outline;
     }
   }
   
@@ -117,24 +148,47 @@ export class Bird {
     
     // Reset when off-screen
     const width = this.canvas.width / window.devicePixelRatio;
-    if ((this.direction > 0 && this.x > width + this.size * 3) || 
-        (this.direction < 0 && this.x < -this.size * 3)) {
-      
+    const height = this.canvas.height / window.devicePixelRatio;
+    
+    // Check if bird is off-screen
+    const isOffScreen = (this.direction > 0 && this.x > width + this.size * 3) || 
+                        (this.direction < 0 && this.x < -this.size * 3) ||
+                        (this.y < -this.size * 5) ||
+                        (this.y > height + this.size * 5);
+    
+    if (isOffScreen) {
       // Switch direction occasionally
       if (Math.random() > 0.7) {
         this.direction *= -1;
       }
       
-      if (this.direction > 0) {
-        // Reset to left side
-        this.x = -this.size * 3;
-      } else {
-        // Reset to right side
-        this.x = width + this.size * 3;
-      }
+      // Determine new starting position with randomness
+      const startPosition = Math.random();
       
-      // Randomize height
-      this.y = (this.canvas.height / window.devicePixelRatio) * (0.1 + Math.random() * 0.3);
+      if (startPosition < 0.7) {
+        // 70% chance to start from left/right edges
+        if (this.direction > 0) {
+          // Reset to left side
+          this.x = -this.size * 3;
+        } else {
+          // Reset to right side
+          this.x = width + this.size * 3;
+        }
+        // Randomize height
+        this.y = height * (0.05 + Math.random() * 0.55);
+      } else {
+        // 30% chance to start from random position
+        this.x = Math.random() * width;
+        
+        // Decide if starting from top/bottom or just random position
+        if (Math.random() > 0.5) {
+          // Start from top/bottom
+          this.y = Math.random() > 0.5 ? -this.size * 2 : height + this.size * 2;
+        } else {
+          // Random position within visible area
+          this.y = height * (0.05 + Math.random() * 0.55);
+        }
+      }
       
       // Randomize speed
       this.speed = (15 + Math.random() * 25) * this.direction;
@@ -143,11 +197,16 @@ export class Bird {
   
   // Helper method to draw a seagull
   drawSeagull(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Add subtle outline for better visibility
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 15;
+    
     // Body - more streamlined shape
     ctx.fillStyle = this.color;
     ctx.beginPath();
     ctx.ellipse(0, 0, this.size * 1.5, this.size * 0.7, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Neck - add neck definition
     ctx.beginPath();
@@ -162,6 +221,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 1.2, -this.size * 0.4, this.size * 0.55, this.size * 0.45, Math.PI * 0.1, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Eye
     ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
@@ -184,6 +244,7 @@ export class Bird {
     ctx.lineTo(this.size * 1.7, -this.size * 0.2);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Beak tip - distinctive seagull hook
     ctx.beginPath();
@@ -238,6 +299,7 @@ export class Bird {
     ctx.lineTo(-this.size * 0.2, 0);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Wing accent - dark wingtips
     if (wingFlap > 0) {
@@ -285,6 +347,7 @@ export class Bird {
     ctx.lineTo(-this.size * 2.5, this.size * 0.6);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Legs (only visible when wings are up)
     if (wingFlap > 0.2) {
@@ -320,11 +383,16 @@ export class Bird {
   
   // Helper method to draw a crow/raven
   drawCrow(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Add subtle outline for better visibility
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 15;
+    
     // Body - more defined shape
     ctx.fillStyle = this.color;
     ctx.beginPath();
     ctx.ellipse(0, 0, this.size * 1.6, this.size * 0.8, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Neck - add neck definition
     ctx.beginPath();
@@ -339,6 +407,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 1.3, -this.size * 0.25, this.size * 0.65, this.size * 0.55, Math.PI * 0.05, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Forehead - distinctive crow forehead
     ctx.beginPath();
@@ -352,6 +421,7 @@ export class Bird {
       this.size * 1.0, -this.size * 0.6
     );
     ctx.fill();
+    ctx.stroke();
     
     // Eye
     ctx.fillStyle = 'rgba(200, 200, 200, 0.9)';
@@ -380,6 +450,7 @@ export class Bird {
     ctx.lineTo(this.size * 1.8, this.size * 0.1);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Throat feathers - distinctive corvid throat feathers
     ctx.beginPath();
@@ -444,6 +515,7 @@ export class Bird {
     ctx.lineTo(-this.size * 0.2, 0);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Tail - fan shaped with more detailed feather structure
     ctx.fillStyle = this.color;
@@ -468,6 +540,7 @@ export class Bird {
     
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Legs (only visible when wings are up)
     if (wingFlap > 0.1) {
@@ -517,11 +590,13 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.5, Math.PI * 0.1, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Head - slightly more oval
     ctx.beginPath();
     ctx.ellipse(this.size * 0.9, -this.size * 0.1, this.size * 0.45, this.size * 0.4, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Eye
     ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
@@ -549,6 +624,10 @@ export class Bird {
     );
     ctx.stroke();
     
+    // Restore outline style for the rest of the bird
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 15;
+    
     // Iridescent throat patch - more complex gradient
     const gradient = ctx.createRadialGradient(
       this.size * 0.7, this.size * 0.1, 0,
@@ -563,6 +642,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 0.7, this.size * 0.1, this.size * 0.4, this.size * 0.3, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Iridescent head feathers
     const headGradient = ctx.createRadialGradient(
@@ -577,6 +657,7 @@ export class Bird {
     ctx.beginPath();
     ctx.ellipse(this.size * 0.9, -this.size * 0.2, this.size * 0.25, this.size * 0.2, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     
     // Fast fluttering wings (blur effect with more detail)
     // Create a semi-transparent layered effect for wings
@@ -647,6 +728,10 @@ export class Bird {
     );
     ctx.stroke();
     
+    // Restore outline style for the rest of the bird
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 15;
+    
     // Tail - more detailed fan shape
     ctx.fillStyle = this.color;
     ctx.beginPath();
@@ -676,6 +761,7 @@ export class Bird {
     
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
     
     // Tail iridescence
     const tailGradient = ctx.createLinearGradient(
@@ -694,6 +780,7 @@ export class Bird {
     ctx.lineTo(-this.size * 1.2, this.size * 0.3);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
   }
   
   // Helper method to draw a songbird
@@ -1127,6 +1214,10 @@ export class Bird {
     
     // Scale based on direction
     ctx.scale(this.direction, 1);
+    
+    // Set up outline properties for all bird types
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 15;
     
     // Draw bird based on type
     switch(this.birdType) {

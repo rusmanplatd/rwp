@@ -229,8 +229,13 @@ export function FluidBackground({
       boats.forEach(boat => {
         boat.update(time);
         // Use the wave corresponding to the boat's assigned waveIndex
-        const waveToFollow = waves[boat.waveIndex % waves.length];
-        boat.draw(ctx, time, waveToFollow.getWaveHeight(boat.x, time));
+        // Ensure wave index is valid
+        const waveIndex = boat.waveIndex % waves.length;
+        const waveToFollow = waves[waveIndex];
+        // Get wave height at boat's current x position
+        // This ensures the boat always sits on the water
+        const waveHeight = waveToFollow.getWaveHeight(boat.x, time);
+        boat.draw(ctx, time, waveHeight);
       });
       
       // Update and draw fish - use random waves for each fish
