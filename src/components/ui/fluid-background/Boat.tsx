@@ -1954,6 +1954,18 @@ export class Boat {
           ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
           ctx.lineWidth = 0.5;
           ctx.stroke();
+          
+          // Add hull windows/portholes
+          ctx.fillStyle = "rgba(100, 200, 255, 0.6)";
+          for (let j = 1; j <= 3; j++) {
+            const portX = (i * this.width) / 4 - (j * i * this.width) / 15;
+            ctx.beginPath();
+            ctx.arc(portX, -this.height / 30, this.width / 60, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(60, 60, 60, 0.5)";
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
         }
 
         // Draw connecting deck/platform
@@ -1976,6 +1988,16 @@ export class Boat {
         ctx.strokeStyle = "rgba(60, 60, 60, 0.3)";
         ctx.lineWidth = 0.5;
         ctx.stroke();
+        
+        // Draw deck details - teak planking
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.3)";
+        ctx.lineWidth = 0.5;
+        for (let i = -6; i <= 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo((i * this.width) / 12, -this.height / 15);
+          ctx.lineTo((i * this.width) / 12, 0);
+          ctx.stroke();
+        }
 
         // Draw cabin structure
         ctx.fillStyle = "rgba(250, 250, 250, 0.9)";
@@ -2035,6 +2057,134 @@ export class Boat {
           this.width / 2.25,
           this.height / 20,
           3
+        );
+        ctx.fill();
+        
+        // Add flybridge (elevated helm station)
+        ctx.fillStyle = "rgba(245, 245, 245, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(
+          -this.width / 6,
+          -this.height / 2 - this.height / 15,
+          this.width / 3,
+          this.height / 12,
+          3
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 60, 60, 0.4)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Flybridge windshield
+        ctx.fillStyle = "rgba(100, 200, 255, 0.6)";
+        ctx.beginPath();
+        ctx.roundRect(
+          -this.width / 7,
+          -this.height / 2 - this.height / 15,
+          this.width / 3.5,
+          this.height / 25,
+          2
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 60, 60, 0.5)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Helm wheel
+        ctx.strokeStyle = "rgba(80, 80, 80, 0.8)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(
+          0,
+          -this.height / 2 - this.height / 12,
+          this.width / 50,
+          0,
+          Math.PI * 2
+        );
+        ctx.stroke();
+        
+        // Helm wheel spokes
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -this.height / 2 - this.height / 12);
+          ctx.lineTo(
+            Math.cos(angle) * this.width / 35,
+            -this.height / 2 - this.height / 12 + Math.sin(angle) * this.width / 35
+          );
+          ctx.stroke();
+        }
+        
+        // Add solar panels on roof
+        ctx.fillStyle = "rgba(40, 40, 80, 0.8)";
+        ctx.beginPath();
+        ctx.roundRect(
+          -this.width / 5,
+          -this.height / 2 - this.height / 20,
+          this.width / 2.5,
+          this.height / 30,
+          1
+        );
+        ctx.fill();
+        
+        // Solar panel grid lines
+        ctx.strokeStyle = "rgba(200, 200, 200, 0.5)";
+        ctx.lineWidth = 0.3;
+        for (let i = -2; i <= 2; i++) {
+          // Vertical lines
+          ctx.beginPath();
+          ctx.moveTo(
+            (i * this.width) / 10,
+            -this.height / 2 - this.height / 20
+          );
+          ctx.lineTo(
+            (i * this.width) / 10,
+            -this.height / 2 - this.height / 20 + this.height / 30
+          );
+          ctx.stroke();
+        }
+        for (let i = 0; i < 3; i++) {
+          // Horizontal lines
+          ctx.beginPath();
+          ctx.moveTo(
+            -this.width / 5,
+            -this.height / 2 - this.height / 20 + (i * this.height) / 90
+          );
+          ctx.lineTo(
+            this.width / 10,
+            -this.height / 2 - this.height / 20 + (i * this.height) / 90
+          );
+          ctx.stroke();
+        }
+        
+        // Add forward lounge area
+        ctx.fillStyle = "rgba(230, 230, 230, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          this.width / 4,
+          -this.height / 15,
+          this.width / 12,
+          this.height / 20,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 60, 60, 0.3)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Forward lounge cushions
+        ctx.fillStyle = "rgba(180, 210, 240, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          this.width / 4,
+          -this.height / 15,
+          this.width / 14,
+          this.height / 25,
+          0,
+          0,
+          Math.PI * 2
         );
         ctx.fill();
 
@@ -2106,6 +2256,29 @@ export class Boat {
           ctx.lineTo((i * this.width) / 9, -this.height / 6);
           ctx.stroke();
         }
+        
+        // Add stairs between decks
+        ctx.strokeStyle = "rgba(180, 180, 180, 0.8)";
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-this.width / 10, -this.height / 4 + i * this.height / 20);
+          ctx.lineTo(-this.width / 20, -this.height / 4 + i * this.height / 20);
+          ctx.stroke();
+        }
+        
+        // Add navigation lights
+        // Port (left) red light
+        ctx.fillStyle = "rgba(255, 0, 0, 0.8)";
+        ctx.beginPath();
+        ctx.arc(-this.width / 3, -this.height / 15, this.width / 80, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Starboard (right) green light
+        ctx.fillStyle = "rgba(0, 255, 0, 0.8)";
+        ctx.beginPath();
+        ctx.arc(this.width / 3, -this.height / 15, this.width / 80, 0, Math.PI * 2);
+        ctx.fill();
         
         // Draw Indonesian flag on the catamaran (always present, larger, and better positioned)
         this.drawIndonesianFlag(
