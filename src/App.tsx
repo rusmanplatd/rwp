@@ -33,6 +33,7 @@ function App() {
             speed={0.3} 
             amplitude={0.9}
             boatCount={20}
+            birdCount={12}
           />
           <PreloadChunks />
           <Router>

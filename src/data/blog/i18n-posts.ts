@@ -7,6 +7,7 @@ import { oauth2AuthenticationPost } from "./posts/oauth2-authentication";
 import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
 import { sshGuidePost } from "./posts/ssh-guide";
 import { seleniumAutomationGuidePost } from "./posts/selenium-automation-guide";
+import { creatingTodoAppReactPost } from "./posts/creating-todo-app-react";
 
 export interface BlogPost {
   id: string;
@@ -47,6 +48,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  creatingTodoAppReactPost,
   seleniumAutomationGuidePost,
   sshGuidePost,
   qemuSetupGuidePost,

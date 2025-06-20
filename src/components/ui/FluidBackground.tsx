@@ -7,6 +7,7 @@ interface FluidBackgroundProps {
   speed?: number;
   amplitude?: number;
   boatCount?: number;
+  birdCount?: number;
 }
 
 export function FluidBackground({ 
@@ -14,7 +15,8 @@ export function FluidBackground({
   waveCount = 3,
   speed = 0.5,
   amplitude = 1.0,
-  boatCount = 15
+  boatCount = 15,
+  birdCount = 8
 }: FluidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
@@ -95,6 +97,12 @@ export function FluidBackground({
       ));
     }
     
+    // Create birds flying in the sky
+    const birds: Bird[] = [];
+    for (let i = 0; i < birdCount; i++) {
+      birds.push(new Bird(canvas, isDarkTheme));
+    }
+    
     // Create jumping fish (5-8 fish)
     const fishCount = Math.floor(Math.random() * 4) + 5; // 5-8 fish
     const fishes: Fish[] = [];
@@ -151,6 +159,12 @@ export function FluidBackground({
         particle.draw(ctx);
       });
       
+      // Update and draw birds
+      birds.forEach(bird => {
+        bird.update(time);
+        bird.draw(ctx, time);
+      });
+      
       // Update and draw boats
       boats.forEach(boat => {
         boat.update(time);
@@ -178,7 +192,7 @@ export function FluidBackground({
       window.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [theme, waveCount, speed, amplitude, boatCount]);
+  }, [theme, waveCount, speed, amplitude, boatCount, birdCount]);
   
   return (
     <canvas 
@@ -196,6 +210,204 @@ export function FluidBackground({
       }}
     />
   );
+}
+
+// Bird class for flying animation
+class Bird {
+  x: number;
+  y: number;
+  size: number;
+  speed: number;
+  color: string;
+  canvas: HTMLCanvasElement;
+  wingOffset: number;
+  wingSpeed: number;
+  flapAmplitude: number;
+  verticalSpeed: number;
+  verticalAmplitude: number;
+  verticalOffset: number;
+  birdType: number;
+  direction: number; // 1 for right, -1 for left
+  
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+    this.canvas = canvas;
+    this.size = 5 + Math.random() * 8; // Random size between 5-13
+    
+    // Randomly start from left or right side
+    this.direction = Math.random() > 0.5 ? 1 : -1;
+    
+    // Position based on direction
+    if (this.direction > 0) {
+      // Flying right, start from left side
+      this.x = -this.size * 3;
+    } else {
+      // Flying left, start from right side
+      this.x = canvas.width / window.devicePixelRatio + this.size * 3;
+    }
+    
+    // Position in top 40% of screen
+    this.y = (canvas.height / window.devicePixelRatio) * (0.1 + Math.random() * 0.3);
+    
+    this.speed = (15 + Math.random() * 25) * this.direction; // Speed with direction
+    this.wingOffset = Math.random() * Math.PI * 2; // Random wing phase
+    this.wingSpeed = 5 + Math.random() * 10; // How fast wings flap
+    this.flapAmplitude = 0.3 + Math.random() * 0.4; // How much wings flap
+    
+    // Vertical movement
+    this.verticalSpeed = 0.2 + Math.random() * 0.4;
+    this.verticalAmplitude = 10 + Math.random() * 20;
+    this.verticalOffset = Math.random() * Math.PI * 2;
+    
+    // Different bird types (0-3)
+    this.birdType = Math.floor(Math.random() * 4);
+    
+    // Set colors based on theme
+    if (isDarkTheme) {
+      // Dark theme - lighter birds
+      const brightness = 180 + Math.random() * 75;
+      this.color = `rgba(${brightness}, ${brightness}, ${brightness}, 0.8)`;
+    } else {
+      // Light theme - darker birds
+      const brightness = 20 + Math.random() * 60;
+      this.color = `rgba(${brightness}, ${brightness}, ${brightness}, 0.8)`;
+    }
+  }
+  
+  update(time: number) {
+    // Move horizontally
+    this.x += this.speed * 0.01;
+    
+    // Vertical bobbing motion
+    this.y += Math.sin(time * this.verticalSpeed + this.verticalOffset) * 0.1;
+    
+    // Reset when off-screen
+    const width = this.canvas.width / window.devicePixelRatio;
+    if ((this.direction > 0 && this.x > width + this.size * 3) || 
+        (this.direction < 0 && this.x < -this.size * 3)) {
+      
+      // Switch direction occasionally
+      if (Math.random() > 0.7) {
+        this.direction *= -1;
+      }
+      
+      if (this.direction > 0) {
+        // Reset to left side
+        this.x = -this.size * 3;
+      } else {
+        // Reset to right side
+        this.x = width + this.size * 3;
+      }
+      
+      // Randomize height
+      this.y = (this.canvas.height / window.devicePixelRatio) * (0.1 + Math.random() * 0.3);
+      
+      // Randomize speed
+      this.speed = (15 + Math.random() * 25) * this.direction;
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number) {
+    // Calculate wing flap
+    const wingFlap = Math.sin(time * this.wingSpeed + this.wingOffset) * this.flapAmplitude;
+    
+    // Save context
+    ctx.save();
+    
+    // Move to bird position
+    ctx.translate(this.x, this.y);
+    
+    // Scale based on direction
+    ctx.scale(this.direction, 1);
+    
+    // Draw bird based on type
+    switch(this.birdType) {
+      case 0: // Simple "M" bird
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size / 5;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-this.size, 0);
+        ctx.lineTo(0, -this.size * wingFlap);
+        ctx.lineTo(this.size, 0);
+        ctx.stroke();
+        break;
+        
+      case 1: // "V" bird
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(-this.size, -this.size * 0.5);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(this.size, -this.size * 0.5);
+        ctx.lineTo(0, this.size * wingFlap);
+        ctx.closePath();
+        ctx.fill();
+        break;
+        
+      case 2: // Detailed bird with body
+        // Body
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Head
+        ctx.beginPath();
+        ctx.arc(this.size * 0.8, -this.size * 0.2, this.size * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Beak
+        ctx.fillStyle = 'rgba(255, 200, 0, 0.8)';
+        ctx.beginPath();
+        ctx.moveTo(this.size * 1.2, -this.size * 0.2);
+        ctx.lineTo(this.size * 1.6, -this.size * 0.1);
+        ctx.lineTo(this.size * 1.2, 0);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Wings
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(-this.size * 0.2, 0);
+        ctx.quadraticCurveTo(
+          0, this.size * wingFlap * 2,
+          this.size * 0.8, 0
+        );
+        ctx.lineTo(-this.size * 0.2, 0);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Tail
+        ctx.beginPath();
+        ctx.moveTo(-this.size * 1.2, 0);
+        ctx.lineTo(-this.size * 1.8, -this.size * 0.4);
+        ctx.lineTo(-this.size * 1.8, this.size * 0.4);
+        ctx.closePath();
+        ctx.fill();
+        break;
+        
+      case 3: // Simple dot with wings
+      default:
+        // Body
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Wings
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size / 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-this.size, this.size * wingFlap);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(this.size, this.size * wingFlap);
+        ctx.stroke();
+        break;
+    }
+    
+    // Restore context
+    ctx.restore();
+  }
 }
 
 // Floating particle class
