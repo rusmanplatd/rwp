@@ -72,6 +72,20 @@ export const services: ServiceItem[] = [
       "linux.features.optimization",
       "linux.features.maintenance",
     ],
+  },
+  {
+    id: "opensource",
+    slug: "opensource-application-management",
+    titleKey: "opensource.title",
+    descriptionKey: "opensource.description",
+    icon: "🔓",
+    featuresKeys: [
+      "opensource.features.setup",
+      "opensource.features.customization",
+      "opensource.features.integration",
+      "opensource.features.upgrades",
+      "opensource.features.support",
+    ],
   }
 ];
 

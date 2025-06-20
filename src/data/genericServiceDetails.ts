@@ -322,6 +322,90 @@ const genericServiceDetails: { [key: string]: GenericServiceDetail } = {
       "ecommerce",
       "migration"
     ]
+  },
+  
+  opensource: {
+    id: "opensource",
+    serviceKey: "opensource",
+    processSteps: [
+      "assessment",
+      "selection",
+      "customization",
+      "deployment",
+      "training",
+      "maintenance"
+    ],
+    benefits: [
+      "cost",
+      "flexibility",
+      "customization",
+      "security",
+      "community"
+    ],
+    technologies: [
+      "wordpress",
+      "drupal",
+      "moodle",
+      "nextcloud",
+      "odoo",
+      "gitlab",
+      "jitsi",
+      "matomo",
+      "grafana",
+      "elasticsearch"
+    ],
+    pricingTiers: [
+      {
+        tier: "basic",
+        features: [
+          "installation",
+          "configuration",
+          "branding",
+          "training",
+          "support",
+          "updates"
+        ]
+      },
+      {
+        tier: "professional",
+        features: [
+          "installation",
+          "configuration",
+          "customization",
+          "integration",
+          "migration",
+          "training",
+          "support",
+          "updates"
+        ]
+      },
+      {
+        tier: "enterprise",
+        features: [
+          "installation",
+          "configuration",
+          "customization",
+          "integration",
+          "migration",
+          "security",
+          "training",
+          "support",
+          "updates",
+          "monitoring"
+        ]
+      }
+    ],
+    faqIds: [
+      "whatIs",
+      "whyOpenSource",
+      "security",
+      "customization",
+      "maintenance"
+    ],
+    caseStudyIds: [
+      "intranet",
+      "elearning"
+    ]
   }
 };
 

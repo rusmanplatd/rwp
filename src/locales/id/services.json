@@ -473,5 +473,122 @@
         "results": "Mengurangi biaya infrastruktur bulanan sebesar 42%, mengurangi waktu deployment dari hitungan hari menjadi menit, dan menghilangkan downtime yang tidak direncanakan selama periode 12 bulan."
       }
     }
+  },
+  
+  "opensource": {
+    "title": "Manajemen Aplikasi Open Source",
+    "description": "Penerapan, kustomisasi, dan pemeliharaan aplikasi open source yang ahli disesuaikan dengan kebutuhan bisnis Anda.",
+    "features": {
+      "setup": "Instalasi & Konfigurasi",
+      "customization": "Modifikasi Kustom",
+      "integration": "Integrasi Sistem",
+      "upgrades": "Pembaruan Aman",
+      "support": "Dukungan Berkelanjutan"
+    },
+    "process": {
+      "assessment": "Penilaian Kebutuhan",
+      "selection": "Pemilihan Perangkat Lunak",
+      "customization": "Kustomisasi & Konfigurasi",
+      "deployment": "Penerapan",
+      "training": "Pelatihan Pengguna",
+      "maintenance": "Pemeliharaan Berkelanjutan"
+    },
+    "benefits": {
+      "cost": "Biaya Total Lebih Rendah",
+      "flexibility": "Fleksibilitas Lebih Besar",
+      "customization": "Solusi yang Disesuaikan",
+      "security": "Keamanan yang Ditingkatkan",
+      "community": "Dukungan Komunitas"
+    },
+    "technologies": {
+      "wordpress": "WordPress",
+      "drupal": "Drupal",
+      "moodle": "Moodle",
+      "nextcloud": "Nextcloud",
+      "odoo": "Odoo",
+      "gitlab": "GitLab",
+      "jitsi": "Jitsi Meet",
+      "matomo": "Matomo",
+      "grafana": "Grafana",
+      "elasticsearch": "Elasticsearch"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Pengaturan Standar",
+        "price": "Mulai dari Rp 22.500.000",
+        "features": {
+          "installation": "Instalasi Inti",
+          "configuration": "Konfigurasi Dasar",
+          "branding": "Branding Dasar",
+          "training": "Dokumentasi Pengguna",
+          "support": "Dukungan 30 Hari",
+          "updates": "Pembaruan Awal"
+        }
+      },
+      "professional": {
+        "name": "Implementasi Profesional",
+        "price": "Mulai dari Rp 52.500.000",
+        "features": {
+          "installation": "Instalasi Lengkap",
+          "configuration": "Konfigurasi Lanjutan",
+          "customization": "Modifikasi Kustom",
+          "integration": "Integrasi Dasar",
+          "migration": "Migrasi Data",
+          "training": "Pelatihan Staf",
+          "support": "Dukungan 90 Hari",
+          "updates": "Pembaruan Terkelola"
+        }
+      },
+      "enterprise": {
+        "name": "Solusi Enterprise",
+        "price": "Mulai dari Rp 112.500.000",
+        "features": {
+          "installation": "Penerapan Enterprise",
+          "configuration": "Konfigurasi Enterprise",
+          "customization": "Kustomisasi Ekstensif",
+          "integration": "Integrasi Lanjutan",
+          "migration": "Migrasi Data Kompleks",
+          "security": "Penguatan Keamanan",
+          "training": "Pelatihan Komprehensif",
+          "support": "Dukungan 12 Bulan",
+          "updates": "Pembaruan & Patch Terkelola",
+          "monitoring": "Pemantauan Kinerja"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "Apa itu manajemen aplikasi open source?",
+        "answer": "Manajemen aplikasi open source melibatkan pemilihan, penerapan, kustomisasi, integrasi, dan pemeliharaan berkelanjutan aplikasi perangkat lunak bebas dan open source (FOSS) untuk memenuhi kebutuhan bisnis spesifik sambil memastikan keamanan, stabilitas, dan kinerja."
+      },
+      "whyOpenSource": {
+        "question": "Mengapa memilih aplikasi open source?",
+        "answer": "Aplikasi open source menawarkan beberapa keuntungan: biaya lisensi lebih rendah, fleksibilitas lebih besar untuk kustomisasi, transparansi, peningkatan keamanan yang didorong komunitas, pengurangan vendor lock-in, dan akses ke komunitas global pengembang dan pengguna."
+      },
+      "security": {
+        "question": "Apakah aplikasi open source aman?",
+        "answer": "Aplikasi open source yang dipelihara dengan baik bisa sangat aman, sering mendapat manfaat dari pengawasan komunitas dan perbaikan keamanan yang cepat. Manajemen kami mencakup penguatan keamanan, pembaruan rutin, pemantauan kerentanan, dan implementasi praktik terbaik untuk memastikan aplikasi Anda tetap aman."
+      },
+      "customization": {
+        "question": "Jenis kustomisasi apa yang dapat Anda sediakan?",
+        "answer": "Kami menawarkan berbagai kustomisasi termasuk modifikasi UI/UX, pengembangan fitur, integrasi pihak ketiga, otomatisasi alur kerja, modul/plugin kustom, optimasi kinerja, dan adaptasi untuk memenuhi kebutuhan bisnis spesifik atau kebutuhan kepatuhan."
+      },
+      "maintenance": {
+        "question": "Apa yang termasuk dalam pemeliharaan berkelanjutan?",
+        "answer": "Layanan pemeliharaan kami mencakup pembaruan keamanan, peningkatan versi, pemantauan kinerja, manajemen backup, pemecahan masalah, perbaikan bug, pengujian kompatibilitas, dan pemeriksaan kesehatan rutin untuk memastikan aplikasi open source Anda tetap aman, stabil, dan up-to-date."
+      }
+    },
+    "caseStudies": {
+      "intranet": {
+        "title": "Platform Intranet & Kolaborasi Perusahaan",
+        "description": "Mengimplementasikan solusi intranet komprehensif menggunakan teknologi open source termasuk manajemen dokumen, kolaborasi tim, dan alat berbagi pengetahuan yang disesuaikan dengan alur kerja spesifik klien.",
+        "results": "Meningkatkan kolaborasi karyawan sebesar 78%, mengurangi waktu pencarian dokumen sebesar 65%, dan menghemat lebih dari Rp 1,8 miliar dalam biaya lisensi tahunan dibandingkan dengan alternatif proprietary."
+      },
+      "elearning": {
+        "title": "Platform E-Learning Kustom",
+        "description": "Menerapkan dan menyesuaikan sistem manajemen pembelajaran open source untuk organisasi pelatihan, termasuk format kursus kustom, pemrosesan pembayaran terintegrasi, dan kemampuan pelaporan lanjutan.",
+        "results": "Memperluas penawaran kursus sebesar 300%, meningkatkan tingkat penyelesaian siswa sebesar 45%, dan mengurangi permintaan dukungan teknis sebesar 60% melalui kustomisasi antarmuka yang intuitif."
+      }
+    }
   }
 }

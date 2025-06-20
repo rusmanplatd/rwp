@@ -473,5 +473,122 @@
         "results": "Reduced monthly infrastructure costs by 42%, decreased deployment time from days to minutes, and eliminated unplanned downtime over a 12-month period."
       }
     }
+  },
+  
+  "opensource": {
+    "title": "Open Source Application Management",
+    "description": "Expert deployment, customization, and maintenance of open source applications tailored to your business needs.",
+    "features": {
+      "setup": "Installation & Configuration",
+      "customization": "Custom Modifications",
+      "integration": "System Integration",
+      "upgrades": "Secure Updates",
+      "support": "Ongoing Support"
+    },
+    "process": {
+      "assessment": "Needs Assessment",
+      "selection": "Software Selection",
+      "customization": "Customization & Configuration",
+      "deployment": "Deployment",
+      "training": "User Training",
+      "maintenance": "Ongoing Maintenance"
+    },
+    "benefits": {
+      "cost": "Lower Total Cost",
+      "flexibility": "Greater Flexibility",
+      "customization": "Tailored Solutions",
+      "security": "Enhanced Security",
+      "community": "Community Support"
+    },
+    "technologies": {
+      "wordpress": "WordPress",
+      "drupal": "Drupal",
+      "moodle": "Moodle",
+      "nextcloud": "Nextcloud",
+      "odoo": "Odoo",
+      "gitlab": "GitLab",
+      "jitsi": "Jitsi Meet",
+      "matomo": "Matomo",
+      "grafana": "Grafana",
+      "elasticsearch": "Elasticsearch"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Standard Setup",
+        "price": "Starting at $1,500",
+        "features": {
+          "installation": "Core Installation",
+          "configuration": "Basic Configuration",
+          "branding": "Basic Branding",
+          "training": "User Documentation",
+          "support": "30 Days Support",
+          "updates": "Initial Updates"
+        }
+      },
+      "professional": {
+        "name": "Professional Implementation",
+        "price": "Starting at $3,500",
+        "features": {
+          "installation": "Full Installation",
+          "configuration": "Advanced Configuration",
+          "customization": "Custom Modifications",
+          "integration": "Basic Integrations",
+          "migration": "Data Migration",
+          "training": "Staff Training",
+          "support": "90 Days Support",
+          "updates": "Managed Updates"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise Solution",
+        "price": "Starting at $7,500",
+        "features": {
+          "installation": "Enterprise Deployment",
+          "configuration": "Enterprise Configuration",
+          "customization": "Extensive Customization",
+          "integration": "Advanced Integrations",
+          "migration": "Complex Data Migration",
+          "security": "Security Hardening",
+          "training": "Comprehensive Training",
+          "support": "12 Months Support",
+          "updates": "Managed Updates & Patches",
+          "monitoring": "Performance Monitoring"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "What is open source application management?",
+        "answer": "Open source application management involves the selection, deployment, customization, integration, and ongoing maintenance of free and open source software (FOSS) applications to meet specific business requirements while ensuring security, stability, and performance."
+      },
+      "whyOpenSource": {
+        "question": "Why choose open source applications?",
+        "answer": "Open source applications offer several advantages: lower licensing costs, greater flexibility for customization, transparency, community-driven security improvements, reduced vendor lock-in, and access to a global community of developers and users."
+      },
+      "security": {
+        "question": "Are open source applications secure?",
+        "answer": "Well-maintained open source applications can be highly secure, often benefiting from community scrutiny and rapid security fixes. Our management includes security hardening, regular updates, vulnerability monitoring, and best practices implementation to ensure your applications remain secure."
+      },
+      "customization": {
+        "question": "What kind of customizations can you provide?",
+        "answer": "We offer a full range of customizations including UI/UX modifications, feature development, third-party integrations, workflow automation, custom modules/plugins, performance optimizations, and adaptations to meet specific business requirements or compliance needs."
+      },
+      "maintenance": {
+        "question": "What does ongoing maintenance include?",
+        "answer": "Our maintenance services include security updates, version upgrades, performance monitoring, backup management, troubleshooting, bug fixes, compatibility testing, and regular health checks to ensure your open source applications remain secure, stable, and up-to-date."
+      }
+    },
+    "caseStudies": {
+      "intranet": {
+        "title": "Corporate Intranet & Collaboration Platform",
+        "description": "Implemented a comprehensive intranet solution using open source technologies including document management, team collaboration, and knowledge sharing tools tailored to the client's specific workflows.",
+        "results": "Increased employee collaboration by 78%, reduced document search time by 65%, and saved over $120,000 in annual licensing costs compared to proprietary alternatives."
+      },
+      "elearning": {
+        "title": "Custom E-Learning Platform",
+        "description": "Deployed and customized an open source learning management system for a training organization, including custom course formats, integrated payment processing, and advanced reporting capabilities.",
+        "results": "Expanded course offerings by 300%, improved student completion rates by 45%, and reduced technical support requests by 60% through intuitive interface customizations."
+      }
+    }
   }
 }
