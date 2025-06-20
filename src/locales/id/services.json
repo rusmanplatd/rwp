@@ -357,5 +357,121 @@
         "results": "Memproses data 12x lebih cepat dari sistem sebelumnya, mengurangi biaya infrastruktur sebesar 70%, dan memungkinkan wawasan real-time yang sebelumnya tertunda selama berjam-jam."
       }
     }
+  },
+  
+  "linux": {
+    "title": "Manajemen Server Linux",
+    "description": "Pengaturan, optimasi, dan pemeliharaan server Linux profesional untuk infrastruktur yang andal, aman, dan berkinerja tinggi.",
+    "features": {
+      "setup": "Pengaturan & Konfigurasi Server",
+      "security": "Penguatan Keamanan",
+      "monitoring": "Pemantauan 24/7",
+      "optimization": "Optimasi Kinerja",
+      "maintenance": "Pemeliharaan Berkelanjutan"
+    },
+    "process": {
+      "assessment": "Penilaian Infrastruktur",
+      "planning": "Perencanaan Strategis",
+      "implementation": "Implementasi",
+      "security": "Penguatan Keamanan",
+      "monitoring": "Pengaturan Pemantauan",
+      "maintenance": "Pemeliharaan Berkelanjutan"
+    },
+    "benefits": {
+      "reliability": "Keandalan yang Ditingkatkan",
+      "security": "Keamanan yang Ditingkatkan",
+      "performance": "Kinerja yang Dioptimalkan",
+      "cost": "Efisiensi Biaya",
+      "expertise": "Manajemen Ahli"
+    },
+    "technologies": {
+      "ubuntu": "Ubuntu Server",
+      "debian": "Debian",
+      "centos": "CentOS/Rocky Linux",
+      "nginx": "NGINX",
+      "apache": "Apache",
+      "docker": "Docker",
+      "kubernetes": "Kubernetes",
+      "ansible": "Ansible",
+      "terraform": "Terraform",
+      "prometheus": "Prometheus"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Pemantauan Dasar",
+        "price": "Mulai dari Rp 2.250.000/bulan",
+        "features": {
+          "setup": "Pengaturan Server Awal",
+          "security": "Konfigurasi Keamanan Dasar",
+          "monitoring": "Pemantauan Esensial",
+          "updates": "Pembaruan Keamanan",
+          "backup": "Solusi Backup Dasar",
+          "support": "Dukungan Email"
+        }
+      },
+      "professional": {
+        "name": "Manajemen Profesional",
+        "price": "Mulai dari Rp 5.250.000/bulan",
+        "features": {
+          "setup": "Pengaturan Server Lanjutan",
+          "security": "Penguatan Keamanan Komprehensif",
+          "monitoring": "Pemantauan Lanjutan 24/7",
+          "updates": "Pembaruan & Patch Terkelola",
+          "backup": "Sistem Backup Otomatis",
+          "optimization": "Optimasi Kinerja",
+          "support": "Dukungan Prioritas dengan Respons 4 Jam"
+        }
+      },
+      "enterprise": {
+        "name": "Manajemen Enterprise",
+        "price": "Mulai dari Rp 11.250.000/bulan",
+        "features": {
+          "setup": "Pengaturan Infrastruktur Enterprise",
+          "security": "Keamanan & Kepatuhan Lanjutan",
+          "monitoring": "Pemantauan & Peringatan Komprehensif",
+          "updates": "Pembaruan Tanpa Downtime",
+          "backup": "Backup & Pemulihan Multi-site",
+          "optimization": "Optimasi Berkelanjutan",
+          "scaling": "Konfigurasi Auto-scaling",
+          "support": "Dukungan Darurat 24/7",
+          "audit": "Audit Keamanan Rutin",
+          "consulting": "Konsultasi Strategis"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "Apa itu manajemen server Linux?",
+        "answer": "Manajemen server Linux mencakup pengaturan, konfigurasi, penguatan keamanan, pemantauan, pemeliharaan, dan optimasi server berbasis Linux untuk memastikan mereka beroperasi secara andal, aman, dan efisien untuk hosting aplikasi dan layanan."
+      },
+      "whyManaged": {
+        "question": "Mengapa saya harus menggunakan layanan server Linux terkelola?",
+        "answer": "Layanan Linux terkelola menyediakan administrasi ahli, pemantauan proaktif, keamanan yang ditingkatkan, dan optimasi berkelanjutan tanpa memerlukan keahlian Linux internal. Ini mengurangi downtime, meningkatkan postur keamanan, dan memungkinkan tim Anda fokus pada aktivitas bisnis inti."
+      },
+      "security": {
+        "question": "Bagaimana Anda menangani keamanan server?",
+        "answer": "Pendekatan keamanan kami mencakup penguatan konfigurasi server, implementasi aturan firewall yang ketat, sistem deteksi intrusi, pembaruan keamanan rutin, pencatatan audit, enkripsi, dan pemindaian kerentanan rutin untuk melindungi dari ancaman yang muncul."
+      },
+      "monitoring": {
+        "question": "Jenis pemantauan apa yang Anda sediakan?",
+        "answer": "Kami menerapkan pemantauan komprehensif yang mencakup sumber daya sistem (CPU, memori, disk, jaringan), ketersediaan layanan, kinerja aplikasi, peristiwa keamanan, dan metrik kustom. Peringatan dikonfigurasi untuk memberi tahu personel yang tepat ketika masalah muncul, seringkali sebelum berdampak pada pengguna."
+      },
+      "disaster": {
+        "question": "Apakah Anda menyediakan solusi pemulihan bencana?",
+        "answer": "Ya, kami menerapkan strategi backup dan pemulihan bencana yang kuat yang disesuaikan dengan kebutuhan Anda, termasuk backup otomatis rutin, penyimpanan off-site, enkripsi data, dan prosedur pemulihan yang terdokumentasi dengan pengujian rutin untuk memastikan kelangsungan bisnis dalam kasus kegagalan."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "Infrastruktur Platform E-commerce",
+        "description": "Mendesain ulang dan mengoptimalkan infrastruktur server untuk platform e-commerce lalu lintas tinggi, menerapkan penyeimbangan beban, caching, dan langkah-langkah keamanan lanjutan.",
+        "results": "Mencapai uptime 99,99% selama periode penjualan puncak, mengurangi waktu muat halaman sebesar 65%, dan menghilangkan pelanggaran keamanan sambil menangani 300% lebih banyak lalu lintas."
+      },
+      "migration": {
+        "title": "Migrasi Infrastruktur Lama",
+        "description": "Memigrasikan infrastruktur lama klien ke lingkungan terkontainerisasi modern dengan kemampuan pemantauan komprehensif dan penskalaan otomatis.",
+        "results": "Mengurangi biaya infrastruktur bulanan sebesar 42%, mengurangi waktu deployment dari hitungan hari menjadi menit, dan menghilangkan downtime yang tidak direncanakan selama periode 12 bulan."
+      }
+    }
   }
 }

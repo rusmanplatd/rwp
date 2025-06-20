@@ -58,6 +58,20 @@ export const services: ServiceItem[] = [
       "golang.features.compilation",
       "golang.features.ecosystem",
     ],
+  },
+  {
+    id: "linux",
+    slug: "linux-server-management",
+    titleKey: "linux.title",
+    descriptionKey: "linux.description",
+    icon: "🐧",
+    featuresKeys: [
+      "linux.features.setup",
+      "linux.features.security",
+      "linux.features.monitoring",
+      "linux.features.optimization",
+      "linux.features.maintenance",
+    ],
   }
 ];
 

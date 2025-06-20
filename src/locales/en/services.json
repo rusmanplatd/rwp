@@ -357,5 +357,121 @@
         "results": "Processed data 12x faster than previous system, reduced infrastructure costs by 70%, and enabled real-time insights that were previously delayed by hours."
       }
     }
+  },
+  
+  "linux": {
+    "title": "Linux Server Management",
+    "description": "Professional setup, optimization, and maintenance of Linux servers for reliable, secure, and high-performance infrastructure.",
+    "features": {
+      "setup": "Server Setup & Configuration",
+      "security": "Security Hardening",
+      "monitoring": "24/7 Monitoring",
+      "optimization": "Performance Optimization",
+      "maintenance": "Ongoing Maintenance"
+    },
+    "process": {
+      "assessment": "Infrastructure Assessment",
+      "planning": "Strategic Planning",
+      "implementation": "Implementation",
+      "security": "Security Hardening",
+      "monitoring": "Monitoring Setup",
+      "maintenance": "Ongoing Maintenance"
+    },
+    "benefits": {
+      "reliability": "Improved Reliability",
+      "security": "Enhanced Security",
+      "performance": "Optimized Performance",
+      "cost": "Cost Efficiency",
+      "expertise": "Expert Management"
+    },
+    "technologies": {
+      "ubuntu": "Ubuntu Server",
+      "debian": "Debian",
+      "centos": "CentOS/Rocky Linux",
+      "nginx": "NGINX",
+      "apache": "Apache",
+      "docker": "Docker",
+      "kubernetes": "Kubernetes",
+      "ansible": "Ansible",
+      "terraform": "Terraform",
+      "prometheus": "Prometheus"
+    },
+    "pricing": {
+      "basic": {
+        "name": "Basic Monitoring",
+        "price": "Starting at $150/month",
+        "features": {
+          "setup": "Initial Server Setup",
+          "security": "Basic Security Configuration",
+          "monitoring": "Essential Monitoring",
+          "updates": "Security Updates",
+          "backup": "Basic Backup Solution",
+          "support": "Email Support"
+        }
+      },
+      "professional": {
+        "name": "Professional Management",
+        "price": "Starting at $350/month",
+        "features": {
+          "setup": "Advanced Server Setup",
+          "security": "Comprehensive Security Hardening",
+          "monitoring": "24/7 Advanced Monitoring",
+          "updates": "Managed Updates & Patches",
+          "backup": "Automated Backup System",
+          "optimization": "Performance Optimization",
+          "support": "Priority Support with 4hr Response"
+        }
+      },
+      "enterprise": {
+        "name": "Enterprise Management",
+        "price": "Starting at $750/month",
+        "features": {
+          "setup": "Enterprise Infrastructure Setup",
+          "security": "Advanced Security & Compliance",
+          "monitoring": "Comprehensive Monitoring & Alerts",
+          "updates": "Zero-downtime Updates",
+          "backup": "Multi-site Backup & Recovery",
+          "optimization": "Continuous Optimization",
+          "scaling": "Auto-scaling Configuration",
+          "support": "24/7 Emergency Support",
+          "audit": "Regular Security Audits",
+          "consulting": "Strategic Consulting"
+        }
+      }
+    },
+    "faqs": {
+      "whatIs": {
+        "question": "What is Linux server management?",
+        "answer": "Linux server management encompasses the setup, configuration, security hardening, monitoring, maintenance, and optimization of Linux-based servers to ensure they operate reliably, securely, and efficiently for hosting applications and services."
+      },
+      "whyManaged": {
+        "question": "Why should I use managed Linux server services?",
+        "answer": "Managed Linux services provide expert administration, proactive monitoring, enhanced security, and ongoing optimization without requiring in-house Linux expertise. This reduces downtime, improves security posture, and allows your team to focus on core business activities."
+      },
+      "security": {
+        "question": "How do you handle server security?",
+        "answer": "Our security approach includes hardening server configurations, implementing strict firewall rules, intrusion detection systems, regular security updates, audit logging, encryption, and regular vulnerability scanning to protect against emerging threats."
+      },
+      "monitoring": {
+        "question": "What kind of monitoring do you provide?",
+        "answer": "We implement comprehensive monitoring covering system resources (CPU, memory, disk, network), service availability, application performance, security events, and custom metrics. Alerts are configured to notify appropriate personnel when issues arise, often before they impact users."
+      },
+      "disaster": {
+        "question": "Do you provide disaster recovery solutions?",
+        "answer": "Yes, we implement robust backup and disaster recovery strategies tailored to your needs, including regular automated backups, off-site storage, data encryption, and documented recovery procedures with regular testing to ensure business continuity in case of failure."
+      }
+    },
+    "caseStudies": {
+      "ecommerce": {
+        "title": "E-commerce Platform Infrastructure",
+        "description": "Redesigned and optimized the server infrastructure for a high-traffic e-commerce platform, implementing load balancing, caching, and advanced security measures.",
+        "results": "Achieved 99.99% uptime during peak sales periods, reduced page load times by 65%, and eliminated security breaches while handling 300% more traffic."
+      },
+      "migration": {
+        "title": "Legacy Infrastructure Migration",
+        "description": "Migrated a client's aging infrastructure to a modern, containerized environment with comprehensive monitoring and automated scaling capabilities.",
+        "results": "Reduced monthly infrastructure costs by 42%, decreased deployment time from days to minutes, and eliminated unplanned downtime over a 12-month period."
+      }
+    }
   }
 }

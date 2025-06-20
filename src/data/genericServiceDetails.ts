@@ -239,6 +239,89 @@ const genericServiceDetails: { [key: string]: GenericServiceDetail } = {
       "highLoad",
       "dataProcessing"
     ]
+  },
+  
+  linux: {
+    id: "linux",
+    serviceKey: "linux",
+    processSteps: [
+      "assessment",
+      "planning",
+      "implementation",
+      "security",
+      "monitoring",
+      "maintenance"
+    ],
+    benefits: [
+      "reliability",
+      "security",
+      "performance",
+      "cost",
+      "expertise"
+    ],
+    technologies: [
+      "ubuntu",
+      "debian",
+      "centos",
+      "nginx",
+      "apache",
+      "docker",
+      "kubernetes",
+      "ansible",
+      "terraform",
+      "prometheus"
+    ],
+    pricingTiers: [
+      {
+        tier: "basic",
+        features: [
+          "setup",
+          "security",
+          "monitoring",
+          "updates",
+          "backup",
+          "support"
+        ]
+      },
+      {
+        tier: "professional",
+        features: [
+          "setup",
+          "security",
+          "monitoring",
+          "updates",
+          "backup",
+          "optimization",
+          "support"
+        ]
+      },
+      {
+        tier: "enterprise",
+        features: [
+          "setup",
+          "security",
+          "monitoring",
+          "updates",
+          "backup",
+          "optimization",
+          "scaling",
+          "support",
+          "audit",
+          "consulting"
+        ]
+      }
+    ],
+    faqIds: [
+      "whatIs",
+      "whyManaged",
+      "security",
+      "monitoring",
+      "disaster"
+    ],
+    caseStudyIds: [
+      "ecommerce",
+      "migration"
+    ]
   }
 };
 
