@@ -36,6 +36,43 @@ OAuth2 uses two main types of tokens:
 1. **Access Token**: Short-lived token that grants access to protected resources
 2. **Refresh Token**: Long-lived token used to obtain new access tokens when they expire
 
+## How OAuth2 Authentication Works
+
+1. User logs in with credentials (username/password)
+2. Server validates credentials
+3. Server creates a JWT with a secret
+4. Server sends the JWT to the client
+5. Client stores the JWT (usually in local storage or cookies)
+6. Client includes the JWT in the Authorization header for subsequent requests
+7. Server verifies the JWT signature and retrieves user information from it
+8. Server responds with protected resources if the JWT is valid
+
+### OAuth2 Authorization Code Flow Visualization
+
+\`\`\`mermaid
+sequenceDiagram
+    participant User
+    participant Client as Client App
+    participant Auth as Authorization Server
+    participant Resource as Resource Server
+    
+    User->>Client: 1. Initiate Login
+    Client->>Auth: 2. Authorization Request
+    Auth->>User: 3. Authentication & Consent
+    User->>Auth: 4. Grant Permission
+    Auth->>Client: 5. Authorization Code
+    Client->>Auth: 6. Exchange Code for Tokens
+    Note over Client,Auth: Client Secret + Auth Code
+    Auth->>Client: 7. Access & Refresh Tokens
+    Client->>Resource: 8. API Request with Access Token
+    Resource->>Client: 9. Protected Resource
+    
+    Note over Client,Auth: When Access Token Expires
+    Client->>Auth: 10. Request New Access Token
+    Note over Client,Auth: Using Refresh Token
+    Auth->>Client: 11. New Access Token
+\`\`\`
+
 ## OAuth2 Grant Types
 
 OAuth2 provides several "grant types" (flows) for different use cases:
@@ -145,6 +182,34 @@ async function getPasswordGrantToken(username, password) {
   
   return await response.json();
 }
+\`\`\`
+
+### OAuth2 Grant Types Comparison
+
+\`\`\`mermaid
+graph TD
+    subgraph "OAuth2 Grant Types"
+        A["Authorization Code"] --> B["Most Secure"]
+        A --> C["Server-side Apps"]
+        A --> D["Full Web Flow"]
+        
+        E["Implicit"] --> F["Less Secure"]
+        E --> G["Browser-based Apps"]
+        E --> H["No Client Secret"]
+        
+        I["Client Credentials"] --> J["Server-to-Server"]
+        I --> K["No User Involved"]
+        I --> L["Backend Services"]
+        
+        M["Password Credentials"] --> N["High Trust Required"]
+        M --> O["Legacy Applications"]
+        M --> P["Direct Username/Password"]
+    end
+    
+    style A fill:#d4f1f9,stroke:#05a3c7
+    style E fill:#ffecb3,stroke:#ffb300
+    style I fill:#e8f5e9,stroke:#4caf50
+    style M fill:#ffebee,stroke:#ef5350
 \`\`\`
 
 ## Implementing OAuth2 in Your Applications
@@ -382,6 +447,23 @@ OAuth2 is designed for authorization (granting access to resources), not authent
 
 If you need user authentication, consider using OpenID Connect on top of OAuth2.
 
+\`\`\`mermaid
+graph TB
+    subgraph "OAuth2 vs OpenID Connect"
+        A["OAuth 2.0"] --> B["Authorization"]
+        A --> C["Access Tokens"]
+        A --> D["Resource Access"]
+        
+        E["OpenID Connect"] --> F["Authentication + Authorization"]
+        E --> G["ID Tokens + Access Tokens"]
+        E --> H["User Identity + Resource Access"]
+        E --> I["Built on top of OAuth 2.0"]
+    end
+    
+    style A fill:#e3f2fd,stroke:#1976d2
+    style E fill:#f3e5f5,stroke:#9c27b0
+\`\`\`
+
 ## Conclusion
 
 OAuth2 has become the standard for secure authorization across the web. By implementing OAuth2 in your applications, you can:
@@ -425,6 +507,43 @@ OAuth2 menggunakan dua jenis token utama:
 
 1. **Token Akses**: Token berumur pendek yang memberikan akses ke sumber daya yang dilindungi
 2. **Token Penyegaran**: Token berumur panjang yang digunakan untuk mendapatkan token akses baru ketika mereka kedaluwarsa
+
+## Cara Kerja Autentikasi OAuth2
+
+1. Pengguna masuk dengan kredensial (nama pengguna/kata sandi)
+2. Server memvalidasi kredensial
+3. Server membuat JWT dengan rahasia
+4. Server mengirimkan JWT ke klien
+5. Klien menyimpan JWT (biasanya di penyimpanan lokal atau cookie)
+6. Klien menyertakan JWT di header Authorization untuk permintaan berikutnya
+7. Server memverifikasi tanda tangan JWT dan mengambil informasi pengguna darinya
+8. Server merespons dengan sumber daya yang dilindungi jika JWT valid
+
+### Visualisasi Alur Kode Otorisasi OAuth2
+
+\`\`\`mermaid
+sequenceDiagram
+    participant User as Pengguna
+    participant Client as Aplikasi Klien
+    participant Auth as Server Otorisasi
+    participant Resource as Server Sumber Daya
+    
+    User->>Client: 1. Memulai Login
+    Client->>Auth: 2. Permintaan Otorisasi
+    Auth->>User: 3. Autentikasi & Persetujuan
+    User->>Auth: 4. Memberikan Izin
+    Auth->>Client: 5. Kode Otorisasi
+    Client->>Auth: 6. Menukar Kode dengan Token
+    Note over Client,Auth: Rahasia Klien + Kode Otorisasi
+    Auth->>Client: 7. Token Akses & Penyegaran
+    Client->>Resource: 8. Permintaan API dengan Token Akses
+    Resource->>Client: 9. Sumber Daya yang Dilindungi
+    
+    Note over Client,Auth: Ketika Token Akses Kedaluwarsa
+    Client->>Auth: 10. Meminta Token Akses Baru
+    Note over Client,Auth: Menggunakan Token Penyegaran
+    Auth->>Client: 11. Token Akses Baru
+\`\`\`
 
 ## Jenis Grant OAuth2
 
@@ -537,6 +656,34 @@ async function getPasswordGrantToken(username, password) {
 }
 \`\`\`
 
+### Perbandingan Jenis Grant OAuth2
+
+\`\`\`mermaid
+graph TD
+    subgraph "Jenis Grant OAuth2"
+        A["Kode Otorisasi"] --> B["Paling Aman"]
+        A --> C["Aplikasi Sisi Server"]
+        A --> D["Alur Web Lengkap"]
+        
+        E["Implisit"] --> F["Kurang Aman"]
+        E --> G["Aplikasi Berbasis Browser"]
+        E --> H["Tanpa Rahasia Klien"]
+        
+        I["Kredensial Klien"] --> J["Server-ke-Server"]
+        I --> K["Tanpa Keterlibatan Pengguna"]
+        I --> L["Layanan Backend"]
+        
+        M["Kredensial Kata Sandi"] --> N["Memerlukan Kepercayaan Tinggi"]
+        M --> O["Aplikasi Lama"]
+        M --> P["Nama Pengguna/Kata Sandi Langsung"]
+    end
+    
+    style A fill:#d4f1f9,stroke:#05a3c7
+    style E fill:#ffecb3,stroke:#ffb300
+    style I fill:#e8f5e9,stroke:#4caf50
+    style M fill:#ffebee,stroke:#ef5350
+\`\`\`
+
 ## Mengimplementasikan OAuth2 di Aplikasi Anda
 
 Mari kita lihat cara mengimplementasikan OAuth2 di lingkungan yang berbeda:
@@ -630,7 +777,7 @@ app.listen(3000, () => {
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 
-// Konfigurasi OAuth
+// OAuth configuration
 const oauthConfig = {
   authorizationUrl: 'https://authorization-server.com/auth',
   clientId: 'CLIENT_ID',
@@ -772,11 +919,28 @@ OAuth2 dirancang untuk otorisasi (memberikan akses ke sumber daya), bukan autent
 
 Jika Anda memerlukan autentikasi pengguna, pertimbangkan untuk menggunakan OpenID Connect di atas OAuth2.
 
+\`\`\`mermaid
+graph TB
+    subgraph "OAuth2 vs OpenID Connect"
+        A["OAuth 2.0"] --> B["Authorization"]
+        A --> C["Access Tokens"]
+        A --> D["Resource Access"]
+        
+        E["OpenID Connect"] --> F["Authentication + Authorization"]
+        E --> G["ID Tokens + Access Tokens"]
+        E --> H["User Identity + Resource Access"]
+        E --> I["Built on top of OAuth 2.0"]
+    end
+    
+    style A fill:#e3f2fd,stroke:#1976d2
+    style E fill:#f3e5f5,stroke:#9c27b0
+\`\`\`
+
 ## Kesimpulan
 
 OAuth2 telah menjadi standar untuk otorisasi yang aman di seluruh web. Dengan mengimplementasikan OAuth2 di aplikasi Anda, Anda dapat:
 
-- Memberikan pengalaman pengguna yang lebih baik dengan mengaktifkan fungsionalitas "Login dengan X"
+- Memberikan pengalaman pengguna yang lebih baik dengan mengaktifkan fungsionalitas "Login with X"
 - Meningkatkan keamanan dengan menghindari berbagi kata sandi antar layanan
 - Mendapatkan kontrol yang lebih terperinci atas izin melalui scope
 - Membangun pengalaman yang lebih terintegrasi dengan layanan pihak ketiga
