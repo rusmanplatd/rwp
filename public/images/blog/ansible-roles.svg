@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" fill="#1A1918" rx="20" ry="20"/>
+  
+  <!-- Ansible Logo Base -->
+  <path d="M128 30c-54.124 0-98 43.876-98 98s43.876 98 98 98 98-43.876 98-98-43.876-98-98-98z" fill="#EE0000"/>
+  
+  <!-- Modular Blocks Representing Roles -->
+  <g transform="translate(78, 80)">
+    <!-- Module 1 -->
+    <rect x="0" y="0" width="30" height="30" fill="#FFFFFF" rx="4" ry="4"/>
+    <rect x="5" y="5" width="20" height="5" fill="#1A1918" rx="2" ry="2"/>
+    <rect x="5" y="15" width="20" height="2" fill="#1A1918" rx="1" ry="1"/>
+    <rect x="5" y="20" width="15" height="2" fill="#1A1918" rx="1" ry="1"/>
+    
+    <!-- Module 2 -->
+    <rect x="35" y="0" width="30" height="30" fill="#FFFFFF" rx="4" ry="4"/>
+    <rect x="40" y="5" width="20" height="5" fill="#1A1918" rx="2" ry="2"/>
+    <rect x="40" y="15" width="20" height="2" fill="#1A1918" rx="1" ry="1"/>
+    <rect x="40" y="20" width="15" height="2" fill="#1A1918" rx="1" ry="1"/>
+    
+    <!-- Module 3 -->
+    <rect x="70" y="0" width="30" height="30" fill="#FFFFFF" rx="4" ry="4"/>
+    <rect x="75" y="5" width="20" height="5" fill="#1A1918" rx="2" ry="2"/>
+    <rect x="75" y="15" width="20" height="2" fill="#1A1918" rx="1" ry="1"/>
+    <rect x="75" y="20" width="15" height="2" fill="#1A1918" rx="1" ry="1"/>
+    
+    <!-- Module 4 -->
+    <rect x="17.5" y="35" width="30" height="30" fill="#FFFFFF" rx="4" ry="4"/>
+    <rect x="22.5" y="40" width="20" height="5" fill="#1A1918" rx="2" ry="2"/>
+    <rect x="22.5" y="50" width="20" height="2" fill="#1A1918" rx="1" ry="1"/>
+    <rect x="22.5" y="55" width="15" height="2" fill="#1A1918" rx="1" ry="1"/>
+    
+    <!-- Module 5 -->
+    <rect x="52.5" y="35" width="30" height="30" fill="#FFFFFF" rx="4" ry="4"/>
+    <rect x="57.5" y="40" width="20" height="5" fill="#1A1918" rx="2" ry="2"/>
+    <rect x="57.5" y="50" width="20" height="2" fill="#1A1918" rx="1" ry="1"/>
+    <rect x="57.5" y="55" width="15" height="2" fill="#1A1918" rx="1" ry="1"/>
+    
+    <!-- Connection Lines -->
+    <line x1="15" y1="30" x2="32.5" y2="35" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="50" y1="30" x2="50" y2="35" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="85" y1="30" x2="67.5" y2="35" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  
+  <!-- Ansible Symbol in White -->
+  <path d="M167.848 166.508l-14.107-5.852-9.746 23.127-14.135-5.824 9.745-23.127-28.655-11.87-7.536 17.82-14.136-5.853 18.466-43.873 14.136 5.852 6.63 15.766 28.655 11.87 6.63-15.766 14.107 5.853-9.054 21.847z" fill="#FFFFFF" opacity="0.3"/>
+</svg> 
