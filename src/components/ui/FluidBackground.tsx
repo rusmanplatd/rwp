@@ -128,10 +128,13 @@ export function FluidBackground({
       ));
     }
     
-    // Create birds flying in the sky
+    // Create birds flying in the sky (only in light mode)
     const birds: Bird[] = [];
-    for (let i = 0; i < birdCount; i++) {
-      birds.push(new Bird(canvas, isDarkTheme));
+    // Only create birds in light mode
+    if (!isDarkTheme) {
+      for (let i = 0; i < birdCount; i++) {
+        birds.push(new Bird(canvas, isDarkTheme));
+      }
     }
     
     // Create jumping fish (5-10 fish) - more fish for scattered effect
@@ -241,11 +244,13 @@ export function FluidBackground({
         particle.draw(ctx);
       });
       
-      // Update and draw birds
-      birds.forEach(bird => {
-        bird.update(time);
-        bird.draw(ctx, time);
-      });
+      // Update and draw birds (only in light mode)
+      if (!isDarkTheme && birds.length > 0) {
+        birds.forEach(bird => {
+          bird.update(time);
+          bird.draw(ctx, time);
+        });
+      }
       
       // Update and draw boats
       boats.forEach(boat => {

@@ -22,6 +22,7 @@ import { ansibleIntermediateGuidePost } from "./posts/ansible-intermediate-guide
 import { ansibleBestPracticesPost } from "./posts/ansible-best-practices";
 import { webScrapingGuidePost } from "./posts/web-scraping-guide";
 import { monitoringUbuntuServerPost } from "./posts/monitoring-ubuntu-server";
+import { nodejsBasicsGuidePost } from "./posts/nodejs-basics-guide";
 
 export interface BlogPost {
   id: string;
@@ -62,6 +63,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  nodejsBasicsGuidePost,
   monitoringUbuntuServerPost,
   webScrapingGuidePost,
   ansibleBestPracticesPost,

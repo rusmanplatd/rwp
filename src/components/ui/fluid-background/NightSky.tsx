@@ -758,7 +758,13 @@ class Galaxy {
   size: number;
   rotation: number;
   type: string;
+  subtype: string = '';
   color: string;
+  secondaryColor: string;
+  dustLanes: boolean = false;
+  hasCentralBar: boolean = false;
+  armTightness: number = 0.1;
+  armCount: number = 2;
   canvas: HTMLCanvasElement;
   
   constructor(canvas: HTMLCanvasElement) {
@@ -777,20 +783,69 @@ class Galaxy {
     // Random rotation
     this.rotation = Math.random() * Math.PI * 2;
     
-    // Determine galaxy type
+    // Determine galaxy type with more variety
     const galaxyTypeRandom = Math.random();
     if (galaxyTypeRandom < 0.6) {
       // 60% spiral galaxies
       this.type = 'spiral';
+      
+      // Determine spiral subtype
+      const spiralSubtypeRandom = Math.random();
+      if (spiralSubtypeRandom < 0.4) {
+        this.subtype = 'grand-design'; // Classic well-defined spiral
+        this.armCount = 2 + Math.floor(Math.random() * 2); // 2-3 arms
+        this.armTightness = 0.08 + Math.random() * 0.04; // Tighter arms
+      } else if (spiralSubtypeRandom < 0.7) {
+        this.subtype = 'barred'; // Barred spiral
+        this.armCount = 2; // Usually 2 arms in barred spirals
+        this.armTightness = 0.1 + Math.random() * 0.05; // Looser arms
+        this.hasCentralBar = true;
+      } else if (spiralSubtypeRandom < 0.9) {
+        this.subtype = 'flocculent'; // Many short arm segments
+        this.armCount = 4 + Math.floor(Math.random() * 3); // 4-6 arms
+        this.armTightness = 0.12 + Math.random() * 0.08; // Varied arm tightness
+      } else {
+        this.subtype = 'ring'; // Ring galaxy
+        this.armCount = 1;
+        this.armTightness = 0.01; // Very tight - almost circular
+      }
+      
+      // Determine if galaxy has visible dust lanes
+      this.dustLanes = Math.random() < 0.7; // 70% have visible dust lanes
+      
     } else if (galaxyTypeRandom < 0.85) {
       // 25% elliptical galaxies
       this.type = 'elliptical';
+      
+      // Determine elliptical subtype (E0-E7 classification)
+      const ellipticalClass = Math.floor(Math.random() * 8); // E0-E7
+      this.subtype = `E${ellipticalClass}`;
+      this.armCount = 0;
+      this.armTightness = 0;
+      this.hasCentralBar = false;
+      this.dustLanes = Math.random() < 0.2; // Only 20% have visible dust
+      
     } else {
       // 15% irregular galaxies
       this.type = 'irregular';
+      
+      // Determine irregular subtype
+      const irregularSubtypeRandom = Math.random();
+      if (irregularSubtypeRandom < 0.4) {
+        this.subtype = 'magellanic'; // Magellanic-type irregular
+      } else if (irregularSubtypeRandom < 0.7) {
+        this.subtype = 'peculiar'; // Peculiar galaxy (disturbed)
+      } else {
+        this.subtype = 'starburst'; // Starburst galaxy with intense star formation
+      }
+      
+      this.armCount = 0;
+      this.armTightness = 0;
+      this.hasCentralBar = Math.random() < 0.3; // 30% have some bar-like structure
+      this.dustLanes = Math.random() < 0.5; // 50% have visible dust
     }
     
-    // Galaxy color
+    // Primary galaxy color
     const colorRandom = Math.random();
     if (colorRandom < 0.3) {
       // Bluish galaxy (younger stars)
@@ -801,6 +856,18 @@ class Galaxy {
     } else {
       // Reddish galaxy (older stars)
       this.color = `${180 + Math.random() * 50}, ${120 + Math.random() * 40}, ${120 + Math.random() * 30}`;
+    }
+    
+    // Secondary color for dust lanes and special features
+    if (this.dustLanes) {
+      // Darker, dusty color
+      this.secondaryColor = `${60 + Math.random() * 30}, ${50 + Math.random() * 20}, ${40 + Math.random() * 20}`;
+    } else {
+      // Slightly different color variation
+      const r = parseInt(this.color.split(',')[0]);
+      const g = parseInt(this.color.split(',')[1]);
+      const b = parseInt(this.color.split(',')[2]);
+      this.secondaryColor = `${Math.max(20, r - 40 - Math.random() * 30)}, ${Math.max(20, g - 30 - Math.random() * 20)}, ${Math.max(20, b - 20 - Math.random() * 30)}`;
     }
   }
   
@@ -813,142 +880,404 @@ class Galaxy {
     
     // Set up for galaxy drawing
     ctx.translate(this.x, this.y);
-    ctx.rotate(this.rotation + time * 0.01); // Slow rotation effect
-    ctx.globalAlpha = 0.6 * atmosphericFactor;
+    
+    // Calculate rotation speed based on galaxy type
+    // Spiral galaxies rotate faster than elliptical galaxies
+    let rotationSpeed = 0.01; // Base rotation speed
+    
+    if (this.type === 'spiral') {
+      // Spiral galaxies rotate at different speeds based on subtype
+      if (this.subtype === 'barred') {
+        rotationSpeed = 0.015; // Barred spirals rotate a bit faster
+      } else if (this.subtype === 'flocculent') {
+        rotationSpeed = 0.008; // Flocculent spirals rotate slower
+      } else if (this.subtype === 'ring') {
+        rotationSpeed = 0.02; // Ring galaxies rotate faster
+      }
+    } else if (this.type === 'elliptical') {
+      // Elliptical galaxies rotate slower
+      rotationSpeed = 0.005;
+    } else {
+      // Irregular galaxies have varied rotation
+      rotationSpeed = 0.012;
+    }
+    
+    // Apply rotation with time-based animation
+    ctx.rotate(this.rotation + time * rotationSpeed);
+    
+    // Calculate opacity with subtle pulsing effect for some galaxy types
+    let opacity = 0.6;
+    
+    if (this.type === 'irregular' && this.subtype === 'starburst') {
+      // Starburst galaxies pulse slightly
+      opacity = 0.6 + Math.sin(time * 0.2) * 0.1;
+    } else if (this.type === 'spiral' && this.subtype === 'ring') {
+      // Ring galaxies also have subtle brightness variations
+      opacity = 0.6 + Math.sin(time * 0.3) * 0.08;
+    }
+    
+    ctx.globalAlpha = opacity * atmosphericFactor;
     
     if (this.type === 'spiral') {
       // Draw spiral galaxy
-      this.drawSpiralGalaxy(ctx);
+      this.drawSpiralGalaxy(ctx, time);
     } else if (this.type === 'elliptical') {
       // Draw elliptical galaxy
-      this.drawEllipticalGalaxy(ctx);
+      this.drawEllipticalGalaxy(ctx, time);
     } else {
       // Draw irregular galaxy
-      this.drawIrregularGalaxy(ctx);
+      this.drawIrregularGalaxy(ctx, time);
     }
     
     // Restore context
     ctx.restore();
   }
   
-  drawSpiralGalaxy(ctx: CanvasRenderingContext2D): void {
-    // Draw galactic core
-    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
-    gradient.addColorStop(0, `rgba(${this.color}, 0.8)`);
-    gradient.addColorStop(0.2, `rgba(${this.color}, 0.6)`);
-    gradient.addColorStop(0.6, `rgba(${this.color}, 0.3)`);
-    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+  drawSpiralGalaxy(ctx: CanvasRenderingContext2D, time: number): void {
+    // Draw galactic core with enhanced details and time-based animation
+    // Subtle pulsing effect for the core
+    const corePulse = 0.05 * Math.sin(time * 0.3);
     
-    ctx.fillStyle = gradient;
+    const coreGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * (0.4 + corePulse));
+    coreGradient.addColorStop(0, `rgba(${this.color}, ${0.9 + corePulse})`);
+    coreGradient.addColorStop(0.4, `rgba(${this.color}, ${0.7 + corePulse})`);
+    coreGradient.addColorStop(0.8, `rgba(${this.color}, 0.4)`);
+    coreGradient.addColorStop(1, `rgba(${this.color}, 0.1)`);
+    
+    ctx.fillStyle = coreGradient;
     ctx.beginPath();
-    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+    ctx.arc(0, 0, this.size * 0.4, 0, Math.PI * 2);
     ctx.fill();
     
-    // Draw spiral arms
-    const armCount = 2 + Math.floor(Math.random() * 2); // 2-3 arms
+    // Draw central bar for barred spiral galaxies
+    if (this.hasCentralBar) {
+      const barLength = this.size * 0.7;
+      const barWidth = this.size * 0.15;
+      
+      // Bar gradient
+      const barGradient = ctx.createLinearGradient(-barLength/2, 0, barLength/2, 0);
+      barGradient.addColorStop(0, `rgba(${this.color}, 0.1)`);
+      barGradient.addColorStop(0.2, `rgba(${this.color}, 0.6)`);
+      barGradient.addColorStop(0.5, `rgba(${this.color}, 0.8)`);
+      barGradient.addColorStop(0.8, `rgba(${this.color}, 0.6)`);
+      barGradient.addColorStop(1, `rgba(${this.color}, 0.1)`);
+      
+      ctx.fillStyle = barGradient;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, barLength/2, barWidth/2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
     
-    for (let arm = 0; arm < armCount; arm++) {
+    // Draw spiral arms with enhanced details based on subtype
+    for (let arm = 0; arm < this.armCount; arm++) {
+      const startAngle = (arm / this.armCount) * Math.PI * 2;
+      
+      // For ring galaxies, draw a complete ring instead of spiral arms
+      if (this.subtype === 'ring') {
+        const ringRadius = this.size * 0.8;
+        const ringWidth = this.size * 0.2;
+        
+        // Ring gradient
+        const ringGradient = ctx.createRadialGradient(0, 0, ringRadius - ringWidth/2, 0, 0, ringRadius + ringWidth/2);
+        ringGradient.addColorStop(0, `rgba(${this.color}, 0)`);
+        ringGradient.addColorStop(0.3, `rgba(${this.color}, 0.7)`);
+        ringGradient.addColorStop(0.5, `rgba(${this.color}, 0.9)`);
+        ringGradient.addColorStop(0.7, `rgba(${this.color}, 0.7)`);
+        ringGradient.addColorStop(1, `rgba(${this.color}, 0)`);
+        
+        ctx.fillStyle = ringGradient;
+        ctx.beginPath();
+        ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
+        ctx.lineWidth = ringWidth;
+        ctx.stroke();
+        
+        // Add star clusters around the ring
+        for (let i = 0; i < 12; i++) {
+          const angle = (i / 12) * Math.PI * 2;
+          const clusterX = ringRadius * Math.cos(angle);
+          const clusterY = ringRadius * Math.sin(angle);
+          const clusterSize = 1 + Math.random() * 2;
+          
+          ctx.fillStyle = `rgba(${this.color}, 0.8)`;
+          ctx.beginPath();
+          ctx.arc(clusterX, clusterY, clusterSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        // Only need to draw one ring
+        break;
+      }
+      
+      // For other spiral types, draw spiral arms
       ctx.beginPath();
       
-      const startAngle = (arm / armCount) * Math.PI * 2;
+      // Start from edge of core or bar
+      const startRadius = this.hasCentralBar ? this.size * 0.35 : this.size * 0.2;
       let angle = startAngle;
-      let radius = this.size * 0.2;
-      const maxRadius = this.size * 1.2;
+      let radius = startRadius;
+      const maxRadius = this.size * (this.subtype === 'flocculent' ? 1.1 : 1.3);
       
-      ctx.moveTo(0, 0);
+      // Move to the start position
+      const startX = radius * Math.cos(angle);
+      const startY = radius * Math.sin(angle);
+      ctx.moveTo(startX, startY);
       
+      // Draw the spiral arm
       while (radius < maxRadius) {
-        // Logarithmic spiral
+        // Logarithmic spiral with variable tightness
+        angle += this.armTightness;
+        radius = startRadius * Math.exp(this.armTightness * angle);
+        
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle);
         
         ctx.lineTo(x, y);
-        
-        radius += 0.5;
-        angle += 0.1;
       }
       
-      ctx.strokeStyle = `rgba(${this.color}, 0.5)`;
-      ctx.lineWidth = 1 + Math.random();
+      // Arm style based on subtype
+      if (this.subtype === 'flocculent') {
+        // Flocculent arms are thinner and more numerous
+        ctx.lineWidth = this.size * 0.05 + Math.random() * 0.05;
+        ctx.strokeStyle = `rgba(${this.color}, 0.4)`;
+      } else if (this.subtype === 'grand-design') {
+        // Grand design arms are thicker and more defined
+        ctx.lineWidth = this.size * 0.1 + Math.random() * 0.1;
+        ctx.strokeStyle = `rgba(${this.color}, 0.6)`;
+      } else {
+        // Barred spiral arms
+        ctx.lineWidth = this.size * 0.08 + Math.random() * 0.08;
+        ctx.strokeStyle = `rgba(${this.color}, 0.5)`;
+      }
+      
       ctx.stroke();
       
-      // Add some star clusters along the arm
-      for (let i = 0; i < 5; i++) {
-        const t = i / 5;
-        const clusterRadius = this.size * 0.2 + t * this.size;
-        const clusterAngle = startAngle + t * 2;
+      // Draw dust lanes if present
+      if (this.dustLanes) {
+        ctx.beginPath();
+        
+        // Reset angle and radius for dust lane
+        angle = startAngle + 0.1; // Slight offset
+        radius = startRadius;
+        
+        // Move to the start position
+        const dustStartX = radius * Math.cos(angle);
+        const dustStartY = radius * Math.sin(angle);
+        ctx.moveTo(dustStartX, dustStartY);
+        
+        // Draw the dust lane along the inner edge of the arm
+        while (radius < maxRadius * 0.9) {
+          // Logarithmic spiral with same tightness but slight offset
+          angle += this.armTightness;
+          radius = startRadius * Math.exp(this.armTightness * angle);
+          
+          const x = radius * Math.cos(angle);
+          const y = radius * Math.sin(angle);
+          
+          ctx.lineTo(x, y);
+        }
+        
+        ctx.lineWidth = this.size * 0.03 + Math.random() * 0.02;
+        ctx.strokeStyle = `rgba(${this.secondaryColor}, 0.5)`;
+        ctx.stroke();
+      }
+      
+      // Add star clusters along the arm
+      const clusterCount = this.subtype === 'flocculent' ? 3 : 6;
+      for (let i = 0; i < clusterCount; i++) {
+        const t = i / clusterCount;
+        // Calculate position along the spiral
+        const clusterAngle = startAngle + t * 6 * this.armTightness;
+        const clusterRadius = startRadius * Math.exp(this.armTightness * clusterAngle);
         const clusterX = clusterRadius * Math.cos(clusterAngle);
         const clusterY = clusterRadius * Math.sin(clusterAngle);
         
+        // Vary cluster size based on position
         const clusterSize = 1 + Math.random() * 2;
         
-        ctx.fillStyle = `rgba(${this.color}, ${0.6 - t * 0.3})`;
+        // Star clusters are brighter near the core
+        const clusterBrightness = 0.8 - t * 0.4;
+        ctx.fillStyle = `rgba(${this.color}, ${clusterBrightness})`;
         ctx.beginPath();
         ctx.arc(clusterX, clusterY, clusterSize, 0, Math.PI * 2);
         ctx.fill();
+        
+        // Some clusters have blue star formation regions
+        if (Math.random() < 0.3) {
+          ctx.fillStyle = 'rgba(150, 180, 255, 0.7)';
+          ctx.beginPath();
+          ctx.arc(
+            clusterX + (Math.random() - 0.5) * clusterSize, 
+            clusterY + (Math.random() - 0.5) * clusterSize, 
+            clusterSize * 0.6, 
+            0, 
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
       }
     }
   }
   
-  drawEllipticalGalaxy(ctx: CanvasRenderingContext2D): void {
-    // Elliptical galaxies are simpler - just a glowing ellipse
+  drawEllipticalGalaxy(ctx: CanvasRenderingContext2D, time: number): void {
+    // Elliptical galaxies with enhanced details based on subtype
     ctx.save();
     
-    // Random ellipse shape
-    const xRadius = this.size;
-    const yRadius = this.size * (0.6 + Math.random() * 0.4);
+    // Get elliptical classification number (0-7)
+    const eClass = parseInt(this.subtype.substring(1), 10) || 0;
     
-    // Create gradient
+    // Calculate elliptical shape based on classification
+    // E0 is nearly circular, E7 is highly elongated
+    const xRadius = this.size;
+    const yRadius = this.size * (1 - eClass * 0.08); // E0: 1.0, E7: 0.44 ratio
+    const rotation = eClass > 3 ? Math.PI * 0.25 : 0; // Rotate more elongated galaxies
+    
+    // Create enhanced gradient with more realistic falloff
     const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(xRadius, yRadius));
-    gradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
-    gradient.addColorStop(0.3, `rgba(${this.color}, 0.5)`);
-    gradient.addColorStop(0.7, `rgba(${this.color}, 0.2)`);
+    gradient.addColorStop(0, `rgba(${this.color}, 0.9)`);
+    gradient.addColorStop(0.2, `rgba(${this.color}, 0.7)`);
+    gradient.addColorStop(0.5, `rgba(${this.color}, 0.4)`);
+    gradient.addColorStop(0.8, `rgba(${this.color}, 0.1)`);
     gradient.addColorStop(1, `rgba(${this.color}, 0)`);
     
     ctx.fillStyle = gradient;
     
-    // Draw ellipse
+    // Draw rotated ellipse
     ctx.beginPath();
-    ctx.ellipse(0, 0, xRadius, yRadius, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, xRadius, yRadius, rotation, 0, Math.PI * 2);
     ctx.fill();
     
-    // Add some random star clusters
-    const clusterCount = 3 + Math.floor(Math.random() * 4);
+    // Add central brightness concentration (de Vaucouleurs profile)
+    const coreGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 0.3);
+    coreGradient.addColorStop(0, `rgba(${this.color}, 0.9)`);
+    coreGradient.addColorStop(0.7, `rgba(${this.color}, 0.5)`);
+    coreGradient.addColorStop(1, `rgba(${this.color}, 0)`);
+    
+    ctx.fillStyle = coreGradient;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 0.3, this.size * 0.3 * (yRadius/xRadius), rotation, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw dust lanes if present (more common in larger ellipticals)
+    if (this.dustLanes) {
+      // Draw a subtle dust lane across the galaxy
+      ctx.beginPath();
+      
+      const laneWidth = this.size * (0.05 + Math.random() * 0.1);
+      const laneOffset = this.size * (Math.random() * 0.4 - 0.2);
+      const laneRotation = Math.random() * Math.PI;
+      
+      // Calculate lane endpoints based on rotation
+      const x1 = -xRadius * Math.cos(laneRotation);
+      const y1 = -yRadius * Math.sin(laneRotation);
+      const x2 = xRadius * Math.cos(laneRotation);
+      const y2 = yRadius * Math.sin(laneRotation);
+      
+      // Draw the lane with varying opacity
+      const laneGradient = ctx.createLinearGradient(x1, y1, x2, y2);
+      laneGradient.addColorStop(0, `rgba(${this.secondaryColor}, 0)`);
+      laneGradient.addColorStop(0.2, `rgba(${this.secondaryColor}, 0.3)`);
+      laneGradient.addColorStop(0.5, `rgba(${this.secondaryColor}, 0.4)`);
+      laneGradient.addColorStop(0.8, `rgba(${this.secondaryColor}, 0.3)`);
+      laneGradient.addColorStop(1, `rgba(${this.secondaryColor}, 0)`);
+      
+      ctx.strokeStyle = laneGradient;
+      ctx.lineWidth = laneWidth;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1 + laneOffset);
+      ctx.lineTo(x2, y2 + laneOffset);
+      ctx.stroke();
+    }
+    
+    // Add globular clusters around the galaxy with time-based twinkling
+    const clusterCount = 5 + Math.floor(Math.random() * 8);
     
     for (let i = 0; i < clusterCount; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const distance = Math.random() * xRadius * 0.8;
+      // Clusters are distributed in a halo around the galaxy
+      const distance = this.size * (0.8 + Math.random() * 0.8);
       
       const x = Math.cos(angle) * distance;
       const y = Math.sin(angle) * distance;
       
-      const clusterSize = 0.5 + Math.random() * 1.5;
+      const clusterSize = 0.5 + Math.random() * 1.0;
       
-      ctx.fillStyle = `rgba(${this.color}, 0.8)`;
+      // Time-based twinkling effect for each cluster
+      const twinkleOffset = i * Math.PI / clusterCount;
+      const twinkle = 0.2 + 0.1 * Math.sin(time * 0.5 + twinkleOffset);
+      
+      // Globular clusters are yellowish with slight time-based brightness variation
+      ctx.fillStyle = `rgba(255, 230, 180, ${0.6 + twinkle})`;
       ctx.beginPath();
-      ctx.arc(x, y, clusterSize, 0, Math.PI * 2);
+      ctx.arc(x, y, clusterSize * (1 + 0.2 * Math.sin(time * 0.3 + twinkleOffset)), 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Add subtle glow with time-based animation
+      const clusterGlow = ctx.createRadialGradient(x, y, 0, x, y, clusterSize * (2 + 0.5 * Math.sin(time * 0.2 + twinkleOffset)));
+      clusterGlow.addColorStop(0, `rgba(255, 230, 180, ${0.3 + 0.1 * Math.sin(time * 0.4 + twinkleOffset)})`);
+      clusterGlow.addColorStop(1, `rgba(255, 230, 180, 0)`);
+      
+      ctx.fillStyle = clusterGlow;
+      ctx.beginPath();
+      ctx.arc(x, y, clusterSize * (2 + 0.5 * Math.sin(time * 0.2 + twinkleOffset)), 0, Math.PI * 2);
       ctx.fill();
     }
     
     ctx.restore();
   }
   
-  drawIrregularGalaxy(ctx: CanvasRenderingContext2D): void {
-    // Irregular galaxies have random blob-like shapes
+  drawIrregularGalaxy(ctx: CanvasRenderingContext2D, time: number): void {
+    // Irregular galaxies with enhanced details based on subtype
     
-    // Create base shape
-    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
-    gradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
-    gradient.addColorStop(0.6, `rgba(${this.color}, 0.3)`);
-    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+    // Create base shape - more diffuse for irregular galaxies
+    const baseGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+    baseGradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
+    baseGradient.addColorStop(0.4, `rgba(${this.color}, 0.5)`);
+    baseGradient.addColorStop(0.7, `rgba(${this.color}, 0.2)`);
+    baseGradient.addColorStop(1, `rgba(${this.color}, 0)`);
     
-    ctx.fillStyle = gradient;
+    ctx.fillStyle = baseGradient;
     ctx.beginPath();
-    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+    
+    // Irregular galaxies have asymmetric shapes
+    if (this.subtype === 'magellanic') {
+      // Magellanic-type galaxies have an elongated, asymmetric shape
+      // Draw an irregular ellipse
+      const xRadius = this.size * 1.2;
+      const yRadius = this.size * 0.8;
+      ctx.ellipse(0, 0, xRadius, yRadius, Math.PI * 0.2, 0, Math.PI * 2);
+    } else {
+      // Other irregular types are more chaotic
+      ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+    }
+    
     ctx.fill();
     
+    // Add bar structure if present
+    if (this.hasCentralBar) {
+      const barLength = this.size * 0.8;
+      const barWidth = this.size * 0.2;
+      const barAngle = Math.PI * (Math.random() * 0.5);
+      
+      ctx.save();
+      ctx.rotate(barAngle);
+      
+      const barGradient = ctx.createLinearGradient(-barLength/2, 0, barLength/2, 0);
+      barGradient.addColorStop(0, `rgba(${this.color}, 0.1)`);
+      barGradient.addColorStop(0.2, `rgba(${this.color}, 0.5)`);
+      barGradient.addColorStop(0.5, `rgba(${this.color}, 0.6)`);
+      barGradient.addColorStop(0.8, `rgba(${this.color}, 0.5)`);
+      barGradient.addColorStop(1, `rgba(${this.color}, 0.1)`);
+      
+      ctx.fillStyle = barGradient;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, barLength/2, barWidth/2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.restore();
+    }
+    
     // Add random blobs to create irregular shape
-    const blobCount = 3 + Math.floor(Math.random() * 4);
+    const blobCount = this.subtype === 'starburst' ? 6 + Math.floor(Math.random() * 4) : 3 + Math.floor(Math.random() * 4);
     
     for (let i = 0; i < blobCount; i++) {
       const angle = Math.random() * Math.PI * 2;
@@ -957,11 +1286,30 @@ class Galaxy {
       const x = Math.cos(angle) * distance;
       const y = Math.sin(angle) * distance;
       
-      const blobSize = this.size * (0.3 + Math.random() * 0.4);
+      const blobSize = this.size * (0.2 + Math.random() * 0.4);
       
       const blobGradient = ctx.createRadialGradient(x, y, 0, x, y, blobSize);
-      blobGradient.addColorStop(0, `rgba(${this.color}, 0.6)`);
-      blobGradient.addColorStop(1, `rgba(${this.color}, 0)`);
+      
+      if (this.subtype === 'starburst' && Math.random() < 0.6) {
+        // Starburst galaxies have bright blue star-forming regions
+        blobGradient.addColorStop(0, `rgba(150, 180, 255, 0.8)`);
+        blobGradient.addColorStop(0.5, `rgba(150, 180, 255, 0.5)`);
+        blobGradient.addColorStop(1, `rgba(150, 180, 255, 0)`);
+      } else if (this.subtype === 'peculiar' && Math.random() < 0.5) {
+        // Peculiar galaxies have unusual colors and features
+        const peculiarColor = Math.random() < 0.5 ? 
+          `180, 100, 180` : // Purple regions
+          `100, 180, 160`;  // Teal regions
+        
+        blobGradient.addColorStop(0, `rgba(${peculiarColor}, 0.7)`);
+        blobGradient.addColorStop(0.6, `rgba(${peculiarColor}, 0.3)`);
+        blobGradient.addColorStop(1, `rgba(${peculiarColor}, 0)`);
+      } else {
+        // Normal stellar regions
+        blobGradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
+        blobGradient.addColorStop(0.6, `rgba(${this.color}, 0.3)`);
+        blobGradient.addColorStop(1, `rgba(${this.color}, 0)`);
+      }
       
       ctx.fillStyle = blobGradient;
       ctx.beginPath();
@@ -969,8 +1317,59 @@ class Galaxy {
       ctx.fill();
     }
     
-    // Add bright star formation regions
-    const starRegionCount = 2 + Math.floor(Math.random() * 3);
+    // Add dust lanes if present
+    if (this.dustLanes) {
+      // Draw irregular dust patches
+      const dustCount = 2 + Math.floor(Math.random() * 3);
+      
+      for (let i = 0; i < dustCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = this.size * (0.2 + Math.random() * 0.5);
+        
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        
+        const dustSize = this.size * (0.2 + Math.random() * 0.3);
+        
+        // Draw irregular dust patch
+        ctx.fillStyle = `rgba(${this.secondaryColor}, 0.5)`;
+        ctx.beginPath();
+        
+        // Create irregular shape with bezier curves
+        const startAngle = Math.random() * Math.PI * 2;
+        ctx.moveTo(
+          x + Math.cos(startAngle) * dustSize,
+          y + Math.sin(startAngle) * dustSize
+        );
+        
+        for (let j = 1; j <= 5; j++) {
+          const angle = startAngle + (j / 5) * Math.PI * 2;
+          const controlAngle1 = startAngle + ((j - 0.7) / 5) * Math.PI * 2;
+          const controlAngle2 = startAngle + ((j - 0.3) / 5) * Math.PI * 2;
+          
+          const radius = dustSize * (0.7 + Math.random() * 0.6);
+          const controlRadius1 = dustSize * (0.7 + Math.random() * 0.6);
+          const controlRadius2 = dustSize * (0.7 + Math.random() * 0.6);
+          
+          ctx.bezierCurveTo(
+            x + Math.cos(controlAngle1) * controlRadius1,
+            y + Math.sin(controlAngle1) * controlRadius1,
+            x + Math.cos(controlAngle2) * controlRadius2,
+            y + Math.sin(controlAngle2) * controlRadius2,
+            x + Math.cos(angle) * radius,
+            y + Math.sin(angle) * radius
+          );
+        }
+        
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    
+    // Add bright star formation regions with time-based pulsing
+    const starRegionCount = this.subtype === 'starburst' ? 
+      5 + Math.floor(Math.random() * 5) : // More star formation in starburst galaxies
+      2 + Math.floor(Math.random() * 3);
     
     for (let i = 0; i < starRegionCount; i++) {
       const angle = Math.random() * Math.PI * 2;
@@ -981,11 +1380,35 @@ class Galaxy {
       
       const regionSize = 1 + Math.random() * 2;
       
-      // Bright blue star formation regions
-      ctx.fillStyle = `rgba(150, 180, 255, 0.8)`;
+      // Time-based pulsing for star formation regions
+      const pulseOffset = i * Math.PI / starRegionCount;
+      const pulseFactor = 1 + 0.3 * Math.sin(time * 0.7 + pulseOffset);
+      
+      // Vary color slightly with time for more realism
+      const blueShift = Math.floor(10 * Math.sin(time * 0.5 + pulseOffset));
+      
+      // Bright blue star formation regions with time-based effects
+      ctx.fillStyle = `rgba(150, ${180 + blueShift}, 255, ${0.7 + 0.2 * Math.sin(time * 0.4 + pulseOffset)})`;
       ctx.beginPath();
-      ctx.arc(x, y, regionSize, 0, Math.PI * 2);
+      ctx.arc(x, y, regionSize * pulseFactor, 0, Math.PI * 2);
       ctx.fill();
+      
+      // Add glow for starburst regions with animated effects
+      if (this.subtype === 'starburst') {
+        const glowSize = 3 + Math.sin(time * 0.3 + pulseOffset);
+        const glowGradient = ctx.createRadialGradient(x, y, 0, x, y, regionSize * glowSize);
+        
+        // Animate glow colors
+        const glowOpacity = 0.5 + 0.2 * Math.sin(time * 0.6 + pulseOffset);
+        glowGradient.addColorStop(0, `rgba(150, ${180 + blueShift}, 255, ${glowOpacity})`);
+        glowGradient.addColorStop(0.5, `rgba(150, ${180 + blueShift}, 255, ${glowOpacity * 0.4})`);
+        glowGradient.addColorStop(1, `rgba(150, ${180 + blueShift}, 255, 0)`);
+        
+        ctx.fillStyle = glowGradient;
+        ctx.beginPath();
+        ctx.arc(x, y, regionSize * glowSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 }
