@@ -2,7 +2,7 @@
   "home": "Home",
   "projects": "Projects",
   "blog": "Blog",
-  "contact": "Contact",
+  "contactTitle": "Contact",
   "close": "Close",
   "commandPalette": "Command Palette",
   "searchCommand": "Search for a command to run...",
@@ -50,7 +50,16 @@
     "masterDescription": "Specialized in software engineering with focus on distributed systems and cloud computing.",
     "bachelorComputerScience": "Bachelor of Computer Science",
     "computerUniversity": "Computer University",
-    "bachelorDescription": "Studied computer science fundamentals, algorithms, data structures, and software development."
+    "bachelorDescription": "Studied computer science fundamentals, algorithms, data structures, and software development.",
+    "keywords": {
+      "portfolio": "portfolio",
+      "projects": "projects",
+      "skills": "skills",
+      "development": "development",
+      "software": "software",
+      "engineering": "engineering",
+      "webDevelopment": "web development"
+    }
   },
   "contact": {
     "contactMe": "Contact Me",

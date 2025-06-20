@@ -36,12 +36,12 @@ const projectPreviews = {
   "1": {
     slug: "ecommerce-platform",
     screenshot: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1000&auto=format&fit=crop",
-    tags: ["React", "Node.js", "PostgreSQL", "Stripe"]
+    tags: ["skills.react", "skills.nodejs", "skills.postgresql", "projects.tags.stripe"]
   },
   "2": {
     slug: "task-management-app",
     screenshot: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=1000&auto=format&fit=crop",
-    tags: ["TypeScript", "Next.js", "MongoDB", "WebSockets"]
+    tags: ["skills.typescript", "skills.nextjs", "skills.mongodb", "projects.tags.websockets"]
   }
 };
 
@@ -311,7 +311,7 @@ const Portfolio = () => {
               <div className="relative h-48">
                 <img 
                   src={project.screenshot} 
-                  alt={`${project.slug} screenshot`} 
+                  alt={tDynamic('projects:screenshotAlt', { number: project.slug })} 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -322,7 +322,7 @@ const Portfolio = () => {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag, index) => (
-                    <Badge key={index} variant="outline">{tag}</Badge>
+                    <Badge key={index} variant="outline">{tDynamic(tag)}</Badge>
                   ))}
                 </div>
                 <div className="flex justify-between">

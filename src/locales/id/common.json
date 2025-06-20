@@ -2,7 +2,7 @@
   "home": "Beranda",
   "projects": "Proyek",
   "blog": "Blog",
-  "contact": "Kontak",
+  "contactTitle": "Kontak",
   "close": "Tutup",
   "commandPalette": "Palet Perintah",
   "searchCommand": "Cari perintah untuk dijalankan...",
@@ -50,7 +50,16 @@
     "masterDescription": "Spesialisasi dalam rekayasa perangkat lunak dengan fokus pada sistem terdistribusi dan komputasi awan.",
     "bachelorComputerScience": "Sarjana Ilmu Komputer",
     "computerUniversity": "Universitas Komputer",
-    "bachelorDescription": "Mempelajari dasar-dasar ilmu komputer, algoritma, struktur data, dan pengembangan perangkat lunak."
+    "bachelorDescription": "Mempelajari dasar-dasar ilmu komputer, algoritma, struktur data, dan pengembangan perangkat lunak.",
+    "keywords": {
+      "portfolio": "portofolio",
+      "projects": "proyek",
+      "skills": "keahlian",
+      "development": "pengembangan",
+      "software": "perangkat lunak",
+      "engineering": "rekayasa",
+      "webDevelopment": "pengembangan web"
+    }
   },
   "contact": {
     "contactMe": "Hubungi Saya",
