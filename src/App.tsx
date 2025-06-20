@@ -30,8 +30,8 @@ function App() {
         <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
           <FluidBackground 
             waveCount={4} 
-            speed={0.3} 
-            amplitude={1.2}
+            speed={0.25} 
+            amplitude={0.8}
           />
           <PreloadChunks />
           <Router>

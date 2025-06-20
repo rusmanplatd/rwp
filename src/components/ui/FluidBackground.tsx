@@ -65,6 +65,9 @@ export function FluidBackground({
       particles.push(new Particle(canvas, isDarkTheme));
     }
     
+    // Create boat
+    const boat = new Boat(canvas, isDarkTheme);
+    
     // Mouse interaction
     let mouseX: number | null = null;
     let mouseY: number | null = null;
@@ -111,6 +114,10 @@ export function FluidBackground({
         particle.update(time);
         particle.draw(ctx);
       });
+      
+      // Update and draw boat
+      boat.update(time);
+      boat.draw(ctx, time, waves[0].getWaveHeight(boat.x, time));
       
       lastTime = timestamp - (deltaTime % interval);
     };
@@ -216,6 +223,98 @@ class Particle {
   }
 }
 
+// Boat class for sailing animation
+class Boat {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  speed: number;
+  color: string;
+  sailColor: string;
+  canvas: HTMLCanvasElement;
+  bobOffset: number;
+  
+  constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
+    this.canvas = canvas;
+    this.width = 60;
+    this.height = 40;
+    this.x = -this.width; // Start off-screen
+    this.y = canvas.height / window.devicePixelRatio * 0.6; // Position at 60% from top
+    this.speed = 30 + Math.random() * 20;
+    this.bobOffset = Math.random() * Math.PI * 2;
+    
+    // Set colors based on theme
+    if (isDarkTheme) {
+      this.color = 'rgba(40, 50, 80, 0.8)';
+      this.sailColor = 'rgba(220, 230, 255, 0.9)';
+    } else {
+      this.color = 'rgba(60, 80, 120, 0.8)';
+      this.sailColor = 'rgba(255, 255, 255, 0.9)';
+    }
+  }
+  
+  update(time: number) {
+    // Move boat horizontally (speed adjusted by time for consistent movement)
+    this.x += this.speed * 0.01 * (1 + Math.sin(time * 0.1) * 0.2); // Slightly vary speed with time
+    
+    // Reset when off-screen
+    if (this.x > this.canvas.width / window.devicePixelRatio + this.width) {
+      this.x = -this.width;
+      // Randomize vertical position a bit for next pass
+      this.y = (this.canvas.height / window.devicePixelRatio * 0.6) + 
+               (Math.random() * 30 - 15);
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number, waveHeight: number) {
+    // Calculate bobbing motion
+    const bob = Math.sin(time * 1.5 + this.bobOffset) * 3;
+    
+    // Adjust y position based on wave height if provided
+    const yPos = waveHeight !== undefined ? waveHeight - this.height/2 : this.y + bob;
+    
+    // Save context state
+    ctx.save();
+    
+    // Translate to boat position and apply slight rotation for bobbing effect
+    ctx.translate(this.x + this.width/2, yPos);
+    ctx.rotate(Math.sin(time + this.bobOffset) * 0.05);
+    
+    // Draw boat hull
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.width/2, 0);
+    ctx.bezierCurveTo(
+      -this.width/2, this.height/2,
+      this.width/2, this.height/2,
+      this.width/2, 0
+    );
+    ctx.closePath();
+    ctx.fill();
+    
+    // Draw sail
+    ctx.fillStyle = this.sailColor;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -this.height);
+    ctx.lineTo(this.width/3, -this.height/2);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Draw mast
+    ctx.strokeStyle = this.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -this.height);
+    ctx.stroke();
+    
+    // Restore context state
+    ctx.restore();
+  }
+}
+
 // Wave class for fluid animation
 class Wave {
   canvas: HTMLCanvasElement;
@@ -242,7 +341,8 @@ class Wave {
     this.phase = phaseOffset * Math.PI * 2;
     this.frequency = 0.005 + Math.random() * 0.005; // Randomize frequency
     this.points = Math.floor(canvas.width / window.devicePixelRatio / 10); // Point every 10px
-    this.height = Math.random() * 0.3 + 0.2; // Random vertical position (20-50% from top)
+    // Position waves lower: 60-80% from top instead of 20-50%
+    this.height = Math.random() * 0.2 + 0.6; 
     
     // Set colors based on theme
     if (isDarkTheme) {
@@ -258,6 +358,21 @@ class Wave {
       const opacity = 0.15 + Math.random() * 0.1;
       this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
     }
+  }
+  
+  // Get wave height at a specific x position for boat positioning
+  getWaveHeight(x: number, time: number): number {
+    const width = this.canvas.width / window.devicePixelRatio;
+    const height = this.canvas.height / window.devicePixelRatio;
+    const centerY = height * this.height;
+    
+    // Calculate wave height at position x
+    const normalizedX = x / width * this.points;
+    const waveHeight = centerY + 
+      Math.sin(normalizedX * this.frequency + time * this.speed + this.phase) * (height * 0.1 * this.amplitude) +
+      Math.sin(normalizedX * this.frequency * 2 + time * (this.speed * 0.8) + this.phase) * (height * 0.05 * this.amplitude);
+    
+    return waveHeight;
   }
   
   draw(ctx: CanvasRenderingContext2D, time: number, mouseX: number | null, mouseY: number | null) {
