@@ -11,8 +11,8 @@ export function ServiceDetailsPage() {
   return (
     <div className="page-container">
       <SEO 
-        title={t('detailsPageTitle')}
-        description={t('detailsDescription', 'Detailed information about this service')}
+        title={t('title', 'Service Details')}
+        description={t('description', 'Detailed information about this service')}
         canonical={`/services/${serviceSlug}`}
         keywords={['service', serviceSlug || '', 'details']}
       />
