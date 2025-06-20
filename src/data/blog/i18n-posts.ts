@@ -4,6 +4,7 @@ import { jwtAuthenticationPost } from "./posts/jwt-authentication";
 import { settingUpLaravelDevelopmentEnvironmentUbuntuPost } from "./posts/setting-up-laravel-development-environment-ubuntu";
 import { dockerUbuntuServerPost } from "./posts/docker-ubuntu-server";
 import { dockerContainerizationBasicsPost } from "./posts/docker-containerization-basics";
+import { dockerNetworkingGuidePost } from "./posts/docker-networking-guide";
 import { oauth2AuthenticationPost } from "./posts/oauth2-authentication";
 import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
 import { sshGuidePost } from "./posts/ssh-guide";
@@ -56,6 +57,7 @@ export const i18nBlogPosts: I18nBlogPost[] = [
   sshGuidePost,
   qemuSetupGuidePost,
   oauth2AuthenticationPost,
+  dockerNetworkingGuidePost,
   dockerContainerizationBasicsPost,
   jwtAuthenticationPost,
   dockerUbuntuServerPost,
