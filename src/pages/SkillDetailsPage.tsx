@@ -25,7 +25,7 @@ const SkillDetailsPage = () => {
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-6">{tDynamic('skills:notFound')}</h1>
           <p className="mb-8">{tDynamic('skills:notFoundDescription')}</p>
-          <Link to="/#skills">
+          <Link to="/skills">
             <Button>
               <ArrowLeft className="mr-2 h-4 w-4" />
               {tDynamic('skills:backToSkills')}
@@ -101,7 +101,7 @@ const SkillDetailsPage = () => {
       </Head>
       
       <div className="mb-8">
-        <Link to="/#skills" className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4">
+        <Link to="/skills" className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />
           {tDynamic('skills:backToSkills')}
         </Link>

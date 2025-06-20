@@ -49,6 +49,10 @@
   "datascience": "Data Science",
   "machinelearning": "Machine Learning",
   "redis": "Redis",
+  "vercel": "Vercel",
+  "microservices": "Microservices",
+  "jwt": "JWT",
+  "authentication": "Autentikasi",
   "notFound": "Keterampilan Tidak Ditemukan",
   "notFoundDescription": "Keterampilan yang Anda cari tidak ada atau telah dipindahkan.",
   "backToSkills": "Kembali ke Keterampilan",
@@ -95,7 +99,11 @@
     "python": "Python adalah bahasa pemrograman tingkat tinggi, ditafsirkan yang dikenal karena keterbacaan dan keserbagunaan, khususnya populer dalam data science, machine learning, dan pengembangan backend.",
     "datascience": "Data Science adalah bidang interdisipliner yang menggunakan metode ilmiah, proses, algoritma, dan sistem untuk mengekstrak pengetahuan dan wawasan dari data terstruktur dan tidak terstruktur.",
     "machinelearning": "Machine Learning adalah subset dari kecerdasan buatan yang berfokus pada membangun sistem yang belajar dari data, mengidentifikasi pola, dan membuat keputusan dengan intervensi manusia yang minimal.",
-    "redis": "Redis adalah penyimpanan struktur data dalam memori open-source yang digunakan sebagai database, cache, broker pesan, dan mesin streaming."
+    "redis": "Redis adalah penyimpanan struktur data dalam memori open-source yang digunakan sebagai database, cache, broker pesan, dan mesin streaming.",
+    "vercel": "Vercel adalah platform cloud untuk pengembang frontend, menyediakan pengalaman pengembang untuk men-deploy secara instan, menskalakan secara otomatis, dan menyajikan konten yang dipersonalisasi secara global.",
+    "microservices": "Arsitektur microservices adalah gaya arsitektur yang menyusun aplikasi sebagai kumpulan layanan yang sangat mudah dikelola dan diuji, terhubung secara longgar, dapat di-deploy secara independen, dan diorganisir berdasarkan kemampuan bisnis.",
+    "jwt": "JSON Web Tokens (JWT) adalah standar terbuka untuk mentransmisikan informasi secara aman antar pihak sebagai objek JSON. Ini umumnya digunakan untuk autentikasi dan pertukaran informasi.",
+    "authentication": "Autentikasi adalah proses memverifikasi identitas pengguna, proses, atau perangkat, sering sebagai prasyarat untuk mengizinkan akses ke sumber daya dalam sistem informasi."
   },
   "experiences": {
     "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun segala hal dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
@@ -129,7 +137,11 @@
     "python": "Saya memiliki pengalaman 5+ tahun dengan Python, mengembangkan pipeline analisis data, model machine learning, dan layanan backend. Saya mahir dengan library seperti NumPy, Pandas, scikit-learn, TensorFlow, dan Flask.",
     "datascience": "Saya memiliki pengalaman 3+ tahun dalam data science, bekerja pada proyek yang melibatkan analisis data, visualisasi, pemodelan statistik, dan machine learning. Saya telah menggunakan alat seperti Python, R, SQL, dan berbagai library visualisasi.",
     "machinelearning": "Saya memiliki pengalaman 2+ tahun mengimplementasikan model machine learning untuk klasifikasi, regresi, clustering, dan sistem rekomendasi. Saya telah bekerja dengan library seperti scikit-learn, TensorFlow, dan PyTorch.",
-    "redis": "Saya memiliki pengalaman 3+ tahun menggunakan Redis untuk caching, penyimpanan sesi, pesan pub/sub, dan sebagai database primer untuk kasus penggunaan tertentu. Saya telah mengimplementasikan Redis dalam aplikasi lalu lintas tinggi untuk meningkatkan kinerja dan mengurangi beban database."
+    "redis": "Saya memiliki pengalaman 3+ tahun menggunakan Redis untuk caching, penyimpanan sesi, pesan pub/sub, dan sebagai database primer untuk kasus penggunaan tertentu. Saya telah mengimplementasikan Redis dalam aplikasi lalu lintas tinggi untuk meningkatkan kinerja dan mengurangi beban database.",
+    "vercel": "Saya memiliki pengalaman 2+ tahun dengan Vercel, men-deploy dan mengelola aplikasi Next.js dan frontend lainnya. Saya telah menggunakan fungsi serverless, konfigurasi lingkungan, dan alur kerja deployment berkelanjutan.",
+    "microservices": "Saya memiliki pengalaman 4+ tahun merancang dan mengimplementasikan arsitektur microservices. Saya telah bekerja dengan service discovery, API gateway, dan komunikasi berbasis event antar layanan.",
+    "jwt": "Saya memiliki pengalaman 4+ tahun mengimplementasikan sistem autentikasi dan otorisasi berbasis JWT dalam aplikasi web. Saya telah bekerja dengan berbagai library JWT dan mengimplementasikan strategi refresh token, kontrol akses berbasis peran, dan penyimpanan token yang aman.",
+    "authentication": "Saya memiliki pengalaman 5+ tahun mengimplementasikan berbagai sistem autentikasi, termasuk JWT, OAuth 2.0, OpenID Connect, dan autentikasi berbasis sesi tradisional. Saya telah membangun alur login yang aman, autentikasi multi-faktor, dan integrasi login sosial."
   },
   "useCases": {
     "react": {
@@ -248,33 +260,33 @@
     },
     "azure": {
       "0": "Hosting aplikasi cloud-native",
-      "1": "Arsitektur serverless dengan Azure Functions",
-      "2": "Manajemen database dengan Azure SQL",
-      "3": "Pipeline CI/CD dengan Azure DevOps"
+      "1": "Komputasi serverless dengan Azure Functions",
+      "2": "Layanan database terkelola",
+      "3": "Integrasi DevOps dengan Azure DevOps"
     },
     "firebase": {
       "0": "Aplikasi database real-time",
-      "1": "Autentikasi dan otorisasi pengguna",
+      "1": "Autentikasi pengguna",
       "2": "Backend serverless dengan Cloud Functions",
-      "3": "Hosting website statis"
+      "3": "Analitik aplikasi mobile"
     },
     "oauth": {
-      "0": "Integrasi login sosial",
-      "1": "Otorisasi API",
-      "2": "Sistem single sign-on (SSO)",
-      "3": "Akses terdelegasi ke sumber daya"
+      "0": "Autentikasi pihak ketiga yang aman",
+      "1": "Integrasi login sosial",
+      "2": "Otorisasi API",
+      "3": "Solusi single sign-on"
     },
     "websecurity": {
-      "0": "Sistem autentikasi yang aman",
-      "1": "Enkripsi dan perlindungan data",
-      "2": "Validasi dan sanitasi input",
-      "3": "Header keamanan dan implementasi CSP"
+      "0": "Perlindungan terhadap kerentanan umum",
+      "1": "Transmisi data yang aman",
+      "2": "Perlindungan data pengguna",
+      "3": "Audit keamanan dan kepatuhan"
     },
     "vue": {
-      "0": "Aplikasi single-page",
-      "1": "Peningkatan progresif halaman yang ada",
-      "2": "Dasbor dan antarmuka interaktif",
-      "3": "Prototyping dan pengembangan cepat"
+      "0": "Aplikasi web progresif",
+      "1": "Aplikasi single-page",
+      "2": "Antarmuka pengguna interaktif",
+      "3": "Arsitektur berbasis komponen"
     },
     "terraform": {
       "0": "Infrastruktur sebagai kode",
@@ -283,8 +295,8 @@
       "3": "Penyediaan infrastruktur otomatis"
     },
     "githubactions": {
-      "0": "Integrasi dan pengujian berkelanjutan",
-      "1": "Deployment otomatis",
+      "0": "Alur kerja integrasi berkelanjutan",
+      "1": "Pengujian dan deployment otomatis",
       "2": "Pemeriksaan kualitas kode",
       "3": "Manajemen rilis"
     },
@@ -292,37 +304,61 @@
       "0": "Aplikasi mobile lintas platform",
       "1": "Pengalaman pengguna seperti native",
       "2": "Berbagi kode antara web dan mobile",
-      "3": "Pengembangan aplikasi mobile yang cepat"
+      "3": "Pengembangan mobile yang cepat"
     },
     "flutter": {
       "0": "Aplikasi mobile lintas platform",
-      "1": "UI yang sangat disesuaikan",
-      "2": "Animasi dan transisi",
-      "3": "Pengembangan MVP dan prototipe"
+      "1": "UI yang indah dengan Material Design",
+      "2": "Animasi berkinerja tinggi",
+      "3": "Akses fitur native"
     },
     "python": {
       "0": "Analisis dan visualisasi data",
-      "1": "Pengembangan model machine learning",
-      "2": "Pengembangan web backend",
-      "3": "Otomatisasi proses dan skripting"
+      "1": "Machine learning dan AI",
+      "2": "Pengembangan web dengan framework",
+      "3": "Otomatisasi dan skrip"
     },
     "datascience": {
-      "0": "Analisis data eksploratori",
-      "1": "Pemodelan prediktif",
-      "2": "Visualisasi data dan pelaporan",
-      "3": "Intelijen bisnis"
+      "0": "Pembersihan dan persiapan data",
+      "1": "Analisis statistik",
+      "2": "Pemodelan prediktif",
+      "3": "Visualisasi data dan pelaporan"
     },
     "machinelearning": {
       "0": "Analitik prediktif",
-      "1": "Pengenalan gambar dan suara",
-      "2": "Pemrosesan bahasa alami",
+      "1": "Pemrosesan bahasa alami",
+      "2": "Computer vision",
       "3": "Sistem rekomendasi"
     },
     "redis": {
-      "0": "Caching dan optimasi kinerja",
-      "1": "Penyimpanan sesi",
-      "2": "Analitik real-time",
-      "3": "Antrian pesan dan pub/sub"
+      "0": "Caching berkinerja tinggi",
+      "1": "Manajemen sesi",
+      "2": "Pesan real-time",
+      "3": "Antrian tugas dan manajemen pekerjaan"
+    },
+    "vercel": {
+      "0": "Deployment aplikasi frontend",
+      "1": "Hosting fungsi serverless",
+      "2": "Deployment preview untuk pull request",
+      "3": "Distribusi CDN global"
+    },
+    "microservices": {
+      "0": "Sistem terdistribusi yang dapat diskalakan",
+      "1": "Deployment layanan independen",
+      "2": "Keberagaman teknologi dalam satu sistem",
+      "3": "Arsitektur aplikasi yang tangguh"
+    },
+    "jwt": {
+      "0": "Autentikasi stateless",
+      "1": "Pertukaran informasi yang aman",
+      "2": "Verifikasi identitas lintas domain",
+      "3": "Otorisasi API"
+    },
+    "authentication": {
+      "0": "Verifikasi identitas pengguna",
+      "1": "Autentikasi multi-faktor",
+      "2": "Implementasi single sign-on",
+      "3": "Sistem kontrol akses"
     }
   }
 } 

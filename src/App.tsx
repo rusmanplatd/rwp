@@ -5,6 +5,7 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
 import { FluidBackground } from "./components/ui/FluidBackground";
 import PreloadChunks from "./components/PreloadChunks";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 // Lazy-loaded components
 const HomePage = React.lazy(() => import("./pages/HomePage"));
@@ -39,6 +40,7 @@ function App() {
           />
           <PreloadChunks />
           <Router>
+            <ScrollToTop />
             <Layout>
               <Suspense fallback={<LoadingFallback />}>
                 <Routes>
