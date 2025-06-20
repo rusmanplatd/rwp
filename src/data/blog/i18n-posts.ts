@@ -4,6 +4,7 @@ import { jwtAuthenticationPost } from "./posts/jwt-authentication";
 import { settingUpLaravelDevelopmentEnvironmentUbuntuPost } from "./posts/setting-up-laravel-development-environment-ubuntu";
 import { dockerUbuntuServerPost } from "./posts/docker-ubuntu-server";
 import { oauth2AuthenticationPost } from "./posts/oauth2-authentication";
+import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
 
 export interface BlogPost {
   id: string;
@@ -44,6 +45,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  qemuSetupGuidePost,
   oauth2AuthenticationPost,
   jwtAuthenticationPost,
   dockerUbuntuServerPost,
