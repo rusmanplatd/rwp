@@ -18,8 +18,8 @@ interface FluidBackgroundProps {
 export function FluidBackground({ 
   className = "",
   waveCount = 3,
-  speed = 0.5,
-  amplitude = 1.0,
+  speed = 0.35,
+  amplitude = 0.75,
   boatCount = 15,
   birdCount = 8
 }: FluidBackgroundProps) {
@@ -61,9 +61,9 @@ export function FluidBackground({
       waves.push(new Wave(
         canvas,
         isDarkTheme,
-        speed * (0.8 + Math.random() * 0.4), // Slightly randomize speed
-        amplitude * (0.7 + Math.random() * 0.6), // Randomize amplitude
-        i / waveCount // Phase offset based on index
+        speed * (0.8 + Math.random() * 0.3),
+        amplitude * (0.7 + Math.random() * 0.5),
+        i / waveCount
       ));
     }
 
@@ -91,14 +91,14 @@ export function FluidBackground({
       const initialOffset = basePosition + randomOffset;
       
       // Vary vertical position based on the wave they're assigned to
-      const verticalVariation = (waveIndex / waves.length) * 0.2 - 0.1; // -10% to +10% variation
+      const verticalVariation = (waveIndex / waves.length) * 0.2 - 0.1;
       
       boats.push(new Boat(
         canvas, 
         isDarkTheme, 
         initialOffset, 
         verticalVariation,
-        waveIndex // Pass the wave index the boat should follow
+        waveIndex
       ));
     }
     
@@ -109,7 +109,7 @@ export function FluidBackground({
     }
     
     // Create jumping fish (5-8 fish)
-    const fishCount = Math.floor(Math.random() * 4) + 5; // 5-8 fish
+    const fishCount = Math.floor(Math.random() * 4) + 5;
     const fishes: Fish[] = [];
     for (let i = 0; i < fishCount; i++) {
       // Stagger jump times
@@ -151,7 +151,7 @@ export function FluidBackground({
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       
       // Update time
-      time += deltaTime * 0.001; // Convert to seconds
+      time += deltaTime * 0.001;
       
       // Draw waves
       waves.forEach(wave => {

@@ -121,11 +121,7 @@
     "encryptionSystem": "Mengimplementasikan enkripsi end-to-end untuk data sensitif dengan kontrol akses terperinci"
   },
   "projectData": {
-    "riskManagement": {
-      "title": "Platform Manajemen Risiko Perusahaan",
-      "description": "Solusi manajemen risiko komprehensif yang membantu organisasi mengidentifikasi, menilai, dan memitigasi risiko di seluruh operasi mereka dengan kemampuan analitik dan pelaporan lanjutan.",
-      "longDescription": "Platform Manajemen Risiko Perusahaan dirancang untuk mengubah cara organisasi mendekati manajemen risiko dengan menyediakan sistem terpusat untuk mengidentifikasi, menilai, memantau, dan memitigasi risiko di semua area operasional.\n\nPlatform ini menampilkan kerangka penilaian risiko canggih yang memungkinkan organisasi menentukan kriteria risiko khusus yang disesuaikan dengan industri dan konteks operasional spesifik mereka. Matriks risiko interaktif 5×5 memberikan visualisasi intuitif tentang tingkat keparahan dan kemungkinan risiko, memungkinkan pemangku kepentingan untuk dengan cepat mengidentifikasi risiko prioritas tinggi yang memerlukan perhatian segera.\n\nKemampuan utama termasuk perencanaan mitigasi terstruktur dengan penugasan dan pelacakan tugas, dashboard eksekutif dengan Indikator Risiko Utama (KRI) real-time, dan alat pelaporan komprehensif yang mendukung persyaratan kepatuhan regulasi di berbagai kerangka kerja (ISO 31000, COSO, SOX, dll.).\n\nArsitektur sistem memprioritaskan keamanan dan skalabilitas, dengan frontend React dan TypeScript yang memberikan pengalaman pengguna yang responsif di berbagai perangkat. Backend Node.js dan Express, ditambah dengan PostgreSQL, memastikan integritas data dan kinerja bahkan dengan kumpulan data besar. Chart.js dan D3.js mendukung visualisasi data lanjutan, sementara integrasi WebSocket memungkinkan kolaborasi dan notifikasi real-time.\n\nPlatform ini telah dirancang dengan masukan ekstensif dari profesional manajemen risiko di berbagai industri, memastikan platform ini mengatasi tantangan dunia nyata dalam manajemen risiko perusahaan sambil tetap fleksibel untuk beradaptasi dengan persyaratan unik setiap organisasi."
-    }
+    "longDescription": "Platform Manajemen Risiko Perusahaan dirancang untuk mengubah cara organisasi mendekati manajemen risiko dengan menyediakan sistem terpusat untuk mengidentifikasi, menilai, memantau, dan memitigasi risiko di semua area operasional.\n\nPlatform ini menampilkan kerangka penilaian risiko canggih yang memungkinkan organisasi menentukan kriteria risiko khusus yang disesuaikan dengan industri dan konteks operasional spesifik mereka. Matriks risiko interaktif 5×5 memberikan visualisasi intuitif tentang tingkat keparahan dan kemungkinan risiko, memungkinkan pemangku kepentingan untuk dengan cepat mengidentifikasi risiko prioritas tinggi yang memerlukan perhatian segera.\n\nKemampuan utama termasuk perencanaan mitigasi terstruktur dengan penugasan dan pelacakan tugas, dashboard eksekutif dengan Indikator Risiko Utama (KRI) real-time, dan alat pelaporan komprehensif yang mendukung persyaratan kepatuhan regulasi di berbagai kerangka kerja (ISO 31000, COSO, SOX, dll.).\n\nArsitektur sistem memprioritaskan keamanan dan skalabilitas, dengan frontend React dan TypeScript yang memberikan pengalaman pengguna yang responsif di berbagai perangkat. Backend Node.js dan Express, ditambah dengan PostgreSQL, memastikan integritas data dan kinerja bahkan dengan kumpulan data besar. Chart.js dan D3.js mendukung visualisasi data lanjutan, sementara integrasi WebSocket memungkinkan kolaborasi dan notifikasi real-time.\n\nPlatform ini telah dirancang dengan masukan ekstensif dari profesional manajemen risiko di berbagai industri, memastikan platform ini mengatasi tantangan dunia nyata dalam manajemen risiko perusahaan sambil tetap fleksibel untuk beradaptasi dengan persyaratan unik setiap organisasi."
   },
   "timelineValues": {
     "threeMonths": "3 bulan",
@@ -159,15 +155,13 @@
   },
   "testimonialsTitle": "Testimoni Klien",
   "testimonialsData": {
-    "riskManagement": {
-      "quote1": "Platform Manajemen Risiko Perusahaan telah mengubah cara kami mengidentifikasi dan memitigasi risiko di seluruh organisasi kami. Dashboard interaktif dan pembaruan real-time telah secara signifikan meningkatkan proses pengambilan keputusan kami.",
-      "author1": "Sarah Johnson",
-      "role1": "Chief Risk Officer",
-      "company1": "Global Financial Services Inc.",
-      "quote2": "Implementasi berjalan lancar dan opsi kustomisasi memungkinkan kami untuk mengadaptasi platform sesuai dengan persyaratan industri spesifik kami. Kerangka kepatuhan sangat berharga untuk pelaporan regulasi kami.",
-      "author2": "Michael Chen",
-      "role2": "VP of Operations",
-      "company2": "Nexus Manufacturing Group"
-    }
+    "quote1": "Platform Manajemen Risiko Perusahaan telah mengubah cara kami mengidentifikasi dan memitigasi risiko di seluruh organisasi kami. Dashboard interaktif dan pembaruan real-time telah secara signifikan meningkatkan proses pengambilan keputusan kami.",
+    "author1": "Sarah Johnson",
+    "role1": "Chief Risk Officer",
+    "company1": "Global Financial Services Inc.",
+    "quote2": "Implementasi berjalan lancar dan opsi kustomisasi memungkinkan kami untuk mengadaptasi platform sesuai dengan persyaratan industri spesifik kami. Kerangka kepatuhan sangat berharga untuk pelaporan regulasi kami.",
+    "author2": "Michael Chen",
+    "role2": "VP of Operations",
+    "company2": "Nexus Manufacturing Group"
   }
 } 

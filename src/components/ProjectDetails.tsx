@@ -18,9 +18,9 @@ export const projects = {
   "1": {
     id: "1",
     slug: "risk-management-app",
-    titleKey: "projects.projectData.riskManagement.title",
-    descriptionKey: "projects.projectData.riskManagement.description",
-    longDescriptionKey: "projects.projectData.riskManagement.longDescription",
+    titleKey: "projects:risk-management-app.title",
+    descriptionKey: "projects:risk-management-app.description",
+    longDescriptionKey: "projects:projectData.longDescription",
     screenshots: [
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop",
@@ -29,62 +29,62 @@ export const projects = {
       "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?q=80&w=1000&auto=format&fit=crop"
     ],
     screenshotCaptions: [
-      "projects.captions.riskDashboard",
-      "projects.captions.riskMatrix",
-      "projects.captions.mitigationPlanning",
-      "projects.captions.reportGeneration",
-      "projects.captions.complianceFramework"
+      "projects:captions.riskDashboard",
+      "projects:captions.riskMatrix",
+      "projects:captions.mitigationPlanning",
+      "projects:captions.reportGeneration",
+      "projects:captions.complianceFramework"
     ],
-    tags: ["skills.react", "skills.typescript", "skills.nodejs", "skills.postgresql", "projects.tags.chartjs", "skills.express", "projects.tags.redis"],
+    tags: ["skills:react", "skills:typescript", "skills:nodejs", "skills:postgresql", "projects:tags.chartjs", "skills:express", "projects:tags.redis"],
     links: {
       github: "https://github.com/username/risk-management-platform",
       live: "https://enterprise-risk-platform-demo.com"
     },
     features: [
-      "projects.featureItems.riskAssessment",
-      "projects.featureItems.riskMatrix",
-      "projects.featureItems.mitigationPlans",
-      "projects.featureItems.riskDashboard",
-      "projects.featureItems.reportGeneration",
-      "projects.featureItems.userRoles",
-      "projects.featureItems.auditTrail",
-      "projects.featureItems.riskCategories",
-      "projects.featureItems.notificationSystem",
-      "projects.featureItems.documentManagement"
+      "projects:featureItems.riskAssessment",
+      "projects:featureItems.riskMatrix",
+      "projects:featureItems.mitigationPlans",
+      "projects:featureItems.riskDashboard",
+      "projects:featureItems.reportGeneration",
+      "projects:featureItems.userRoles",
+      "projects:featureItems.auditTrail",
+      "projects:featureItems.riskCategories",
+      "projects:featureItems.notificationSystem",
+      "projects:featureItems.documentManagement"
     ],
     techStack: {
-      frontend: ["skills.react", "skills.typescript", "skills.tailwindcss", "projects.tags.chartjs", "projects.tags.jest", "projects.tags.cypress"],
-      backend: ["skills.nodejs", "skills.express", "skills.postgresql", "projects.tags.redis"],
-      deployment: ["skills.docker", "skills.aws", "skills.cicd"]
+      frontend: ["skills:react", "skills:typescript", "skills:tailwindcss", "projects:tags.chartjs", "projects:tags.jest", "projects:tags.cypress"],
+      backend: ["skills:nodejs", "skills:express", "skills:postgresql", "projects:tags.redis"],
+      deployment: ["skills:docker", "skills:aws", "skills:cicd"]
     },
-    timelineKey: "projects.timelineValues.sixMonths",
-    teamKey: "projects.teamValues.fullTeam",
+    timelineKey: "projects:timelineValues.sixMonths",
+    teamKey: "projects:teamValues.fullTeam",
     challenges: [
-      "projects.challengeItems.dataVisualization",
-      "projects.challengeItems.complexFiltering",
-      "projects.challengeItems.realTimeUpdates",
-      "projects.challengeItems.regulatoryCompliance",
-      "projects.challengeItems.dataSecurity"
+      "projects:challengeItems.dataVisualization",
+      "projects:challengeItems.complexFiltering",
+      "projects:challengeItems.realTimeUpdates",
+      "projects:challengeItems.regulatoryCompliance",
+      "projects:challengeItems.dataSecurity"
     ],
     solutions: [
-      "projects.solutionItems.customDashboards",
-      "projects.solutionItems.advancedFilters",
-      "projects.solutionItems.websocketUpdates",
-      "projects.solutionItems.complianceFramework",
-      "projects.solutionItems.encryptionSystem"
+      "projects:solutionItems.customDashboards",
+      "projects:solutionItems.advancedFilters",
+      "projects:solutionItems.websocketUpdates",
+      "projects:solutionItems.complianceFramework",
+      "projects:solutionItems.encryptionSystem"
     ],
     testimonials: [
       {
-        quoteKey: "projects.testimonialsData.riskManagement.quote1",
-        authorKey: "projects.testimonialsData.riskManagement.author1",
-        roleKey: "projects.testimonialsData.riskManagement.role1",
-        companyKey: "projects.testimonialsData.riskManagement.company1"
+        quoteKey: "projects:testimonialsData.quote1",
+        authorKey: "projects:testimonialsData.author1",
+        roleKey: "projects:testimonialsData.role1",
+        companyKey: "projects:testimonialsData.company1"
       },
       {
-        quoteKey: "projects.testimonialsData.riskManagement.quote2",
-        authorKey: "projects.testimonialsData.riskManagement.author2",
-        roleKey: "projects.testimonialsData.riskManagement.role2",
-        companyKey: "projects.testimonialsData.riskManagement.company2"
+        quoteKey: "projects:testimonialsData.quote2",
+        authorKey: "projects:testimonialsData.author2",
+        roleKey: "projects:testimonialsData.role2",
+        companyKey: "projects:testimonialsData.company2"
       }
     ]
   }

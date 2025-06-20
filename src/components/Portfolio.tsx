@@ -36,7 +36,7 @@ const projectPreviews = {
   "1": {
     slug: "risk-management-app",
     screenshot: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
-    tags: ["skills.react", "skills.typescript", "skills.postgresql", "projects.tags.chartjs", "projects.tags.redis", "skills.aws"]
+    tags: ["skills:react", "skills:typescript", "skills:postgresql", "projects:tags.chartjs", "projects:tags.redis", "skills:aws"]
   }
 };
 

@@ -29,7 +29,7 @@ function App() {
       <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
         <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
           <FluidBackground 
-            waveCount={6} 
+            waveCount={4} 
             speed={0.3} 
             amplitude={0.9}
             boatCount={20}

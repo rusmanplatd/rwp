@@ -121,11 +121,7 @@
     "encryptionSystem": "Implemented end-to-end encryption for sensitive data with granular access controls"
   },
   "projectData": {
-    "riskManagement": {
-      "title": "Enterprise Risk Management Platform",
-      "description": "A comprehensive risk management solution that helps organizations identify, assess, and mitigate risks across their operations with advanced analytics and reporting capabilities.",
-      "longDescription": "The Enterprise Risk Management Platform is designed to transform how organizations approach risk management by providing a centralized system for identifying, assessing, monitoring, and mitigating risks across all operational areas.\n\nThe platform features a sophisticated risk assessment framework that allows organizations to define custom risk criteria tailored to their specific industry and operational context. The interactive 5×5 risk matrix provides an intuitive visualization of risk severity and likelihood, enabling stakeholders to quickly identify high-priority risks requiring immediate attention.\n\nKey capabilities include structured mitigation planning with task assignment and tracking, executive dashboards with real-time Key Risk Indicators (KRIs), and comprehensive reporting tools that support regulatory compliance requirements across multiple frameworks (ISO 31000, COSO, SOX, etc.).\n\nThe system architecture prioritizes security and scalability, with a React and TypeScript frontend providing a responsive user experience across devices. The Node.js and Express backend, coupled with PostgreSQL, ensures data integrity and performance even with large datasets. Chart.js and D3.js power the advanced data visualizations, while WebSocket integration enables real-time collaboration and notifications.\n\nThe platform has been designed with extensive input from risk management professionals across industries, ensuring it addresses real-world challenges in enterprise risk management while remaining flexible enough to adapt to each organization's unique requirements."
-    }
+    "longDescription": "The Enterprise Risk Management Platform is designed to transform how organizations approach risk management by providing a centralized system for identifying, assessing, monitoring, and mitigating risks across all operational areas.\n\nThe platform features a sophisticated risk assessment framework that allows organizations to define custom risk criteria tailored to their specific industry and operational context. The interactive 5×5 risk matrix provides an intuitive visualization of risk severity and likelihood, enabling stakeholders to quickly identify high-priority risks requiring immediate attention.\n\nKey capabilities include structured mitigation planning with task assignment and tracking, executive dashboards with real-time Key Risk Indicators (KRIs), and comprehensive reporting tools that support regulatory compliance requirements across multiple frameworks (ISO 31000, COSO, SOX, etc.).\n\nThe system architecture prioritizes security and scalability, with a React and TypeScript frontend providing a responsive user experience across devices. The Node.js and Express backend, coupled with PostgreSQL, ensures data integrity and performance even with large datasets. Chart.js and D3.js power the advanced data visualizations, while WebSocket integration enables real-time collaboration and notifications.\n\nThe platform has been designed with extensive input from risk management professionals across industries, ensuring it addresses real-world challenges in enterprise risk management while remaining flexible enough to adapt to each organization's unique requirements."
   },
   "timelineValues": {
     "threeMonths": "3 months",
@@ -159,15 +155,13 @@
   },
   "testimonialsTitle": "Client Testimonials",
   "testimonialsData": {
-    "riskManagement": {
-      "quote1": "The Enterprise Risk Management Platform has transformed how we identify and mitigate risks across our organization. The interactive dashboards and real-time updates have significantly improved our decision-making process.",
-      "author1": "Sarah Johnson",
-      "role1": "Chief Risk Officer",
-      "company1": "Global Financial Services Inc.",
-      "quote2": "Implementation was smooth and the customization options allowed us to adapt the platform to our specific industry requirements. The compliance framework has been invaluable for our regulatory reporting.",
-      "author2": "Michael Chen",
-      "role2": "VP of Operations",
-      "company2": "Nexus Manufacturing Group"
-    }
+    "quote1": "The Enterprise Risk Management Platform has transformed how we identify and mitigate risks across our organization. The interactive dashboards and real-time updates have significantly improved our decision-making process.",
+    "author1": "Sarah Johnson",
+    "role1": "Chief Risk Officer",
+    "company1": "Global Financial Services Inc.",
+    "quote2": "Implementation was smooth and the customization options allowed us to adapt the platform to our specific industry requirements. The compliance framework has been invaluable for our regulatory reporting.",
+    "author2": "Michael Chen",
+    "role2": "VP of Operations",
+    "company2": "Nexus Manufacturing Group"
   }
 } 
