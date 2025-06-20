@@ -3,6 +3,7 @@ import { golangCrudRestApiTutorialPost } from "./posts/golang-crud-rest-api-tuto
 import { jwtAuthenticationPost } from "./posts/jwt-authentication";
 import { settingUpLaravelDevelopmentEnvironmentUbuntuPost } from "./posts/setting-up-laravel-development-environment-ubuntu";
 import { dockerUbuntuServerPost } from "./posts/docker-ubuntu-server";
+import { dockerContainerizationBasicsPost } from "./posts/docker-containerization-basics";
 import { oauth2AuthenticationPost } from "./posts/oauth2-authentication";
 import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
 import { sshGuidePost } from "./posts/ssh-guide";
@@ -55,6 +56,7 @@ export const i18nBlogPosts: I18nBlogPost[] = [
   sshGuidePost,
   qemuSetupGuidePost,
   oauth2AuthenticationPost,
+  dockerContainerizationBasicsPost,
   jwtAuthenticationPost,
   dockerUbuntuServerPost,
   golangCrudRestApiTutorialPost,
