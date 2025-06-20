@@ -53,6 +53,15 @@
   "microservices": "Microservices",
   "jwt": "JWT",
   "authentication": "Authentication",
+  "crud": "CRUD",
+  "elasticsearch": "Elasticsearch",
+  "graphdatabases": "Graph Databases",
+  "javascript": "JavaScript",
+  "laravel": "Laravel",
+  "mysql": "MySQL",
+  "nginx": "Nginx",
+  "php": "PHP",
+  "svelte": "Svelte",
   "notFound": "Skill Not Found",
   "notFoundDescription": "The skill you're looking for doesn't exist or has been moved.",
   "backToSkills": "Back to Skills",
@@ -103,7 +112,16 @@
     "vercel": "Vercel is a cloud platform for frontend developers, providing the developer experience to deploy instantly, scale automatically, and serve personalized content globally.",
     "microservices": "Microservices architecture is an architectural style that structures an application as a collection of services that are highly maintainable and testable, loosely coupled, independently deployable, and organized around business capabilities.",
     "jwt": "JSON Web Tokens (JWT) is an open standard for securely transmitting information between parties as a JSON object. It's commonly used for authentication and information exchange.",
-    "authentication": "Authentication is the process of verifying the identity of a user, process, or device, often as a prerequisite to allowing access to resources in an information system."
+    "authentication": "Authentication is the process of verifying the identity of a user, process, or device, often as a prerequisite to allowing access to resources in an information system.",
+    "crud": "CRUD stands for Create, Read, Update, and Delete, which are the four basic operations of persistent storage. It forms the foundation for most data manipulation interfaces and applications.",
+    "elasticsearch": "Elasticsearch is a distributed, RESTful search and analytics engine capable of addressing a growing number of use cases. It centrally stores your data for lightning fast search, fine‑tuned relevancy, and powerful analytics.",
+    "graphdatabases": "Graph databases are designed to store and navigate relationships between data points. They excel at managing highly connected data and complex queries, making them ideal for social networks, recommendation engines, and fraud detection.",
+    "javascript": "JavaScript is a high-level, interpreted programming language that conforms to the ECMAScript specification. It's a core technology of the World Wide Web, enabling interactive web pages and is an essential part of web applications.",
+    "laravel": "Laravel is a free, open-source PHP web framework intended for the development of web applications following the model–view–controller architectural pattern. It features a modular packaging system with a dedicated dependency manager.",
+    "mysql": "MySQL is an open-source relational database management system. Its name is a combination of 'My', the name of co-founder Michael Widenius's daughter, and 'SQL', the abbreviation for Structured Query Language.",
+    "nginx": "Nginx is a web server that can also be used as a reverse proxy, load balancer, mail proxy and HTTP cache. It's known for its high performance, stability, rich feature set, simple configuration, and low resource consumption.",
+    "php": "PHP is a popular general-purpose scripting language especially suited for web development. It's fast, flexible, and pragmatic, powering everything from blogs to the most popular websites in the world.",
+    "svelte": "Svelte is a radical new approach to building user interfaces. Whereas traditional frameworks like React and Vue do the bulk of their work in the browser, Svelte shifts that work into a compile step that happens when you build your app."
   },
   "experiences": {
     "react": "I've been using React for over 5 years, building everything from small components to large-scale applications. I'm experienced with hooks, context, and modern React patterns.",
@@ -141,7 +159,16 @@
     "vercel": "I have 2+ years of experience with Vercel, deploying and managing Next.js and other frontend applications. I've utilized serverless functions, environment configuration, and continuous deployment workflows.",
     "microservices": "I have 4+ years of experience designing and implementing microservices architectures. I've worked with service discovery, API gateways, and event-driven communication between services.",
     "jwt": "I have 4+ years of experience implementing JWT-based authentication and authorization systems in web applications. I've worked with various JWT libraries and implemented token refresh strategies, role-based access control, and secure token storage.",
-    "authentication": "I have 5+ years of experience implementing various authentication systems, including JWT, OAuth 2.0, OpenID Connect, and traditional session-based authentication. I've built secure login flows, multi-factor authentication, and social login integrations."
+    "authentication": "I have 5+ years of experience implementing various authentication systems, including JWT, OAuth 2.0, OpenID Connect, and traditional session-based authentication. I've built secure login flows, multi-factor authentication, and social login integrations.",
+    "crud": "I have 6+ years of experience implementing CRUD operations across various applications and frameworks. I've designed intuitive interfaces for data manipulation and optimized database interactions for performance.",
+    "elasticsearch": "I have 3+ years of experience with Elasticsearch, implementing search functionality, log aggregation, and analytics dashboards. I've worked with complex query DSL, mappings optimization, and cluster management.",
+    "graphdatabases": "I have 2+ years of experience with graph databases like Neo4j and Amazon Neptune. I've designed graph data models, implemented complex traversal queries, and built recommendation systems using graph algorithms.",
+    "javascript": "I have 7+ years of experience with JavaScript, building web applications, single-page applications, and server-side applications. I'm proficient with modern JavaScript features, asynchronous programming patterns, and popular frameworks.",
+    "laravel": "I have 4+ years of experience with Laravel, building web applications, RESTful APIs, and content management systems. I've utilized Laravel's ecosystem including Eloquent ORM, Blade templating, and Laravel Mix.",
+    "mysql": "I have 6+ years of experience with MySQL, designing normalized database schemas, optimizing queries, and implementing replication strategies. I'm familiar with performance tuning, indexing strategies, and database administration.",
+    "nginx": "I have 5+ years of experience configuring and managing Nginx servers for web applications, API services, and static sites. I've implemented load balancing, reverse proxy configurations, SSL termination, and caching strategies.",
+    "php": "I have 5+ years of experience with PHP, building web applications, content management systems, and e-commerce platforms. I'm proficient with modern PHP practices, composer package management, and popular frameworks like Laravel and Symfony.",
+    "svelte": "I have 1+ year of experience with Svelte, building reactive web applications with its unique compile-time approach. I've worked with Svelte stores for state management and SvelteKit for full-stack applications."
   },
   "useCases": {
     "react": {
@@ -200,9 +227,9 @@
     },
     "mongodb": {
       "0": "Document-based data storage",
-      "1": "Scalable database solutions",
-      "2": "Real-time analytics",
-      "3": "Content management systems"
+      "1": "Rapid prototyping",
+      "2": "Content management systems",
+      "3": "Real-time analytics"
     },
     "restApi": {
       "0": "Web service integration",
@@ -211,154 +238,208 @@
       "3": "Third-party API integration"
     },
     "graphql": {
-      "0": "Flexible data fetching",
-      "1": "Reducing over-fetching and under-fetching",
-      "2": "Single endpoint APIs",
+      "0": "Flexible API queries",
+      "1": "Reducing over-fetching of data",
+      "2": "Single endpoint for multiple resources",
       "3": "Real-time data with subscriptions"
     },
     "git": {
-      "0": "Version control for code and assets",
-      "1": "Collaborative software development",
-      "2": "Feature branching and release management",
-      "3": "Code review workflows"
+      "0": "Version control",
+      "1": "Collaborative development",
+      "2": "Feature branching",
+      "3": "Release management"
     },
     "cicd": {
-      "0": "Automated testing and validation",
-      "1": "Continuous integration of code changes",
-      "2": "Automated deployment to staging and production",
-      "3": "Infrastructure as code"
+      "0": "Automated testing",
+      "1": "Continuous integration",
+      "2": "Automated deployment",
+      "3": "Release management"
     },
     "aws": {
       "0": "Scalable cloud infrastructure",
       "1": "Serverless applications",
       "2": "Managed database services",
-      "3": "Content delivery networks"
+      "3": "Global content delivery"
     },
     "testing": {
-      "0": "Ensuring code quality and reliability",
-      "1": "Preventing regressions",
-      "2": "Test-driven development",
-      "3": "Automated testing in CI/CD pipelines"
+      "0": "Unit testing",
+      "1": "Integration testing",
+      "2": "End-to-end testing",
+      "3": "Test-driven development"
     },
     "agile": {
-      "0": "Iterative software development",
-      "1": "Adaptive planning and continuous improvement",
-      "2": "Cross-functional team collaboration",
-      "3": "Responding to change over following a plan"
+      "0": "Iterative development",
+      "1": "Sprint planning",
+      "2": "Continuous improvement",
+      "3": "Cross-functional collaboration"
     },
     "devops": {
       "0": "Infrastructure automation",
-      "1": "Continuous delivery",
+      "1": "Continuous deployment",
       "2": "Monitoring and observability",
-      "3": "Incident response and management"
+      "3": "Incident response"
     },
     "server": {
-      "0": "Web application hosting",
+      "0": "Web hosting",
       "1": "API services",
-      "2": "Database management",
-      "3": "File storage and distribution"
+      "2": "Database servers",
+      "3": "Application servers"
     },
     "azure": {
-      "0": "Cloud-native application hosting",
-      "1": "Serverless computing with Azure Functions",
-      "2": "Managed database services",
-      "3": "DevOps integration with Azure DevOps"
+      "0": "Cloud-native applications",
+      "1": "Serverless functions",
+      "2": "Managed Kubernetes services",
+      "3": "DevOps pipelines"
     },
     "firebase": {
-      "0": "Real-time database applications",
-      "1": "User authentication",
-      "2": "Serverless backend with Cloud Functions",
-      "3": "Mobile app analytics"
+      "0": "Real-time databases",
+      "1": "Authentication services",
+      "2": "Serverless functions",
+      "3": "Mobile app backends"
     },
     "oauth": {
-      "0": "Secure third-party authentication",
-      "1": "Social login integration",
-      "2": "API authorization",
-      "3": "Single sign-on solutions"
+      "0": "Social login integration",
+      "1": "API authorization",
+      "2": "Single sign-on",
+      "3": "Delegated access"
     },
     "websecurity": {
-      "0": "Protecting against common vulnerabilities",
-      "1": "Secure data transmission",
-      "2": "User data protection",
-      "3": "Security auditing and compliance"
+      "0": "Cross-site scripting prevention",
+      "1": "SQL injection protection",
+      "2": "Authentication systems",
+      "3": "Data encryption"
     },
     "vue": {
       "0": "Progressive web applications",
-      "1": "Single-page applications",
-      "2": "Interactive user interfaces",
-      "3": "Component-based architecture"
+      "1": "Interactive dashboards",
+      "2": "Single-page applications",
+      "3": "Component-based UIs"
     },
     "terraform": {
       "0": "Infrastructure as code",
       "1": "Multi-cloud deployments",
-      "2": "Environment consistency",
-      "3": "Automated infrastructure provisioning"
+      "2": "Environment provisioning",
+      "3": "Resource management"
     },
     "githubactions": {
-      "0": "Continuous integration workflows",
-      "1": "Automated testing and deployment",
-      "2": "Code quality checks",
-      "3": "Release management"
+      "0": "Automated testing",
+      "1": "Continuous integration",
+      "2": "Automated deployment",
+      "3": "Code quality checks"
     },
     "reactnative": {
-      "0": "Cross-platform mobile applications",
-      "1": "Native-like user experiences",
-      "2": "Code sharing between web and mobile",
-      "3": "Rapid mobile development"
+      "0": "Cross-platform mobile apps",
+      "1": "Native-like mobile experiences",
+      "2": "Code sharing between platforms",
+      "3": "App store deployments"
     },
     "flutter": {
-      "0": "Cross-platform mobile applications",
-      "1": "Beautiful UI with Material Design",
-      "2": "High-performance animations",
-      "3": "Native feature access"
+      "0": "Cross-platform mobile apps",
+      "1": "Beautiful UI animations",
+      "2": "Material Design implementation",
+      "3": "Native performance"
     },
     "python": {
-      "0": "Data analysis and visualization",
-      "1": "Machine learning and AI",
-      "2": "Web development with frameworks",
-      "3": "Automation and scripting"
+      "0": "Data analysis",
+      "1": "Web development",
+      "2": "Automation scripts",
+      "3": "Machine learning"
     },
     "datascience": {
-      "0": "Data cleaning and preparation",
-      "1": "Statistical analysis",
-      "2": "Predictive modeling",
-      "3": "Data visualization and reporting"
+      "0": "Predictive analytics",
+      "1": "Data visualization",
+      "2": "Statistical modeling",
+      "3": "Business intelligence"
     },
     "machinelearning": {
-      "0": "Predictive analytics",
+      "0": "Predictive models",
       "1": "Natural language processing",
-      "2": "Computer vision",
+      "2": "Image recognition",
       "3": "Recommendation systems"
     },
     "redis": {
       "0": "High-performance caching",
       "1": "Session management",
-      "2": "Real-time messaging",
-      "3": "Task queues and job management"
+      "2": "Real-time analytics",
+      "3": "Message brokering"
     },
     "vercel": {
-      "0": "Frontend application deployment",
-      "1": "Serverless function hosting",
-      "2": "Preview deployments for pull requests",
-      "3": "Global CDN distribution"
+      "0": "Frontend deployment",
+      "1": "Serverless functions",
+      "2": "Preview deployments",
+      "3": "Global edge network"
     },
     "microservices": {
-      "0": "Scalable distributed systems",
+      "0": "Scalable system architecture",
       "1": "Independent service deployment",
-      "2": "Technology diversity in a single system",
-      "3": "Resilient application architecture"
+      "2": "Technology diversity",
+      "3": "Resilient applications"
     },
     "jwt": {
       "0": "Stateless authentication",
-      "1": "Secure information exchange",
-      "2": "Cross-domain identity verification",
-      "3": "API authorization"
+      "1": "API authorization",
+      "2": "Secure information exchange",
+      "3": "Single sign-on implementation"
     },
     "authentication": {
       "0": "User identity verification",
       "1": "Multi-factor authentication",
-      "2": "Single sign-on implementation",
-      "3": "Access control systems"
+      "2": "Single sign-on systems",
+      "3": "OAuth integration"
+    },
+    "crud": {
+      "0": "Data management interfaces",
+      "1": "Admin dashboards",
+      "2": "User content management",
+      "3": "Inventory systems"
+    },
+    "elasticsearch": {
+      "0": "Full-text search",
+      "1": "Log aggregation",
+      "2": "Analytics dashboards",
+      "3": "Real-time data insights"
+    },
+    "graphdatabases": {
+      "0": "Social networks",
+      "1": "Recommendation engines",
+      "2": "Fraud detection",
+      "3": "Knowledge graphs"
+    },
+    "javascript": {
+      "0": "Dynamic web applications",
+      "1": "Frontend interactivity",
+      "2": "Server-side development",
+      "3": "Cross-platform applications"
+    },
+    "laravel": {
+      "0": "Web application development",
+      "1": "Content management systems",
+      "2": "RESTful APIs",
+      "3": "E-commerce platforms"
+    },
+    "mysql": {
+      "0": "Transactional databases",
+      "1": "Content management systems",
+      "2": "E-commerce platforms",
+      "3": "User management systems"
+    },
+    "nginx": {
+      "0": "Web servers",
+      "1": "Reverse proxies",
+      "2": "Load balancing",
+      "3": "API gateways"
+    },
+    "php": {
+      "0": "Dynamic websites",
+      "1": "Content management systems",
+      "2": "E-commerce platforms",
+      "3": "API development"
+    },
+    "svelte": {
+      "0": "Highly interactive UIs",
+      "1": "Lightweight web applications",
+      "2": "Data visualization dashboards",
+      "3": "Progressive web apps"
     }
   }
 } 

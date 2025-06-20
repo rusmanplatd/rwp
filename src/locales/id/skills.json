@@ -53,6 +53,15 @@
   "microservices": "Microservices",
   "jwt": "JWT",
   "authentication": "Autentikasi",
+  "crud": "CRUD",
+  "elasticsearch": "Elasticsearch",
+  "graphdatabases": "Basis Data Graf",
+  "javascript": "JavaScript",
+  "laravel": "Laravel",
+  "mysql": "MySQL",
+  "nginx": "Nginx",
+  "php": "PHP",
+  "svelte": "Svelte",
   "notFound": "Keterampilan Tidak Ditemukan",
   "notFoundDescription": "Keterampilan yang Anda cari tidak ada atau telah dipindahkan.",
   "backToSkills": "Kembali ke Keterampilan",
@@ -103,45 +112,63 @@
     "vercel": "Vercel adalah platform cloud untuk pengembang frontend, menyediakan pengalaman pengembang untuk men-deploy secara instan, menskalakan secara otomatis, dan menyajikan konten yang dipersonalisasi secara global.",
     "microservices": "Arsitektur microservices adalah gaya arsitektur yang menyusun aplikasi sebagai kumpulan layanan yang sangat mudah dikelola dan diuji, terhubung secara longgar, dapat di-deploy secara independen, dan diorganisir berdasarkan kemampuan bisnis.",
     "jwt": "JSON Web Tokens (JWT) adalah standar terbuka untuk mentransmisikan informasi secara aman antar pihak sebagai objek JSON. Ini umumnya digunakan untuk autentikasi dan pertukaran informasi.",
-    "authentication": "Autentikasi adalah proses memverifikasi identitas pengguna, proses, atau perangkat, sering sebagai prasyarat untuk mengizinkan akses ke sumber daya dalam sistem informasi."
+    "authentication": "Autentikasi adalah proses memverifikasi identitas pengguna, proses, atau perangkat, sering sebagai prasyarat untuk mengizinkan akses ke sumber daya dalam sistem informasi.",
+    "crud": "CRUD adalah singkatan dari Create, Read, Update, dan Delete, yang merupakan empat operasi dasar penyimpanan persisten. Ini membentuk dasar untuk sebagian besar antarmuka dan aplikasi manipulasi data.",
+    "elasticsearch": "Elasticsearch adalah mesin pencari dan analitik terdistribusi berbasis RESTful yang mampu menangani berbagai kasus penggunaan. Ini menyimpan data Anda secara terpusat untuk pencarian yang sangat cepat, relevansi yang disesuaikan, dan analitik yang kuat.",
+    "graphdatabases": "Basis data graf dirancang untuk menyimpan dan menavigasi hubungan antar titik data. Basis data ini unggul dalam mengelola data yang sangat terhubung dan kueri kompleks, menjadikannya ideal untuk jejaring sosial, mesin rekomendasi, dan deteksi penipuan.",
+    "javascript": "JavaScript adalah bahasa pemrograman tingkat tinggi, ditafsirkan yang sesuai dengan spesifikasi ECMAScript. Ini adalah teknologi inti dari World Wide Web, memungkinkan halaman web interaktif dan merupakan bagian penting dari aplikasi web.",
+    "laravel": "Laravel adalah framework web PHP open-source gratis yang ditujukan untuk pengembangan aplikasi web mengikuti pola arsitektur model-view-controller. Ini memiliki sistem pengemasan modular dengan pengelola dependensi khusus.",
+    "mysql": "MySQL adalah sistem manajemen basis data relasional open-source. Namanya adalah kombinasi dari 'My', nama putri pendiri bersama Michael Widenius, dan 'SQL', singkatan dari Structured Query Language.",
+    "nginx": "Nginx adalah server web yang juga dapat digunakan sebagai reverse proxy, load balancer, proxy email, dan cache HTTP. Ini dikenal karena kinerja tinggi, stabilitas, fitur yang kaya, konfigurasi sederhana, dan konsumsi sumber daya yang rendah.",
+    "php": "PHP adalah bahasa skrip tujuan umum yang populer terutama cocok untuk pengembangan web. Ini cepat, fleksibel, dan pragmatis, menggerakkan segala hal mulai dari blog hingga situs web paling populer di dunia.",
+    "svelte": "Svelte adalah pendekatan baru yang radikal untuk membangun antarmuka pengguna. Sedangkan framework tradisional seperti React dan Vue melakukan sebagian besar pekerjaan mereka di browser, Svelte mengalihkan pekerjaan itu ke langkah kompilasi yang terjadi ketika Anda membangun aplikasi Anda."
   },
   "experiences": {
-    "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun segala hal dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
-    "typescript": "Saya telah menggunakan TypeScript dalam produksi selama lebih dari 4 tahun, mengimplementasikan sistem tipe yang kompleks dan mengintegrasikan dengan berbagai library dan framework.",
-    "docker": "Saya memiliki pengalaman 4+ tahun dengan Docker, mengontainerisasi aplikasi, membuat build multi-stage, dan mengorkestrasi kontainer dengan Docker Compose. Saya telah mengimplementasikan pipeline CI/CD dengan Docker untuk berbagai proyek.",
-    "containers": "Saya memiliki pengalaman 4+ tahun bekerja dengan teknologi kontainer, terutama Docker dan platform orkestrasi kontainer seperti Kubernetes. Saya telah mengontainerisasi berbagai aplikasi, mengoptimalkan image kontainer, dan mengimplementasikan pipeline CI/CD untuk deployment terkontainerisasi.",
-    "kubernetes": "Saya memiliki pengalaman 3+ tahun dengan Kubernetes, men-deploy dan mengelola aplikasi dalam kontainer pada skala besar. Saya telah bekerja dengan Helm charts, operator kustom, dan mengimplementasikan pipeline CI/CD untuk deployment Kubernetes.",
-    "nodejs": "Saya memiliki pengalaman 6+ tahun dengan Node.js, membangun layanan backend yang dapat diskalakan, API, dan aplikasi full-stack. Saya mahir dengan ekosistem Node.js, pola pemrograman asinkron, dan optimasi kinerja.",
-    "express": "Saya memiliki pengalaman 5+ tahun dengan Express, membuat API RESTful, middleware, dan aplikasi yang dirender server. Saya telah membangun layanan kelas produksi dengan penanganan kesalahan, validasi, dan langkah-langkah keamanan yang tepat.",
-    "go": "Saya memiliki pengalaman 3+ tahun dengan Go, membangun microservices berkinerja tinggi, alat CLI, dan aplikasi backend. Saya familiar dengan model konkurensi Go, library standar, dan framework umum.",
-    "postgresql": "Saya memiliki pengalaman 5+ tahun dengan PostgreSQL, merancang skema database, mengoptimalkan query, dan mengimplementasikan model data kompleks. Saya familiar dengan fitur lanjutan seperti dukungan JSON, pencarian teks lengkap, dan trigger.",
-    "mongodb": "Saya memiliki pengalaman 4+ tahun dengan MongoDB, merancang skema dokumen, mengimplementasikan pipeline agregasi, dan mengoptimalkan kinerja. Saya telah bekerja dengan MongoDB Atlas dan mengimplementasikan strategi migrasi data.",
-    "restApi": "Saya memiliki pengalaman 6+ tahun merancang dan mengimplementasikan API RESTful, mengikuti praktik terbaik untuk pemodelan sumber daya, versioning, dan dokumentasi. Saya telah membangun API dengan berbagai framework dan bahasa.",
-    "graphql": "Saya memiliki pengalaman 3+ tahun dengan GraphQL, membangun API schema-first dengan resolver, directive kustom, dan integrasi dengan berbagai sumber data. Saya telah mengimplementasikan strategi autentikasi, otorisasi, dan caching.",
-    "git": "Saya memiliki pengalaman 7+ tahun dengan Git, mengelola alur kerja kompleks, strategi branching, dan pengembangan kolaboratif. Saya mahir dengan fitur Git lanjutan seperti rebasing, cherry-picking, dan hooks.",
-    "cicd": "Saya memiliki pengalaman 4+ tahun mengimplementasikan pipeline CI/CD menggunakan GitHub Actions, GitLab CI, dan Jenkins. Saya telah mengotomatisasi proses pengujian, build, dan deployment untuk berbagai aplikasi.",
-    "aws": "Saya memiliki pengalaman 4+ tahun dengan AWS, merancang dan men-deploy solusi cloud yang dapat diskalakan menggunakan layanan seperti EC2, Lambda, S3, DynamoDB, dan CloudFormation. Saya telah mengimplementasikan arsitektur serverless dan infrastruktur sebagai kode.",
-    "testing": "Saya memiliki pengalaman 5+ tahun dengan berbagai metodologi pengujian, termasuk unit testing, integration testing, dan end-to-end testing. Saya mahir dengan framework pengujian seperti Jest, React Testing Library, dan Cypress.",
-    "agile": "Saya memiliki pengalaman 5+ tahun bekerja di lingkungan Agile, berpartisipasi dalam upacara Scrum, dan berkolaborasi dengan tim lintas fungsi. Saya telah menggunakan alat seperti Jira dan Trello untuk perencanaan sprint dan manajemen backlog.",
-    "devops": "Saya memiliki pengalaman 4+ tahun dengan praktik DevOps, mengimplementasikan infrastruktur sebagai kode, deployment otomatis, dan solusi pemantauan. Saya telah bekerja dengan kontainerisasi, orkestrasi, dan pipeline CI/CD.",
-    "server": "Saya memiliki pengalaman 6+ tahun mengonfigurasi dan mengelola berbagai jenis server, termasuk server web (Nginx, Apache), server aplikasi, dan server database. Saya mahir dengan konfigurasi server, penyetelan kinerja, dan penguatan keamanan.",
-    "azure": "Saya memiliki pengalaman 3+ tahun dengan Azure, men-deploy dan mengelola aplikasi menggunakan layanan seperti Azure App Service, Azure Functions, Azure SQL Database, dan Azure Storage. Saya telah mengimplementasikan pipeline CI/CD dengan Azure DevOps dan mengelola infrastruktur dengan Azure Resource Manager.",
-    "firebase": "Saya memiliki pengalaman 3+ tahun dengan Firebase, membangun aplikasi real-time dengan Firestore, mengimplementasikan autentikasi, dan memanfaatkan Cloud Functions. Saya juga telah bekerja dengan Firebase Hosting, Storage, dan Analytics.",
-    "oauth": "Saya memiliki pengalaman 4+ tahun mengimplementasikan alur autentikasi OAuth 2.0 dalam aplikasi web dan mobile. Saya telah bekerja dengan berbagai penyedia OAuth termasuk Google, Facebook, GitHub, dan server OAuth kustom.",
-    "websecurity": "Saya memiliki pengalaman 5+ tahun mengimplementasikan praktik keamanan terbaik dalam aplikasi web, termasuk perlindungan terhadap XSS, CSRF, injeksi SQL, dan kerentanan OWASP Top 10 lainnya. Saya telah melakukan audit keamanan dan mengimplementasikan praktik pengkodean yang aman.",
-    "vue": "Saya memiliki pengalaman 2+ tahun dengan Vue.js, membangun aplikasi single-page dan komponen interaktif. Saya familiar dengan sistem reaktivitas Vue, arsitektur komponen, Vuex untuk manajemen state, dan Vue Router.",
-    "terraform": "Saya memiliki pengalaman 2+ tahun dengan Terraform, mengelola infrastruktur cloud di AWS, Azure, dan GCP. Saya telah mengimplementasikan praktik infrastruktur sebagai kode, membuat modul yang dapat digunakan kembali, dan mengotomatisasi deployment infrastruktur.",
-    "githubactions": "Saya memiliki pengalaman 3+ tahun dengan GitHub Actions, mengotomatisasi alur kerja untuk pengujian, build, dan deployment aplikasi. Saya telah membuat action kustom, mengimplementasikan build matriks, dan mengoptimalkan pipeline CI/CD untuk berbagai jenis proyek.",
-    "reactnative": "Saya memiliki pengalaman 2+ tahun dengan React Native, membangun aplikasi mobile lintas platform dengan kinerja seperti native. Saya telah bekerja dengan navigasi, manajemen state, modul native, dan deployment aplikasi ke app store.",
-    "flutter": "Saya memiliki pengalaman 1+ tahun dengan Flutter, mengembangkan aplikasi lintas platform dengan fokus pada UI yang indah dan animasi yang mulus. Saya telah bekerja dengan solusi manajemen state, navigasi, dan integrasi khusus platform.",
-    "python": "Saya memiliki pengalaman 5+ tahun dengan Python, mengembangkan pipeline analisis data, model machine learning, dan layanan backend. Saya mahir dengan library seperti NumPy, Pandas, scikit-learn, TensorFlow, dan Flask.",
-    "datascience": "Saya memiliki pengalaman 3+ tahun dalam data science, bekerja pada proyek yang melibatkan analisis data, visualisasi, pemodelan statistik, dan machine learning. Saya telah menggunakan alat seperti Python, R, SQL, dan berbagai library visualisasi.",
-    "machinelearning": "Saya memiliki pengalaman 2+ tahun mengimplementasikan model machine learning untuk klasifikasi, regresi, clustering, dan sistem rekomendasi. Saya telah bekerja dengan library seperti scikit-learn, TensorFlow, dan PyTorch.",
-    "redis": "Saya memiliki pengalaman 3+ tahun menggunakan Redis untuk caching, penyimpanan sesi, pesan pub/sub, dan sebagai database primer untuk kasus penggunaan tertentu. Saya telah mengimplementasikan Redis dalam aplikasi lalu lintas tinggi untuk meningkatkan kinerja dan mengurangi beban database.",
-    "vercel": "Saya memiliki pengalaman 2+ tahun dengan Vercel, men-deploy dan mengelola aplikasi Next.js dan frontend lainnya. Saya telah menggunakan fungsi serverless, konfigurasi lingkungan, dan alur kerja deployment berkelanjutan.",
-    "microservices": "Saya memiliki pengalaman 4+ tahun merancang dan mengimplementasikan arsitektur microservices. Saya telah bekerja dengan service discovery, API gateway, dan komunikasi berbasis event antar layanan.",
-    "jwt": "Saya memiliki pengalaman 4+ tahun mengimplementasikan sistem autentikasi dan otorisasi berbasis JWT dalam aplikasi web. Saya telah bekerja dengan berbagai library JWT dan mengimplementasikan strategi refresh token, kontrol akses berbasis peran, dan penyimpanan token yang aman.",
-    "authentication": "Saya memiliki pengalaman 5+ tahun mengimplementasikan berbagai sistem autentikasi, termasuk JWT, OAuth 2.0, OpenID Connect, dan autentikasi berbasis sesi tradisional. Saya telah membangun alur login yang aman, autentikasi multi-faktor, dan integrasi login sosial."
+    "react": "Saya telah menggunakan React selama lebih dari 5 tahun, membangun berbagai aplikasi dari komponen kecil hingga aplikasi skala besar. Saya berpengalaman dengan hooks, context, dan pola React modern.",
+    "typescript": "Saya telah menggunakan TypeScript dalam produksi selama lebih dari 4 tahun, mengimplementasikan sistem tipe kompleks dan mengintegrasikan dengan berbagai library dan framework.",
+    "docker": "Saya memiliki pengalaman lebih dari 4 tahun dengan Docker, mengontainerisasi aplikasi, membuat build multi-stage, dan mengorkestrasi kontainer dengan Docker Compose. Saya telah mengimplementasikan pipeline CI/CD dengan Docker untuk berbagai proyek.",
+    "containers": "Saya memiliki pengalaman lebih dari 4 tahun bekerja dengan teknologi kontainer, terutama Docker dan platform orkestrasi kontainer seperti Kubernetes. Saya telah mengontainerisasi berbagai aplikasi, mengoptimalkan image kontainer, dan mengimplementasikan pipeline CI/CD untuk deployment terkontainerisasi.",
+    "kubernetes": "Saya memiliki pengalaman lebih dari 3 tahun dengan Kubernetes, men-deploy dan mengelola aplikasi terkontainerisasi dalam skala besar. Saya telah bekerja dengan Helm charts, operator kustom, dan mengimplementasikan pipeline CI/CD untuk deployment Kubernetes.",
+    "nodejs": "Saya memiliki pengalaman lebih dari 6 tahun dengan Node.js, membangun layanan backend yang dapat diskalakan, API, dan aplikasi full-stack. Saya mahir dengan ekosistem Node.js, pola pemrograman asinkron, dan optimasi kinerja.",
+    "express": "Saya memiliki pengalaman lebih dari 5 tahun dengan Express, membuat API RESTful, middleware, dan aplikasi yang di-render di server. Saya telah membangun layanan tingkat produksi dengan penanganan kesalahan yang tepat, validasi, dan langkah-langkah keamanan.",
+    "go": "Saya memiliki pengalaman lebih dari 3 tahun dengan Go, membangun microservices berkinerja tinggi, alat CLI, dan aplikasi backend. Saya familiar dengan model konkurensi Go, pustaka standar, dan framework umum.",
+    "postgresql": "Saya memiliki pengalaman lebih dari 5 tahun dengan PostgreSQL, merancang skema database, mengoptimalkan kueri, dan mengimplementasikan model data kompleks. Saya familiar dengan fitur lanjutan seperti dukungan JSON, pencarian teks lengkap, dan trigger.",
+    "mongodb": "Saya memiliki pengalaman lebih dari 4 tahun dengan MongoDB, merancang skema dokumen, mengimplementasikan pipeline agregasi, dan mengoptimalkan untuk kinerja. Saya telah bekerja dengan MongoDB Atlas dan mengimplementasikan strategi migrasi data.",
+    "restApi": "Saya memiliki pengalaman lebih dari 6 tahun merancang dan mengimplementasikan API RESTful, mengikuti praktik terbaik untuk pemodelan sumber daya, versioning, dan dokumentasi. Saya telah membangun API dengan berbagai framework dan bahasa.",
+    "graphql": "Saya memiliki pengalaman lebih dari 3 tahun dengan GraphQL, membangun API schema-first dengan resolver, direktif kustom, dan integrasi dengan berbagai sumber data. Saya telah mengimplementasikan strategi autentikasi, otorisasi, dan caching.",
+    "git": "Saya memiliki pengalaman lebih dari 7 tahun dengan Git, mengelola alur kerja kompleks, strategi branching, dan pengembangan kolaboratif. Saya mahir dengan fitur Git lanjutan seperti rebasing, cherry-picking, dan hooks.",
+    "cicd": "Saya memiliki pengalaman lebih dari 4 tahun mengimplementasikan pipeline CI/CD menggunakan GitHub Actions, GitLab CI, dan Jenkins. Saya telah mengotomatisasi proses pengujian, build, dan deployment untuk berbagai aplikasi.",
+    "aws": "Saya memiliki pengalaman lebih dari 4 tahun dengan AWS, merancang dan men-deploy solusi cloud yang dapat diskalakan menggunakan layanan seperti EC2, Lambda, S3, DynamoDB, dan CloudFormation. Saya telah mengimplementasikan arsitektur serverless dan infrastruktur sebagai kode.",
+    "testing": "Saya memiliki pengalaman lebih dari 5 tahun dengan berbagai metodologi pengujian, termasuk pengujian unit, pengujian integrasi, dan pengujian end-to-end. Saya mahir dengan framework pengujian seperti Jest, React Testing Library, dan Cypress.",
+    "agile": "Saya memiliki pengalaman lebih dari 5 tahun bekerja di lingkungan Agile, berpartisipasi dalam upacara Scrum, dan berkolaborasi dengan tim lintas fungsi. Saya telah menggunakan alat seperti Jira dan Trello untuk perencanaan sprint dan manajemen backlog.",
+    "devops": "Saya memiliki pengalaman lebih dari 4 tahun dengan praktik DevOps, mengimplementasikan infrastruktur sebagai kode, deployment otomatis, dan solusi pemantauan. Saya telah bekerja dengan kontainerisasi, orkestrasi, dan pipeline CI/CD.",
+    "server": "Saya memiliki pengalaman lebih dari 6 tahun mengkonfigurasi dan mengelola berbagai jenis server, termasuk server web (Nginx, Apache), server aplikasi, dan server database. Saya mahir dengan konfigurasi server, tuning kinerja, dan pengerasan keamanan.",
+    "azure": "Saya memiliki pengalaman lebih dari 3 tahun dengan Azure, men-deploy dan mengelola aplikasi menggunakan layanan seperti Azure App Service, Azure Functions, Azure SQL Database, dan Azure Storage. Saya telah mengimplementasikan pipeline CI/CD dengan Azure DevOps dan mengelola infrastruktur dengan Azure Resource Manager.",
+    "firebase": "Saya memiliki pengalaman lebih dari 3 tahun dengan Firebase, membangun aplikasi real-time dengan Firestore, mengimplementasikan autentikasi, dan memanfaatkan Cloud Functions. Saya juga telah bekerja dengan Firebase Hosting, Storage, dan Analytics.",
+    "oauth": "Saya memiliki pengalaman lebih dari 4 tahun mengimplementasikan alur autentikasi OAuth 2.0 dalam aplikasi web dan mobile. Saya telah bekerja dengan berbagai penyedia OAuth termasuk Google, Facebook, GitHub, dan server OAuth kustom.",
+    "websecurity": "Saya memiliki pengalaman lebih dari 5 tahun mengimplementasikan praktik keamanan terbaik dalam aplikasi web, termasuk perlindungan terhadap XSS, CSRF, injeksi SQL, dan kerentanan OWASP Top 10 lainnya. Saya telah melakukan audit keamanan dan mengimplementasikan praktik pengkodean yang aman.",
+    "vue": "Saya memiliki pengalaman lebih dari 2 tahun dengan Vue.js, membangun aplikasi single-page dan komponen interaktif. Saya familiar dengan sistem reaktivitas Vue, arsitektur komponen, Vuex untuk manajemen state, dan Vue Router.",
+    "terraform": "Saya memiliki pengalaman lebih dari 2 tahun dengan Terraform, mengelola infrastruktur cloud di AWS, Azure, dan GCP. Saya telah mengimplementasikan praktik infrastruktur sebagai kode, membuat modul yang dapat digunakan kembali, dan mengotomatisasi deployment infrastruktur.",
+    "githubactions": "Saya memiliki pengalaman lebih dari 3 tahun dengan GitHub Actions, mengotomatisasi alur kerja untuk pengujian, build, dan deployment aplikasi. Saya telah membuat tindakan kustom, mengimplementasikan build matriks, dan mengoptimalkan pipeline CI/CD untuk berbagai jenis proyek.",
+    "reactnative": "Saya memiliki pengalaman lebih dari 2 tahun dengan React Native, membangun aplikasi mobile lintas platform dengan kinerja seperti native. Saya telah bekerja dengan navigasi, manajemen state, modul native, dan deployment aplikasi ke app store.",
+    "flutter": "Saya memiliki pengalaman lebih dari 1 tahun dengan Flutter, mengembangkan aplikasi lintas platform dengan fokus pada UI yang indah dan animasi yang mulus. Saya telah bekerja dengan solusi manajemen state, navigasi, dan integrasi khusus platform.",
+    "python": "Saya memiliki pengalaman lebih dari 5 tahun dengan Python, mengembangkan pipeline analisis data, model machine learning, dan layanan backend. Saya mahir dengan library seperti NumPy, Pandas, scikit-learn, TensorFlow, dan Flask.",
+    "datascience": "Saya memiliki pengalaman lebih dari 3 tahun dalam data science, bekerja pada proyek yang melibatkan analisis data, visualisasi, pemodelan statistik, dan machine learning. Saya telah menggunakan alat seperti Python, R, SQL, dan berbagai library visualisasi.",
+    "machinelearning": "Saya memiliki pengalaman lebih dari 2 tahun mengimplementasikan model machine learning untuk klasifikasi, regresi, clustering, dan sistem rekomendasi. Saya telah bekerja dengan library seperti scikit-learn, TensorFlow, dan PyTorch.",
+    "redis": "Saya memiliki pengalaman lebih dari 3 tahun menggunakan Redis untuk caching, penyimpanan sesi, messaging pub/sub, dan sebagai database primer untuk kasus penggunaan tertentu. Saya telah mengimplementasikan Redis dalam aplikasi lalu lintas tinggi untuk meningkatkan kinerja dan mengurangi beban database.",
+    "vercel": "Saya memiliki pengalaman lebih dari 2 tahun dengan Vercel, men-deploy dan mengelola aplikasi Next.js dan frontend lainnya. Saya telah memanfaatkan fungsi serverless, konfigurasi lingkungan, dan alur kerja deployment berkelanjutan.",
+    "microservices": "Saya memiliki pengalaman lebih dari 4 tahun merancang dan mengimplementasikan arsitektur microservices. Saya telah bekerja dengan penemuan layanan, API gateway, dan komunikasi berbasis event antar layanan.",
+    "jwt": "Saya memiliki pengalaman lebih dari 4 tahun mengimplementasikan sistem autentikasi dan otorisasi berbasis JWT dalam aplikasi web. Saya telah bekerja dengan berbagai library JWT dan mengimplementasikan strategi refresh token, kontrol akses berbasis peran, dan penyimpanan token yang aman.",
+    "authentication": "Saya memiliki pengalaman lebih dari 5 tahun mengimplementasikan berbagai sistem autentikasi, termasuk JWT, OAuth 2.0, OpenID Connect, dan autentikasi berbasis sesi tradisional. Saya telah membangun alur login yang aman, autentikasi multi-faktor, dan integrasi login sosial.",
+    "crud": "Saya memiliki pengalaman lebih dari 6 tahun mengimplementasikan operasi CRUD di berbagai aplikasi dan framework. Saya telah merancang antarmuka intuitif untuk manipulasi data dan mengoptimalkan interaksi database untuk kinerja.",
+    "elasticsearch": "Saya memiliki pengalaman lebih dari 3 tahun dengan Elasticsearch, mengimplementasikan fungsionalitas pencarian, agregasi log, dan dasbor analitik. Saya telah bekerja dengan DSL kueri kompleks, optimasi pemetaan, dan manajemen cluster.",
+    "graphdatabases": "Saya memiliki pengalaman lebih dari 2 tahun dengan basis data graf seperti Neo4j dan Amazon Neptune. Saya telah merancang model data graf, mengimplementasikan kueri traversal kompleks, dan membangun sistem rekomendasi menggunakan algoritma graf.",
+    "javascript": "Saya memiliki pengalaman lebih dari 7 tahun dengan JavaScript, membangun aplikasi web, aplikasi single-page, dan aplikasi sisi server. Saya mahir dengan fitur JavaScript modern, pola pemrograman asinkron, dan framework populer.",
+    "laravel": "Saya memiliki pengalaman lebih dari 4 tahun dengan Laravel, membangun aplikasi web, API RESTful, dan sistem manajemen konten. Saya telah memanfaatkan ekosistem Laravel termasuk Eloquent ORM, templating Blade, dan Laravel Mix.",
+    "mysql": "Saya memiliki pengalaman lebih dari 6 tahun dengan MySQL, merancang skema database ternormalisasi, mengoptimalkan kueri, dan mengimplementasikan strategi replikasi. Saya familiar dengan tuning kinerja, strategi pengindeksan, dan administrasi database.",
+    "nginx": "Saya memiliki pengalaman lebih dari 5 tahun mengkonfigurasi dan mengelola server Nginx untuk aplikasi web, layanan API, dan situs statis. Saya telah mengimplementasikan penyeimbangan beban, konfigurasi reverse proxy, terminasi SSL, dan strategi caching.",
+    "php": "Saya memiliki pengalaman lebih dari 5 tahun dengan PHP, membangun aplikasi web, sistem manajemen konten, dan platform e-commerce. Saya mahir dengan praktik PHP modern, manajemen paket composer, dan framework populer seperti Laravel dan Symfony.",
+    "svelte": "Saya memiliki pengalaman lebih dari 1 tahun dengan Svelte, membangun aplikasi web reaktif dengan pendekatan compile-time uniknya. Saya telah bekerja dengan Svelte stores untuk manajemen state dan SvelteKit untuk aplikasi full-stack."
   },
   "useCases": {
     "react": {
@@ -154,7 +181,7 @@
       "0": "Aplikasi skala besar",
       "1": "Kolaborasi tim",
       "2": "Integrasi API",
-      "3": "Refactoring dan pemeliharaan"
+      "3": "Refaktorisasi dan pemeliharaan"
     },
     "docker": {
       "0": "Kontainerisasi aplikasi",
@@ -171,8 +198,8 @@
     "kubernetes": {
       "0": "Orkestrasi kontainer",
       "1": "Deployment microservices",
-      "2": "Aplikasi penskalaan otomatis dan self-healing",
-      "3": "Service discovery dan load balancing"
+      "2": "Aplikasi auto-scaling dan self-healing",
+      "3": "Penemuan layanan dan penyeimbangan beban"
     },
     "nodejs": {
       "0": "Layanan backend yang dapat diskalakan",
@@ -200,9 +227,9 @@
     },
     "mongodb": {
       "0": "Penyimpanan data berbasis dokumen",
-      "1": "Solusi database yang dapat diskalakan",
-      "2": "Analitik real-time",
-      "3": "Sistem manajemen konten"
+      "1": "Prototyping cepat",
+      "2": "Sistem manajemen konten",
+      "3": "Analitik real-time"
     },
     "restApi": {
       "0": "Integrasi layanan web",
@@ -211,154 +238,208 @@
       "3": "Integrasi API pihak ketiga"
     },
     "graphql": {
-      "0": "Pengambilan data yang fleksibel",
-      "1": "Mengurangi over-fetching dan under-fetching",
-      "2": "API dengan endpoint tunggal",
+      "0": "Kueri API yang fleksibel",
+      "1": "Mengurangi over-fetching data",
+      "2": "Endpoint tunggal untuk beberapa sumber daya",
       "3": "Data real-time dengan subscription"
     },
     "git": {
-      "0": "Kontrol versi untuk kode dan aset",
-      "1": "Pengembangan perangkat lunak kolaboratif",
-      "2": "Branching fitur dan manajemen rilis",
-      "3": "Alur kerja tinjauan kode"
+      "0": "Kontrol versi",
+      "1": "Pengembangan kolaboratif",
+      "2": "Branching fitur",
+      "3": "Manajemen rilis"
     },
     "cicd": {
-      "0": "Pengujian dan validasi otomatis",
-      "1": "Integrasi berkelanjutan perubahan kode",
-      "2": "Deployment otomatis ke staging dan produksi",
-      "3": "Infrastruktur sebagai kode"
+      "0": "Pengujian otomatis",
+      "1": "Integrasi berkelanjutan",
+      "2": "Deployment otomatis",
+      "3": "Manajemen rilis"
     },
     "aws": {
       "0": "Infrastruktur cloud yang dapat diskalakan",
       "1": "Aplikasi serverless",
       "2": "Layanan database terkelola",
-      "3": "Jaringan pengiriman konten"
+      "3": "Pengiriman konten global"
     },
     "testing": {
-      "0": "Memastikan kualitas dan keandalan kode",
-      "1": "Mencegah regresi",
-      "2": "Pengembangan berbasis pengujian",
-      "3": "Pengujian otomatis dalam pipeline CI/CD"
+      "0": "Pengujian unit",
+      "1": "Pengujian integrasi",
+      "2": "Pengujian end-to-end",
+      "3": "Pengembangan berbasis pengujian"
     },
     "agile": {
-      "0": "Pengembangan perangkat lunak iteratif",
-      "1": "Perencanaan adaptif dan perbaikan berkelanjutan",
-      "2": "Kolaborasi tim lintas fungsi",
-      "3": "Merespon perubahan daripada mengikuti rencana"
+      "0": "Pengembangan iteratif",
+      "1": "Perencanaan sprint",
+      "2": "Peningkatan berkelanjutan",
+      "3": "Kolaborasi lintas fungsi"
     },
     "devops": {
       "0": "Otomatisasi infrastruktur",
-      "1": "Pengiriman berkelanjutan",
+      "1": "Deployment berkelanjutan",
       "2": "Pemantauan dan observabilitas",
-      "3": "Respons dan manajemen insiden"
+      "3": "Respons insiden"
     },
     "server": {
-      "0": "Hosting aplikasi web",
+      "0": "Hosting web",
       "1": "Layanan API",
-      "2": "Manajemen database",
-      "3": "Penyimpanan dan distribusi file"
+      "2": "Server database",
+      "3": "Server aplikasi"
     },
     "azure": {
-      "0": "Hosting aplikasi cloud-native",
-      "1": "Komputasi serverless dengan Azure Functions",
-      "2": "Layanan database terkelola",
-      "3": "Integrasi DevOps dengan Azure DevOps"
+      "0": "Aplikasi cloud-native",
+      "1": "Fungsi serverless",
+      "2": "Layanan Kubernetes terkelola",
+      "3": "Pipeline DevOps"
     },
     "firebase": {
-      "0": "Aplikasi database real-time",
-      "1": "Autentikasi pengguna",
-      "2": "Backend serverless dengan Cloud Functions",
-      "3": "Analitik aplikasi mobile"
+      "0": "Database real-time",
+      "1": "Layanan autentikasi",
+      "2": "Fungsi serverless",
+      "3": "Backend aplikasi mobile"
     },
     "oauth": {
-      "0": "Autentikasi pihak ketiga yang aman",
-      "1": "Integrasi login sosial",
-      "2": "Otorisasi API",
-      "3": "Solusi single sign-on"
+      "0": "Integrasi login sosial",
+      "1": "Otorisasi API",
+      "2": "Single sign-on",
+      "3": "Akses terdelegasi"
     },
     "websecurity": {
-      "0": "Perlindungan terhadap kerentanan umum",
-      "1": "Transmisi data yang aman",
-      "2": "Perlindungan data pengguna",
-      "3": "Audit keamanan dan kepatuhan"
+      "0": "Pencegahan cross-site scripting",
+      "1": "Perlindungan injeksi SQL",
+      "2": "Sistem autentikasi",
+      "3": "Enkripsi data"
     },
     "vue": {
       "0": "Aplikasi web progresif",
-      "1": "Aplikasi single-page",
-      "2": "Antarmuka pengguna interaktif",
-      "3": "Arsitektur berbasis komponen"
+      "1": "Dasbor interaktif",
+      "2": "Aplikasi single-page",
+      "3": "UI berbasis komponen"
     },
     "terraform": {
       "0": "Infrastruktur sebagai kode",
       "1": "Deployment multi-cloud",
-      "2": "Konsistensi lingkungan",
-      "3": "Penyediaan infrastruktur otomatis"
+      "2": "Penyediaan lingkungan",
+      "3": "Manajemen sumber daya"
     },
     "githubactions": {
-      "0": "Alur kerja integrasi berkelanjutan",
-      "1": "Pengujian dan deployment otomatis",
-      "2": "Pemeriksaan kualitas kode",
-      "3": "Manajemen rilis"
+      "0": "Pengujian otomatis",
+      "1": "Integrasi berkelanjutan",
+      "2": "Deployment otomatis",
+      "3": "Pemeriksaan kualitas kode"
     },
     "reactnative": {
       "0": "Aplikasi mobile lintas platform",
-      "1": "Pengalaman pengguna seperti native",
-      "2": "Berbagi kode antara web dan mobile",
-      "3": "Pengembangan mobile yang cepat"
+      "1": "Pengalaman mobile seperti native",
+      "2": "Berbagi kode antar platform",
+      "3": "Deployment ke app store"
     },
     "flutter": {
       "0": "Aplikasi mobile lintas platform",
-      "1": "UI yang indah dengan Material Design",
-      "2": "Animasi berkinerja tinggi",
-      "3": "Akses fitur native"
+      "1": "Animasi UI yang indah",
+      "2": "Implementasi Material Design",
+      "3": "Performa native"
     },
     "python": {
-      "0": "Analisis dan visualisasi data",
-      "1": "Machine learning dan AI",
-      "2": "Pengembangan web dengan framework",
-      "3": "Otomatisasi dan skrip"
+      "0": "Analisis data",
+      "1": "Pengembangan web",
+      "2": "Skrip otomatisasi",
+      "3": "Machine learning"
     },
     "datascience": {
-      "0": "Pembersihan dan persiapan data",
-      "1": "Analisis statistik",
-      "2": "Pemodelan prediktif",
-      "3": "Visualisasi data dan pelaporan"
+      "0": "Analitik prediktif",
+      "1": "Visualisasi data",
+      "2": "Pemodelan statistik",
+      "3": "Business intelligence"
     },
     "machinelearning": {
-      "0": "Analitik prediktif",
+      "0": "Model prediktif",
       "1": "Pemrosesan bahasa alami",
-      "2": "Computer vision",
+      "2": "Pengenalan gambar",
       "3": "Sistem rekomendasi"
     },
     "redis": {
       "0": "Caching berkinerja tinggi",
       "1": "Manajemen sesi",
-      "2": "Pesan real-time",
-      "3": "Antrian tugas dan manajemen pekerjaan"
+      "2": "Analitik real-time",
+      "3": "Message brokering"
     },
     "vercel": {
-      "0": "Deployment aplikasi frontend",
-      "1": "Hosting fungsi serverless",
-      "2": "Deployment preview untuk pull request",
-      "3": "Distribusi CDN global"
+      "0": "Deployment frontend",
+      "1": "Fungsi serverless",
+      "2": "Deployment preview",
+      "3": "Jaringan edge global"
     },
     "microservices": {
-      "0": "Sistem terdistribusi yang dapat diskalakan",
+      "0": "Arsitektur sistem yang dapat diskalakan",
       "1": "Deployment layanan independen",
-      "2": "Keberagaman teknologi dalam satu sistem",
-      "3": "Arsitektur aplikasi yang tangguh"
+      "2": "Keragaman teknologi",
+      "3": "Aplikasi yang tangguh"
     },
     "jwt": {
       "0": "Autentikasi stateless",
-      "1": "Pertukaran informasi yang aman",
-      "2": "Verifikasi identitas lintas domain",
-      "3": "Otorisasi API"
+      "1": "Otorisasi API",
+      "2": "Pertukaran informasi yang aman",
+      "3": "Implementasi single sign-on"
     },
     "authentication": {
       "0": "Verifikasi identitas pengguna",
       "1": "Autentikasi multi-faktor",
-      "2": "Implementasi single sign-on",
-      "3": "Sistem kontrol akses"
+      "2": "Sistem single sign-on",
+      "3": "Integrasi OAuth"
+    },
+    "crud": {
+      "0": "Antarmuka manajemen data",
+      "1": "Dasbor admin",
+      "2": "Manajemen konten pengguna",
+      "3": "Sistem inventaris"
+    },
+    "elasticsearch": {
+      "0": "Pencarian teks lengkap",
+      "1": "Agregasi log",
+      "2": "Dasbor analitik",
+      "3": "Wawasan data real-time"
+    },
+    "graphdatabases": {
+      "0": "Jejaring sosial",
+      "1": "Mesin rekomendasi",
+      "2": "Deteksi penipuan",
+      "3": "Grafik pengetahuan"
+    },
+    "javascript": {
+      "0": "Aplikasi web dinamis",
+      "1": "Interaktivitas frontend",
+      "2": "Pengembangan sisi server",
+      "3": "Aplikasi lintas platform"
+    },
+    "laravel": {
+      "0": "Pengembangan aplikasi web",
+      "1": "Sistem manajemen konten",
+      "2": "API RESTful",
+      "3": "Platform e-commerce"
+    },
+    "mysql": {
+      "0": "Database transaksional",
+      "1": "Sistem manajemen konten",
+      "2": "Platform e-commerce",
+      "3": "Sistem manajemen pengguna"
+    },
+    "nginx": {
+      "0": "Server web",
+      "1": "Reverse proxy",
+      "2": "Penyeimbangan beban",
+      "3": "API gateway"
+    },
+    "php": {
+      "0": "Website dinamis",
+      "1": "Sistem manajemen konten",
+      "2": "Platform e-commerce",
+      "3": "Pengembangan API"
+    },
+    "svelte": {
+      "0": "UI yang sangat interaktif",
+      "1": "Aplikasi web ringan",
+      "2": "Dasbor visualisasi data",
+      "3": "Aplikasi web progresif"
     }
   }
 } 
