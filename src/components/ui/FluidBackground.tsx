@@ -89,13 +89,14 @@ export function FluidBackground({
     const guaranteedCatamaran = new Boat(
       canvas,
       isDarkTheme,
-      canvasWidth * 0.6, // Position in the visible area
-      0.05, // Slight vertical variation
+      canvasWidth * 0.5, // Position in the center of the visible area
+      0.02, // Very slight vertical variation for stability
       guaranteedCatamaranWaveIndex
     );
     // Force this boat to be a catamaran with Indonesian flag
     guaranteedCatamaran.boatType = 3;
     guaranteedCatamaran.hasIndonesianFlag = true;
+    guaranteedCatamaran.width = 250; // Make it larger for better visibility
     boats.push(guaranteedCatamaran);
     
     // Distribute remaining boats across the entire canvas width with some randomness
@@ -138,7 +139,7 @@ export function FluidBackground({
       fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
     
-    // Create sun or moon based on theme
+    // Create sun or moon based on theme and current time
     const sunMoon = new SunMoon(canvas, isDarkTheme);
     
     // Mouse interaction
@@ -164,6 +165,8 @@ export function FluidBackground({
     const fps = 60;
     const interval = 1000 / fps;
     let time = 0;
+    let lastMinute = -1;
+    let currentSunMoon = sunMoon;
     
     const animate = (timestamp: number) => {
       animationFrameId = requestAnimationFrame(animate);
@@ -193,8 +196,16 @@ export function FluidBackground({
       // Update time
       time += deltaTime * 0.001;
       
-      // Draw sun or moon
-      sunMoon.draw(ctx, time);
+      // Check if we need to update the sun/moon position (every minute)
+      const now = new Date();
+      const currentMinute = now.getMinutes();
+      if (currentMinute !== lastMinute) {
+        currentSunMoon = new SunMoon(canvas, isDarkTheme);
+        lastMinute = currentMinute;
+      }
+      
+      // Draw sun or moon with current time position
+      currentSunMoon.draw(ctx, time);
       
       // Draw waves in random order for more scattered appearance
       const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);

@@ -7,21 +7,31 @@ export class SunMoon {
   isDarkTheme: boolean;
   glowIntensity: number;
   cloudOffset: number;
+  timePosition: number; // Position based on time of day (0-1)
   
   constructor(canvas: HTMLCanvasElement, isDarkTheme: boolean) {
     this.canvas = canvas;
     this.isDarkTheme = isDarkTheme;
     
-    // Position in top right quadrant of the sky
-    const canvasWidth = canvas.width / window.devicePixelRatio;
-    const canvasHeight = canvas.height / window.devicePixelRatio;
+    // Calculate position based on current time
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
     
-    this.x = canvasWidth * (0.75 + Math.random() * 0.15); // Position in right side
-    this.y = canvasHeight * (0.15 + Math.random() * 0.15); // Position in top area
+    // Convert time to a 0-1 position (0 = midnight, 0.5 = noon, 1 = next midnight)
+    this.timePosition = (hours + minutes / 60) / 24;
     
     // Size relative to canvas
+    const canvasWidth = canvas.width / window.devicePixelRatio;
+    const canvasHeight = canvas.height / window.devicePixelRatio;
     const minDimension = Math.min(canvasWidth, canvasHeight);
     this.size = minDimension * (0.05 + Math.random() * 0.03); // 5-8% of screen size
+    
+    // Set x position based on time (arc across the sky)
+    this.x = this.calculateXPosition(canvasWidth);
+    
+    // Set y position based on time (higher at noon, lower at dawn/dusk)
+    this.y = this.calculateYPosition(canvasHeight);
     
     // Random cloud offset for moon
     this.cloudOffset = Math.random() * Math.PI * 2;
@@ -30,7 +40,96 @@ export class SunMoon {
     this.glowIntensity = 0.5 + Math.random() * 0.3;
   }
   
+  // Calculate x position based on time (arc across the sky)
+  calculateXPosition(canvasWidth: number): number {
+    // Map timePosition (0-1) to an arc across the sky
+    // For both day and night, we want a nice arc from left to right
+    
+    // Normalize time to 0-1 for the visible period
+    let normalizedTime: number;
+    
+    if (this.isDarkTheme) {
+      // Night time (6 PM - 6 AM) mapped to 0-1
+      if (this.timePosition > 0.75 || this.timePosition < 0.25) {
+        // If time is between 6 PM (0.75) and 6 AM (0.25)
+        normalizedTime = this.timePosition > 0.75 
+          ? (this.timePosition - 0.75) * 2 // 6 PM to midnight: 0 to 0.5
+          : 0.5 + (this.timePosition * 2); // midnight to 6 AM: 0.5 to 1
+      } else {
+        // Moon not visible during day, position it just below horizon
+        normalizedTime = this.timePosition < 0.5 ? 0 : 1;
+      }
+    } else {
+      // Day time (6 AM - 6 PM) mapped to 0-1
+      if (this.timePosition >= 0.25 && this.timePosition <= 0.75) {
+        // If time is between 6 AM (0.25) and 6 PM (0.75)
+        normalizedTime = (this.timePosition - 0.25) * 2; // Map 0.25-0.75 to 0-1
+      } else {
+        // Sun not visible during night, position it just below horizon
+        normalizedTime = this.timePosition < 0.25 ? 0 : 1;
+      }
+    }
+    
+    // Calculate x position based on normalized time (arc across sky)
+    return canvasWidth * normalizedTime;
+  }
+  
+  // Calculate y position based on time (higher at peak, lower at edges)
+  calculateYPosition(canvasHeight: number): number {
+    // Normalize time to 0-1 for the visible period
+    let normalizedTime: number;
+    let visible = true;
+    
+    if (this.isDarkTheme) {
+      // Night time (6 PM - 6 AM) mapped to 0-1
+      if (this.timePosition > 0.75 || this.timePosition < 0.25) {
+        // If time is between 6 PM (0.75) and 6 AM (0.25)
+        normalizedTime = this.timePosition > 0.75 
+          ? (this.timePosition - 0.75) * 2 // 6 PM to midnight: 0 to 0.5
+          : 0.5 + (this.timePosition * 2); // midnight to 6 AM: 0.5 to 1
+      } else {
+        // Moon not visible during day
+        normalizedTime = 0.5;
+        visible = false;
+      }
+    } else {
+      // Day time (6 AM - 6 PM) mapped to 0-1
+      if (this.timePosition >= 0.25 && this.timePosition <= 0.75) {
+        // If time is between 6 AM (0.25) and 6 PM (0.75)
+        normalizedTime = (this.timePosition - 0.25) * 2; // Map 0.25-0.75 to 0-1
+      } else {
+        // Sun not visible during night
+        normalizedTime = 0.5;
+        visible = false;
+      }
+    }
+    
+    if (!visible) {
+      // Position below horizon if not visible
+      return canvasHeight * 1.2; // Below the bottom of the canvas
+    }
+    
+    // Calculate y position - arc path (parabola)
+    // Lowest at 0 and 1 (dawn/dusk), highest at 0.5 (noon/midnight)
+    // y = a(x-h)² + k where (h,k) is the vertex (0.5, highest point)
+    const lowestPoint = canvasHeight * 0.5; // At dawn/dusk
+    const highestPoint = canvasHeight * 0.15; // At peak (noon/midnight)
+    
+    // Parabola formula: y = a(x-0.5)² + highestPoint
+    // When x = 0 or x = 1, y = lowestPoint
+    // a = (lowestPoint - highestPoint) / 0.25
+    const a = (lowestPoint - highestPoint) / 0.25;
+    
+    return a * Math.pow(normalizedTime - 0.5, 2) + highestPoint;
+  }
+  
   draw(ctx: CanvasRenderingContext2D, time: number) {
+    // Skip drawing if celestial body is below horizon
+    const canvasHeight = this.canvas.height / window.devicePixelRatio;
+    if (this.y > canvasHeight) {
+      return;
+    }
+    
     if (this.isDarkTheme) {
       this.drawMoon(ctx, time);
     } else {

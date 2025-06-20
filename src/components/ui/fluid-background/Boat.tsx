@@ -36,7 +36,7 @@ export class Boat {
     if (Math.random() < 0.4) { // 40% chance to be a catamaran
       this.boatType = 3; // Luxury catamaran
     } else {
-      this.boatType = Math.floor(Math.random() * 6); // 0-5 for different boat types
+      this.boatType = Math.floor(Math.random() * 7); // 0-6 for different boat types (including galley)
     }
     
     this.waveIndex = waveIndex;
@@ -80,7 +80,9 @@ export class Boat {
         // Cargo ship
         { hull: "rgba(100, 110, 130, 0.85)", sail: "rgba(160, 170, 190, 0.9)" },
         // Pirate ship
-        { hull: "rgba(70, 40, 20, 0.85)", sail: "rgba(180, 180, 200, 0.9)" }
+        { hull: "rgba(70, 40, 20, 0.85)", sail: "rgba(180, 180, 200, 0.9)" },
+        // Galley ship
+        { hull: "rgba(90, 65, 35, 0.85)", sail: "rgba(200, 190, 160, 0.9)" }
       ];
       
       const selectedBoat = boatColors[this.boatType];
@@ -100,7 +102,9 @@ export class Boat {
         // Cargo ship
         { hull: "rgba(80, 90, 110, 0.85)", sail: "rgba(150, 160, 180, 0.9)" },
         // Pirate ship
-        { hull: "rgba(50, 30, 15, 0.85)", sail: "rgba(200, 200, 210, 0.9)" }
+        { hull: "rgba(50, 30, 15, 0.85)", sail: "rgba(200, 200, 210, 0.9)" },
+        // Galley ship
+        { hull: "rgba(75, 50, 25, 0.85)", sail: "rgba(220, 210, 180, 0.9)" }
       ];
       
       const selectedBoat = boatColors[this.boatType];
@@ -215,63 +219,77 @@ export class Boat {
   
   // Helper method to draw Indonesian flag (red and white)
   drawIndonesianFlag(ctx: CanvasRenderingContext2D, time: number, x: number, y: number, width: number, height: number) {
-    const flagPoleWidth = 1;
+    // Save context to restore later
+    ctx.save();
     
-    // Draw flag pole
-    ctx.strokeStyle = "rgba(150, 150, 150, 0.9)";
+    const flagPoleWidth = 1.5;
+    
+    // Draw flag pole (thicker and more visible)
+    ctx.strokeStyle = "rgba(120, 120, 120, 1.0)";
     ctx.lineWidth = flagPoleWidth;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x, y - height * 1.2);
     ctx.stroke();
     
-    // Draw waving Indonesian flag (red on top, white on bottom)
+    // Create a clip path for the flag to ensure clean edges
     ctx.beginPath();
     ctx.moveTo(x, y - height * 1.2); // Top of pole
     
-    // Create wavy flag shape - top edge (red part)
-    for (let i = 1; i <= 10; i++) {
+    // Create wavy flag shape - top edge
+    for (let i = 0; i <= 10; i++) {
       const waveX = x + (i * width / 10);
-      const waveY = y - height * 1.2 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
+      const waveY = y - height * 1.2 + Math.sin(time * 1.5 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
       ctx.lineTo(waveX, waveY);
     }
     
     // Right edge
-    ctx.lineTo(x + width, y - height * 0.6 + Math.sin(time * 2 + this.flagWaveOffset + 5) * (height * 0.1));
+    ctx.lineTo(x + width, y);
     
-    // Bottom edge with waves (white part)
-    for (let i = 10; i >= 1; i--) {
+    // Bottom edge with waves
+    for (let i = 10; i >= 0; i--) {
       const waveX = x + (i * width / 10);
-      const waveY = y - height * 0.1 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.1);
+      const waveY = y + Math.sin(time * 1.5 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
       ctx.lineTo(waveX, waveY);
     }
     
     ctx.closePath();
     
-    // Create gradient for the Indonesian flag with more vibrant colors
-    const gradient = ctx.createLinearGradient(x, y - height * 1.2, x, y);
-    gradient.addColorStop(0, "rgba(255, 0, 0, 1.0)"); // Bright red on top
-    gradient.addColorStop(0.499, "rgba(255, 0, 0, 1.0)"); // Bright red
-    gradient.addColorStop(0.5, "rgba(255, 255, 255, 1.0)"); // Pure white
-    gradient.addColorStop(1, "rgba(255, 255, 255, 1.0)"); // Pure white on bottom
+    // Use this path as both clip path and flag outline
+    ctx.save();
+    ctx.clip();
     
-    ctx.fillStyle = gradient;
-    ctx.fill();
+    // Draw the red part (top half)
+    ctx.fillStyle = "rgb(255, 0, 0)"; // Pure red
+    ctx.fillRect(x, y - height * 1.2 - 5, width + 5, height * 0.6 + 5);
     
-    // Add some shading/highlights
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+    // Draw the white part (bottom half)
+    ctx.fillStyle = "rgb(255, 255, 255)"; // Pure white
+    ctx.fillRect(x, y - height * 0.6, width + 5, height * 0.6 + 5);
+    
+    // Restore context after clipping
+    ctx.restore();
+    
+    // Draw flag outline
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.2)";
     ctx.lineWidth = 0.5;
-    ctx.beginPath();
-    for (let i = 1; i <= 10; i += 3) {
-      const startX = x + (i * width / 10);
-      const startY = y - height * 1.2 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.15);
-      const endX = x + (i * width / 10);
-      const endY = y - height * 0.1 + Math.sin(time * 2 + this.flagWaveOffset + i * 0.5) * (height * 0.1);
-      
-      ctx.moveTo(startX, startY);
-      ctx.lineTo(endX, endY);
-    }
     ctx.stroke();
+    
+    // Add some shading for realism
+    ctx.save();
+    ctx.clip();
+    
+    // Subtle shadow on fold line between red and white
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y - height * 0.6);
+    ctx.lineTo(x + width, y - height * 0.6);
+    ctx.stroke();
+    
+    // Restore all context changes
+    ctx.restore();
+    ctx.restore();
   }
   
   // Helper method to draw animated flag
@@ -322,6 +340,77 @@ export class Boat {
       ctx.lineTo(endX, endY);
     }
     ctx.stroke();
+  }
+  
+  // Helper method to draw animated oars for galley
+  drawGalleyOars(ctx: CanvasRenderingContext2D, time: number, hullWidth: number, hullHeight: number) {
+    const oarCount = 8; // Number of oars on each side
+    const oarLength = hullWidth * 0.4; // Length of each oar
+    const oarWidth = hullHeight * 0.02; // Width of each oar
+    
+    // Draw oars on both sides of the galley
+    for (let side = -1; side <= 1; side += 2) {
+      for (let i = 0; i < oarCount; i++) {
+        // Position oars along the hull
+        const oarX = (i - oarCount/2 + 0.5) * (hullWidth * 0.7 / oarCount);
+        const oarY = -hullHeight * 0.05;
+        
+        // Calculate oar angle based on time for rowing animation
+        const baseAngle = side > 0 ? Math.PI * 0.4 : Math.PI * 0.6; // Base angle depends on side
+        const oarPhase = time * 1.5 + i * (Math.PI / oarCount);
+        const oarAngle = baseAngle + Math.sin(oarPhase) * 0.15; // Rowing motion
+        
+        // Calculate oar tip position
+        const oarTipX = oarX + Math.cos(oarAngle) * oarLength * side;
+        const oarTipY = oarY + Math.sin(oarAngle) * oarLength;
+        
+        // Draw oar shaft
+        ctx.strokeStyle = "rgba(160, 140, 110, 0.9)";
+        ctx.lineWidth = oarWidth;
+        ctx.beginPath();
+        ctx.moveTo(oarX, oarY);
+        ctx.lineTo(oarTipX, oarTipY);
+        ctx.stroke();
+        
+        // Draw oar blade
+        const bladeWidth = oarWidth * 2.5;
+        const bladeLength = oarLength * 0.2;
+        
+        // Calculate blade angle (perpendicular to oar shaft)
+        const bladeAngle = oarAngle + Math.PI/2;
+        
+        // Draw blade as a rectangle
+        ctx.save();
+        ctx.translate(oarTipX, oarTipY);
+        ctx.rotate(bladeAngle);
+        ctx.fillStyle = "rgba(200, 190, 170, 0.9)";
+        ctx.fillRect(-bladeWidth/2, -bladeLength/2, bladeWidth, bladeLength);
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.8)";
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(-bladeWidth/2, -bladeLength/2, bladeWidth, bladeLength);
+        ctx.restore();
+        
+        // Draw water splash where oar hits water
+        if (Math.sin(oarPhase) > 0.7) {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+          const splashSize = 1 + Math.random() * 2;
+          ctx.beginPath();
+          ctx.arc(oarTipX, oarTipY, splashSize, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Additional splash particles
+          for (let j = 0; j < 2; j++) {
+            const particleX = oarTipX + (Math.random() - 0.5) * 5;
+            const particleY = oarTipY + (Math.random() - 0.5) * 3;
+            const particleSize = 0.5 + Math.random() * 1;
+            
+            ctx.beginPath();
+            ctx.arc(particleX, particleY, particleSize, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
   }
   
   // Helper method to draw passengers
@@ -1135,14 +1224,14 @@ export class Boat {
           ctx.stroke();
         }
         
-        // Draw Indonesian flag on the catamaran (always present and larger)
+        // Draw Indonesian flag on the catamaran (always present, larger, and better positioned)
         this.drawIndonesianFlag(
           ctx, 
           time, 
           this.width / 4, 
-          -this.height * 0.8, 
-          this.width / 2.5, // Wider flag
-          this.height / 4   // Taller flag
+          -this.height * 0.7, 
+          this.width / 2.2, // Wider flag
+          this.height / 3.5 // Taller flag
         );
         break;
 
@@ -1580,6 +1669,385 @@ export class Boat {
         
         // Draw passengers/pirates
         this.drawPassengers(ctx, time);
+        break;
+        
+      case 6: // Detailed Ancient Galley
+        // Main hull with more elongated shape
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2, 0);
+        // Create elongated hull shape for galley
+        ctx.bezierCurveTo(
+          -this.width / 2,
+          this.height / 3,
+          -this.width / 3,
+          this.height / 2.5,
+          0,
+          this.height / 2.5
+        );
+        ctx.bezierCurveTo(
+          this.width / 3,
+          this.height / 2.5,
+          this.width / 2,
+          this.height / 3,
+          this.width / 2,
+          0
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        // Hull outline
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.4)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        
+        // Draw deck
+        ctx.fillStyle = "rgba(140, 110, 80, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2, -this.height / 20);
+        ctx.lineTo(-this.width / 2.1, -this.height / 10);
+        ctx.lineTo(this.width / 2.1, -this.height / 10);
+        ctx.lineTo(this.width / 2, -this.height / 20);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw deck planks
+        ctx.strokeStyle = "rgba(60, 40, 20, 0.5)";
+        ctx.lineWidth = 0.5;
+        for (let i = -9; i <= 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo((i * this.width) / 20, -this.height / 20);
+          ctx.lineTo((i * this.width) / 20, -this.height / 10);
+          ctx.stroke();
+        }
+        
+        // Draw ram (front spike)
+        ctx.fillStyle = "rgba(180, 160, 120, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(this.width / 2, -this.height / 15);
+        ctx.lineTo(this.width / 2 + this.width / 10, -this.height / 15);
+        ctx.lineTo(this.width / 2, -this.height / 8);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.strokeStyle = "rgba(60, 40, 20, 0.8)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        
+        // Draw central raised platform
+        ctx.fillStyle = "rgba(120, 90, 60, 0.9)";
+        ctx.beginPath();
+        ctx.rect(
+          -this.width / 6,
+          -this.height / 10,
+          this.width / 3,
+          -this.height / 5
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 40, 20, 0.7)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Draw captain's platform at stern (back)
+        ctx.fillStyle = "rgba(130, 100, 70, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2, -this.height / 10);
+        ctx.lineTo(-this.width / 2.5, -this.height / 4);
+        ctx.lineTo(-this.width / 4, -this.height / 4);
+        ctx.lineTo(-this.width / 5, -this.height / 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 40, 20, 0.7)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Draw ornate stern decoration (curved up back)
+        ctx.fillStyle = "rgba(150, 120, 80, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 2.5, -this.height / 4);
+        ctx.quadraticCurveTo(
+          -this.width / 2.3, 
+          -this.height / 2,
+          -this.width / 2.1, 
+          -this.height / 3
+        );
+        ctx.lineTo(-this.width / 2.5, -this.height / 4);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Stern decoration outline
+        ctx.strokeStyle = "rgba(80, 60, 40, 0.8)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        
+        // Draw ornate stern patterns
+        ctx.strokeStyle = "rgba(180, 160, 100, 0.7)";
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.arc(
+            -this.width / 2.3, 
+            -this.height / 4 - i * this.height / 15,
+            this.width / 60,
+            0,
+            Math.PI * 2
+          );
+          ctx.stroke();
+        }
+        
+        // Draw mast
+        ctx.strokeStyle = "rgba(100, 80, 50, 0.9)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.height / 10);
+        ctx.lineTo(0, -this.height * 1.1);
+        ctx.stroke();
+        
+        // Draw sail support beam (yard)
+        ctx.strokeStyle = "rgba(100, 80, 50, 0.9)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 3, -this.height * 0.6);
+        ctx.lineTo(this.width / 3, -this.height * 0.6);
+        ctx.stroke();
+        
+        // Draw rectangular sail with billowing animation
+        ctx.fillStyle = this.sailColor;
+        ctx.beginPath();
+        ctx.moveTo(-this.width / 3, -this.height * 0.6); // Left top corner
+        
+        // Draw top edge
+        ctx.lineTo(this.width / 3, -this.height * 0.6); // Right top corner
+        
+        // Draw right edge with billowing
+        for (let i = 1; i <= 5; i++) {
+          const t = i / 5;
+          const rightX = this.width / 3;
+          const rightY = -this.height * 0.6 + t * (this.height * 0.5);
+          
+          // Add billowing effect
+          const billowAmount = Math.sin(time * 1.2 + this.sailBillowOffset + t * Math.PI) * (this.width / 25);
+          
+          ctx.lineTo(
+            rightX - billowAmount,
+            rightY
+          );
+        }
+        
+        // Draw bottom edge
+        ctx.lineTo(-this.width / 3, -this.height * 0.1); // Left bottom corner
+        
+        // Draw left edge with billowing
+        for (let i = 5; i >= 1; i--) {
+          const t = i / 5;
+          const leftX = -this.width / 3;
+          const leftY = -this.height * 0.6 + t * (this.height * 0.5);
+          
+          // Add billowing effect (opposite phase)
+          const billowAmount = Math.sin(time * 1.2 + this.sailBillowOffset + Math.PI + t * Math.PI) * (this.width / 25);
+          
+          ctx.lineTo(
+            leftX - billowAmount,
+            leftY
+          );
+        }
+        
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw sail details - horizontal lines
+        ctx.strokeStyle = "rgba(160, 140, 100, 0.5)";
+        ctx.lineWidth = 0.5;
+        for (let i = 1; i < 5; i++) {
+          const lineY = -this.height * 0.6 + i * (this.height * 0.5 / 5);
+          
+          ctx.beginPath();
+          
+          // Left point with billow
+          const leftBillow = Math.sin(time * 1.2 + this.sailBillowOffset + Math.PI + (i/5) * Math.PI) * (this.width / 25);
+          ctx.moveTo(-this.width / 3 - leftBillow, lineY);
+          
+          // Right point with billow
+          const rightBillow = Math.sin(time * 1.2 + this.sailBillowOffset + (i/5) * Math.PI) * (this.width / 25);
+          ctx.lineTo(this.width / 3 - rightBillow, lineY);
+          
+          ctx.stroke();
+        }
+        
+        // Draw shields along the sides
+        for (let i = -5; i <= 5; i++) {
+          if (i === 0) continue; // Skip center
+          
+          const shieldX = i * (this.width / 12);
+          const shieldY = -this.height / 15;
+          const shieldWidth = this.width / 25;
+          const shieldHeight = this.height / 10;
+          
+          // Alternate shield colors
+          const shieldColor = i % 2 === 0 ? 
+            "rgba(180, 30, 30, 0.9)" : // Red
+            "rgba(30, 30, 150, 0.9)";  // Blue
+          
+          // Draw shield
+          ctx.fillStyle = shieldColor;
+          ctx.beginPath();
+          ctx.ellipse(
+            shieldX,
+            shieldY,
+            shieldWidth,
+            shieldHeight,
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+          
+          // Shield border
+          ctx.strokeStyle = "rgba(240, 220, 160, 0.9)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          
+          // Shield boss (center)
+          ctx.fillStyle = "rgba(240, 220, 160, 0.9)";
+          ctx.beginPath();
+          ctx.arc(
+            shieldX,
+            shieldY,
+            shieldWidth / 3,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        
+        // Draw animated oars
+        this.drawGalleyOars(ctx, time, this.width, this.height);
+        
+        // Draw captain figure at stern
+        ctx.fillStyle = "rgba(60, 50, 40, 0.9)";
+        ctx.beginPath();
+        ctx.arc(
+          -this.width / 3,
+          -this.height / 3,
+          this.width / 30,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        
+        // Captain's body
+        ctx.beginPath();
+        ctx.ellipse(
+          -this.width / 3,
+          -this.height / 3 + this.width / 20,
+          this.width / 40,
+          this.width / 20,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        
+        // Draw drummer (for keeping rowing rhythm)
+        ctx.fillStyle = "rgba(80, 70, 60, 0.9)";
+        ctx.beginPath();
+        ctx.arc(
+          0,
+          -this.height / 4,
+          this.width / 35,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        
+        // Drummer's body
+        ctx.beginPath();
+        ctx.ellipse(
+          0,
+          -this.height / 4 + this.width / 25,
+          this.width / 45,
+          this.width / 22,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        
+        // Drummer's arm (animated)
+        {
+          const drummerArmAngle = Math.sin(time * 5) * 0.5;
+          ctx.strokeStyle = "rgba(80, 70, 60, 0.9)";
+          ctx.lineWidth = this.width / 100;
+          ctx.beginPath();
+          ctx.moveTo(0, -this.height / 4);
+          ctx.lineTo(
+            this.width / 20 * Math.cos(drummerArmAngle + Math.PI/4),
+            -this.height / 4 + this.width / 20 * Math.sin(drummerArmAngle + Math.PI/4)
+          );
+          ctx.stroke();
+        }
+        
+        // Drum
+        ctx.fillStyle = "rgba(140, 120, 90, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(
+          this.width / 40,
+          -this.height / 4 + this.width / 30,
+          this.width / 50,
+          this.width / 70,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(60, 50, 40, 0.8)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        
+        // Draw additional rowers
+        for (let i = -2; i <= 2; i += 2) {
+          if (i === 0) continue;
+          
+          const rowerX = i * (this.width / 10);
+          const rowerY = -this.height / 6;
+          
+          // Rower's head
+          ctx.fillStyle = "rgba(70, 60, 50, 0.9)";
+          ctx.beginPath();
+          ctx.arc(
+            rowerX,
+            rowerY,
+            this.width / 40,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+          
+          // Rower's body
+          ctx.beginPath();
+          ctx.ellipse(
+            rowerX,
+            rowerY + this.width / 30,
+            this.width / 50,
+            this.width / 25,
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        
+        // Draw Indonesian flag on the galley
+        if (Math.random() < 0.4) { // 40% chance for galley to have Indonesian flag
+          this.drawIndonesianFlag(
+            ctx, 
+            time, 
+            this.width / 4, 
+            -this.height / 2.5, 
+            this.width / 5, 
+            this.height / 7
+          );
+        }
         break;
     }
 
