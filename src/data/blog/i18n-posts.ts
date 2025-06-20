@@ -20,6 +20,7 @@ import { ansibleVaultGuidePost } from "./posts/ansible-vault-guide";
 import { ansibleRolesGuidePost } from "./posts/ansible-roles-guide";
 import { ansibleIntermediateGuidePost } from "./posts/ansible-intermediate-guide";
 import { ansibleBestPracticesPost } from "./posts/ansible-best-practices";
+import { webScrapingGuidePost } from "./posts/web-scraping-guide";
 
 export interface BlogPost {
   id: string;
@@ -60,6 +61,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  webScrapingGuidePost,
   ansibleBestPracticesPost,
   ansibleIntermediateGuidePost,
   ansibleRolesGuidePost,
