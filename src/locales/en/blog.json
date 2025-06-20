@@ -32,6 +32,11 @@
     "crud": "CRUD",
     "Docker": "Docker",
     "Containers": "Containers",
-    "Server": "Server"
+    "Server": "Server",
+    "Selenium": "Selenium",
+    "Python": "Python",
+    "Web Automation": "Web Automation",
+    "Testing": "Testing",
+    "QA": "QA"
   }
 } 
