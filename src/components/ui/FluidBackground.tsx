@@ -219,6 +219,7 @@ class Bird {
   size: number;
   speed: number;
   color: string;
+  accentColor: string;
   canvas: HTMLCanvasElement;
   wingOffset: number;
   wingSpeed: number;
@@ -258,18 +259,34 @@ class Bird {
     this.verticalAmplitude = 10 + Math.random() * 20;
     this.verticalOffset = Math.random() * Math.PI * 2;
     
-    // Different bird types (0-3)
-    this.birdType = Math.floor(Math.random() * 4);
+    // Different bird types (0-4)
+    this.birdType = Math.floor(Math.random() * 5);
     
     // Set colors based on theme
     if (isDarkTheme) {
-      // Dark theme - lighter birds
-      const brightness = 180 + Math.random() * 75;
-      this.color = `rgba(${brightness}, ${brightness}, ${brightness}, 0.8)`;
+      // Dark theme - lighter birds with more variety
+      const hue = Math.random() > 0.7 ? 
+        Math.random() * 60 : // Yellow/orange tones for some birds
+        180 + Math.random() * 60; // Blue/purple tones for others
+      
+      const saturation = 20 + Math.random() * 30;
+      const lightness = 70 + Math.random() * 20;
+      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, 0.9)`;
+      
+      // Accent color for details
+      this.accentColor = `hsla(${hue + 30}, ${saturation + 20}%, ${lightness - 20}%, 0.9)`;
     } else {
-      // Light theme - darker birds
-      const brightness = 20 + Math.random() * 60;
-      this.color = `rgba(${brightness}, ${brightness}, ${brightness}, 0.8)`;
+      // Light theme - darker birds with more variety
+      const hue = Math.random() > 0.7 ? 
+        Math.random() * 60 + 20 : // Brown/orange tones for some birds
+        200 + Math.random() * 40; // Blue/teal tones for others
+      
+      const saturation = 30 + Math.random() * 40;
+      const lightness = 20 + Math.random() * 30;
+      this.color = `hsla(${hue}, ${saturation}%, ${lightness}%, 0.9)`;
+      
+      // Accent color for details
+      this.accentColor = `hsla(${hue - 20}, ${saturation - 10}%, ${lightness + 10}%, 0.9)`;
     }
   }
   
@@ -306,6 +323,480 @@ class Bird {
     }
   }
   
+  // Helper method to draw a seagull
+  drawSeagull(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Body
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 1.5, this.size * 0.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(this.size * 1.2, -this.size * 0.3, this.size * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.4, -this.size * 0.4, this.size * 0.12, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Beak
+    ctx.fillStyle = 'rgba(255, 180, 0, 0.9)';
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.7, -this.size * 0.3);
+    ctx.lineTo(this.size * 2.2, -this.size * 0.2);
+    ctx.lineTo(this.size * 1.7, -this.size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Wings - dynamic flapping
+    ctx.fillStyle = this.color;
+    
+    // Left wing
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 0.2, 0);
+    // Wing shape changes based on flap position
+    if (wingFlap > 0) {
+      // Wing up position - more curved
+      ctx.bezierCurveTo(
+        -this.size * 1.5, -this.size * 2 * wingFlap,
+        -this.size * 3, -this.size * 1.5 * wingFlap,
+        -this.size * 3.5, -this.size * 0.5 * wingFlap
+      );
+      ctx.lineTo(-this.size * 3, 0);
+    } else {
+      // Wing down position - more straight
+      ctx.bezierCurveTo(
+        -this.size * 1.5, this.size * 0.5 * -wingFlap,
+        -this.size * 2.5, this.size * -wingFlap,
+        -this.size * 3.5, this.size * 0.5 * -wingFlap
+      );
+    }
+    ctx.lineTo(-this.size * 0.2, 0);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Right wing (smaller, behind body)
+    ctx.beginPath();
+    ctx.moveTo(this.size * 0.2, 0);
+    if (wingFlap > 0) {
+      ctx.bezierCurveTo(
+        this.size * 0.8, -this.size * 1.5 * wingFlap,
+        this.size * 1.2, -this.size * 1.2 * wingFlap,
+        this.size * 1.8, -this.size * 0.5 * wingFlap
+      );
+    } else {
+      ctx.bezierCurveTo(
+        this.size * 0.8, this.size * 0.5 * -wingFlap,
+        this.size * 1.2, this.size * -wingFlap,
+        this.size * 1.8, this.size * 0.5 * -wingFlap
+      );
+    }
+    ctx.lineTo(this.size * 0.2, 0);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Tail
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 1.5, 0);
+    ctx.lineTo(-this.size * 2.5, -this.size * 0.6);
+    ctx.lineTo(-this.size * 2.2, 0);
+    ctx.lineTo(-this.size * 2.5, this.size * 0.6);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Legs (only visible when wings are up)
+    if (wingFlap > 0.2) {
+      ctx.strokeStyle = 'rgba(255, 180, 0, 0.9)';
+      ctx.lineWidth = this.size / 10;
+      
+      // Left leg
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.5, this.size * 0.6);
+      ctx.lineTo(-this.size * 0.7, this.size * 1.2);
+      ctx.stroke();
+      
+      // Right leg
+      ctx.beginPath();
+      ctx.moveTo(0, this.size * 0.6);
+      ctx.lineTo(-this.size * 0.2, this.size * 1.2);
+      ctx.stroke();
+    }
+  }
+  
+  // Helper method to draw a crow/raven
+  drawCrow(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Body
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 1.6, this.size * 0.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(this.size * 1.3, -this.size * 0.2, this.size * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye
+    ctx.fillStyle = 'rgba(200, 200, 200, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.5, -this.size * 0.3, this.size * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pupil
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.5, -this.size * 0.3, this.size * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Beak - sharp and pointed
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.8, -this.size * 0.3);
+    ctx.lineTo(this.size * 2.5, -this.size * 0.1);
+    ctx.lineTo(this.size * 1.8, this.size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Wings with detailed feathers
+    ctx.fillStyle = this.color;
+    
+    // Main wing
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 0.2, 0);
+    
+    if (wingFlap > 0) {
+      // Wing up - show feather details
+      ctx.bezierCurveTo(
+        -this.size * 1.5, -this.size * 2 * wingFlap,
+        -this.size * 3, -this.size * 1.5 * wingFlap,
+        -this.size * 4, -this.size * 0.5 * wingFlap
+      );
+      
+      // Draw feather details
+      for (let i = 1; i <= 5; i++) {
+        const featherX = -this.size * (0.5 + i * 0.7);
+        const featherY = -this.size * wingFlap * (1.5 - i * 0.2);
+        const featherLength = this.size * 0.8;
+        
+        ctx.lineTo(featherX, featherY);
+        ctx.lineTo(featherX - featherLength * 0.2, featherY + featherLength * 0.3);
+      }
+      
+      ctx.lineTo(-this.size * 4, 0);
+    } else {
+      // Wing down
+      ctx.bezierCurveTo(
+        -this.size * 1.5, this.size * 0.5 * -wingFlap,
+        -this.size * 3, this.size * -wingFlap,
+        -this.size * 4, this.size * 0.5 * -wingFlap
+      );
+    }
+    
+    ctx.lineTo(-this.size * 0.2, 0);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Tail - fan shaped with feather details
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 1.5, 0);
+    ctx.lineTo(-this.size * 3, -this.size * 0.5);
+    ctx.lineTo(-this.size * 3.2, -this.size * 0.2);
+    ctx.lineTo(-this.size * 3.3, 0);
+    ctx.lineTo(-this.size * 3.2, this.size * 0.2);
+    ctx.lineTo(-this.size * 3, this.size * 0.5);
+    ctx.closePath();
+    ctx.fill();
+  }
+  
+  // Helper method to draw a hummingbird
+  drawHummingbird(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Very small body
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(this.size * 0.9, -this.size * 0.1, this.size * 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.1, -this.size * 0.2, this.size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Long thin beak
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+    ctx.lineWidth = this.size / 12;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.3, -this.size * 0.1);
+    ctx.lineTo(this.size * 2.5, -this.size * 0.05);
+    ctx.stroke();
+    
+    // Iridescent throat patch
+    const gradient = ctx.createRadialGradient(
+      this.size * 0.7, this.size * 0.1, 0,
+      this.size * 0.7, this.size * 0.1, this.size * 0.5
+    );
+    gradient.addColorStop(0, 'rgba(255, 0, 100, 0.9)');
+    gradient.addColorStop(0.5, 'rgba(200, 0, 255, 0.8)');
+    gradient.addColorStop(1, 'rgba(100, 0, 255, 0.7)');
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.ellipse(this.size * 0.7, this.size * 0.1, this.size * 0.4, this.size * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Fast fluttering wings (blur effect)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    
+    // Left wing blur
+    ctx.beginPath();
+    ctx.ellipse(
+      -this.size * 0.2, 
+      0, 
+      this.size * 1.5, 
+      this.size * 0.8 * (1 + Math.abs(wingFlap)), 
+      Math.PI / 4 * (1 - wingFlap), 
+      0, 
+      Math.PI * 2
+    );
+    ctx.fill();
+    
+    // Right wing blur
+    ctx.beginPath();
+    ctx.ellipse(
+      this.size * 0.2, 
+      0, 
+      this.size * 1.5, 
+      this.size * 0.8 * (1 + Math.abs(wingFlap)), 
+      -Math.PI / 4 * (1 - wingFlap), 
+      0, 
+      Math.PI * 2
+    );
+    ctx.fill();
+    
+    // Tail
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 1.2, 0);
+    ctx.lineTo(-this.size * 2.2, -this.size * 0.4);
+    ctx.lineTo(-this.size * 2.5, 0);
+    ctx.lineTo(-this.size * 2.2, this.size * 0.4);
+    ctx.closePath();
+    ctx.fill();
+  }
+  
+  // Helper method to draw a songbird
+  drawSongbird(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Rounded body
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(this.size * 0.9, -this.size * 0.5, this.size * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.1, -this.size * 0.6, this.size * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Small beak
+    ctx.fillStyle = this.accentColor;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 1.5, -this.size * 0.6);
+    ctx.lineTo(this.size * 1.9, -this.size * 0.5);
+    ctx.lineTo(this.size * 1.5, -this.size * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Breast with different color
+    ctx.fillStyle = this.accentColor;
+    ctx.beginPath();
+    ctx.ellipse(this.size * 0.4, this.size * 0.2, this.size * 0.8, this.size * 0.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Wings
+    ctx.fillStyle = this.color;
+    
+    // Wing
+    ctx.beginPath();
+    ctx.moveTo(0, -this.size * 0.2);
+    
+    if (wingFlap > 0) {
+      // Wing up
+      ctx.bezierCurveTo(
+        -this.size * 0.5, -this.size * 1.5 * wingFlap,
+        -this.size * 1.5, -this.size * 2 * wingFlap,
+        -this.size * 2.5, -this.size * wingFlap
+      );
+      ctx.lineTo(-this.size * 2, this.size * 0.2);
+    } else {
+      // Wing down
+      ctx.bezierCurveTo(
+        -this.size * 0.5, this.size * 0.5 * -wingFlap,
+        -this.size * 1.5, this.size * -wingFlap,
+        -this.size * 2.5, this.size * 0.5 * -wingFlap
+      );
+    }
+    
+    ctx.lineTo(0, this.size * 0.2);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Tail
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 1.2, this.size * 0.1);
+    ctx.lineTo(-this.size * 2.2, -this.size * 0.3);
+    ctx.lineTo(-this.size * 2.4, 0);
+    ctx.lineTo(-this.size * 2.2, this.size * 0.3);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Legs
+    if (wingFlap > 0.1) {
+      ctx.strokeStyle = 'rgba(100, 100, 100, 0.9)';
+      ctx.lineWidth = this.size / 12;
+      
+      // Left leg
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.3, this.size * 0.8);
+      ctx.lineTo(-this.size * 0.4, this.size * 1.3);
+      ctx.stroke();
+      
+      // Right leg
+      ctx.beginPath();
+      ctx.moveTo(this.size * 0.3, this.size * 0.8);
+      ctx.lineTo(this.size * 0.2, this.size * 1.3);
+      ctx.stroke();
+    }
+  }
+  
+  // Helper method to draw a hawk/eagle
+  drawHawk(ctx: CanvasRenderingContext2D, wingFlap: number) {
+    // Body
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.size * 1.8, this.size * 0.9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(this.size * 1.4, -this.size * 0.3, this.size * 0.7, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye - fierce look
+    ctx.fillStyle = 'rgba(255, 220, 0, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.6, -this.size * 0.4, this.size * 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pupil
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+    ctx.beginPath();
+    ctx.arc(this.size * 1.6, -this.size * 0.4, this.size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Hooked beak
+    ctx.fillStyle = this.accentColor;
+    ctx.beginPath();
+    ctx.moveTo(this.size * 2.0, -this.size * 0.5);
+    ctx.quadraticCurveTo(
+      this.size * 2.5, -this.size * 0.3,
+      this.size * 2.3, this.size * 0.1
+    );
+    ctx.lineTo(this.size * 1.9, -this.size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Wings with detailed feathers
+    ctx.fillStyle = this.color;
+    
+    // Main wing
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 0.2, 0);
+    
+    if (wingFlap > 0) {
+      // Wing up - show spread feathers
+      ctx.bezierCurveTo(
+        -this.size * 2, -this.size * 2 * wingFlap,
+        -this.size * 4, -this.size * 1.5 * wingFlap,
+        -this.size * 5, -this.size * 0.5 * wingFlap
+      );
+      
+      // Draw primary feathers
+      for (let i = 1; i <= 6; i++) {
+        const featherX = -this.size * (1 + i * 0.7);
+        const featherY = -this.size * wingFlap * (1.2 - i * 0.15);
+        const featherLength = this.size * 0.9;
+        
+        ctx.lineTo(featherX, featherY);
+        ctx.lineTo(featherX - featherLength * 0.2, featherY + featherLength * 0.3);
+      }
+      
+      ctx.lineTo(-this.size * 5, 0);
+    } else {
+      // Wing down - more streamlined
+      ctx.bezierCurveTo(
+        -this.size * 2, this.size * 0.5 * -wingFlap,
+        -this.size * 4, this.size * -wingFlap,
+        -this.size * 5, this.size * 0.5 * -wingFlap
+      );
+    }
+    
+    ctx.lineTo(-this.size * 0.2, 0);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Tail - fan shaped with feather details
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(-this.size * 1.8, 0);
+    ctx.lineTo(-this.size * 3.5, -this.size * 0.8);
+    ctx.lineTo(-this.size * 3.8, -this.size * 0.4);
+    ctx.lineTo(-this.size * 4.0, 0);
+    ctx.lineTo(-this.size * 3.8, this.size * 0.4);
+    ctx.lineTo(-this.size * 3.5, this.size * 0.8);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Talons (only visible when wings are up)
+    if (wingFlap > 0.2) {
+      ctx.fillStyle = this.accentColor;
+      
+      // Left talon
+      ctx.beginPath();
+      ctx.moveTo(-this.size * 0.5, this.size * 0.8);
+      ctx.lineTo(-this.size * 0.7, this.size * 1.2);
+      ctx.lineTo(-this.size * 0.5, this.size * 1.3);
+      ctx.lineTo(-this.size * 0.3, this.size * 1.2);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Right talon
+      ctx.beginPath();
+      ctx.moveTo(this.size * 0.5, this.size * 0.8);
+      ctx.lineTo(this.size * 0.3, this.size * 1.2);
+      ctx.lineTo(this.size * 0.5, this.size * 1.3);
+      ctx.lineTo(this.size * 0.7, this.size * 1.2);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  
   draw(ctx: CanvasRenderingContext2D, time: number) {
     // Calculate wing flap
     const wingFlap = Math.sin(time * this.wingSpeed + this.wingOffset) * this.flapAmplitude;
@@ -321,87 +812,25 @@ class Bird {
     
     // Draw bird based on type
     switch(this.birdType) {
-      case 0: // Simple "M" bird
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = this.size / 5;
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-this.size, 0);
-        ctx.lineTo(0, -this.size * wingFlap);
-        ctx.lineTo(this.size, 0);
-        ctx.stroke();
+      case 0: // Seagull
+        this.drawSeagull(ctx, wingFlap);
         break;
         
-      case 1: // "V" bird
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.moveTo(-this.size, -this.size * 0.5);
-        ctx.lineTo(0, 0);
-        ctx.lineTo(this.size, -this.size * 0.5);
-        ctx.lineTo(0, this.size * wingFlap);
-        ctx.closePath();
-        ctx.fill();
+      case 1: // Crow/Raven
+        this.drawCrow(ctx, wingFlap);
         break;
         
-      case 2: // Detailed bird with body
-        // Body
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Head
-        ctx.beginPath();
-        ctx.arc(this.size * 0.8, -this.size * 0.2, this.size * 0.4, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Beak
-        ctx.fillStyle = 'rgba(255, 200, 0, 0.8)';
-        ctx.beginPath();
-        ctx.moveTo(this.size * 1.2, -this.size * 0.2);
-        ctx.lineTo(this.size * 1.6, -this.size * 0.1);
-        ctx.lineTo(this.size * 1.2, 0);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Wings
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.moveTo(-this.size * 0.2, 0);
-        ctx.quadraticCurveTo(
-          0, this.size * wingFlap * 2,
-          this.size * 0.8, 0
-        );
-        ctx.lineTo(-this.size * 0.2, 0);
-        ctx.closePath();
-        ctx.fill();
-        
-        // Tail
-        ctx.beginPath();
-        ctx.moveTo(-this.size * 1.2, 0);
-        ctx.lineTo(-this.size * 1.8, -this.size * 0.4);
-        ctx.lineTo(-this.size * 1.8, this.size * 0.4);
-        ctx.closePath();
-        ctx.fill();
+      case 2: // Hummingbird
+        this.drawHummingbird(ctx, wingFlap);
         break;
         
-      case 3: // Simple dot with wings
+      case 3: // Songbird
+        this.drawSongbird(ctx, wingFlap);
+        break;
+        
+      case 4: // Hawk/Eagle
       default:
-        // Body
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(0, 0, this.size * 0.5, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Wings
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = this.size / 6;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(-this.size, this.size * wingFlap);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(this.size, this.size * wingFlap);
-        ctx.stroke();
+        this.drawHawk(ctx, wingFlap);
         break;
     }
     
