@@ -20,6 +20,9 @@ const usePrefetchOnHover = () => {
       case '/mermaid-test':
         import('./blog/MermaidTest').catch(() => {});
         break;
+      case '/night-sky':
+        import('../pages/night-sky').catch(() => {});
+        break;
       default:
         // Do nothing for other routes
         break;
@@ -96,6 +99,7 @@ export function Header() {
               <PrefetchLink to="/skills" className="transition-colors hover:text-blue-600">{t('skills:pageTitle')}</PrefetchLink>
               <PrefetchLink to="/services" className="transition-colors hover:text-blue-600">{t('services:title')}</PrefetchLink>
               <PrefetchLink to="/blog" className="transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
+              <PrefetchLink to="/night-sky" className="transition-colors hover:text-blue-600">Night Sky</PrefetchLink>
               <PrefetchLink to="/mermaid-test" className="transition-colors hover:text-blue-600">Mermaid</PrefetchLink>
             </nav>
           )}
@@ -151,6 +155,7 @@ export function Header() {
                 <PrefetchLink to="/skills" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('skills:pageTitle')}</PrefetchLink>
                 <PrefetchLink to="/services" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('services:title')}</PrefetchLink>
                 <PrefetchLink to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">{t('blog:title')}</PrefetchLink>
+                <PrefetchLink to="/night-sky" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">Night Sky</PrefetchLink>
                 <PrefetchLink to="/mermaid-test" onClick={() => setMobileMenuOpen(false)} className="py-2 transition-colors hover:text-blue-600">Mermaid</PrefetchLink>
               </nav>
             )}

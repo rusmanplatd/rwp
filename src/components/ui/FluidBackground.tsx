@@ -7,6 +7,7 @@ import { Fish } from "./fluid-background/FIsh";
 import { Wave } from "./fluid-background/Wave";
 import { SunMoon } from "./fluid-background/SunMoon";
 import { Star } from "./fluid-background/Star";
+import { NightSky } from "./fluid-background/NightSky";
 
 interface FluidBackgroundProps {
   className?: string;
@@ -142,10 +143,15 @@ export function FluidBackground({
       fishes.push(new Fish(canvas, isDarkTheme, jumpDelay));
     }
     
-    // Create stars for dark theme
+    // Create night sky for dark theme or stars for light theme
+    let nightSky: NightSky | null = null;
     const stars: Star[] = [];
+    
     if (isDarkTheme) {
-      for (let i = 0; i < starCount; i++) {
+      nightSky = new NightSky(canvas);
+    } else {
+      // Create stars for light theme (fewer stars visible during day)
+      for (let i = 0; i < starCount / 4; i++) { // Fewer stars visible during day
         stars.push(new Star(canvas));
       }
     }
@@ -188,24 +194,29 @@ export function FluidBackground({
       // Clear canvas
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       
-      // Draw sky gradient background
-      const skyGradient = ctx.createLinearGradient(0, 0, 0, window.innerHeight * 0.7);
-      if (isDarkTheme) {
-        // Dark theme - night sky
-        skyGradient.addColorStop(0, "rgba(10, 15, 30, 0.6)");
-        skyGradient.addColorStop(0.5, "rgba(20, 25, 40, 0.5)");
-        skyGradient.addColorStop(1, "rgba(30, 35, 50, 0.4)");
+      // Update time
+      time += deltaTime * 0.001;
+      
+      if (isDarkTheme && nightSky) {
+        // Use the enhanced night sky for dark theme
+        nightSky.update();
+        nightSky.draw(ctx, time);
       } else {
+        // Draw basic sky gradient background for light theme
+        const skyGradient = ctx.createLinearGradient(0, 0, 0, window.innerHeight * 0.7);
         // Light theme - day sky
         skyGradient.addColorStop(0, "rgba(135, 206, 235, 0.4)"); // Sky blue
         skyGradient.addColorStop(0.5, "rgba(135, 206, 235, 0.3)");
         skyGradient.addColorStop(1, "rgba(135, 206, 235, 0.2)");
+        ctx.fillStyle = skyGradient;
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+        
+        // Draw stars if any (fewer visible during day)
+        stars.forEach(star => {
+          star.update();
+          star.draw(ctx, time);
+        });
       }
-      ctx.fillStyle = skyGradient;
-      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      
-      // Update time
-      time += deltaTime * 0.001;
       
       // Check if we need to update the sun/moon position (every minute)
       const now = new Date();
@@ -217,14 +228,6 @@ export function FluidBackground({
       
       // Draw sun or moon with current time position
       currentSunMoon.draw(ctx, time);
-      
-      // Draw stars if dark theme
-      if (isDarkTheme) {
-        stars.forEach(star => {
-          star.update();
-          star.draw(ctx, time);
-        });
-      }
       
       // Draw waves in random order for more scattered appearance
       const waveDrawOrder = [...waves].sort(() => Math.random() - 0.5);
