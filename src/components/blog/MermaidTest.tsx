@@ -63,7 +63,7 @@ const samples = {
 };
 
 const MermaidTest: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('flowchart');
+  const [activeTab, setActiveTab] = useState('er');
   const [customChart, setCustomChart] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [renderKey, setRenderKey] = useState(0);
