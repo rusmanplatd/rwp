@@ -5,6 +5,7 @@ import { settingUpLaravelDevelopmentEnvironmentUbuntuPost } from "./posts/settin
 import { dockerUbuntuServerPost } from "./posts/docker-ubuntu-server";
 import { oauth2AuthenticationPost } from "./posts/oauth2-authentication";
 import { qemuSetupGuidePost } from "./posts/qemu-setup-guide";
+import { sshGuidePost } from "./posts/ssh-guide";
 
 export interface BlogPost {
   id: string;
@@ -45,6 +46,7 @@ export interface I18nBlogPost {
 }
 
 export const i18nBlogPosts: I18nBlogPost[] = [
+  sshGuidePost,
   qemuSetupGuidePost,
   oauth2AuthenticationPost,
   jwtAuthenticationPost,
