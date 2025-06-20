@@ -30,8 +30,6 @@
   "screenshotAlt": "Project screenshot {{number}}",
   "imageNotAvailable": "Image Not Available",
   "goToSlide": "Go to slide {{number}}",
-  "previousSlide": "Previous slide",
-  "nextSlide": "Next slide",
   "zoomImage": "Zoom image",
   "closeFullscreen": "Close fullscreen view",
   "architecture": "Architecture",
@@ -159,7 +157,7 @@
     "reportGeneration": "Automated report generation with customizable templates for different stakeholders",
     "complianceFramework": "Flexible compliance framework mapping regulatory requirements to system controls"
   },
-  "testimonials": "Client Testimonials",
+  "testimonialsTitle": "Client Testimonials",
   "testimonialsData": {
     "riskManagement": {
       "quote1": "The Enterprise Risk Management Platform has transformed how we identify and mitigate risks across our organization. The interactive dashboards and real-time updates have significantly improved our decision-making process.",

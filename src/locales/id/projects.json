@@ -30,8 +30,6 @@
   "screenshotAlt": "Screenshot proyek {{number}}",
   "imageNotAvailable": "Gambar Tidak Tersedia",
   "goToSlide": "Ke slide {{number}}",
-  "previousSlide": "Slide sebelumnya",
-  "nextSlide": "Slide berikutnya",
   "zoomImage": "Perbesar gambar",
   "closeFullscreen": "Tutup tampilan layar penuh",
   "architecture": "Arsitektur",
@@ -159,7 +157,7 @@
     "reportGeneration": "Pembuatan laporan otomatis dengan template yang dapat disesuaikan untuk berbagai pemangku kepentingan",
     "complianceFramework": "Kerangka kepatuhan fleksibel yang memetakan persyaratan peraturan ke kontrol sistem"
   },
-  "testimonials": "Testimoni Klien",
+  "testimonialsTitle": "Testimoni Klien",
   "testimonialsData": {
     "riskManagement": {
       "quote1": "Platform Manajemen Risiko Perusahaan telah mengubah cara kami mengidentifikasi dan memitigasi risiko di seluruh organisasi kami. Dashboard interaktif dan pembaruan real-time telah secara signifikan meningkatkan proses pengambilan keputusan kami.",

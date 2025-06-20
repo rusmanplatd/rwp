@@ -335,7 +335,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ projectSlug, onBack }) 
         {/* Testimonials Section */}
         {project.testimonials && project.testimonials.length > 0 && (
           <div className="mt-12">
-            <h3 className="text-2xl font-bold mb-6">{t('projects:testimonials')}</h3>
+            <h3 className="text-2xl font-bold mb-6">{t('projects:testimonialsTitle')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.testimonials.map((testimonial, index) => (
                 <Card key={index} className="overflow-hidden">
