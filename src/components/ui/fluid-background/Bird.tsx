@@ -65,8 +65,8 @@ export class Bird {
     this.verticalOffset = Math.random() * Math.PI * 2;
     
     // Different bird types (0-5) - Added Garuda as type 5
-    // Make Garuda rarer (only 5% chance) to make it more special
-    const garudaChance = 0.05;
+    // Make Garuda extremely rare (only 2% chance) to make it more special and beast-like
+    const garudaChance = 0.02;
     this.birdType = Math.random() < garudaChance ? 5 : Math.floor(Math.random() * 5);
     
     // Set realistic seabird colors based on theme
@@ -150,12 +150,12 @@ export class Bird {
       this.outlineColor = selectedBird.outline;
     }
     
-    // Make Garuda larger and adjust its flying behavior
+    // Make Garuda much larger and adjust its flying behavior to be more beast-like
     if (this.birdType === 5) {
-      this.size *= 2.0; // Doubled size (was 1.5)
-      this.wingSpeed *= 0.7; // Slower, more majestic wing flaps
-      this.flapAmplitude *= 1.2; // Larger wing movements
-      this.speed *= 0.8; // Slightly slower flight speed
+      this.size *= 2.5; // 2.5x larger for a more imposing beast-like presence
+      this.wingSpeed *= 0.6; // Slower, more powerful wing flaps
+      this.flapAmplitude *= 1.4; // Larger wing movements for more intimidating appearance
+      this.speed *= 0.7; // Slower, more menacing flight speed
     }
   }
   
@@ -1238,9 +1238,9 @@ export class Bird {
   
   // Helper method to draw a Garuda - mythical bird with detailed features
   drawGaruda(ctx: CanvasRenderingContext2D, wingFlap: number) {
-    // Add subtle glow effect for the mythical Garuda
-    ctx.shadowColor = 'rgba(255, 215, 0, 0.4)';
-    ctx.shadowBlur = this.size * 1.5;
+    // Add intense glow effect for the beast-like Garuda
+    ctx.shadowColor = 'rgba(255, 60, 0, 0.6)';
+    ctx.shadowBlur = this.size * 2.0;
     
     // Set up main outline and fill styles
     ctx.strokeStyle = this.outlineColor;
@@ -1280,24 +1280,33 @@ export class Bird {
     ctx.fill();
     ctx.stroke();
     
-    // Facial features - more human-like with enhanced details
-    // Eyes - fierce and alert with more detail
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    // Facial features - beast-like with predatory details
+    // Eyes - fierce and glowing with beast-like intensity
+    // Create glowing eye effect with gradient
+    const eyeGradient = ctx.createRadialGradient(
+      this.size * 2.0, -this.size * 1.3, 0,
+      this.size * 2.0, -this.size * 1.3, this.size * 0.3
+    );
+    eyeGradient.addColorStop(0, 'rgba(255, 30, 0, 0.95)');
+    eyeGradient.addColorStop(0.6, 'rgba(255, 80, 0, 0.85)');
+    eyeGradient.addColorStop(1, 'rgba(100, 0, 0, 0.8)');
+    
+    ctx.fillStyle = eyeGradient;
     ctx.beginPath();
     ctx.ellipse(this.size * 2.0, -this.size * 1.3, this.size * 0.28, this.size * 0.22, Math.PI * 0.1, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     
-    // Pupils - intense gaze with more detail
+    // Pupils - reptilian/beast-like slit
     ctx.fillStyle = 'rgba(0, 0, 0, 0.95)';
     ctx.beginPath();
-    ctx.ellipse(this.size * 2.1, -this.size * 1.3, this.size * 0.14, this.size * 0.16, Math.PI * 0.1, 0, Math.PI * 2);
+    ctx.ellipse(this.size * 2.1, -this.size * 1.3, this.size * 0.04, this.size * 0.18, Math.PI * 0.1, 0, Math.PI * 2);
     ctx.fill();
     
-    // Eye highlight - brighter
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    // Eye highlight - intense
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
     ctx.beginPath();
-    ctx.arc(this.size * 2.15, -this.size * 1.35, this.size * 0.06, 0, Math.PI * 2);
+    ctx.arc(this.size * 2.15, -this.size * 1.35, this.size * 0.05, 0, Math.PI * 2);
     ctx.fill();
     
     // Add eyebrows for more expressive face
@@ -1315,13 +1324,23 @@ export class Bird {
     ctx.strokeStyle = this.outlineColor;
     ctx.lineWidth = this.size / 12;
     
-    // Beak - eagle-like, hooked and powerful
-    ctx.fillStyle = this.accentColor;
+    // Beak - predatory, razor-sharp and menacing
+    // Create a fierce-looking gradient for the beak
+    const beakGradient = ctx.createLinearGradient(
+      this.size * 2.3, -this.size * 1.0,
+      this.size * 3.0, -this.size * 1.0
+    );
+    beakGradient.addColorStop(0, 'rgba(50, 50, 50, 0.95)');
+    beakGradient.addColorStop(0.7, 'rgba(30, 30, 30, 0.95)');
+    beakGradient.addColorStop(1, 'rgba(10, 10, 10, 0.95)');
+    
+    ctx.fillStyle = beakGradient;
     ctx.beginPath();
     ctx.moveTo(this.size * 2.3, -this.size * 1.2);
+    // More exaggerated hook for a more fearsome look
     ctx.quadraticCurveTo(
-      this.size * 2.8, -this.size * 1.1,
-      this.size * 2.7, -this.size * 0.9
+      this.size * 3.0, -this.size * 1.1,
+      this.size * 2.9, -this.size * 0.85
     );
     ctx.lineTo(this.size * 2.3, -this.size * 0.8);
     ctx.quadraticCurveTo(
@@ -1332,56 +1351,97 @@ export class Bird {
     ctx.fill();
     ctx.stroke();
     
-    // Crown/crest - enhanced ornate feature with more detail and shimmer effect
-    // Create gradient for crown
+    // Add serrated edge to beak for more beast-like appearance
+    ctx.strokeStyle = 'rgba(10, 10, 10, 0.9)';
+    ctx.lineWidth = this.size / 25;
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const startX = this.size * (2.4 + i * 0.1);
+      const startY = -this.size * (1.0 - i * 0.03);
+      const endY = startY + this.size * 0.06;
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(startX, endY);
+    }
+    ctx.stroke();
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    
+    // Fearsome spiked crest - beast-like and intimidating
+    // Create gradient for spikes
     const crownGradient = ctx.createLinearGradient(
       this.size * 1.4, -this.size * 2.0,
       this.size * 2.4, -this.size * 2.0
     );
-    crownGradient.addColorStop(0, this.accentColor);
-    crownGradient.addColorStop(0.5, 'rgba(255, 240, 150, 0.95)');
-    crownGradient.addColorStop(1, this.accentColor);
+    crownGradient.addColorStop(0, 'rgba(50, 0, 0, 0.95)');
+    crownGradient.addColorStop(0.5, 'rgba(120, 0, 0, 0.95)');
+    crownGradient.addColorStop(1, 'rgba(50, 0, 0, 0.95)');
     
     ctx.fillStyle = crownGradient;
+    
+    // Base of the crest
     ctx.beginPath();
-    ctx.moveTo(this.size * 1.4, -this.size * 1.8);
-    
-    // Create more ornate crown with multiple peaks and gems
-    for (let i = 0; i < 5; i++) {
-      const peakX = this.size * (1.4 + i * 0.2);
-      const peakHeight = this.size * (0.35 + Math.sin(i * 0.8) * 0.25);
-      
-      ctx.lineTo(peakX, -this.size * 1.8 - peakHeight);
-      ctx.lineTo(peakX + this.size * 0.1, -this.size * 1.8 - peakHeight * 0.7);
-    }
-    
-    ctx.lineTo(this.size * 2.4, -this.size * 1.8);
-    ctx.lineTo(this.size * 2.2, -this.size * 1.6);
-    ctx.quadraticCurveTo(
-      this.size * 1.8, -this.size * 1.7,
-      this.size * 1.4, -this.size * 1.6
-    );
+    ctx.moveTo(this.size * 1.2, -this.size * 1.6);
+    ctx.lineTo(this.size * 2.4, -this.size * 1.6);
+    ctx.lineTo(this.size * 2.2, -this.size * 1.4);
+    ctx.lineTo(this.size * 1.4, -this.size * 1.4);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
     
-    // Add decorative gems to crown
-    for (let i = 0; i < 5; i++) {
-      const gemX = this.size * (1.5 + i * 0.2);
-      const gemY = -this.size * (1.9 + Math.sin(i * 0.8) * 0.2);
-      const gemRadius = this.size * 0.06;
+    // Draw sharp, menacing spikes
+    for (let i = 0; i < 7; i++) {
+      const baseX = this.size * (1.3 + i * 0.15);
+      const baseY = -this.size * 1.6;
+      const spikeHeight = this.size * (0.5 + Math.random() * 0.3);
       
-      // Gem base
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(220, 20, 60, 0.9)' : 'rgba(0, 191, 255, 0.9)';
+      // Create sharp spike
       ctx.beginPath();
-      ctx.arc(gemX, gemY, gemRadius, 0, Math.PI * 2);
+      ctx.moveTo(baseX - this.size * 0.05, baseY);
+      ctx.lineTo(baseX, baseY - spikeHeight);
+      ctx.lineTo(baseX + this.size * 0.05, baseY);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
       
-      // Gem highlight
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      // Add texture to spikes
+      ctx.strokeStyle = 'rgba(30, 0, 0, 0.7)';
+      ctx.lineWidth = this.size / 40;
       ctx.beginPath();
-      ctx.arc(gemX - gemRadius * 0.3, gemY - gemRadius * 0.3, gemRadius * 0.4, 0, Math.PI * 2);
+      ctx.moveTo(baseX, baseY);
+      ctx.lineTo(baseX, baseY - spikeHeight * 0.7);
+      ctx.stroke();
+    }
+    
+    // Restore outline style
+    ctx.strokeStyle = this.outlineColor;
+    ctx.lineWidth = this.size / 12;
+    
+    // Add glowing red "eyes" in the crest for more beast-like appearance
+    for (let i = 0; i < 3; i++) {
+      const eyeX = this.size * (1.4 + i * 0.4);
+      const eyeY = -this.size * 1.5;
+      const eyeRadius = this.size * 0.06;
+      
+      // Create glowing effect
+      const eyeGlow = ctx.createRadialGradient(
+        eyeX, eyeY, 0,
+        eyeX, eyeY, eyeRadius * 1.5
+      );
+      eyeGlow.addColorStop(0, 'rgba(255, 30, 0, 0.95)');
+      eyeGlow.addColorStop(0.7, 'rgba(200, 0, 0, 0.8)');
+      eyeGlow.addColorStop(1, 'rgba(100, 0, 0, 0.1)');
+      
+      ctx.fillStyle = eyeGlow;
+      ctx.beginPath();
+      ctx.arc(eyeX, eyeY, eyeRadius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Small bright center
+      ctx.fillStyle = 'rgba(255, 200, 200, 0.95)';
+      ctx.beginPath();
+      ctx.arc(eyeX, eyeY, eyeRadius * 0.3, 0, Math.PI * 2);
       ctx.fill();
     }
     
@@ -1708,46 +1768,99 @@ export class Bird {
       ctx.fill();
       ctx.stroke();
       
-      // Left talon claws - sharp and curved with more definition
-      ctx.strokeStyle = 'rgba(30, 30, 30, 0.95)';
-      ctx.lineWidth = this.size / 12;
+      // Left talon claws - razor-sharp, longer and more beast-like
+      const clawGradient = ctx.createLinearGradient(
+        -this.size * 0.9, this.size * 2.1,
+        -this.size * 1.2, this.size * 2.6
+      );
+      clawGradient.addColorStop(0, 'rgba(60, 60, 60, 0.95)');
+      clawGradient.addColorStop(0.7, 'rgba(30, 30, 30, 0.95)');
+      clawGradient.addColorStop(1, 'rgba(10, 10, 10, 0.95)');
+      
+      ctx.strokeStyle = 'rgba(20, 20, 20, 0.95)';
+      ctx.lineWidth = this.size / 15;
       
       for (let i = 0; i < 3; i++) {
-        const offset = (i - 1) * 0.1;
+        const offset = (i - 1) * 0.15;
+        const clawLength = this.size * (0.5 + Math.random() * 0.2);
+        
+        // Fill claw with gradient for more dimension
+        ctx.fillStyle = clawGradient;
         ctx.beginPath();
         ctx.moveTo(-this.size * (0.9 + offset), this.size * 2.1);
         
-        // Curved claw shape - more pronounced and menacing
+        // More exaggerated, vicious claw shape
         ctx.quadraticCurveTo(
-          -this.size * (0.9 + offset - 0.1), this.size * 2.25,
-          -this.size * (0.9 + offset - 0.25), this.size * 2.35
+          -this.size * (0.9 + offset - 0.2), this.size * 2.4,
+          -this.size * (0.9 + offset - clawLength), this.size * 2.6
         );
+        
+        // Make it thicker at the base
+        ctx.lineTo(-this.size * (0.9 + offset - clawLength + 0.1), this.size * 2.55);
+        ctx.quadraticCurveTo(
+          -this.size * (0.9 + offset - 0.1), this.size * 2.35,
+          -this.size * (0.9 + offset + 0.05), this.size * 2.1
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        
+        // Add claw highlight for sharpness
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.lineWidth = this.size / 50;
+        ctx.beginPath();
+        ctx.moveTo(-this.size * (0.9 + offset - 0.05), this.size * 2.15);
+        ctx.lineTo(-this.size * (0.9 + offset - clawLength * 0.8), this.size * 2.5);
         ctx.stroke();
       }
       
-      // Right talon - more detailed
+      // Right talon - more beast-like
       ctx.fillStyle = this.accentColor;
       ctx.beginPath();
       ctx.moveTo(this.size * 0.4, this.size * 1.7);
-      ctx.lineTo(this.size * 0.6, this.size * 2.0);
+      ctx.lineTo(this.size * 0.7, this.size * 2.0);
       ctx.lineTo(this.size * 0.4, this.size * 2.1);
-      ctx.lineTo(this.size * 0.2, this.size * 2.0);
-      ctx.lineTo(this.size * 0.1, this.size * 1.7);
+      ctx.lineTo(this.size * 0.1, this.size * 2.0);
+      ctx.lineTo(this.size * 0.0, this.size * 1.7);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       
-      // Right talon claws - more pronounced
+      // Right talon claws - matching the left side
+      ctx.strokeStyle = 'rgba(20, 20, 20, 0.95)';
+      ctx.lineWidth = this.size / 15;
+      
       for (let i = 0; i < 3; i++) {
-        const offset = (i - 1) * 0.1;
+        const offset = (i - 1) * 0.15;
+        const clawLength = this.size * (0.5 + Math.random() * 0.2);
+        
+        // Fill claw with gradient for more dimension
+        ctx.fillStyle = clawGradient;
         ctx.beginPath();
         ctx.moveTo(this.size * (0.5 + offset), this.size * 2.1);
         
-        // Curved claw shape - more pronounced and menacing
+        // More exaggerated, vicious claw shape
         ctx.quadraticCurveTo(
-          this.size * (0.5 + offset + 0.1), this.size * 2.25,
-          this.size * (0.5 + offset + 0.25), this.size * 2.35
+          this.size * (0.5 + offset + 0.2), this.size * 2.4,
+          this.size * (0.5 + offset + clawLength), this.size * 2.6
         );
+        
+        // Make it thicker at the base
+        ctx.lineTo(this.size * (0.5 + offset + clawLength - 0.1), this.size * 2.55);
+        ctx.quadraticCurveTo(
+          this.size * (0.5 + offset + 0.1), this.size * 2.35,
+          this.size * (0.5 + offset - 0.05), this.size * 2.1
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        
+        // Add claw highlight for sharpness
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.lineWidth = this.size / 50;
+        ctx.beginPath();
+        ctx.moveTo(this.size * (0.5 + offset + 0.05), this.size * 2.15);
+        ctx.lineTo(this.size * (0.5 + offset + clawLength * 0.8), this.size * 2.5);
         ctx.stroke();
       }
     }
