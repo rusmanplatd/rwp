@@ -558,7 +558,7 @@ class Meteor {
     }
   }
   
-  draw(ctx: CanvasRenderingContext2D, time?: number): void {
+  draw(ctx: CanvasRenderingContext2D, time: number): void {
     if (!this.active || this.trail.length < 2) return;
     
     // Save context
@@ -627,12 +627,29 @@ class Planet {
   x: number;
   y: number;
   size: number;
-  color: string;
-  hasRings: boolean;
+  color: string = '';
+  hasRings: boolean = false;
   ringColor: string = '';
   ringWidth: number = 0;
   ringAngle: number = 0;
   canvas: HTMLCanvasElement;
+  // New properties for enhanced planets
+  hasMoons: boolean = false;
+  moons: Moon[] = [];
+  hasAtmosphere: boolean = false;
+  atmosphereColor: string = '';
+  atmosphereSize: number = 0;
+  surfaceFeatures: string = '';
+  rotationSpeed: number = 0;
+  rotationAngle: number = 0;
+  hasPolarCaps: boolean = false;
+  polarCapColor: string = '';
+  hasBands: boolean = false;
+  bandColors: string[] = [];
+  hasStorm: boolean = false;
+  stormColor: string = '';
+  stormPosition: {x: number, y: number} = {x: 0, y: 0};
+  stormSize: number = 0;
   
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -651,18 +668,66 @@ class Planet {
     // Size - planets appear as small discs, not points
     this.size = 2 + Math.random() * 3;
     
+    // Random rotation properties
+    this.rotationSpeed = 0.001 + Math.random() * 0.003;
+    this.rotationAngle = Math.random() * Math.PI * 2;
+    
     // Determine planet type and color
-    const planetType = Math.floor(Math.random() * 5);
+    const planetType = Math.floor(Math.random() * 7); // Expanded planet types
     switch (planetType) {
       case 0: // Mars-like (reddish)
         this.color = `rgb(${210 + Math.random() * 30}, ${120 + Math.random() * 30}, ${80 + Math.random() * 20})`;
         this.size *= 0.8; // Mars is smaller
         this.hasRings = false;
+        this.hasAtmosphere = Math.random() > 0.7; // Thin atmosphere
+        if (this.hasAtmosphere) {
+          this.atmosphereColor = `rgb(${180 + Math.random() * 20}, ${100 + Math.random() * 20}, ${80 + Math.random() * 20})`;
+          this.atmosphereSize = this.size * (1.1 + Math.random() * 0.05);
+        }
+        this.surfaceFeatures = 'craters';
+        this.hasPolarCaps = Math.random() > 0.3; // Polar ice caps
+        if (this.hasPolarCaps) {
+          this.polarCapColor = `rgb(${240 + Math.random() * 15}, ${240 + Math.random() * 15}, ${240 + Math.random() * 15})`;
+        }
+        this.hasMoons = Math.random() > 0.5; // 50% chance of moons
+        if (this.hasMoons) {
+          const moonCount = 1 + Math.floor(Math.random() * 2); // 1-2 moons
+          for (let i = 0; i < moonCount; i++) {
+            this.moons.push(new Moon(this.size));
+          }
+        }
         break;
       case 1: // Jupiter-like (banded)
         this.color = `rgb(${230 + Math.random() * 25}, ${220 + Math.random() * 30}, ${180 + Math.random() * 40})`;
         this.size *= 1.2; // Jupiter is larger
-        this.hasRings = false;
+        this.hasRings = Math.random() > 0.7; // Small chance of faint rings
+        if (this.hasRings) {
+          this.ringColor = `rgb(${200 + Math.random() * 30}, ${190 + Math.random() * 30}, ${170 + Math.random() * 30})`;
+          this.ringWidth = this.size * (1.3 + Math.random() * 0.2);
+          this.ringAngle = Math.PI * (0.05 + Math.random() * 0.1);
+        }
+        this.hasBands = true; // Jupiter has cloud bands
+        this.bandColors = [
+          `rgb(${210 + Math.random() * 30}, ${200 + Math.random() * 30}, ${160 + Math.random() * 30})`,
+          `rgb(${240 + Math.random() * 15}, ${230 + Math.random() * 20}, ${190 + Math.random() * 30})`,
+          `rgb(${190 + Math.random() * 30}, ${180 + Math.random() * 30}, ${150 + Math.random() * 30})`
+        ];
+        this.hasStorm = Math.random() > 0.3; // Great Red Spot
+        if (this.hasStorm) {
+          this.stormColor = `rgb(${220 + Math.random() * 35}, ${150 + Math.random() * 40}, ${120 + Math.random() * 30})`;
+          this.stormPosition = {
+            x: (Math.random() - 0.5) * this.size * 0.6,
+            y: (Math.random() - 0.5) * this.size * 0.6
+          };
+          this.stormSize = this.size * (0.2 + Math.random() * 0.15);
+        }
+        this.hasMoons = Math.random() > 0.2; // 80% chance of moons
+        if (this.hasMoons) {
+          const moonCount = 2 + Math.floor(Math.random() * 3); // 2-4 moons
+          for (let i = 0; i < moonCount; i++) {
+            this.moons.push(new Moon(this.size));
+          }
+        }
         break;
       case 2: // Saturn-like (with rings)
         this.color = `rgb(${220 + Math.random() * 35}, ${200 + Math.random() * 40}, ${150 + Math.random() * 30})`;
@@ -670,13 +735,29 @@ class Planet {
         this.ringColor = `rgb(${200 + Math.random() * 55}, ${180 + Math.random() * 50}, ${140 + Math.random() * 40})`;
         this.ringWidth = this.size * (1.8 + Math.random() * 0.4);
         this.ringAngle = Math.PI * (0.1 + Math.random() * 0.2);
+        this.hasBands = true; // Saturn has subtle bands
+        this.bandColors = [
+          `rgb(${220 + Math.random() * 35}, ${200 + Math.random() * 40}, ${150 + Math.random() * 30})`,
+          `rgb(${230 + Math.random() * 25}, ${210 + Math.random() * 30}, ${160 + Math.random() * 30})`
+        ];
+        this.hasMoons = Math.random() > 0.3; // 70% chance of moons
+        if (this.hasMoons) {
+          const moonCount = 2 + Math.floor(Math.random() * 4); // 2-5 moons
+          for (let i = 0; i < moonCount; i++) {
+            this.moons.push(new Moon(this.size));
+          }
+        }
         break;
       case 3: // Venus-like (yellowish)
         this.color = `rgb(${240 + Math.random() * 15}, ${240 + Math.random() * 15}, ${200 + Math.random() * 30})`;
         this.size *= 0.9;
         this.hasRings = false;
+        this.hasAtmosphere = true; // Thick atmosphere
+        this.atmosphereColor = `rgb(${240 + Math.random() * 15}, ${220 + Math.random() * 20}, ${180 + Math.random() * 30})`;
+        this.atmosphereSize = this.size * (1.15 + Math.random() * 0.1);
+        this.hasMoons = false; // Venus has no moons
         break;
-      default: // Ice giant (blue-green)
+      case 4: // Ice giant (blue-green)
         this.color = `rgb(${100 + Math.random() * 40}, ${160 + Math.random() * 50}, ${200 + Math.random() * 55})`;
         this.size *= 1.0;
         this.hasRings = Math.random() > 0.5; // 50% chance of rings
@@ -685,6 +766,33 @@ class Planet {
           this.ringWidth = this.size * (1.5 + Math.random() * 0.3);
           this.ringAngle = Math.PI * (0.1 + Math.random() * 0.15);
         }
+        this.hasBands = Math.random() > 0.3; // Subtle bands
+        if (this.hasBands) {
+          this.bandColors = [
+            `rgb(${80 + Math.random() * 40}, ${140 + Math.random() * 50}, ${180 + Math.random() * 55})`,
+            `rgb(${120 + Math.random() * 40}, ${180 + Math.random() * 40}, ${220 + Math.random() * 35})`
+          ];
+        }
+        this.hasMoons = Math.random() > 0.4; // 60% chance of moons
+        if (this.hasMoons) {
+          const moonCount = 1 + Math.floor(Math.random() * 3); // 1-3 moons
+          for (let i = 0; i < moonCount; i++) {
+            this.moons.push(new Moon(this.size));
+          }
+        }
+        break;
+      case 5: // Mercury-like (cratered)
+        this.color = `rgb(${180 + Math.random() * 30}, ${170 + Math.random() * 30}, ${160 + Math.random() * 30})`;
+        this.size *= 0.7; // Mercury is small
+        this.hasRings = false;
+        this.hasAtmosphere = false; // No atmosphere
+        this.surfaceFeatures = 'craters';
+        this.hasMoons = false; // No moons
+        break;
+      case 6: // Exoplanet (exotic)
+        // Create an exotic planet with random features
+        this.createExoticPlanet();
+        break;
     }
   }
   
@@ -695,7 +803,36 @@ class Planet {
     // Apply atmospheric extinction - objects lower in the sky appear dimmer
     const atmosphericFactor = 1 - (this.y / (this.canvas.height / window.devicePixelRatio)) * 0.4;
     
-    // Draw planet
+    // Update rotation angle based on time
+    this.rotationAngle += this.rotationSpeed;
+    
+    // Draw atmosphere if present
+    if (this.hasAtmosphere) {
+      const atmosphereGradient = ctx.createRadialGradient(
+        this.x, this.y, this.size * 0.8,
+        this.x, this.y, this.atmosphereSize
+      );
+      
+      // Extract atmosphere color components
+      const atmColorParts = this.atmosphereColor.match(/\d+/g);
+      if (atmColorParts && atmColorParts.length >= 3) {
+        const r = parseInt(atmColorParts[0]);
+        const g = parseInt(atmColorParts[1]);
+        const b = parseInt(atmColorParts[2]);
+        
+        atmosphereGradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+        atmosphereGradient.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${0.2 * atmosphericFactor})`);
+        atmosphereGradient.addColorStop(0.8, `rgba(${r}, ${g}, ${b}, ${0.3 * atmosphericFactor})`);
+        atmosphereGradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        
+        ctx.fillStyle = atmosphereGradient;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.atmosphereSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    
+    // Draw planet base
     ctx.fillStyle = this.color;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -724,13 +861,34 @@ class Planet {
       ctx.fill();
     }
     
+    // Draw surface features based on planet type
+    if (this.surfaceFeatures === 'craters') {
+      this.drawCraters(ctx, atmosphericFactor);
+    }
+    
+    // Draw cloud bands if present
+    if (this.hasBands) {
+      this.drawCloudBands(ctx, atmosphericFactor, time);
+    }
+    
+    // Draw polar caps if present
+    if (this.hasPolarCaps) {
+      this.drawPolarCaps(ctx, atmosphericFactor);
+    }
+    
+    // Draw storm if present
+    if (this.hasStorm) {
+      this.drawStorm(ctx, atmosphericFactor, time);
+    }
+    
     // Draw rings if the planet has them
     if (this.hasRings) {
       ctx.save();
       ctx.translate(this.x, this.y);
       ctx.rotate(this.ringAngle);
       
-      // Draw elliptical rings
+      // Draw elliptical rings with more detail
+      // Main ring
       ctx.beginPath();
       ctx.ellipse(0, 0, this.ringWidth, this.ringWidth * 0.3, 0, 0, Math.PI * 2);
       ctx.strokeStyle = this.ringColor;
@@ -738,16 +896,280 @@ class Planet {
       ctx.globalAlpha = 0.7 * atmosphericFactor;
       ctx.stroke();
       
-      // Add a second ring for more detail
-      ctx.beginPath();
-      ctx.ellipse(0, 0, this.ringWidth * 0.8, this.ringWidth * 0.3 * 0.8, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      // Add multiple rings for more detail
+      const ringCount = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < ringCount; i++) {
+        const ringScale = 0.6 + (i * 0.1);
+        ctx.beginPath();
+        ctx.ellipse(
+          0, 0, 
+          this.ringWidth * ringScale, 
+          this.ringWidth * 0.3 * ringScale, 
+          0, 0, Math.PI * 2
+        );
+        ctx.globalAlpha = (0.5 - i * 0.1) * atmosphericFactor;
+        ctx.stroke();
+      }
       
+      // Add ring shadow on planet
       ctx.restore();
+    }
+    
+    // Draw moons if present
+    if (this.hasMoons) {
+      this.drawMoons(ctx, time, atmosphericFactor);
     }
     
     // Restore context
     ctx.restore();
+  }
+  
+  drawCraters(ctx: CanvasRenderingContext2D, atmosphericFactor: number): void {
+    const craterCount = 3 + Math.floor(Math.random() * 4);
+    
+    for (let i = 0; i < craterCount; i++) {
+      // Random position within planet disc
+      const angle = Math.random() * Math.PI * 2;
+      const distance = Math.random() * this.size * 0.7;
+      const craterX = this.x + Math.cos(angle) * distance;
+      const craterY = this.y + Math.sin(angle) * distance;
+      
+      // Random crater size
+      const craterSize = this.size * (0.1 + Math.random() * 0.15);
+      
+      // Draw crater rim (slightly lighter than planet)
+      const colorParts = this.color.match(/\d+/g);
+      if (colorParts && colorParts.length >= 3) {
+        const r = parseInt(colorParts[0]);
+        const g = parseInt(colorParts[1]);
+        const b = parseInt(colorParts[2]);
+        
+        // Rim is lighter
+        ctx.strokeStyle = `rgba(${Math.min(255, r + 20)}, ${Math.min(255, g + 20)}, ${Math.min(255, b + 20)}, ${0.6 * atmosphericFactor})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.arc(craterX, craterY, craterSize, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Crater floor is darker
+        ctx.fillStyle = `rgba(${Math.max(0, r - 20)}, ${Math.max(0, g - 20)}, ${Math.max(0, b - 20)}, ${0.5 * atmosphericFactor})`;
+        ctx.beginPath();
+        ctx.arc(craterX, craterY, craterSize * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  
+  drawCloudBands(ctx: CanvasRenderingContext2D, atmosphericFactor: number, time: number): void {
+    // Draw cloud bands perpendicular to rotation axis
+    const bandCount = this.bandColors.length;
+    
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    
+    // Apply rotation to bands
+    ctx.rotate(this.rotationAngle);
+    
+    for (let i = 0; i < bandCount; i++) {
+      const bandPosition = (i / bandCount) * 2 - 1; // -1 to 1
+      const bandWidth = this.size * (0.2 + Math.random() * 0.1);
+      const bandY = bandPosition * this.size * 0.7;
+      
+      // Add time-based horizontal offset for cloud movement
+      const offset = Math.sin(time * 0.2 + i) * this.size * 0.1;
+      
+      ctx.fillStyle = this.bandColors[i];
+      ctx.globalAlpha = 0.4 * atmosphericFactor;
+      ctx.beginPath();
+      ctx.ellipse(
+        offset, bandY, 
+        this.size * 0.9, 
+        bandWidth / 2, 
+        0, 0, Math.PI * 2
+      );
+      ctx.fill();
+    }
+    
+    ctx.restore();
+  }
+  
+  drawPolarCaps(ctx: CanvasRenderingContext2D, atmosphericFactor: number): void {
+    // Draw polar caps at top and bottom of planet
+    const capSize = this.size * (0.3 + Math.random() * 0.1);
+    
+    ctx.fillStyle = this.polarCapColor;
+    ctx.globalAlpha = 0.8 * atmosphericFactor;
+    
+    // North polar cap
+    ctx.beginPath();
+    ctx.ellipse(
+      this.x, this.y - this.size * 0.7, 
+      this.size * 0.5, capSize, 
+      0, 0, Math.PI * 2
+    );
+    ctx.fill();
+    
+    // South polar cap (smaller)
+    ctx.beginPath();
+    ctx.ellipse(
+      this.x, this.y + this.size * 0.7, 
+      this.size * 0.4, capSize * 0.8, 
+      0, 0, Math.PI * 2
+    );
+    ctx.fill();
+  }
+  
+  drawStorm(ctx: CanvasRenderingContext2D, atmosphericFactor: number, time: number): void {
+    // Draw a storm feature (like Jupiter's Great Red Spot)
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    
+    // Apply rotation to storm
+    ctx.rotate(this.rotationAngle * 0.7); // Storm rotates slightly slower than planet
+    
+    // Add subtle pulsing effect based on time
+    const pulseFactor = 1 + 0.1 * Math.sin(time * 0.3);
+    
+    ctx.fillStyle = this.stormColor;
+    ctx.globalAlpha = 0.7 * atmosphericFactor;
+    ctx.beginPath();
+    ctx.ellipse(
+      this.stormPosition.x, 
+      this.stormPosition.y, 
+      this.stormSize * pulseFactor, 
+      this.stormSize * 0.6 * pulseFactor, 
+      Math.PI * 0.2, 
+      0, Math.PI * 2
+    );
+    ctx.fill();
+    
+    ctx.restore();
+  }
+  
+  drawMoons(ctx: CanvasRenderingContext2D, time: number, atmosphericFactor: number): void {
+    // Draw moons orbiting the planet
+    this.moons.forEach(moon => {
+      moon.draw(ctx, this.x, this.y, time, atmosphericFactor);
+    });
+  }
+  
+  createExoticPlanet(): void {
+    // Random exotic planet type
+    const exoticType = Math.floor(Math.random() * 4);
+    
+    switch (exoticType) {
+      case 0: // Hot Jupiter (orange-red)
+        this.color = `rgb(${240 + Math.random() * 15}, ${150 + Math.random() * 50}, ${100 + Math.random() * 50})`;
+        this.size *= 1.3;
+        this.hasAtmosphere = true;
+        this.atmosphereColor = `rgb(${255}, ${180 + Math.random() * 40}, ${120 + Math.random() * 40})`;
+        this.atmosphereSize = this.size * (1.2 + Math.random() * 0.15);
+        break;
+      case 1: // Super-Earth (bluish)
+        this.color = `rgb(${100 + Math.random() * 50}, ${150 + Math.random() * 50}, ${220 + Math.random() * 35})`;
+        this.size *= 1.1;
+        this.hasAtmosphere = true;
+        this.atmosphereColor = `rgb(${150 + Math.random() * 40}, ${180 + Math.random() * 40}, ${240 + Math.random() * 15})`;
+        this.atmosphereSize = this.size * (1.15 + Math.random() * 0.1);
+        this.hasPolarCaps = Math.random() > 0.5;
+        if (this.hasPolarCaps) {
+          this.polarCapColor = `rgb(${240 + Math.random() * 15}, ${240 + Math.random() * 15}, ${240 + Math.random() * 15})`;
+        }
+        break;
+      case 2: // Desert planet (tan)
+        this.color = `rgb(${210 + Math.random() * 30}, ${190 + Math.random() * 30}, ${150 + Math.random() * 40})`;
+        this.size *= 0.9;
+        this.hasAtmosphere = Math.random() > 0.5;
+        if (this.hasAtmosphere) {
+          this.atmosphereColor = `rgb(${230 + Math.random() * 25}, ${200 + Math.random() * 30}, ${150 + Math.random() * 40})`;
+          this.atmosphereSize = this.size * (1.1 + Math.random() * 0.05);
+        }
+        break;
+      case 3: // Exotic (unusual color)
+        this.color = `rgb(${150 + Math.random() * 50}, ${100 + Math.random() * 50}, ${200 + Math.random() * 55})`;
+        this.size *= 1.0;
+        this.hasAtmosphere = Math.random() > 0.3;
+        if (this.hasAtmosphere) {
+          this.atmosphereColor = `rgb(${180 + Math.random() * 40}, ${130 + Math.random() * 40}, ${230 + Math.random() * 25})`;
+          this.atmosphereSize = this.size * (1.2 + Math.random() * 0.1);
+        }
+        break;
+    }
+    
+    // Add rings with exotic colors
+    this.hasRings = Math.random() > 0.7;
+    if (this.hasRings) {
+      this.ringColor = `rgb(${150 + Math.random() * 100}, ${150 + Math.random() * 100}, ${150 + Math.random() * 100})`;
+      this.ringWidth = this.size * (1.6 + Math.random() * 0.5);
+      this.ringAngle = Math.PI * (0.05 + Math.random() * 0.25);
+    }
+    
+    // Add moons
+    this.hasMoons = Math.random() > 0.5;
+    if (this.hasMoons) {
+      const moonCount = 1 + Math.floor(Math.random() * 5); // 1-5 moons
+      for (let i = 0; i < moonCount; i++) {
+        this.moons.push(new Moon(this.size));
+      }
+    }
+  }
+}
+
+// Moon class for planet moons
+class Moon {
+  orbitRadius: number;
+  orbitSpeed: number;
+  orbitOffset: number;
+  size: number;
+  color: string;
+  
+  constructor(planetSize: number) {
+    // Orbit properties
+    this.orbitRadius = planetSize * (2 + Math.random() * 3);
+    this.orbitSpeed = 0.002 + Math.random() * 0.005;
+    this.orbitOffset = Math.random() * Math.PI * 2;
+    
+    // Physical properties
+    this.size = planetSize * (0.1 + Math.random() * 0.2);
+    
+    // Color (generally gray with variations)
+    const brightness = 150 + Math.random() * 70;
+    this.color = `rgb(${brightness}, ${brightness}, ${brightness * 0.95})`;
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, planetX: number, planetY: number, time: number, atmosphericFactor: number): void {
+    // Calculate position based on orbit
+    const angle = this.orbitOffset + time * this.orbitSpeed;
+    const x = planetX + Math.cos(angle) * this.orbitRadius;
+    const y = planetY + Math.sin(angle) * this.orbitRadius;
+    
+    // Draw moon
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = 0.9 * atmosphericFactor;
+    ctx.beginPath();
+    ctx.arc(x, y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add subtle highlight
+    const gradient = ctx.createRadialGradient(
+      x - this.size * 0.3, y - this.size * 0.3, 0,
+      x, y, this.size
+    );
+    
+    gradient.addColorStop(0, `rgba(255, 255, 255, ${0.5 * atmosphericFactor})`);
+    gradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(x, y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw orbit path (very faint)
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.05 * atmosphericFactor})`;
+    ctx.lineWidth = 0.2;
+    ctx.beginPath();
+    ctx.arc(planetX, planetY, this.orbitRadius, 0, Math.PI * 2);
+    ctx.stroke();
   }
 }
 
