@@ -1,15 +1,21 @@
-// NightSky class for rendering a realistic night sky with stars and nebulae
+// NightSky class for rendering a realistic night sky with stars, planets, galaxies and nebulae
 export class NightSky {
   canvas: HTMLCanvasElement;
   stars: Star[];
   nebulae: Nebula[];
   shootingStars: ShootingStars[];
+  planets: Planet[];
+  galaxies: Galaxy[];
+  celestialEvents: CelestialEvent[];
   
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.stars = [];
     this.nebulae = [];
     this.shootingStars = [];
+    this.planets = [];
+    this.galaxies = [];
+    this.celestialEvents = [];
     
     // Create stars with varied sizes, colors and brightness using realistic distribution
     // Milky Way-like concentration along a band with more realistic star count
@@ -42,11 +48,31 @@ export class NightSky {
     for (let i = 0; i < shootingStarCount; i++) {
       this.shootingStars.push(new ShootingStars(canvas));
     }
+    
+    // Create random planets (1-3 visible planets)
+    const planetCount = 1 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < planetCount; i++) {
+      this.planets.push(new Planet(canvas));
+    }
+    
+    // Create distant galaxies (1-2 visible galaxies)
+    const galaxyCount = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < galaxyCount; i++) {
+      this.galaxies.push(new Galaxy(canvas));
+    }
+    
+    // Small chance of a rare celestial event (comet, supernova, etc.)
+    if (Math.random() < 0.3) { // 30% chance of a celestial event
+      this.celestialEvents.push(new CelestialEvent(canvas));
+    }
   }
   
   update(): void {
     // Update shooting stars
     this.shootingStars.forEach(shootingStar => shootingStar.update());
+    
+    // Update celestial events
+    this.celestialEvents.forEach(event => event.update());
   }
   
   draw(ctx: CanvasRenderingContext2D, time: number): void {
@@ -66,7 +92,7 @@ export class NightSky {
     skyGradient.addColorStop(0.6, `rgba(${12 + timeShift}, ${18 + timeShift}, ${35 + timeShift}, 1)`); // Dark blue
     skyGradient.addColorStop(0.8, `rgba(${18 + timeShift}, ${25 + timeShift}, ${50 + timeShift}, 1)`); // Lighter blue near horizon
     skyGradient.addColorStop(0.95, `rgba(${25 + timeShift}, ${32 + timeShift}, ${60 + timeShift}, 1)`); // Light blue at horizon
-    skyGradient.addColorStop(1, `rgba(${30 + timeShift}, ${35 + timeShift}, ${65 + timeShift}, 0.95)`); // Lightest at horizon
+    skyGradient.addColorStop(1, `rgba(${30 + timeShift}, ${35 + timeShift}, ${65 + timeShift}, 0.95}`); // Lightest at horizon
     
     ctx.fillStyle = skyGradient;
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
@@ -79,7 +105,12 @@ export class NightSky {
     ctx.fillStyle = atmosphereGradient;
     ctx.fillRect(0, canvasHeight * 0.7, canvasWidth, canvasHeight * 0.3);
     
-    // Draw nebulae first (behind stars)
+    // Draw distant galaxies first (furthest objects)
+    this.galaxies.forEach(galaxy => {
+      galaxy.draw(ctx, time);
+    });
+    
+    // Draw nebulae next (behind stars)
     this.nebulae.forEach(nebula => {
       nebula.draw(ctx, time);
     });
@@ -87,6 +118,16 @@ export class NightSky {
     // Draw stars
     this.stars.forEach(star => {
       star.draw(ctx, time);
+    });
+    
+    // Draw celestial events (between stars and planets)
+    this.celestialEvents.forEach(event => {
+      event.draw(ctx, time);
+    });
+    
+    // Draw planets (in front of stars)
+    this.planets.forEach(planet => {
+      planet.draw(ctx, time);
     });
     
     // Draw shooting stars
@@ -578,5 +619,762 @@ class Meteor {
     
     // Restore context
     ctx.restore();
+  }
+}
+
+// Planet class for rendering planets
+class Planet {
+  x: number;
+  y: number;
+  size: number;
+  color: string;
+  hasRings: boolean;
+  ringColor: string = '';
+  ringWidth: number = 0;
+  ringAngle: number = 0;
+  canvas: HTMLCanvasElement;
+  
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    
+    const canvasWidth = canvas.width / window.devicePixelRatio;
+    const canvasHeight = canvas.height / window.devicePixelRatio;
+    
+    // Position the planet in the sky (more likely to be near the ecliptic - middle of sky)
+    this.x = Math.random() * canvasWidth;
+    
+    // Planets tend to appear along the ecliptic (the path the Sun follows)
+    const eclipticCenter = canvasHeight * 0.5;
+    const eclipticWidth = canvasHeight * 0.3;
+    this.y = eclipticCenter + (Math.random() - 0.5) * eclipticWidth;
+    
+    // Size - planets appear as small discs, not points
+    this.size = 2 + Math.random() * 3;
+    
+    // Determine planet type and color
+    const planetType = Math.floor(Math.random() * 5);
+    switch (planetType) {
+      case 0: // Mars-like (reddish)
+        this.color = `rgb(${210 + Math.random() * 30}, ${120 + Math.random() * 30}, ${80 + Math.random() * 20})`;
+        this.size *= 0.8; // Mars is smaller
+        this.hasRings = false;
+        break;
+      case 1: // Jupiter-like (banded)
+        this.color = `rgb(${230 + Math.random() * 25}, ${220 + Math.random() * 30}, ${180 + Math.random() * 40})`;
+        this.size *= 1.2; // Jupiter is larger
+        this.hasRings = false;
+        break;
+      case 2: // Saturn-like (with rings)
+        this.color = `rgb(${220 + Math.random() * 35}, ${200 + Math.random() * 40}, ${150 + Math.random() * 30})`;
+        this.hasRings = true;
+        this.ringColor = `rgb(${200 + Math.random() * 55}, ${180 + Math.random() * 50}, ${140 + Math.random() * 40})`;
+        this.ringWidth = this.size * (1.8 + Math.random() * 0.4);
+        this.ringAngle = Math.PI * (0.1 + Math.random() * 0.2);
+        break;
+      case 3: // Venus-like (yellowish)
+        this.color = `rgb(${240 + Math.random() * 15}, ${240 + Math.random() * 15}, ${200 + Math.random() * 30})`;
+        this.size *= 0.9;
+        this.hasRings = false;
+        break;
+      default: // Ice giant (blue-green)
+        this.color = `rgb(${100 + Math.random() * 40}, ${160 + Math.random() * 50}, ${200 + Math.random() * 55})`;
+        this.size *= 1.0;
+        this.hasRings = Math.random() > 0.5; // 50% chance of rings
+        if (this.hasRings) {
+          this.ringColor = `rgb(${150 + Math.random() * 50}, ${170 + Math.random() * 50}, ${200 + Math.random() * 55})`;
+          this.ringWidth = this.size * (1.5 + Math.random() * 0.3);
+          this.ringAngle = Math.PI * (0.1 + Math.random() * 0.15);
+        }
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number): void {
+    // Save context
+    ctx.save();
+    
+    // Apply atmospheric extinction - objects lower in the sky appear dimmer
+    const atmosphericFactor = 1 - (this.y / (this.canvas.height / window.devicePixelRatio)) * 0.4;
+    
+    // Draw planet
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add subtle highlight to give a sense of a spherical body
+    const gradient = ctx.createRadialGradient(
+      this.x - this.size * 0.3, this.y - this.size * 0.3, 0,
+      this.x, this.y, this.size
+    );
+    
+    // Extract base color components
+    const colorParts = this.color.match(/\d+/g);
+    if (colorParts && colorParts.length >= 3) {
+      const r = parseInt(colorParts[0]);
+      const g = parseInt(colorParts[1]);
+      const b = parseInt(colorParts[2]);
+      
+      // Create highlight gradient
+      gradient.addColorStop(0, `rgba(${Math.min(255, r + 30)}, ${Math.min(255, g + 30)}, ${Math.min(255, b + 30)}, ${0.7 * atmosphericFactor})`);
+      gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Draw rings if the planet has them
+    if (this.hasRings) {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.ringAngle);
+      
+      // Draw elliptical rings
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.ringWidth, this.ringWidth * 0.3, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = this.ringColor;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.7 * atmosphericFactor;
+      ctx.stroke();
+      
+      // Add a second ring for more detail
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.ringWidth * 0.8, this.ringWidth * 0.3 * 0.8, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      ctx.restore();
+    }
+    
+    // Restore context
+    ctx.restore();
+  }
+}
+
+// Galaxy class for distant galaxies
+class Galaxy {
+  x: number;
+  y: number;
+  size: number;
+  rotation: number;
+  type: string;
+  color: string;
+  canvas: HTMLCanvasElement;
+  
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    
+    const canvasWidth = canvas.width / window.devicePixelRatio;
+    const canvasHeight = canvas.height / window.devicePixelRatio;
+    
+    // Position galaxy high in the sky (deep space)
+    this.x = Math.random() * canvasWidth;
+    this.y = Math.random() * (canvasHeight * 0.4); // Upper 40% of sky
+    
+    // Size - distant galaxies appear small
+    this.size = 5 + Math.random() * 15;
+    
+    // Random rotation
+    this.rotation = Math.random() * Math.PI * 2;
+    
+    // Determine galaxy type
+    const galaxyTypeRandom = Math.random();
+    if (galaxyTypeRandom < 0.6) {
+      // 60% spiral galaxies
+      this.type = 'spiral';
+    } else if (galaxyTypeRandom < 0.85) {
+      // 25% elliptical galaxies
+      this.type = 'elliptical';
+    } else {
+      // 15% irregular galaxies
+      this.type = 'irregular';
+    }
+    
+    // Galaxy color
+    const colorRandom = Math.random();
+    if (colorRandom < 0.3) {
+      // Bluish galaxy (younger stars)
+      this.color = `${120 + Math.random() * 50}, ${140 + Math.random() * 40}, ${180 + Math.random() * 75}`;
+    } else if (colorRandom < 0.7) {
+      // Yellowish galaxy (mix of stars)
+      this.color = `${180 + Math.random() * 50}, ${170 + Math.random() * 40}, ${140 + Math.random() * 40}`;
+    } else {
+      // Reddish galaxy (older stars)
+      this.color = `${180 + Math.random() * 50}, ${120 + Math.random() * 40}, ${120 + Math.random() * 30}`;
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number): void {
+    // Save context
+    ctx.save();
+    
+    // Apply atmospheric extinction - objects lower in the sky appear dimmer
+    const atmosphericFactor = 1 - (this.y / (this.canvas.height / window.devicePixelRatio)) * 0.4;
+    
+    // Set up for galaxy drawing
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rotation + time * 0.01); // Slow rotation effect
+    ctx.globalAlpha = 0.6 * atmosphericFactor;
+    
+    if (this.type === 'spiral') {
+      // Draw spiral galaxy
+      this.drawSpiralGalaxy(ctx);
+    } else if (this.type === 'elliptical') {
+      // Draw elliptical galaxy
+      this.drawEllipticalGalaxy(ctx);
+    } else {
+      // Draw irregular galaxy
+      this.drawIrregularGalaxy(ctx);
+    }
+    
+    // Restore context
+    ctx.restore();
+  }
+  
+  drawSpiralGalaxy(ctx: CanvasRenderingContext2D): void {
+    // Draw galactic core
+    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+    gradient.addColorStop(0, `rgba(${this.color}, 0.8)`);
+    gradient.addColorStop(0.2, `rgba(${this.color}, 0.6)`);
+    gradient.addColorStop(0.6, `rgba(${this.color}, 0.3)`);
+    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw spiral arms
+    const armCount = 2 + Math.floor(Math.random() * 2); // 2-3 arms
+    
+    for (let arm = 0; arm < armCount; arm++) {
+      ctx.beginPath();
+      
+      const startAngle = (arm / armCount) * Math.PI * 2;
+      let angle = startAngle;
+      let radius = this.size * 0.2;
+      const maxRadius = this.size * 1.2;
+      
+      ctx.moveTo(0, 0);
+      
+      while (radius < maxRadius) {
+        // Logarithmic spiral
+        const x = radius * Math.cos(angle);
+        const y = radius * Math.sin(angle);
+        
+        ctx.lineTo(x, y);
+        
+        radius += 0.5;
+        angle += 0.1;
+      }
+      
+      ctx.strokeStyle = `rgba(${this.color}, 0.5)`;
+      ctx.lineWidth = 1 + Math.random();
+      ctx.stroke();
+      
+      // Add some star clusters along the arm
+      for (let i = 0; i < 5; i++) {
+        const t = i / 5;
+        const clusterRadius = this.size * 0.2 + t * this.size;
+        const clusterAngle = startAngle + t * 2;
+        const clusterX = clusterRadius * Math.cos(clusterAngle);
+        const clusterY = clusterRadius * Math.sin(clusterAngle);
+        
+        const clusterSize = 1 + Math.random() * 2;
+        
+        ctx.fillStyle = `rgba(${this.color}, ${0.6 - t * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(clusterX, clusterY, clusterSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  
+  drawEllipticalGalaxy(ctx: CanvasRenderingContext2D): void {
+    // Elliptical galaxies are simpler - just a glowing ellipse
+    ctx.save();
+    
+    // Random ellipse shape
+    const xRadius = this.size;
+    const yRadius = this.size * (0.6 + Math.random() * 0.4);
+    
+    // Create gradient
+    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(xRadius, yRadius));
+    gradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
+    gradient.addColorStop(0.3, `rgba(${this.color}, 0.5)`);
+    gradient.addColorStop(0.7, `rgba(${this.color}, 0.2)`);
+    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+    
+    ctx.fillStyle = gradient;
+    
+    // Draw ellipse
+    ctx.beginPath();
+    ctx.ellipse(0, 0, xRadius, yRadius, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add some random star clusters
+    const clusterCount = 3 + Math.floor(Math.random() * 4);
+    
+    for (let i = 0; i < clusterCount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = Math.random() * xRadius * 0.8;
+      
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      
+      const clusterSize = 0.5 + Math.random() * 1.5;
+      
+      ctx.fillStyle = `rgba(${this.color}, 0.8)`;
+      ctx.beginPath();
+      ctx.arc(x, y, clusterSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    ctx.restore();
+  }
+  
+  drawIrregularGalaxy(ctx: CanvasRenderingContext2D): void {
+    // Irregular galaxies have random blob-like shapes
+    
+    // Create base shape
+    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+    gradient.addColorStop(0, `rgba(${this.color}, 0.7)`);
+    gradient.addColorStop(0.6, `rgba(${this.color}, 0.3)`);
+    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add random blobs to create irregular shape
+    const blobCount = 3 + Math.floor(Math.random() * 4);
+    
+    for (let i = 0; i < blobCount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = this.size * (0.3 + Math.random() * 0.7);
+      
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      
+      const blobSize = this.size * (0.3 + Math.random() * 0.4);
+      
+      const blobGradient = ctx.createRadialGradient(x, y, 0, x, y, blobSize);
+      blobGradient.addColorStop(0, `rgba(${this.color}, 0.6)`);
+      blobGradient.addColorStop(1, `rgba(${this.color}, 0)`);
+      
+      ctx.fillStyle = blobGradient;
+      ctx.beginPath();
+      ctx.arc(x, y, blobSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Add bright star formation regions
+    const starRegionCount = 2 + Math.floor(Math.random() * 3);
+    
+    for (let i = 0; i < starRegionCount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = this.size * (0.2 + Math.random() * 0.7);
+      
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      
+      const regionSize = 1 + Math.random() * 2;
+      
+      // Bright blue star formation regions
+      ctx.fillStyle = `rgba(150, 180, 255, 0.8)`;
+      ctx.beginPath();
+      ctx.arc(x, y, regionSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+// CelestialEvent class for rare astronomical events like comets and supernovae
+class CelestialEvent {
+  x: number;
+  y: number;
+  type: string;
+  size: number;
+  color: string;
+  age: number;
+  maxAge: number;
+  canvas: HTMLCanvasElement;
+  // For comets
+  tailLength: number = 0;
+  tailAngle: number = 0;
+  // For supernovae
+  expansionRate: number = 0;
+  
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    
+    const canvasWidth = canvas.width / window.devicePixelRatio;
+    const canvasHeight = canvas.height / window.devicePixelRatio;
+    
+    // Position the event in the sky
+    this.x = Math.random() * canvasWidth;
+    this.y = Math.random() * (canvasHeight * 0.7); // Not too close to horizon
+    
+    // Determine event type
+    const eventType = Math.random();
+    if (eventType < 0.6) {
+      // 60% chance of comet
+      this.type = 'comet';
+      this.size = 2 + Math.random() * 2;
+      
+      // Comet color (icy blue-white)
+      this.color = `rgb(${200 + Math.random() * 55}, ${220 + Math.random() * 35}, 255)`;
+      
+      // Comet tail properties
+      this.tailLength = this.size * (15 + Math.random() * 20);
+      this.tailAngle = Math.PI * (0.8 + Math.random() * 0.4); // Pointing roughly away from bottom of screen
+      
+      // Age properties - comets persist longer
+      this.age = 0;
+      this.maxAge = 1000 + Math.random() * 1000; // Long-lived
+    } else if (eventType < 0.9) {
+      // 30% chance of supernova
+      this.type = 'supernova';
+      this.size = 1 + Math.random() * 3;
+      
+      // Supernova color (bright, energetic)
+      const colorType = Math.floor(Math.random() * 3);
+      switch (colorType) {
+        case 0: // Blue supernova
+          this.color = `rgb(${150 + Math.random() * 50}, ${180 + Math.random() * 40}, 255)`;
+          break;
+        case 1: // Red supernova
+          this.color = `rgb(255, ${100 + Math.random() * 50}, ${100 + Math.random() * 50})`;
+          break;
+        default: // White supernova
+          this.color = `rgb(255, ${240 + Math.random() * 15}, ${220 + Math.random() * 35})`;
+      }
+      
+      // Expansion rate for the supernova
+      this.expansionRate = 0.05 + Math.random() * 0.1;
+      
+      // Age properties - supernovae are transient
+      this.age = 0;
+      this.maxAge = 300 + Math.random() * 200; // Shorter-lived than comets
+    } else {
+      // 10% chance of binary star system
+      this.type = 'binary';
+      this.size = 2 + Math.random() * 2;
+      
+      // Binary star colors (usually similar but can be different)
+      const primaryColor = Math.random();
+      if (primaryColor < 0.3) {
+        // Blue-white stars
+        this.color = `rgb(${200 + Math.random() * 55}, ${220 + Math.random() * 35}, 255)`;
+      } else if (primaryColor < 0.7) {
+        // Yellow stars
+        this.color = `rgb(255, ${220 + Math.random() * 35}, ${150 + Math.random() * 50})`;
+      } else {
+        // Red stars
+        this.color = `rgb(255, ${150 + Math.random() * 50}, ${100 + Math.random() * 50})`;
+      }
+      
+      // Age properties - binary stars are permanent
+      this.age = 0;
+      this.maxAge = Infinity; // Never expires
+    }
+  }
+  
+  update(): void {
+    // Increment age
+    this.age++;
+    
+    // For supernovae, increase size as they expand
+    if (this.type === 'supernova' && this.age < this.maxAge * 0.7) {
+      this.size += this.expansionRate;
+    }
+    
+    // For comets, potentially adjust position to create movement
+    if (this.type === 'comet') {
+      // Slow movement across the sky
+      const moveSpeed = 0.1;
+      this.x += moveSpeed * Math.cos(this.tailAngle + Math.PI); // Move opposite to tail direction
+      this.y += moveSpeed * Math.sin(this.tailAngle + Math.PI);
+      
+      // Wrap around if off screen
+      const canvasWidth = this.canvas.width / window.devicePixelRatio;
+      const canvasHeight = this.canvas.height / window.devicePixelRatio;
+      
+      if (this.x < -this.tailLength) this.x = canvasWidth + this.tailLength;
+      if (this.x > canvasWidth + this.tailLength) this.x = -this.tailLength;
+      if (this.y < -this.tailLength) this.y = canvasHeight + this.tailLength;
+      if (this.y > canvasHeight + this.tailLength) this.y = -this.tailLength;
+    }
+  }
+  
+  draw(ctx: CanvasRenderingContext2D, time: number): void {
+    // Skip drawing if past max age
+    if (this.age > this.maxAge) return;
+    
+    // Save context
+    ctx.save();
+    
+    // Apply atmospheric extinction - objects lower in the sky appear dimmer
+    const atmosphericFactor = 1 - (this.y / (this.canvas.height / window.devicePixelRatio)) * 0.4;
+    
+    if (this.type === 'comet') {
+      this.drawComet(ctx, time, atmosphericFactor);
+    } else if (this.type === 'supernova') {
+      this.drawSupernova(ctx, time, atmosphericFactor);
+    } else if (this.type === 'binary') {
+      this.drawBinarySystem(ctx, time, atmosphericFactor);
+    }
+    
+    // Restore context
+    ctx.restore();
+  }
+  
+  drawComet(ctx: CanvasRenderingContext2D, time: number, atmosphericFactor: number): void {
+    // Calculate comet head opacity with subtle pulsing
+    const headOpacity = (0.8 + 0.2 * Math.sin(time * 2)) * atmosphericFactor;
+    
+    // Draw comet head
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = headOpacity;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add a glow around the head
+    const headGlow = ctx.createRadialGradient(
+      this.x, this.y, 0,
+      this.x, this.y, this.size * 3
+    );
+    
+    // Extract color components
+    const colorParts = this.color.match(/\d+/g);
+    if (colorParts && colorParts.length >= 3) {
+      const r = parseInt(colorParts[0]);
+      const g = parseInt(colorParts[1]);
+      const b = parseInt(colorParts[2]);
+      
+      headGlow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${headOpacity * 0.7})`);
+      headGlow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      
+      ctx.fillStyle = headGlow;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    // Draw comet tail
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.tailAngle);
+    
+    // Create gradient for tail
+    const tailGradient = ctx.createLinearGradient(0, 0, this.tailLength, 0);
+    
+    if (colorParts && colorParts.length >= 3) {
+      const r = parseInt(colorParts[0]);
+      const g = parseInt(colorParts[1]);
+      const b = parseInt(colorParts[2]);
+      
+      tailGradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${headOpacity * 0.8})`);
+      tailGradient.addColorStop(0.2, `rgba(${r}, ${g}, ${b}, ${headOpacity * 0.4})`);
+      tailGradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    }
+    
+    // Draw the tail as a tapered shape
+    ctx.fillStyle = tailGradient;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(this.tailLength * 0.2, -this.size * 0.5);
+    ctx.lineTo(this.tailLength, 0);
+    ctx.lineTo(this.tailLength * 0.2, this.size * 0.5);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Add some particles/dust in the tail
+    const particleCount = 10 + Math.floor(Math.random() * 10);
+    for (let i = 0; i < particleCount; i++) {
+      const t = Math.random();
+      const particleX = this.tailLength * t;
+      const spread = this.size * t * 3;
+      const particleY = (Math.random() - 0.5) * spread;
+      const particleSize = 0.5 + Math.random() * 1.0;
+      
+      ctx.fillStyle = `rgba(${colorParts?.[0] || 255}, ${colorParts?.[1] || 255}, ${colorParts?.[2] || 255}, ${(1 - t) * headOpacity * 0.7})`;
+      ctx.beginPath();
+      ctx.arc(particleX, particleY, particleSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    ctx.restore();
+  }
+  
+  drawSupernova(ctx: CanvasRenderingContext2D, time: number, atmosphericFactor: number): void {
+    // Calculate lifecycle phase (0-1)
+    const lifecycle = Math.min(1, this.age / this.maxAge);
+    
+    // Opacity peaks in middle of lifecycle
+    let opacity;
+    if (lifecycle < 0.2) {
+      // Rapidly brightening
+      opacity = lifecycle * 5;
+    } else if (lifecycle < 0.7) {
+      // Peak brightness
+      opacity = 1;
+    } else {
+      // Fading
+      opacity = 1 - ((lifecycle - 0.7) / 0.3);
+    }
+    
+    opacity *= atmosphericFactor;
+    
+    // Extract color components
+    const colorParts = this.color.match(/\d+/g);
+    if (!colorParts || colorParts.length < 3) return;
+    
+    const r = parseInt(colorParts[0]);
+    const g = parseInt(colorParts[1]);
+    const b = parseInt(colorParts[2]);
+    
+    // Create expanding shockwave effect
+    const innerRadius = this.size * (0.2 + lifecycle * 0.3);
+    const outerRadius = this.size * (1 + lifecycle * 3);
+    
+    // Draw outer glow
+    const outerGlow = ctx.createRadialGradient(
+      this.x, this.y, innerRadius,
+      this.x, this.y, outerRadius
+    );
+    
+    outerGlow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${opacity * 0.8})`);
+    outerGlow.addColorStop(0.3, `rgba(${r}, ${g}, ${b}, ${opacity * 0.4})`);
+    outerGlow.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, ${opacity * 0.2})`);
+    outerGlow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    
+    ctx.fillStyle = outerGlow;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, outerRadius, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw bright core
+    const coreGlow = ctx.createRadialGradient(
+      this.x, this.y, 0,
+      this.x, this.y, innerRadius
+    );
+    
+    coreGlow.addColorStop(0, `rgba(255, 255, 255, ${opacity})`);
+    coreGlow.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${opacity * 0.9})`);
+    coreGlow.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${opacity * 0.7})`);
+    
+    ctx.fillStyle = coreGlow;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, innerRadius, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Add rays/spikes for dramatic effect
+    if (lifecycle > 0.1 && lifecycle < 0.8) {
+      const rayCount = 6 + Math.floor(Math.random() * 4);
+      const rayLength = this.size * (2 + lifecycle * 4);
+      
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${opacity * 0.5})`;
+      ctx.lineWidth = 1 + Math.random();
+      
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (i / rayCount) * Math.PI * 2 + time * 0.1;
+        
+        ctx.beginPath();
+        ctx.moveTo(
+          this.x + Math.cos(angle) * innerRadius,
+          this.y + Math.sin(angle) * innerRadius
+        );
+        ctx.lineTo(
+          this.x + Math.cos(angle) * rayLength,
+          this.y + Math.sin(angle) * rayLength
+        );
+        ctx.stroke();
+      }
+    }
+  }
+  
+  drawBinarySystem(ctx: CanvasRenderingContext2D, time: number, atmosphericFactor: number): void {
+    // Binary stars orbit each other
+    const orbitRadius = this.size * 2;
+    const orbitSpeed = time * 0.5;
+    
+    // Calculate positions of both stars
+    const star1X = this.x + Math.cos(orbitSpeed) * orbitRadius;
+    const star1Y = this.y + Math.sin(orbitSpeed) * orbitRadius;
+    
+    const star2X = this.x - Math.cos(orbitSpeed) * orbitRadius;
+    const star2Y = this.y - Math.sin(orbitSpeed) * orbitRadius;
+    
+    // Extract color components for first star
+    const colorParts = this.color.match(/\d+/g);
+    if (!colorParts || colorParts.length < 3) return;
+    
+    const r1 = parseInt(colorParts[0]);
+    const g1 = parseInt(colorParts[1]);
+    const b1 = parseInt(colorParts[2]);
+    
+    // Second star has slightly different color
+    const r2 = Math.min(255, r1 + (Math.random() > 0.5 ? 30 : -30));
+    const g2 = Math.min(255, g1 + (Math.random() > 0.5 ? 30 : -30));
+    const b2 = Math.min(255, b1 + (Math.random() > 0.5 ? 30 : -30));
+    
+    // Calculate twinkle effect
+    const twinkle1 = 0.7 + 0.3 * Math.sin(time * 1.5);
+    const twinkle2 = 0.7 + 0.3 * Math.sin(time * 1.5 + Math.PI);
+    
+    const opacity1 = twinkle1 * atmosphericFactor;
+    const opacity2 = twinkle2 * atmosphericFactor;
+    
+    // Draw first star
+    const gradient1 = ctx.createRadialGradient(
+      star1X, star1Y, 0,
+      star1X, star1Y, this.size * 2
+    );
+    
+    gradient1.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${opacity1})`);
+    gradient1.addColorStop(0.5, `rgba(${r1}, ${g1}, ${b1}, ${opacity1 * 0.6})`);
+    gradient1.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+    
+    ctx.fillStyle = gradient1;
+    ctx.beginPath();
+    ctx.arc(star1X, star1Y, this.size * 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw star core
+    ctx.fillStyle = `rgba(${r1}, ${g1}, ${b1}, ${opacity1})`;
+    ctx.beginPath();
+    ctx.arc(star1X, star1Y, this.size * 0.7, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw second star
+    const gradient2 = ctx.createRadialGradient(
+      star2X, star2Y, 0,
+      star2X, star2Y, this.size * 1.8
+    );
+    
+    gradient2.addColorStop(0, `rgba(${r2}, ${g2}, ${b2}, ${opacity2})`);
+    gradient2.addColorStop(0.5, `rgba(${r2}, ${g2}, ${b2}, ${opacity2 * 0.6})`);
+    gradient2.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0)`);
+    
+    ctx.fillStyle = gradient2;
+    ctx.beginPath();
+    ctx.arc(star2X, star2Y, this.size * 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw star core
+    ctx.fillStyle = `rgba(${r2}, ${g2}, ${b2}, ${opacity2})`;
+    ctx.beginPath();
+    ctx.arc(star2X, star2Y, this.size * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Draw orbital path (faint)
+    ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * atmosphericFactor})`;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, orbitRadius, 0, Math.PI * 2);
+    ctx.stroke();
   }
 }

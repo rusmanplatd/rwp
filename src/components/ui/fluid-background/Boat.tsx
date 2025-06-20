@@ -1072,8 +1072,7 @@ export class Boat {
         
       case 2: // Swimwear/vacation clothing
         // Colorful shirt or top
-        const vacationColor = `rgba(${150 + Math.random() * 105}, ${150 + Math.random() * 105}, ${Math.random() * 100}, 0.9)`;
-        ctx.fillStyle = vacationColor;
+        ctx.fillStyle = `rgba(${150 + Math.random() * 105}, ${150 + Math.random() * 105}, ${Math.random() * 100}, 0.9)`;
         
         // Hawaiian shirt or similar
         ctx.beginPath();
