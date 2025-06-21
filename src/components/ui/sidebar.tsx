@@ -165,8 +165,7 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
   const { t } = useTranslation(['common']);
-  const { state, open, setOpen, openMobile, setOpenMobile, isMobile } =
-    useSidebar()
+  const { state, openMobile, setOpenMobile, isMobile } = useSidebar();
 
   if (collapsible === "none") {
     return (

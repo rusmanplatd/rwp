@@ -5,6 +5,9 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { Layout } from "./components/Layout";
 import { FluidBackground } from "./components/ui/FluidBackground";
 import { PWAStatus } from "./components/ui/pwa-status";
+import { PerformanceTracker } from "./components/analytics/PerformanceTracker";
+import { AnalyticsProvider } from "./lib/analytics-context";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import PreloadChunks from "./components/PreloadChunks";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -29,34 +32,41 @@ function App() {
   return (
     <HeadProvider>
       <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
-        <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
-          <FluidBackground 
-            waveCount={1} 
-            speed={0.3} 
-            amplitude={0.9}
-            boatCount={5}
-            birdCount={9}
-          />
-          <PreloadChunks />
-          <Router>
-            <ScrollToTop />
-            <Layout>
-              <Suspense fallback={<LoadingFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/project/:projectSlug" element={<ProjectDetailsPage />} />
-                  <Route path="/services" element={<ServicesPage />} />
-                  <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
-                  <Route path="/blog" element={<BlogPage />} />
-                  <Route path="/blog/:slug" element={<BlogPostPage />} />
-                  <Route path="/skills" element={<SkillsPage />} />
-                  <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
-                </Routes>
-              </Suspense>
-            </Layout>
-            <PWAStatus />
-          </Router>
-        </div>
+        <ErrorBoundary>
+          <div className="relative bg-transparent min-h-screen text-gray-900 dark:text-gray-100">
+            <FluidBackground 
+              waveCount={1} 
+              speed={0.3} 
+              amplitude={0.9}
+              boatCount={5}
+              birdCount={9}
+            />
+            <PreloadChunks />
+            <Router>
+              <ScrollToTop />
+              <AnalyticsProvider>
+                <Layout>
+                  <ErrorBoundary>
+                    <Suspense fallback={<LoadingFallback />}>
+                      <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/project/:projectSlug" element={<ProjectDetailsPage />} />
+                        <Route path="/services" element={<ServicesPage />} />
+                        <Route path="/services/:serviceSlug" element={<ServiceDetailsPage />} />
+                        <Route path="/blog" element={<BlogPage />} />
+                        <Route path="/blog/:slug" element={<BlogPostPage />} />
+                        <Route path="/skills" element={<SkillsPage />} />
+                        <Route path="/skills/:skillId" element={<SkillDetailsPage />} />
+                      </Routes>
+                    </Suspense>
+                  </ErrorBoundary>
+                </Layout>
+              </AnalyticsProvider>
+              <PWAStatus />
+              <PerformanceTracker />
+            </Router>
+          </div>
+        </ErrorBoundary>
       </ThemeProvider>
     </HeadProvider>
   );

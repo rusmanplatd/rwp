@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { trackThemeChange } from "../lib/analytics";
 
 type Theme = "dark" | "light" | "system";
 
@@ -50,6 +51,12 @@ export function ThemeProvider({
   const value = {
     theme,
     setTheme: (theme: Theme) => {
+      // Track theme change in analytics
+      const previousTheme = localStorage.getItem(storageKey) as Theme || defaultTheme;
+      if (previousTheme !== theme) {
+        trackThemeChange(theme);
+      }
+      
       localStorage.setItem(storageKey, theme);
       setTheme(theme);
     },

@@ -149,6 +149,9 @@ The project includes Firebase Analytics integration for tracking user interactio
 - **Event Tracking**: Track custom events throughout the application
 - **Offline Support**: Analytics events are stored locally when offline
 - **Automatic Tracking**: Basic events like page views are tracked automatically
+- **Performance Monitoring**: Track web vitals and performance metrics
+- **Error Tracking**: Automatically track errors and exceptions
+- **User Engagement**: Track scroll depth, time spent, and interactions
 
 ### Firebase Setup
 
@@ -157,11 +160,109 @@ To configure Firebase Analytics:
 1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
 2. Get your Firebase configuration from Project Settings
 3. Update the configuration in `src/lib/firebase.ts`
-4. Track events using the `logEvent` function:
+
+### Analytics Architecture
+
+The analytics system is built with several layers:
+
+1. **Core Analytics Layer** (`src/lib/analytics.ts`): Defines standardized events and tracking functions
+2. **Firebase Integration** (`src/lib/firebase.ts`): Connects to Firebase Analytics backend
+3. **React Hooks** (`src/hooks/useAnalytics.ts`, `src/hooks/useAnalyticsForm.ts`): Provides React components with tracking capabilities
+4. **Context Provider** (`src/lib/analytics-context.tsx`): Makes analytics available throughout the app
+5. **Performance Tracking** (`src/components/analytics/PerformanceTracker.tsx`): Monitors web vitals and performance
+6. **Error Boundary** (`src/components/ErrorBoundary.tsx`): Captures and tracks React errors
+7. **API Analytics** (`src/utils/api-analytics.ts`): Tracks API requests and responses
+
+### Using Analytics in Components
+
+#### Basic Event Tracking
 
 ```typescript
-import { logEvent } from './lib/firebase';
+import { useAnalyticsContext } from '../lib/analytics-context';
 
-// Track a custom event
-logEvent('button_click', { button_name: 'signup' });
+function MyComponent() {
+  const { trackButtonClick } = useAnalyticsContext();
+  
+  const handleClick = () => {
+    trackButtonClick('signup_button', { user_type: 'new' });
+    // Handle the click...
+  };
+  
+  return <button onClick={handleClick}>Sign Up</button>;
+}
 ```
+
+#### Page View and Interaction Tracking
+
+```typescript
+import { useAnalytics } from '../hooks/useAnalytics';
+
+function BlogPostPage() {
+  const { trackContentView } = useAnalytics('blog_post_page');
+  
+  useEffect(() => {
+    trackContentView('blog_post', postId, postTitle);
+  }, [postId]);
+  
+  // Component implementation...
+}
+```
+
+#### Form Tracking
+
+```typescript
+import { useAnalyticsForm } from '../hooks/useAnalyticsForm';
+
+function ContactForm() {
+  const { startSubmission, trackSuccess, trackFailure, trackFieldError } = 
+    useAnalyticsForm({ formName: 'contact_form' });
+  
+  const handleSubmit = async (data) => {
+    startSubmission();
+    try {
+      await submitForm(data);
+      trackSuccess({ form_fields: Object.keys(data).length });
+    } catch (error) {
+      trackFailure(error.message);
+    }
+  };
+  
+  // Form implementation...
+}
+```
+
+#### API Request Tracking
+
+```typescript
+import { trackingFetch } from '../utils/api-analytics';
+
+async function fetchData() {
+  try {
+    // This will automatically track API performance and errors
+    const response = await trackingFetch('/api/data');
+    return await response.json();
+  } catch (error) {
+    console.error('Failed to fetch data:', error);
+    throw error;
+  }
+}
+```
+
+### Tracked Events
+
+The analytics system tracks the following event categories:
+
+1. **Navigation Events**: Page views, link clicks, menu interactions
+2. **Engagement Events**: Content views, scroll depth, time spent, button clicks
+3. **Conversion Events**: Form submissions, contact requests, project views
+4. **Error Events**: Application errors, form errors, API errors
+5. **Performance Events**: Page load time, API response time, web vitals
+6. **User Events**: Theme changes, language changes, preference settings
+
+### Offline Support
+
+Analytics events are stored locally when the user is offline and sent when connectivity is restored:
+
+- Uses IndexedDB for persistent storage
+- Automatically retries failed analytics events
+- Preserves event timestamps for accurate reporting
